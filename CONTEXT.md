@@ -9,7 +9,20 @@ Everything you take care of, at any scale: one office pot or an entire farm.
 _Avoid_: Using "Garden" for the plant catalog or for a single place within it
 
 **Plant**:
-Anything living in your Garden that you take care of.
+Anything living in your Garden that you take care of: one tree, or a patch of the same thing (a bed of lettuce). Always something you have, never a catalog item.
+_Avoid_: Planting, specimen
+
+**Plant Guide**:
+Read-only, pre-populated reference for a kind of plant: its needs, how and when to harvest it, and what to do after. You add a Plant to your Garden from a Plant Guide; you never edit or delete a Plant Guide.
+_Avoid_: Plant database, catalog entry, species
+
+**Area**:
+A named place in your Garden where Plants live: "Raised bed 3", "Guild under the pear", "Greenhouse", "Kitchen windowsill". Inherits the Garden's Hardiness Zone and base soil and can override them.
+_Avoid_: Location, location type, plot, bed (a bed is one kind of Area)
+
+**Hardiness Zone**:
+The USDA zone for a place, based on average coldest winter temperature.
+_Avoid_: Zone on its own (ambiguous)
 
 **Garden Center**:
 A storefront for buying plants and supplies, powered by affiliate or shop links. Low priority.
@@ -19,6 +32,24 @@ _Avoid_: Greenhouse (the old name for this page), plant database
 Your inventory of Supplies (fertilizer, soil, amendments, tools). Applying a Supply to a Plant draws it down from here.
 _Avoid_: Inventory, stock
 
+## Care
+
+**Task**:
+An upcoming piece of care for a Plant: water, feed, amend, harvest, inspect. Recurring by default (interval from the Plant Guide, overridable per Plant) or one-off.
+_Avoid_: Reminder, event, due date
+
 **Schedule**:
-The list of a Plant's upcoming events (watering, feeding, amending, harvesting and so on).
-_Avoid_: Frequency (a schedule is a calendar of events, not a number of days)
+The list of a Plant's upcoming Tasks.
+_Avoid_: Frequency (a schedule is a calendar of Tasks, not a number of days)
+
+**Log Entry**:
+A record that care actually happened, on a real date. Completing a Task creates a Log Entry, and the next Task is created from the date it actually happened. Rain counts as a watering.
+_Avoid_: History item, record
+
+**Harvest**:
+Taking food or material from a Plant without ending it (picking leaves, fruit, cuttings). Repeatable, and may carry an amount.
+_Avoid_: Harvested as a Plant status
+
+**Removal**:
+A Plant leaving the Garden on a date with a reason (harvested whole, died, moved, given away). It stops appearing in the Schedule and Dashboard but its history stays.
+_Avoid_: Delete (that destroys history), harvested, done
