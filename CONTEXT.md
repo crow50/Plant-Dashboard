@@ -45,6 +45,10 @@ What to feed a Plant at each Stage, since needs differ between vegetative growth
 A named place in your Garden where Plants live: "Raised bed 3", "Guild under the pear", "Greenhouse", "Kitchen windowsill". Inherits the Garden's Hardiness Zone and base soil and can override them.
 _Avoid_: Location, location type, plot, bed (a bed is one kind of Area)
 
+**Guild**:
+A named group of Plants that support each other, used as grouping metadata alongside Permaculture Zone rather than as a place. Compatibility between Plants is shown from their Plant Guides.
+_Avoid_: Area (an Area is a place; a Guild is a relationship)
+
 **Hardiness Zone**:
 The USDA zone for a place, based on average coldest winter temperature.
 _Avoid_: Zone on its own (ambiguous)
