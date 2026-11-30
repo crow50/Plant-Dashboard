@@ -13,8 +13,16 @@ Anything living in your Garden that you take care of: one tree, or a patch of th
 _Avoid_: Planting, specimen
 
 **Plant Guide**:
-Read-only, pre-populated reference for a kind of plant: its needs, how and when to harvest it, and what to do after. You add a Plant to your Garden from a Plant Guide; you never edit or delete a Plant Guide.
+Reference for a kind of plant: its needs, how and when to harvest it, and what to do after. The built-in ones are pre-populated and read-only. You add a Plant to your Garden from a Plant Guide.
 _Avoid_: Plant database, catalog entry, species
+
+**Custom Plant Guide**:
+A Plant Guide you create yourself for something the built-in ones don't cover (a neighbour's gooseberry). Private to you and fully editable.
+_Avoid_: Custom plant
+
+**Layer**:
+A Plant's vertical position in a food forest: canopy, understory, shrub, herbaceous, ground cover, root, or vine. Set on the Plant Guide and overridable on the Plant.
+_Avoid_: Zone, category
 
 **Area**:
 A named place in your Garden where Plants live: "Raised bed 3", "Guild under the pear", "Greenhouse", "Kitchen windowsill". Inherits the Garden's Hardiness Zone and base soil and can override them.
@@ -24,6 +32,10 @@ _Avoid_: Location, location type, plot, bed (a bed is one kind of Area)
 The USDA zone for a place, based on average coldest winter temperature.
 _Avoid_: Zone on its own (ambiguous)
 
+**Permaculture Zone**:
+A number from 0 to 5 saying how close an Area is to the house and how often you tend it (Zone 1 is the daily kitchen herbs; Zone 4 is the semi-wild woodlot). Optional on an Area.
+_Avoid_: Zone on its own, Hardiness Zone
+
 **Garden Center**:
 A storefront for buying plants and supplies, powered by affiliate or shop links. Low priority.
 _Avoid_: Greenhouse (the old name for this page), plant database
@@ -31,6 +43,10 @@ _Avoid_: Greenhouse (the old name for this page), plant database
 **Shed**:
 Your inventory of Supplies (fertilizer, soil, amendments, tools). Applying a Supply to a Plant draws it down from here.
 _Avoid_: Inventory, stock
+
+**Supply**:
+One item in the Shed, with a quantity and a unit.
+_Avoid_: Product, item
 
 ## Care
 
@@ -53,3 +69,6 @@ _Avoid_: Harvested as a Plant status
 **Removal**:
 A Plant leaving the Garden on a date with a reason (harvested whole, died, moved, given away). It stops appearing in the Schedule and Dashboard but its history stays.
 _Avoid_: Delete (that destroys history), harvested, done
+
+**Delete**:
+Permanently erasing a Plant added by mistake, along with its history. Not the same as Removal.
