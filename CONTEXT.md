@@ -24,6 +24,23 @@ _Avoid_: Custom plant
 A Plant's vertical position in a food forest: canopy, understory, shrub, herbaceous, ground cover, root, or vine. Set on the Plant Guide and overridable on the Plant.
 _Avoid_: Zone, category
 
+**Uses**:
+The tags saying what a Plant is good for: fruit, vegetable, nut, tea, herb, medicinal, nitrogen-fixer, pollinator and so on. A plant can have several. Replaces the old single "category".
+_Avoid_: Category, type
+
+**Lifecycle**:
+Whether a Plant Guide's plant is an annual, biennial or perennial. Decides whether finishing its season means Removal or just a rest.
+
+**Stage**:
+Where a Plant is in its growth: seedling, vegetative, flowering, fruiting or dormant. It is never an ending; leaving the Garden is Removal.
+_Avoid_: Status, harvested
+
+**Feeder Class**:
+How hungry a kind of plant is: light, moderate or heavy. Set on the Plant Guide and sets default feeding. A heavy feeder that is producing a lot is fed more.
+
+**Feeding Plan**:
+What to feed a Plant at each Stage, since needs differ between vegetative growth, flowering and fruiting. Comes from the Plant Guide and may be matched to Supplies in the Shed. Always a suggestion, never applied without you.
+
 **Area**:
 A named place in your Garden where Plants live: "Raised bed 3", "Guild under the pear", "Greenhouse", "Kitchen windowsill". Inherits the Garden's Hardiness Zone and base soil and can override them.
 _Avoid_: Location, location type, plot, bed (a bed is one kind of Area)
@@ -63,7 +80,7 @@ A record that care actually happened, on a real date. Completing a Task creates 
 _Avoid_: History item, record
 
 **Harvest**:
-Taking food or material from a Plant without ending it (picking leaves, fruit, cuttings). Repeatable, and may carry an amount.
+Taking food or material from a Plant without ending it (picking leaves, fruit, nuts, cuttings). Repeatable, and records which part was taken and, optionally, an amount.
 _Avoid_: Harvested as a Plant status
 
 **Removal**:
