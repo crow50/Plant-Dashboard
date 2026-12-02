@@ -2,7 +2,7 @@
 
 Read `CONTEXT.md` (glossary) and `docs/adr/` first. This note covers what they don't: where things stand and what to do next.
 
-**Active work**: a wayfinder map at `.scratch/plant-dashboard-v1/map.md` charts the route to a build-ready v1 plan. Resume it with `/mattpocock-skills:wayfinder .scratch/plant-dashboard-v1/map.md` (4 research tickets resolved; frontier and blocked tickets are listed in the map). Research notes are in `.scratch/plant-dashboard-v1/research/`; several claims there are marked unverified because sources were blocked.
+**Active work**: a wayfinder map, GitHub issue #36 (https://github.com/crow50/Plant-Dashboard/issues/36), charts the route to a build-ready v1 plan. Resume it with `/mattpocock-skills:wayfinder 36` (4 research tickets resolved; the other 10 tickets are open sub-issues with GitHub dependencies). Research notes are in `.scratch/plant-dashboard-v1/research/`; several claims there are marked unverified because sources were blocked.
 
 ## Goal
 

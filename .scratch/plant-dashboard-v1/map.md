@@ -1,3 +1,5 @@
+> **Migrated to GitHub.** The live map is issue #36 (https://github.com/crow50/Plant-Dashboard/issues/36), with the tickets as sub-issues. This file and `issues/` are a snapshot from before the move and are not maintained. The research notes in `research/` are still the source and are linked from the GitHub issues.
+
 # Map: Plant Dashboard v1
 
 ## Destination
