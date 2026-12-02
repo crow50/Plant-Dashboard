@@ -76,15 +76,30 @@ _Avoid_: Product, item
 ## Care
 
 **Task**:
-An upcoming piece of care for a Plant: water, feed, amend, harvest, inspect. Recurring by default (interval from the Plant Guide, overridable per Plant) or one-off.
+An upcoming piece of care for a single Plant: water, feed, amend, harvest, inspect. Recurring by default (interval from the Plant Guide, overridable per Plant) or one-off. A Plant has at most one open Task of each kind. You can create Tasks for every Plant in an Area at once; each Plant then keeps its own Task. A Task ends as done, Skipped, or cancelled (closed by the app because it no longer applies, such as after Removal).
 _Avoid_: Reminder, event, due date
 
 **Schedule**:
-The list of a Plant's upcoming Tasks.
-_Avoid_: Frequency (a schedule is a calendar of Tasks, not a number of days)
+A Plant's open Tasks: one per kind, with no projected future ones. Today shows only those that are due or overdue.
+_Avoid_: Frequency (a schedule is not a number of days)
+
+**Overdue**:
+A Task past its due date. It stays a single Task that shows how many days late; the app never adds catch-up Tasks or skips it for you.
+
+**Skip**:
+Deciding a Task is not needed this time. It closes with no Log Entry, since care did not happen, and the next Task comes one interval after today.
+_Avoid_: Snooze, dismiss
+
+**Snooze**:
+Hiding a Task from Today until a later day. It is the same Task, still counted overdue from its original due date, and the next Task is unaffected.
+_Avoid_: Skip, postpone
+
+**Sheltered**:
+An Area that rain does not reach, such as a greenhouse, an indoor shelf or a windowsill. "Count rain as watering" never applies to Plants in a Sheltered Area.
+_Avoid_: Indoor
 
 **Log Entry**:
-A record that care actually happened, on a real date. Completing a Task creates a Log Entry, and the next Task is created from the date it actually happened. Rain counts as a watering.
+A record that care actually happened, on a real calendar date (today unless you backdate it). Completing a Task creates a Log Entry, and the next Task is created from the date it actually happened. Care logged without a Task still counts: it closes that Plant's open Task of the same kind. Rain counts as a watering, and entries made that way are marked as rain. Care for a whole Area is logged as one Log Entry per Plant.
 _Avoid_: History item, record
 
 **Harvest**:
