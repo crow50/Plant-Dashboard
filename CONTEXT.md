@@ -1,0 +1,95 @@
+# Plant Dashboard
+
+A phone-first tool for keeping track of everything you grow and care for, from an office potted plant to a permaculture food forest homestead.
+
+## Language
+
+**Garden**:
+Everything you take care of, at any scale: one office pot or an entire farm.
+_Avoid_: Using "Garden" for the plant catalog or for a single place within it
+
+**Plant**:
+Anything living in your Garden that you take care of: one tree, or a patch of the same thing (a bed of lettuce). Always something you have, never a catalog item.
+_Avoid_: Planting, specimen
+
+**Plant Guide**:
+Reference for a kind of plant: its needs, how and when to harvest it, and what to do after. The built-in ones are pre-populated and read-only. You add a Plant to your Garden from a Plant Guide.
+_Avoid_: Plant database, catalog entry, species
+
+**Custom Plant Guide**:
+A Plant Guide you create yourself for something the built-in ones don't cover (a neighbour's gooseberry). Private to you and fully editable.
+_Avoid_: Custom plant
+
+**Layer**:
+A Plant's vertical position in a food forest: canopy, understory, shrub, herbaceous, ground cover, root, or vine. Set on the Plant Guide and overridable on the Plant.
+_Avoid_: Zone, category
+
+**Uses**:
+The tags saying what a Plant is good for: fruit, vegetable, nut, tea, herb, medicinal, nitrogen-fixer, pollinator and so on. A plant can have several. Replaces the old single "category".
+_Avoid_: Category, type
+
+**Lifecycle**:
+Whether a Plant Guide's plant is an annual, biennial or perennial. Decides whether finishing its season means Removal or just a rest.
+
+**Stage**:
+Where a Plant is in its growth: seedling, vegetative, flowering, fruiting or dormant. It is never an ending; leaving the Garden is Removal.
+_Avoid_: Status, harvested
+
+**Feeder Class**:
+How hungry a kind of plant is: light, moderate or heavy. Set on the Plant Guide and sets default feeding. A heavy feeder that is producing a lot is fed more.
+
+**Feeding Plan**:
+What to feed a Plant at each Stage, since needs differ between vegetative growth, flowering and fruiting. Comes from the Plant Guide and may be matched to Supplies in the Shed. Always a suggestion, never applied without you.
+
+**Area**:
+A named place in your Garden where Plants live: "Raised bed 3", "Guild under the pear", "Greenhouse", "Kitchen windowsill". Inherits the Garden's Hardiness Zone and base soil and can override them.
+_Avoid_: Location, location type, plot, bed (a bed is one kind of Area)
+
+**Guild**:
+A named group of Plants that support each other, used as grouping metadata alongside Permaculture Zone rather than as a place. A Plant belongs to at most one Guild, a Guild may name a central Plant, and it can span Areas. Plant Guides list good companions and bad neighbours, which are shown as suggestions and warnings.
+_Avoid_: Area (an Area is a place; a Guild is a relationship)
+
+**Hardiness Zone**:
+The USDA zone for a place, based on average coldest winter temperature.
+_Avoid_: Zone on its own (ambiguous)
+
+**Permaculture Zone**:
+A number from 0 to 5 saying how close an Area is to the house and how often you tend it (Zone 1 is the daily kitchen herbs; Zone 4 is the semi-wild woodlot). Optional on an Area.
+_Avoid_: Zone on its own, Hardiness Zone
+
+**Garden Center**:
+A storefront for buying plants and supplies, powered by affiliate or shop links. Low priority.
+_Avoid_: Greenhouse (the old name for this page), plant database
+
+**Shed**:
+Your inventory of Supplies (fertilizer, soil, amendments, tools). Applying a Supply to a Plant draws it down from here.
+_Avoid_: Inventory, stock
+
+**Supply**:
+One item in the Shed, with a quantity and a unit.
+_Avoid_: Product, item
+
+## Care
+
+**Task**:
+An upcoming piece of care for a Plant: water, feed, amend, harvest, inspect. Recurring by default (interval from the Plant Guide, overridable per Plant) or one-off.
+_Avoid_: Reminder, event, due date
+
+**Schedule**:
+The list of a Plant's upcoming Tasks.
+_Avoid_: Frequency (a schedule is a calendar of Tasks, not a number of days)
+
+**Log Entry**:
+A record that care actually happened, on a real date. Completing a Task creates a Log Entry, and the next Task is created from the date it actually happened. Rain counts as a watering.
+_Avoid_: History item, record
+
+**Harvest**:
+Taking food or material from a Plant without ending it (picking leaves, fruit, nuts, cuttings). Repeatable, and records which part was taken and, optionally, an amount.
+_Avoid_: Harvested as a Plant status
+
+**Removal**:
+A Plant leaving the Garden on a date with a reason (harvested whole, died, moved, given away). It stops appearing in the Schedule and Dashboard but its history stays.
+_Avoid_: Delete (that destroys history), harvested, done
+
+**Delete**:
+Permanently erasing a Plant added by mistake, along with its history. Not the same as Removal.
