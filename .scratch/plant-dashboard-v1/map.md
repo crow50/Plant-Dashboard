@@ -18,6 +18,7 @@ A **build-ready plan** for v1: an installable Android PWA for one user, built on
 <!-- one line per resolved ticket: [title](issues/NN-slug.md): gist -->
 
 - [Drive sync from a browser-only app](issues/02-drive-sync-from-browser.md): feasible with the non-sensitive app-data scope, but foreground-only (no refresh token, no dependable background sync); partly unverified, so spike on a device before the sync design.
+- [Plant data sources: terms and fields](issues/03-plant-data-sources.md): USDA (public) and Wikidata (CC0) cover identity, Lifecycle and rough Layer; IFAS prose is possibly non-adaptable; Feeding Plan, Feeder Class, companions, food-forest Layer and Uses have no source and must be curated; partly unverified.
 
 ## Open tickets (frontier and blocked)
 
@@ -33,8 +34,6 @@ A **build-ready plan** for v1: an installable Android PWA for one user, built on
 - [Drive sync design](issues/12-drive-sync-design.md) (grilling, blocked by 02, 05)
 - [Feeding suggestions](issues/13-feeding-suggestions.md) (grilling, blocked by 09, 10)
 - [Weather and zone lookup services](issues/14-weather-and-zone-services.md) (grilling, blocked by 04)
-- [Plant data sources: terms and fields](issues/03-plant-data-sources.md): USDA (public) and Wikidata (CC0) cover identity, Lifecycle and rough Layer; IFAS prose is possibly non-adaptable; Feeding Plan, Feeder Class, companions, food-forest Layer and Uses have no source and must be curated; partly unverified.
-
 ## Not yet specified
 
 - **Plant Guide authoring workflow**: how drafted guides are reviewed and published into the app, including the reviewed marker. Waits on the schema.
