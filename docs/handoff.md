@@ -17,7 +17,7 @@ A deployed, working app the owner can use on an Android phone, for a combined pe
 ## Decisions (all confirmed by the owner)
 
 - **Delivery**: installable PWA for Android; no native app. Free hosting only (no paid Cloudflare). No push notifications in v1.
-- **Storage**: IndexedDB, with an export/import file as a safety net. Google Drive app-data sync later. Single user now; sharing a Garden is deferred until there is a backend. Give every record a stable ID and `updatedAt`, and the Garden its own ID.
+- **Storage**: stored shape decided in the data model ticket (map #36): eight stores, stored Tasks, fresh start with no `localStorage` migration. IndexedDB, with an export/import file as a safety net. Google Drive app-data sync later. Single user now; sharing a Garden is deferred until there is a backend. Give every record a stable ID and `updatedAt`, and the Garden its own ID.
 - **Areas** replace the fixed location-type list. An Area has a kind, an optional Permaculture Zone (0-5) and soil, and inherits the Garden's Hardiness Zone. Soil, pH and nutrient tests live on the Area. A pot is its own container Area.
 - **Greenhouse** is no longer a page or object; it can be an Area kind. The Garden Center is a low-priority storefront (affiliate links).
 - **Plant** is always the thing in the Garden. **Plant Guide** is the read-only built-in reference; **Custom Plant Guide** is the owner's own. Delete (mistakes) is different from Removal (keeps history).
@@ -27,8 +27,8 @@ A deployed, working app the owner can use on an Android phone, for a combined pe
 - **Feeding**: Feeder Class (light/moderate/heavy); per-Stage Feeding Plan matched to Shed Supplies by NPK; heavy producers get suggested extra feeding from Harvest trends. All advisory, with a max rate and "check your product label".
 - **Weather** is advisory only and never changes Tasks silently.
 - **Shed**: Supplies link to Log Entries. Units convert within mass and within volume; an optional per-Supply equivalence covers mass to volume. Stock never shows negative (floors at 0, shows "restock", flags the shortfall) and every deduction can be overridden.
-- **Today view** is organised by Area (ordered by Permaculture Zone, nearest first), with batch completion, per-Plant exceptions, and skip vs snooze. It can also group by Guild.
-- **Guild** is a label on Plants (one per Plant, optional central Plant, can span Areas). Plant Guides list companions and bad neighbours, shown as suggestions and warnings.
+- **Today view** is organised by Area (ordered by Permaculture Zone, nearest first), with batch completion, per-Plant exceptions, and skip vs snooze.
+- **Guild** is a kind of Area (a place where Plants that support each other are grown together), not a label. A Plant is in one Area, so at most one Guild. Plant Guides list companions and bad neighbours, shown as suggestions and warnings in any Area.
 - **Plant Guide data** is curated from USDA, extension-office and Wikipedia/Wikidata sources, with a source and reviewed marker. Tune the first set to the owner's region (the owner mentioned Florida sources; confirm the homestead's region) and make planting calendars depend on Hardiness Zone.
 
 ## Where the current code disagrees
