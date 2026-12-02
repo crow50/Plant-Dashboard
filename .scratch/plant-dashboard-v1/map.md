@@ -19,10 +19,10 @@ A **build-ready plan** for v1: an installable Android PWA for one user, built on
 
 - [Drive sync from a browser-only app](issues/02-drive-sync-from-browser.md): feasible with the non-sensitive app-data scope, but foreground-only (no refresh token, no dependable background sync); partly unverified, so spike on a device before the sync design.
 - [Plant data sources: terms and fields](issues/03-plant-data-sources.md): USDA (public) and Wikidata (CC0) cover identity, Lifecycle and rough Layer; IFAS prose is possibly non-adaptable; Feeding Plan, Feeder Class, companions, food-forest Layer and Uses have no source and must be curated; partly unverified.
+- [PWA and Android constraints](issues/01-pwa-android-constraints.md): installable on Android Chrome with a manifest and service worker; Cloudflare Pages Free fits a static SPA; storage persistence is not guaranteed, so export or Drive sync stays the real backup; choose the service-worker update mode before first release; a few points unverified.
 
 ## Open tickets (frontier and blocked)
 
-- [PWA and Android constraints](issues/01-pwa-android-constraints.md) (research, in progress)
 - [External services the app already calls](issues/04-external-services.md) (research, in progress)
 - [Data model and storage shape](issues/05-data-model-and-storage.md) (grilling)
 - [Today view](issues/06-today-view-prototype.md) (prototype)
