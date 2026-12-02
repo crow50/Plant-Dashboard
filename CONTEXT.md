@@ -46,7 +46,7 @@ A named place in your Garden where Plants live: "Raised bed 3", "Guild under the
 _Avoid_: Location, location type, plot, bed (a bed is one kind of Area)
 
 **Guild**:
-A named group of Plants that support each other, used as grouping metadata alongside Permaculture Zone rather than as a place. Compatibility between Plants is shown from their Plant Guides.
+A named group of Plants that support each other, used as grouping metadata alongside Permaculture Zone rather than as a place. A Plant belongs to at most one Guild, a Guild may name a central Plant, and it can span Areas. Plant Guides list good companions and bad neighbours, which are shown as suggestions and warnings.
 _Avoid_: Area (an Area is a place; a Guild is a relationship)
 
 **Hardiness Zone**:
