@@ -17,10 +17,11 @@ A **build-ready plan** for v1: an installable Android PWA for one user, built on
 
 <!-- one line per resolved ticket: [title](issues/NN-slug.md): gist -->
 
+- [Drive sync from a browser-only app](issues/02-drive-sync-from-browser.md): feasible with the non-sensitive app-data scope, but foreground-only (no refresh token, no dependable background sync); partly unverified, so spike on a device before the sync design.
+
 ## Open tickets (frontier and blocked)
 
 - [PWA and Android constraints](issues/01-pwa-android-constraints.md) (research, in progress)
-- [Drive sync from a browser-only app](issues/02-drive-sync-from-browser.md) (research, in progress)
 - [Plant data sources: terms and fields](issues/03-plant-data-sources.md) (research, in progress)
 - [External services the app already calls](issues/04-external-services.md) (research, in progress)
 - [Data model and storage shape](issues/05-data-model-and-storage.md) (grilling)
