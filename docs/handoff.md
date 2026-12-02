@@ -2,6 +2,8 @@
 
 Read `CONTEXT.md` (glossary) and `docs/adr/` first. This note covers what they don't: where things stand and what to do next.
 
+**Active work**: a wayfinder map at `.scratch/plant-dashboard-v1/map.md` charts the route to a build-ready v1 plan. Resume it with `/mattpocock-skills:wayfinder .scratch/plant-dashboard-v1/map.md` (4 research tickets resolved; frontier and blocked tickets are listed in the map). Research notes are in `.scratch/plant-dashboard-v1/research/`; several claims there are marked unverified because sources were blocked.
+
 ## Goal
 
 A deployed, working app the owner can use on an Android phone, for a combined permaculture food forest homestead (edible raised beds, food trees, teas, herbs, berries). A "Garden" is anything the owner takes care of, from one office pot to the whole farm.
