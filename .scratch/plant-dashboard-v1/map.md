@@ -22,7 +22,6 @@ A **build-ready plan** for v1: an installable Android PWA for one user, built on
 ## Open tickets (frontier and blocked)
 
 - [PWA and Android constraints](issues/01-pwa-android-constraints.md) (research, in progress)
-- [Plant data sources: terms and fields](issues/03-plant-data-sources.md) (research, in progress)
 - [External services the app already calls](issues/04-external-services.md) (research, in progress)
 - [Data model and storage shape](issues/05-data-model-and-storage.md) (grilling)
 - [Today view](issues/06-today-view-prototype.md) (prototype)
@@ -34,6 +33,7 @@ A **build-ready plan** for v1: an installable Android PWA for one user, built on
 - [Drive sync design](issues/12-drive-sync-design.md) (grilling, blocked by 02, 05)
 - [Feeding suggestions](issues/13-feeding-suggestions.md) (grilling, blocked by 09, 10)
 - [Weather and zone lookup services](issues/14-weather-and-zone-services.md) (grilling, blocked by 04)
+- [Plant data sources: terms and fields](issues/03-plant-data-sources.md): USDA (public) and Wikidata (CC0) cover identity, Lifecycle and rough Layer; IFAS prose is possibly non-adaptable; Feeding Plan, Feeder Class, companions, food-forest Layer and Uses have no source and must be curated; partly unverified.
 
 ## Not yet specified
 
