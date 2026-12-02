@@ -7,3 +7,13 @@ The app is a phone-first PWA for a single user on Android. Data lives on the dev
 - Concurrent edits from two devices need merge rules (per-record `updatedAt`, with tombstones for deletions).
 - Sharing a Garden with other people is deliberately out of scope until a backend exists.
 - The Google Cloud project and OAuth consent setup is required.
+
+## Amended 2026-12-02
+
+The decision stands. The Drive sync design (wayfinder map #36) sharpened its consequences:
+
+- **Sync is foreground-only.** The browser-only Google sign-in gives roughly 1-hour access tokens and no refresh token, and renewal may need a tap. Sync runs on open, after edits, on return to online and on return to foreground. It does not run while the app is closed, and the app never promises "syncs in the background"; devices converge when each is next opened.
+- **A backend that holds a refresh token is the trigger to revisit.** It is the only route to true background sync.
+- **Merge is record-level last-writer-wins on `updatedAt`**, with tombstones, unioned by `id`.
+- **A fixed HTTPS origin and an OAuth client are prerequisites.** The `*.pages.dev` project name is the permanent origin, and it goes in the client's authorized JavaScript origins.
+- **The export/import file stays as the safety net** and shares one format with the sync file.
