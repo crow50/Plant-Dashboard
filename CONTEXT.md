@@ -73,6 +73,10 @@ _Avoid_: Inventory, stock
 One item in the Shed, with a quantity and a unit.
 _Avoid_: Product, item
 
+**Shortfall**:
+The part of a Log Entry's amount that the Shed did not have. A Supply never shows less than zero, so when you use more than is left the Supply shows "restock" and the Log Entry records the shortfall. You can dismiss the note; the record stays.
+_Avoid_: Negative stock, overdraw
+
 ## Care
 
 **Task**:
