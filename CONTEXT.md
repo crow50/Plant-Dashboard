@@ -42,16 +42,16 @@ How hungry a kind of plant is: light, moderate or heavy. Set on the Plant Guide 
 What to feed a Plant at each Stage, since needs differ between vegetative growth, flowering and fruiting. Comes from the Plant Guide and may be matched to Supplies in the Shed. Always a suggestion, never applied without you.
 
 **Area**:
-A named place in your Garden where Plants live: "Raised bed 3", "Guild under the pear", "Greenhouse", "Kitchen windowsill". Inherits the Garden's Hardiness Zone and base soil and can override them.
-_Avoid_: Location, location type, plot, bed (a bed is one kind of Area)
+A named place in your Garden where Plants live. A Garden is one site with many Areas: "Raised bed 3", "Guild under the pear", "Greenhouse", "Kitchen windowsill". Inherits the Garden's Hardiness Zone and base soil and can override them.
+_Avoid_: Location, location type, plot, bed or guild (each is one kind of Area)
 
 **Soil Test**:
 A dated reading of an Area's soil (pH, nutrients, texture). Taken often enough to set a baseline and show what amendments the Area needs; the Area shows its latest one. Plants inherit soil from their Area.
 _Avoid_: Soil fields on a Plant, soil profile
 
 **Guild**:
-A named group of Plants that support each other, used as grouping metadata alongside Permaculture Zone rather than as a place. A Plant belongs to at most one Guild, a Guild may name a central Plant, and it can span Areas. Plant Guides list good companions and bad neighbours, which are shown as suggestions and warnings.
-_Avoid_: Area (an Area is a place; a Guild is a relationship)
+A kind of Area: a place where Plants that support each other are grown together. Plant Guides list good companions and bad neighbours, and the app suggests companions that belong in a Guild; it is a suggestion, never a requirement. A Plant is in one Area, so it is in at most one Guild.
+_Avoid_: Guild as a label separate from an Area, a Guild spanning several Areas
 
 **Hardiness Zone**:
 The USDA zone for a place, based on average coldest winter temperature.
