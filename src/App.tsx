@@ -1,4 +1,4 @@
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate, useSearchParams } from 'react-router-dom';
 import { useApp } from './context/AppContext';
 import Layout from './components/Layout';
 import Dashboard from './pages/Dashboard';
@@ -9,9 +9,14 @@ import Shed from './pages/Shed';
 import Greenhouse from './pages/Greenhouse';
 import Settings from './pages/Settings';
 import Setup from './pages/Setup';
+import OnboardingPrototype from './pages/onboarding-prototype'; // PROTOTYPE (issue #55), remove with the hook below
 
 export default function App() {
   const { state } = useApp();
+  const [params] = useSearchParams();
+
+  // PROTOTYPE hook (issue #55): /?onboarding=A|B|C shows the throwaway setup variants.
+  if (!import.meta.env.PROD && params.has('onboarding')) return <OnboardingPrototype />;
 
   if (!state.profile) {
     return <Setup />;
