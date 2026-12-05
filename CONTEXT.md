@@ -13,11 +13,11 @@ Anything living in your Garden that you take care of: one tree, or a patch of th
 _Avoid_: Planting, specimen
 
 **Plant Guide**:
-Reference for a kind of plant: its needs, how and when to harvest it, and what to do after. The built-in ones are pre-populated and read-only. You add a Plant to your Garden from a Plant Guide.
+Reference for a kind of plant: its needs, how and when to harvest it, and what to do after. The built-in ones are pre-populated and read-only, and each section of one (core facts, feeding, companions) shows whether a person has reviewed it. You add a Plant to your Garden from a Plant Guide.
 _Avoid_: Plant database, catalog entry, species
 
 **Custom Plant Guide**:
-A Plant Guide you create yourself for something the built-in ones don't cover (a neighbour's gooseberry). Private to you and fully editable. It can start as an editable copy of a built-in guide; the copy does not follow later changes to the original.
+A Plant Guide you create yourself for something the built-in ones don't cover (a neighbour's gooseberry). Private to you and fully editable. It can start as an editable copy of a built-in guide; the copy does not follow later changes to the original. One still used by any Plant, even a Removed one, cannot be deleted, only archived (hidden when adding a Plant).
 _Avoid_: Custom plant
 
 **Layer**:
@@ -39,7 +39,7 @@ _Avoid_: Status, harvested
 How hungry a kind of plant is: light, moderate or heavy. Set on the Plant Guide and sets default feeding. A heavy feeder that is producing a lot is fed more.
 
 **Feeding Plan**:
-What to feed a Plant at each Stage, since needs differ between vegetative growth, flowering and fruiting. Comes from the Plant Guide and may be matched to Supplies in the Shed. Always a suggestion, never applied without you.
+What to feed a Plant at each Stage, since needs differ between vegetative growth, flowering and fruiting. Comes from the Plant Guide and may be matched to Supplies in the Shed. Always a suggestion, never applied without you. A built-in guide shows amounts only once its feeding section has been reviewed; your own Custom Plant Guide's amounts are shown as yours.
 
 **Area**:
 A named place in your Garden where Plants live. A Garden is one site with many Areas: "Raised bed 3", "Guild under the pear", "Greenhouse", "Kitchen windowsill". Inherits the Garden's Hardiness Zone and base soil and can override them.
