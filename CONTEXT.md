@@ -17,7 +17,7 @@ Reference for a kind of plant: its needs, how and when to harvest it, and what t
 _Avoid_: Plant database, catalog entry, species
 
 **Custom Plant Guide**:
-A Plant Guide you create yourself for something the built-in ones don't cover (a neighbour's gooseberry). Private to you and fully editable.
+A Plant Guide you create yourself for something the built-in ones don't cover (a neighbour's gooseberry). Private to you and fully editable. It can start as an editable copy of a built-in guide; the copy does not follow later changes to the original.
 _Avoid_: Custom plant
 
 **Layer**:
@@ -25,11 +25,11 @@ A Plant's vertical position in a food forest: canopy, understory, shrub, herbace
 _Avoid_: Zone, category
 
 **Uses**:
-The tags saying what a Plant is good for: fruit, vegetable, nut, tea, herb, medicinal, nitrogen-fixer, pollinator and so on. A plant can have several. Replaces the old single "category".
+The tags saying what a Plant is good for: fruit, vegetable, nut, tea, herb, medicinal, nitrogen-fixer, pollinator and so on. A plant can have several. Chosen from one fixed list the app owns, the same for built-in and Custom Plant Guides. Replaces the old single "category".
 _Avoid_: Category, type
 
 **Lifecycle**:
-Whether a Plant Guide's plant is an annual, biennial or perennial. Decides whether finishing its season means Removal or just a rest.
+How a Plant Guide says its plant is grown: as an annual, biennial or perennial, the way you treat it rather than its botany (a tomato is an annual here). Decides whether finishing its season means Removal or just a rest.
 
 **Stage**:
 Where a Plant is in its growth: seedling, vegetative, flowering, fruiting or dormant. It is never an ending; leaving the Garden is Removal.
