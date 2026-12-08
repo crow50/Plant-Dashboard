@@ -36,10 +36,18 @@ Where a Plant is in its growth: seedling, vegetative, flowering, fruiting or dor
 _Avoid_: Status, harvested
 
 **Feeder Class**:
-How hungry a kind of plant is: light, moderate or heavy. Set on the Plant Guide and sets default feeding. A heavy feeder that is producing a lot is fed more.
+How hungry a kind of plant is: light, moderate or heavy. Set on the Plant Guide and sets default feeding. A moderate or heavy feeder that is producing is suggested more; a light feeder never is.
 
 **Feeding Plan**:
 What to feed a Plant at each Stage, since needs differ between vegetative growth, flowering and fruiting. Comes from the Plant Guide and may be matched to Supplies in the Shed. Always a suggestion, never applied without you. A built-in guide shows amounts only once its feeding section has been reviewed; your own Custom Plant Guide's amounts are shown as yours.
+
+**Feeding suggestion**:
+What the app proposes for a due feed Task: the kind of feed the Plant's current Stage calls for, a Supply in the Shed that fits it, and an amount. Worked out fresh each time and never stored; you can change or ignore any part, and nothing is applied without you. Only feed Tasks get one: Soil Tests and amend Tasks do not.
+_Avoid_: Recommendation, auto-feed
+
+**Producing**:
+A Plant harvested often lately (three or more Harvests in the last 30 days). A producing Plant that is a moderate or heavy feeder is suggested the top of its Stage's feeding amount range.
+_Avoid_: Heavy producer, high yield
 
 **Area**:
 A named place in your Garden where Plants live. A Garden is one site with many Areas: "Raised bed 3", "Guild under the pear", "Greenhouse", "Kitchen windowsill". Inherits the Garden's Hardiness Zone and base soil and can override them.
