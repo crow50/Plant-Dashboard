@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
+import TodayPrototype from './today-prototype'; // PROTOTYPE (issue #42), remove with the hook below
 import {
   Droplets, Zap, Wind, Eye, AlertTriangle,
   Clock, Sprout, Package, ChevronRight, RefreshCw,
@@ -22,7 +23,14 @@ function WeatherIcon({ description, size = 20 }: { description: string; size?: n
   return <Cloud size={size} className="text-gray-400" />;
 }
 
+// PROTOTYPE hook (issue #42): /dashboard?variant=A|B|C shows the throwaway Today view variants.
 export default function Dashboard() {
+  const [params] = useSearchParams();
+  if (!import.meta.env.PROD && params.has('variant')) return <TodayPrototype />;
+  return <LegacyDashboard />;
+}
+
+function LegacyDashboard() {
   const { state, refreshWeather } = useApp();
   const { plants, weather, profile, shedSupplies } = state;
 

@@ -13,11 +13,11 @@ Anything living in your Garden that you take care of: one tree, or a patch of th
 _Avoid_: Planting, specimen
 
 **Plant Guide**:
-Reference for a kind of plant: its needs, how and when to harvest it, and what to do after. The built-in ones are pre-populated and read-only. You add a Plant to your Garden from a Plant Guide.
+Reference for a kind of plant: its needs, how and when to harvest it, and what to do after. The built-in ones are pre-populated and read-only, and each section of one (core facts, feeding, companions) shows whether a person has reviewed it. You add a Plant to your Garden from a Plant Guide.
 _Avoid_: Plant database, catalog entry, species
 
 **Custom Plant Guide**:
-A Plant Guide you create yourself for something the built-in ones don't cover (a neighbour's gooseberry). Private to you and fully editable.
+A Plant Guide you create yourself for something the built-in ones don't cover (a neighbour's gooseberry). Private to you and fully editable. It can start as an editable copy of a built-in guide; the copy does not follow later changes to the original. One still used by any Plant, even a Removed one, cannot be deleted, only archived (hidden when adding a Plant).
 _Avoid_: Custom plant
 
 **Layer**:
@@ -25,29 +25,41 @@ A Plant's vertical position in a food forest: canopy, understory, shrub, herbace
 _Avoid_: Zone, category
 
 **Uses**:
-The tags saying what a Plant is good for: fruit, vegetable, nut, tea, herb, medicinal, nitrogen-fixer, pollinator and so on. A plant can have several. Replaces the old single "category".
+The tags saying what a Plant is good for: fruit, vegetable, nut, tea, herb, medicinal, nitrogen-fixer, pollinator and so on. A plant can have several. Chosen from one fixed list the app owns, the same for built-in and Custom Plant Guides. Replaces the old single "category".
 _Avoid_: Category, type
 
 **Lifecycle**:
-Whether a Plant Guide's plant is an annual, biennial or perennial. Decides whether finishing its season means Removal or just a rest.
+How a Plant Guide says its plant is grown: as an annual, biennial or perennial, the way you treat it rather than its botany (a tomato is an annual here). Decides whether finishing its season means Removal or just a rest.
 
 **Stage**:
 Where a Plant is in its growth: seedling, vegetative, flowering, fruiting or dormant. It is never an ending; leaving the Garden is Removal.
 _Avoid_: Status, harvested
 
 **Feeder Class**:
-How hungry a kind of plant is: light, moderate or heavy. Set on the Plant Guide and sets default feeding. A heavy feeder that is producing a lot is fed more.
+How hungry a kind of plant is: light, moderate or heavy. Set on the Plant Guide and sets default feeding. A moderate or heavy feeder that is producing is suggested more; a light feeder never is.
 
 **Feeding Plan**:
-What to feed a Plant at each Stage, since needs differ between vegetative growth, flowering and fruiting. Comes from the Plant Guide and may be matched to Supplies in the Shed. Always a suggestion, never applied without you.
+What to feed a Plant at each Stage, since needs differ between vegetative growth, flowering and fruiting. Comes from the Plant Guide and may be matched to Supplies in the Shed. Always a suggestion, never applied without you. A built-in guide shows amounts only once its feeding section has been reviewed; your own Custom Plant Guide's amounts are shown as yours.
+
+**Feeding suggestion**:
+What the app proposes for a due feed Task: the kind of feed the Plant's current Stage calls for, a Supply in the Shed that fits it, and an amount. Worked out fresh each time and never stored; you can change or ignore any part, and nothing is applied without you. Only feed Tasks get one: Soil Tests and amend Tasks do not.
+_Avoid_: Recommendation, auto-feed
+
+**Producing**:
+A Plant harvested often lately (three or more Harvests in the last 30 days). A producing Plant that is a moderate or heavy feeder is suggested the top of its Stage's feeding amount range.
+_Avoid_: Heavy producer, high yield
 
 **Area**:
-A named place in your Garden where Plants live: "Raised bed 3", "Guild under the pear", "Greenhouse", "Kitchen windowsill". Inherits the Garden's Hardiness Zone and base soil and can override them.
-_Avoid_: Location, location type, plot, bed (a bed is one kind of Area)
+A named place in your Garden where Plants live. A Garden is one site with many Areas: "Raised bed 3", "Guild under the pear", "Greenhouse", "Kitchen windowsill". Inherits the Garden's Hardiness Zone and base soil and can override them.
+_Avoid_: Location, location type, plot, bed or guild (each is one kind of Area)
+
+**Soil Test**:
+A dated reading of an Area's soil (pH, nutrients, texture). Taken often enough to set a baseline and show what amendments the Area needs; the Area shows its latest one. Plants inherit soil from their Area.
+_Avoid_: Soil fields on a Plant, soil profile
 
 **Guild**:
-A named group of Plants that support each other, used as grouping metadata alongside Permaculture Zone rather than as a place. A Plant belongs to at most one Guild, a Guild may name a central Plant, and it can span Areas. Plant Guides list good companions and bad neighbours, which are shown as suggestions and warnings.
-_Avoid_: Area (an Area is a place; a Guild is a relationship)
+A kind of Area: a place where Plants that support each other are grown together. Plant Guides list good companions and bad neighbours, and the app suggests companions that belong in a Guild; it is a suggestion, never a requirement. A Plant is in one Area, so it is in at most one Guild.
+_Avoid_: Guild as a label separate from an Area, a Guild spanning several Areas
 
 **Hardiness Zone**:
 The USDA zone for a place, based on average coldest winter temperature.
@@ -69,18 +81,37 @@ _Avoid_: Inventory, stock
 One item in the Shed, with a quantity and a unit.
 _Avoid_: Product, item
 
+**Shortfall**:
+The part of a Log Entry's amount that the Shed did not have. A Supply never shows less than zero, so when you use more than is left the Supply shows "restock" and the Log Entry records the shortfall. You can dismiss the note; the record stays.
+_Avoid_: Negative stock, overdraw
+
 ## Care
 
 **Task**:
-An upcoming piece of care for a Plant: water, feed, amend, harvest, inspect. Recurring by default (interval from the Plant Guide, overridable per Plant) or one-off.
+An upcoming piece of care for a single Plant: water, feed, amend, harvest, inspect. Recurring by default (interval from the Plant Guide, overridable per Plant) or one-off. A Plant has at most one open Task of each kind. You can create Tasks for every Plant in an Area at once; each Plant then keeps its own Task. A Task ends as done, Skipped, or cancelled (closed by the app because it no longer applies, such as after Removal).
 _Avoid_: Reminder, event, due date
 
 **Schedule**:
-The list of a Plant's upcoming Tasks.
-_Avoid_: Frequency (a schedule is a calendar of Tasks, not a number of days)
+A Plant's open Tasks: one per kind, with no projected future ones. Today shows only those that are due or overdue.
+_Avoid_: Frequency (a schedule is not a number of days)
+
+**Overdue**:
+A Task past its due date. It stays a single Task that shows how many days late; the app never adds catch-up Tasks or skips it for you.
+
+**Skip**:
+Deciding a Task is not needed this time. It closes with no Log Entry, since care did not happen, and the next Task comes one interval after today.
+_Avoid_: Snooze, dismiss
+
+**Snooze**:
+Hiding a Task from Today until a later day. It is the same Task, still counted overdue from its original due date, and the next Task is unaffected.
+_Avoid_: Skip, postpone
+
+**Sheltered**:
+An Area that rain does not reach, such as a greenhouse, an indoor shelf or a windowsill. "Count rain as watering" never applies to Plants in a Sheltered Area.
+_Avoid_: Indoor
 
 **Log Entry**:
-A record that care actually happened, on a real date. Completing a Task creates a Log Entry, and the next Task is created from the date it actually happened. Rain counts as a watering.
+A record that care actually happened, on a real calendar date (today unless you backdate it). Completing a Task creates a Log Entry, and the next Task is created from the date it actually happened. Care logged without a Task still counts: it closes that Plant's open Task of the same kind. Rain counts as a watering, and entries made that way are marked as rain. Care for a whole Area is logged as one Log Entry per Plant.
 _Avoid_: History item, record
 
 **Harvest**:
