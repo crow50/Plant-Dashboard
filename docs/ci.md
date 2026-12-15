@@ -1,11 +1,13 @@
 # CI and branch protection
 
 `.github/workflows/ci.yml` runs on every pull request and on pushes to `main`. Its five jobs are
-the required checks: `lint`, `typecheck`, `test`, `build`, `e2e`. `e2e` is a placeholder that
-always passes until the PWA shell (#64) adds the Playwright smoke test.
+the required checks: `lint`, `typecheck`, `test`, `build`, `e2e`. `build` also fails if the
+service worker has lost its offline fallback. `e2e` is one Playwright smoke test that opens a
+deep link offline against the production build.
 
-Run the same things locally with `npm run lint`, `npm run typecheck`, `npm test` and
-`npm run build`. Node's version comes from `.nvmrc`.
+Run the same things locally with `npm run lint`, `npm run typecheck`, `npm test`,
+`npm run build` and then `npm run e2e` (once, `npx playwright install chromium` first).
+Node's version comes from `.nvmrc`.
 
 ## Lint baseline
 
