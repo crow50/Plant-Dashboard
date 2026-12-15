@@ -1,8 +1,9 @@
 import { configDefaults, defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
+import { plantGuides } from './scripts/plantGuidesPlugin.ts'
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), plantGuides()],
   test: {
     environment: 'jsdom',
     globals: true,

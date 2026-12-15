@@ -19,6 +19,15 @@ Confidence labels used in this file:
 
 Before any of this feeds the Plant Guide schema (ticket 10), allow those five hosts and re-read the URLs listed under "Re-verification checklist" at the end.
 
+## Re-verified on primary pages, 2026-12-14
+
+The hosts are reachable now, and the terms behind the built-in guides were read on the pages themselves. This supersedes the [S] labels for these points only.
+
+- **UF/IFAS** (https://ask.ifas.ufl.edu/copyright): text is CC BY-NC-ND 4.0, "for any noncommercial purpose with attribution"; images are excluded from that licence. The treatment in ADR 0002 stands.
+- **USDA PLANTS** (https://plants.sc.egov.usda.gov/DocumentLibrary/Pdf/PLANTS_Help_Document.pdf, "Plant Data Use"): plant information, lists and text are not copyrighted and free for any use, with a requested citation.
+- **Wikidata** (https://www.wikidata.org/wiki/Wikidata:Licensing): structured data is CC0.
+- **Wikipedia** (page footer): text is CC BY-SA 4.0.
+
 ## Reuse terms at a glance
 
 | Source | What | Terms | Share-alike / attribution | Confidence |

@@ -2,8 +2,9 @@
 
 `.github/workflows/ci.yml` runs on every pull request and on pushes to `main`. Its five jobs are
 the required checks: `lint`, `typecheck`, `test`, `build`, `e2e`. `build` also fails if the
-service worker has lost its offline fallback. `e2e` is one Playwright smoke test that opens a
-deep link offline against the production build.
+service worker has lost its offline fallback or a built-in Plant Guide fails its checks
+([plant-guides.md](plant-guides.md)). `e2e` is one Playwright smoke test that opens a deep link
+offline against the production build.
 
 Run the same things locally with `npm run lint`, `npm run typecheck`, `npm test`,
 `npm run build` and then `npm run e2e` (once, `npx playwright install chromium` first).

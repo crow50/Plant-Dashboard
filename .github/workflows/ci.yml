@@ -61,16 +61,31 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read # to read the guide-typo label
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0 # the build compares Plant Guides with main
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      # Read from the API rather than the event, so re-running the job sees a label added later.
+      - name: Look for the guide-typo label
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          labels=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/labels" --jq '.[].name')
+          if grep -qx guide-typo <<<"$labels"; then echo GUIDE_TYPO_ONLY=true >> "$GITHUB_ENV"; fi
       - run: npm run build
+        env:
+          GUIDE_BASE_REF: origin/main
 
   e2e:
     runs-on: ubuntu-latest

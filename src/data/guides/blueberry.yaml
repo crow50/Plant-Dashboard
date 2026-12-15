@@ -1,0 +1,119 @@
+# Southern highbush blueberry, tuned to Florida 9b.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Blueberry
+lifecycle: perennial
+lifecycleNote: A well-kept bush can crop for 10 years or more.
+layer: shrub
+uses: [fruit, pollinator]
+description: >-
+  A shrub with clusters of sweet-tart blue berries in spring. In central Florida, grow a low-chill
+  southern highbush variety. Some newer ones keep their leaves all winter.
+careNotes: >-
+  Needs acid, well-drained soil rich in organic matter. Keep about 3 inches of pine bark over the
+  shallow roots and pull weeds nearby. Plant two or more southern highbush varieties that bloom
+  together. Rub off every flower in the first year. Water from a deep well is often alkaline, so
+  test the soil pH yearly if you use it.
+advisory: >-
+  Needs acid soil (pH 4.0 to 5.5), so test before you plant. Choose a low-chill variety bred for
+  Florida.
+
+sun: full-sun
+soilPh: { min: 4.0, max: 5.5 }
+spacing: 48 # inches
+# Open flowers and fruit, on a still dry night. A dormant bush is much hardier.
+minTempF: 28
+plantingWindows:
+  - zones: { min: 9b, max: 9b }
+    method: transplant
+    months: { from: 12, to: 2 }
+
+tasks:
+  water:
+    everyDays: 3
+    byStage: { seedling: 3, vegetative: 3, flowering: 3, fruiting: 3, dormant: 14 }
+  # April, June, August and October.
+  feed: { everyDays: 60, window: { from: 4, to: 10 } }
+  # Top up the pine bark.
+  amend: { everyDays: 730 }
+  harvest: { everyDays: 6, window: { from: 4, to: 5 } }
+  inspect: { everyDays: 14 }
+
+feederClass: light
+maxRate: { amount: 3, unit: oz }
+feedingPlan:
+  seedling:
+    emphasis: nitrogen
+    amount: { min: 1, max: 1, unit: oz }
+    note: >-
+      A blueberry feed such as 12-4-8 with magnesium. Spread it in a circle 2 feet wide, never
+      piled at the base, and none in the planting hole.
+  vegetative: &established
+    emphasis: nitrogen
+    amount: { min: 1, max: 3, unit: oz }
+    note: >-
+      A blueberry feed such as 12-4-8 with magnesium: about 1 oz per plant the first year, 2 oz
+      the second, 3 oz from the third. Spread it wide. Too much can kill the plant.
+  flowering: *established
+  fruiting: *established
+
+harvest:
+  parts:
+    - part: fruit
+      when: April and May, when berries are blue all over. Some stay tart until fully ripe.
+      how: Pick the ripe ones by hand and leave the rest. Go over the bush every 5 to 7 days.
+      afterHarvest: continues
+      amountUnit: lb
+  regrowthAdvice: >-
+    Right after the last pick, trim the top of the bush, a few inches up to a quarter of the
+    canopy, to bring on the shoots that fruit next year. From the fourth or fifth year, also cut
+    out one to three of the oldest canes.
+
+# No companion entries yet: they link to other built-in guides.
+neighbourNote: >-
+  Pine trees make good neighbours, and acid-loving plants such as azaleas like the same soil. Keep
+  the roots of other trees away, and plant at least 20 feet from a building.
+
+risks:
+  - issueId: root-rot
+    note: A main killer in Florida where soil drains poorly.
+  - issueId: stem-blight
+    note: Southern highbush is especially prone.
+  - issueId: gray-mold
+    note: Keep water off the flowers.
+  - issueId: iron-chlorosis
+    note: Usually a sign that the soil pH is too high.
+  - issueId: bird-damage
+    note: Net the bush as the fruit colours.
+  - issueId: spotted-wing-drosophila
+
+sources:
+  - name: UF/IFAS, Blueberry Gardener's Guide (CIR1192/MG359)
+    url: https://ask.ifas.ufl.edu/publication/MG359
+    accessed: 2026-12-14
+  - name: UF/IFAS Gardening Solutions, Blueberries
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/blueberries/
+    accessed: 2026-12-14
+  - name: UF/IFAS, Protecting Blueberries from Freezes in Florida (HS216)
+    url: https://ask.ifas.ufl.edu/publication/HS216
+    accessed: 2026-12-14
+    note: minTempF
+  - name: Clemson HGIC, Blueberry
+    url: https://hgic.clemson.edu/factsheet/blueberry/
+    accessed: 2026-12-14
+    note: picking interval, spacing
+  - name: UGA Extension, Home Garden Blueberries (Circular 946)
+    url: https://fieldreport.caes.uga.edu/publications/C946/home-garden-blueberries/
+    accessed: 2026-12-14
+    note: plant life, fertilising
+  - name: NC State Extension Gardener Plant Toolbox, Vaccinium corymbosum
+    url: https://plants.ces.ncsu.edu/plants/vaccinium-corymbosum/
+    accessed: 2026-12-14
+    note: pests and diseases, pollinators
+  - name: USDA, NRCS. The PLANTS Database, Vaccinium corymbosum
+    url: https://plants.usda.gov/plant-profile/VACO
+    accessed: 2026-12-14
+    note: perennial shrub
+
+reviews: { core: null, feeding: null, companions: null }
+revision: 1
+revisedOn: 2026-12-14
