@@ -82,7 +82,14 @@ describe('adding a Plant', () => {
     expect(tasks.feed.dueDate).toBe('2026-04-01');
   });
 
-  it('puts water outside its seasonal window at the start of the window, not today', () => {
+  it('is due today for water added inside its seasonal window', () => {
+    const seasonal = plant({ recurrence: { water: { everyDays: 3, window: { from: 3, to: 9 } } } });
+    const tasks = puts(planAddPlantTasks({ plant: seasonal }, today, ctx()));
+
+    expect(tasks.water.dueDate).toBe(today);
+  });
+
+  it('waits for the window start for water added outside its season, rather than being due today', () => {
     const seasonal = plant({ recurrence: { water: { everyDays: 3, window: { from: 4, to: 9 } } } });
     const tasks = puts(planAddPlantTasks({ plant: seasonal }, today, ctx()));
 

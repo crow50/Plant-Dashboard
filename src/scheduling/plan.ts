@@ -12,7 +12,7 @@ import {
 } from '../db/records';
 import type { PlanContext } from '../db/planners';
 import { addDays, daysBetween } from './dates';
-import { nextDueDate, place } from './due';
+import { intervalFor, nextDueDate, place } from './due';
 
 /** What the scheduler needs to know about a Plant. `recurrence` is the effective one: the guide's default with the Plant's overrides. */
 export interface SchedulingPlant {
@@ -62,10 +62,15 @@ export function planAddPlantTasks({ plant, lastDone = {} }: AddPlant, today: str
   return changes;
 }
 
-/** Water is due today; every other kind is due one interval out. A Stage with no interval has no Task. */
+/** Kinds due today on a new Plant with no history; every other kind is due one interval out (issue #44). */
+const DUE_ON_ADD: ReadonlySet<TaskKind> = new Set(['water']);
+
+/** A seasonal window still applies, so a Task outside its season waits for the window. */
 function nextWithoutHistory(kind: TaskKind, recurrence: Recurrence, stage: Stage, today: string) {
-  const oneIntervalOut = nextDueDate(recurrence, stage, today, today);
-  return kind === 'water' && oneIntervalOut !== null ? place(today, recurrence.window, today) : oneIntervalOut;
+  const interval = intervalFor(recurrence, stage);
+  if (interval === null) return null;
+  const anchor = DUE_ON_ADD.has(kind) ? today : addDays(today, interval);
+  return place(anchor, recurrence.window, today);
 }
 
 /** The records a care plan reads. Deleted ones are ignored. */

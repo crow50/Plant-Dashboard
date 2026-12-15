@@ -19,7 +19,7 @@ function nextWindowStart(date: string, { from }: SeasonWindow): string {
 }
 
 /** Days between Tasks at this Stage, or null when the Stage has no Task of this kind. */
-function intervalFor(recurrence: Recurrence, stage: Stage): number | null {
+export function intervalFor(recurrence: Recurrence, stage: Stage): number | null {
   if (!recurrence.byStage) return recurrence.everyDays;
   return recurrence.byStage[stage] ?? null;
 }
