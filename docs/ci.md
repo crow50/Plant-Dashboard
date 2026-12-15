@@ -10,6 +10,26 @@ Run the same things locally with `npm run lint`, `npm run typecheck`, `npm test`
 `npm run build` and then `npm run e2e` (once, `npx playwright install chromium` first).
 Node's version comes from `.nvmrc`.
 
+## Security scans
+
+`.github/workflows/security.yml` runs every Monday (05:17 UTC) and on demand from the Actions
+tab. It never runs on pull requests, and its jobs (`semgrep`, `trivy`) are not required checks.
+A finding fails the run, which is how the owner hears about it; fix it or decide it is noise.
+
+- `semgrep` scans `src`, `e2e` and `scripts` with the `p/default`, `p/typescript` and `p/react`
+  rule sets, Semgrep pinned in the workflow. Test files are excluded, since they ship nowhere.
+  The SARIF report is kept as the `semgrep-report` artifact.
+- `trivy` scans the repository for HIGH and CRITICAL dependency vulnerabilities (fixable ones),
+  committed secrets and misconfiguration. It also writes a CycloneDX SBOM, kept as the `sbom`
+  artifact for 90 days.
+
+`trivy` uses a third-party action, `aquasecurity/trivy-action`. If Actions is locked down to
+selected actions (see below), allow it there or the job is blocked. The Semgrep version is pinned in the
+workflow and bumped by hand.
+
+Reports stay in the run and its artifacts; nothing is uploaded to GitHub code scanning, which a
+private repository does not have without GitHub Advanced Security.
+
 ## Lint baseline
 
 `eslint-suppressions.json` lists the violations that already existed in legacy and prototype code.
