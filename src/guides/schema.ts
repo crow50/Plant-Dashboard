@@ -62,9 +62,11 @@ const range = z
   .refine(...ordered<{ min: number; max: number }>((n) => n));
 
 const zone = z.string().regex(/^(1[0-3]|[1-9])[ab]$/, 'not a Hardiness Zone such as 9b');
+/** Orders zones from cold to warm: 9a, then 9b, then 10a. */
+const zoneRank = (value: string) => parseInt(value) * 2 + Number(value.endsWith('b'));
 const zoneRange = z
   .strictObject({ min: zone, max: zone })
-  .refine(...ordered<{ min: string; max: string }>((z_) => parseInt(z_) * 2 + Number(z_.endsWith('b'))));
+  .refine(...ordered<{ min: string; max: string }>(zoneRank));
 
 const recurrence = z.strictObject({
   everyDays: count,
@@ -119,7 +121,10 @@ export const guideContent = z.strictObject({
   daysToMaturity: range.optional(),
   chillHours: z.number().nonnegative().optional(),
   zones: zoneRange.optional(),
-  /** Lowest temperature survived unprotected, in Fahrenheit. */
+  /**
+   * Lowest temperature, in Fahrenheit, the plant takes unprotected without harm (issue #46).
+   * Cold alerts warn near it (issue #59), so for a plant that is hurt sooner in bloom, it is that.
+   */
   minTempF: z.number().optional(),
   plantingWindows: z
     .array(

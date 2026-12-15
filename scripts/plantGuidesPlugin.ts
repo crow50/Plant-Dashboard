@@ -24,7 +24,8 @@ export function plantGuides(): Plugin {
   const read = (path: string) => readFileSync(join(root, path), 'utf8');
   const guidePaths = () =>
     readdirSync(join(root, GUIDES_DIR))
-      .filter((name) => !name.startsWith('.'))
+      // Editor leftovers such as .fig.yaml.swp, but never a guide file.
+      .filter((name) => !name.startsWith('.') || name.endsWith('.yaml'))
       .map((name) => `${GUIDES_DIR}/${name}`);
   const readGuides = () =>
     Object.fromEntries(guidePaths().map((path) => [basename(path), read(path)]));

@@ -28,7 +28,7 @@ const omit = (guide: Raw, keys: string[]): Raw =>
   Object.fromEntries(Object.entries(guide).filter(([key]) => !keys.includes(key)));
 
 /** The part of a guide one review stamp covers. The feed interval belongs to feeding. */
-function section(guide: Raw, name: Section): Raw {
+function sectionOf(guide: Raw, name: Section): Raw {
   const { feed, ...tasks } = (guide.tasks ?? {}) as Raw;
   const pick = (keys: string[]) => Object.fromEntries(keys.map((key) => [key, guide[key]]));
   if (name === 'feeding') return { ...pick(FEEDING), feed };
@@ -54,7 +54,7 @@ function compare(before: Raw, after: Raw, typoOnly: boolean): string[] {
     if (!stamp) continue;
     if (!same(stamp, stampOn(before))) {
       if (stamp.revision !== is) errors.push(`reviews.${name}: a new stamp is for revision ${is}`);
-    } else if (!exempt && !same(section(before, name), section(after, name))) {
+    } else if (!exempt && !same(sectionOf(before, name), sectionOf(after, name))) {
       errors.push(`reviews.${name}: the section changed, so clear its stamp`);
     }
   }

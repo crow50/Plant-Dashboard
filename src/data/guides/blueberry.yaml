@@ -20,7 +20,6 @@ advisory: >-
 sun: full-sun
 soilPh: { min: 4.0, max: 5.5 }
 spacing: 48 # inches
-zones: { min: 5a, max: 10b }
 # Open flowers and fruit, on a still dry night. A dormant bush is much hardier.
 minTempF: 28
 plantingWindows:
@@ -101,7 +100,7 @@ sources:
   - name: Clemson HGIC, Blueberry
     url: https://hgic.clemson.edu/factsheet/blueberry/
     accessed: 2026-12-14
-    note: zones, picking interval, spacing
+    note: picking interval, spacing
   - name: UGA Extension, Home Garden Blueberries (Circular 946)
     url: https://fieldreport.caes.uga.edu/publications/C946/home-garden-blueberries/
     accessed: 2026-12-14
