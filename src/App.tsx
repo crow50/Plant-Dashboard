@@ -1,41 +1,47 @@
-import { Routes, Route, Navigate, useSearchParams } from 'react-router-dom';
-import { useApp } from './context/AppContext';
-import Layout from './components/Layout';
-import Dashboard from './pages/Dashboard';
-import Garden from './pages/Garden';
-import PlantDetail from './pages/PlantDetail';
-import AddEditPlant from './pages/AddEditPlant';
-import Shed from './pages/Shed';
-import Greenhouse from './pages/Greenhouse';
-import Settings from './pages/Settings';
-import Setup from './pages/Setup';
+import { useSearchParams } from 'react-router-dom';
+import FullScreen from './components/FullScreen';
+import { useRecords, useStoreStatus } from './db/react';
+import CreateGarden from './pages/CreateGarden';
+import GardenHome from './pages/GardenHome';
 import OnboardingPrototype from './pages/onboarding-prototype'; // PROTOTYPE (issue #55), remove with the hook below
+import TodayPrototype from './pages/today-prototype'; // PROTOTYPE (issue #42), remove with the hook below
 
 export default function App() {
-  const { state } = useApp();
+  const status = useStoreStatus();
+  const [garden] = useRecords('garden');
   const [params] = useSearchParams();
 
-  // PROTOTYPE hook (issue #55): /?onboarding=A|B|C shows the throwaway setup variants.
+  // PROTOTYPE hooks: /?onboarding=A|B|C (issue #55) and /?variant=A|B|C (issue #42), dev only.
   if (!import.meta.env.PROD && params.has('onboarding')) return <OnboardingPrototype />;
-
-  if (!state.profile) {
-    return <Setup />;
+  if (!import.meta.env.PROD && params.has('variant')) {
+    return (
+      <div className="p-4">
+        <TodayPrototype />
+      </div>
+    );
   }
 
+  if (status === 'update-required') return <UpdateRequired />;
+  if (status === 'unavailable') return <StorageUnavailable />;
+
+  return garden ? <GardenHome garden={garden} /> : <CreateGarden />;
+}
+
+export function UpdateRequired() {
   return (
-    <Layout>
-      <Routes>
-        <Route path="/" element={<Navigate to="/dashboard" replace />} />
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/garden" element={<Garden />} />
-        <Route path="/garden/plant/:id" element={<PlantDetail />} />
-        <Route path="/garden/add" element={<AddEditPlant />} />
-        <Route path="/garden/edit/:id" element={<AddEditPlant />} />
-        <Route path="/shed" element={<Shed />} />
-        <Route path="/garden-center" element={<Greenhouse />} />
-        <Route path="/settings" element={<Settings />} />
-        <Route path="*" element={<Navigate to="/dashboard" replace />} />
-      </Routes>
-    </Layout>
+    <FullScreen title="Update required">
+      <p>Your Garden was saved by a newer version of the app.</p>
+      <button type="button" className="btn-primary" onClick={() => window.location.reload()}>
+        Reload
+      </button>
+    </FullScreen>
+  );
+}
+
+export function StorageUnavailable() {
+  return (
+    <FullScreen title="Storage unavailable">
+      <p>The app can't open its database, so it can't keep your Garden.</p>
+    </FullScreen>
   );
 }

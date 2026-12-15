@@ -1,0 +1,247 @@
+// The only module that touches IndexedDB. Each command is one transaction: read, plan, write,
+// and only after the commit is memory updated.
+import { format } from 'date-fns';
+import { openDB, type IDBPDatabase, type IDBPTransaction } from 'idb';
+import {
+  latestVersion,
+  MIGRATIONS,
+  UpdateRequiredError,
+  type Migration,
+  type Snapshot,
+} from './migrations';
+import { planCreateGarden, planPurge, type NewGarden, type PlanContext } from './planners';
+import {
+  STORE_NAMES,
+  type Change,
+  type Garden,
+  type LogEntry,
+  type Records,
+  type StoreName,
+  type StoredRecord,
+} from './records';
+
+/** Every store but Log Entry, which grows without bound and is queried on demand. */
+export type MemoryStoreName = Exclude<StoreName, 'logEntry'>;
+
+const MEMORY_STORES: readonly MemoryStoreName[] = [
+  'garden',
+  'area',
+  'plant',
+  'customPlantGuide',
+  'task',
+  'supply',
+  'soilTest',
+];
+
+export { UpdateRequiredError };
+
+export type StoreStatus = 'ready' | 'update-required' | 'unavailable';
+
+/** The part of the Web Locks API the store uses. */
+export interface Locks {
+  request(
+    name: string,
+    options: { ifAvailable: boolean },
+    run: (lock: unknown) => Promise<void>,
+  ): Promise<unknown>;
+}
+
+export interface StoreOptions {
+  name?: string;
+  migrations?: readonly Migration[];
+  now?: () => Date;
+  locks?: Locks;
+}
+
+type UpgradeTransaction = IDBPTransaction<unknown, string[], 'versionchange'>;
+
+async function upgrade(
+  db: IDBPDatabase,
+  oldVersion: number,
+  tx: UpgradeTransaction,
+  migrations: readonly Migration[],
+) {
+  for (const step of migrations) {
+    if (step.version <= oldVersion) continue;
+    step.structure?.(db);
+    // A database being created has no records to rewrite.
+    if (oldVersion > 0 && step.data) await rewrite(tx, step.data);
+  }
+}
+
+async function rewrite(tx: UpgradeTransaction, data: NonNullable<Migration['data']>) {
+  const entries = await Promise.all(
+    STORE_NAMES.map(async name => [name, await tx.objectStore(name).getAll()] as const),
+  );
+  const next = data(Object.fromEntries(entries) as Snapshot);
+  for (const name of STORE_NAMES) {
+    const store = tx.objectStore(name);
+    await store.clear();
+    for (const record of next[name]) await store.put(record);
+  }
+}
+
+type Written = { store: StoreName; id: string };
+
+export type GardenStore = Awaited<ReturnType<typeof openGardenStore>>;
+
+export async function openGardenStore({
+  name = 'plant-dashboard',
+  migrations = MIGRATIONS,
+  now = () => new Date(),
+  locks = globalThis.navigator?.locks,
+}: StoreOptions = {}) {
+  const listeners = new Set<() => void>();
+  const notify = () => listeners.forEach(listener => listener());
+  let status: StoreStatus = 'ready';
+  const setStatus = (next: StoreStatus) => {
+    status = next;
+    notify();
+  };
+
+  const db = await openDB(name, latestVersion(migrations), {
+    upgrade(db, oldVersion, _newVersion, tx) {
+      // Aborting rolls the whole upgrade back, so the old version stays untouched.
+      tx.done.catch(() => {});
+      upgrade(db, oldVersion, tx, migrations).catch(() => tx.abort());
+    },
+    blocking(_current, _blocked, event) {
+      // A newer version of the app is waiting to upgrade: get out of its way.
+      (event.target as IDBDatabase).close();
+      setStatus('update-required');
+    },
+    terminated() {
+      setStatus('unavailable');
+    },
+  }).catch(error => {
+    throw error.name === 'VersionError' ? new UpdateRequiredError() : error;
+  });
+
+  // Tells other tabs which records to re-read after a commit. Listening starts before the
+  // first load, so a write made while loading is not missed.
+  const channel = new BroadcastChannel(name);
+  let loaded: () => void;
+  const firstLoad = new Promise<void>(resolve => (loaded = resolve));
+  channel.onmessage = async ({ data }: MessageEvent<Written[]>) => {
+    await firstLoad;
+    if (status !== 'ready') return;
+    const changes = await Promise.all(data.map(reread));
+    changes.forEach(remember);
+    notify();
+  };
+
+  async function reread({ store, id }: Written): Promise<Change> {
+    const record = await db.get(store, id);
+    return record ? ({ store, put: record } as Change) : { store, delete: id };
+  }
+
+  const memory = new Map<MemoryStoreName, readonly StoredRecord[]>();
+  for (const storeName of MEMORY_STORES) {
+    const records: StoredRecord[] = await db.getAll(storeName);
+    memory.set(storeName, records.filter(record => !record.deletedAt));
+  }
+
+  const idOf = (change: Change) => ('put' in change ? change.put.id : change.delete);
+
+  function remember(change: Change) {
+    if (change.store === 'logEntry') return;
+    const id = idOf(change);
+    const others = memory.get(change.store)!.filter(record => record.id !== id);
+    const live = 'put' in change && !change.put.deletedAt;
+    memory.set(change.store, live ? [...others, change.put] : others);
+  }
+
+  async function execute<S extends StoreName>(
+    storeNames: S[],
+    plan: (records: { [K in S]: Records[K][] }, ctx: PlanContext) => Change[],
+  ) {
+    if (status === 'update-required') throw new UpdateRequiredError();
+    if (status === 'unavailable') throw new Error('Storage unavailable');
+    const tx = db.transaction(storeNames, 'readwrite');
+    // A failure surfaces from the request or planner that caused it, not from here.
+    tx.done.catch(() => {});
+    try {
+      const records = Object.fromEntries(
+        await Promise.all(
+          storeNames.map(async s => [s, await tx.objectStore(s).getAll()] as const),
+        ),
+      ) as { [K in S]: Records[K][] };
+      const changes = plan(records, {
+        now: now().toISOString(),
+        newId: () => crypto.randomUUID(),
+      });
+      for (const change of changes) {
+        const target = tx.objectStore(change.store as S);
+        if ('put' in change) await target.put!(change.put);
+        else await target.delete!(change.delete);
+      }
+      await tx.done;
+      changes.forEach(remember);
+      notify();
+      channel.postMessage(changes.map(change => ({ store: change.store, id: idOf(change) })));
+      return changes;
+    } catch (error) {
+      try {
+        tx.abort();
+      } catch {
+        // already finished
+      }
+      throw error;
+    }
+  }
+
+  async function purge() {
+    const key = `${name}:purged-on`;
+    const today = format(now(), 'yyyy-MM-dd');
+    if (localStorage.getItem(key) === today) return;
+    // Drive sync (#84) will supply the last successful sync and share this lock.
+    await execute([...STORE_NAMES], (records, ctx) =>
+      planPurge(records, { now: ctx.now, lastSyncAt: null }),
+    );
+    localStorage.setItem(key, today);
+  }
+
+  async function purgeUnderLock() {
+    if (!locks) return purge();
+    await locks.request(`${name}:sync-purge`, { ifAvailable: true }, async lock => {
+      if (lock) await purge();
+    });
+  }
+
+  loaded!();
+
+  // Housekeeping: a failure must not keep the owner out of the Garden. The next open retries.
+  await purgeUnderLock().catch(error => console.warn('Tombstone purge failed', error));
+
+  return {
+    getSnapshot<S extends MemoryStoreName>(storeName: S) {
+      return memory.get(storeName) as readonly Records[S][];
+    },
+
+    getStatus: () => status,
+
+    subscribe(listener: () => void) {
+      listeners.add(listener);
+      return () => void listeners.delete(listener);
+    },
+
+    async logEntriesFor(plantId: string) {
+      // Every date string sorts between '' and the highest code unit.
+      const range = IDBKeyRange.bound([plantId, ''], [plantId, '\uffff']);
+      const entries: LogEntry[] = await db.getAllFromIndex('logEntry', 'plantId+date', range);
+      return entries.filter(entry => !entry.deletedAt);
+    },
+
+    async createGarden(input: NewGarden) {
+      const [change] = await execute(['garden'], ({ garden }, ctx) =>
+        planCreateGarden(garden, input, ctx),
+      );
+      return (change as { put: Garden }).put;
+    },
+
+    close() {
+      channel.close();
+      db.close();
+    },
+  };
+}
