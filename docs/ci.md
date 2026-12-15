@@ -23,8 +23,8 @@ A finding fails the run, which is how the owner hears about it; fix it or decide
   committed secrets and misconfiguration. It also writes a CycloneDX SBOM, kept as the `sbom`
   artifact for 90 days.
 
-`trivy` uses a third-party action, `aquasecurity/trivy-action`, so allow it under Settings →
-Actions → General (see below) or the job is blocked. The Semgrep version is pinned in the
+`trivy` uses a third-party action, `aquasecurity/trivy-action`. If Actions is locked down to
+selected actions (see below), allow it there or the job is blocked. The Semgrep version is pinned in the
 workflow and bumped by hand.
 
 Reports stay in the run and its artifacts; nothing is uploaded to GitHub code scanning, which a
