@@ -9,7 +9,13 @@ import {
   type Migration,
   type Snapshot,
 } from './migrations';
-import { planCreateGarden, planPurge, type NewGarden, type PlanContext } from './planners';
+import {
+  planCreateGarden,
+  planPurge,
+  planUpdateGarden,
+  type NewGarden,
+  type PlanContext,
+} from './planners';
 import {
   STORE_NAMES,
   type Change,
@@ -237,6 +243,10 @@ export async function openGardenStore({
         planCreateGarden(garden, input, ctx),
       );
       return (change as { put: Garden }).put;
+    },
+
+    async updateGarden(input: NewGarden) {
+      await execute(['garden'], ({ garden }, ctx) => planUpdateGarden(garden, input, ctx));
     },
 
     close() {

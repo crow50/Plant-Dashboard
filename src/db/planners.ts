@@ -24,6 +24,13 @@ export function planCreateGarden(gardens: Garden[], input: NewGarden, ctx: PlanC
   return [{ store: 'garden', put: garden }];
 }
 
+export function planUpdateGarden(gardens: Garden[], input: NewGarden, ctx: PlanContext): Change[] {
+  const [garden] = gardens;
+  if (!garden) throw new Error('There is no Garden to edit');
+  const { name, hardinessZone } = input;
+  return [{ store: 'garden', put: { ...garden, name, hardinessZone, updatedAt: ctx.now } }];
+}
+
 const TOMBSTONE_DAYS = 90;
 
 /**

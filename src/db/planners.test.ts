@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { planCreateGarden, planPurge } from './planners';
+import { planCreateGarden, planPurge, planUpdateGarden } from './planners';
 
 const ctx = { now: '2026-03-04T15:30:00.000Z', newId: () => 'new-id' };
 
@@ -35,6 +35,33 @@ describe('the Garden a database already holds', () => {
     expect(() => planCreateGarden([existing], { name: 'Second', hardinessZone: '8a' }, ctx)).toThrow(
       'This device already has a Garden',
     );
+  });
+});
+
+describe('editing the Garden', () => {
+  const existing = {
+    id: 'first',
+    createdAt: '2026-01-01T00:00:00.000Z',
+    updatedAt: '2026-01-01T00:00:00.000Z',
+    name: 'My Garden',
+    hardinessZone: '9a',
+  };
+
+  it('changes the name and zone, keeping its identity and stamping the change', () => {
+    const changes = planUpdateGarden([existing], { name: 'Back Forty', hardinessZone: '9b' }, ctx);
+
+    expect(changes).toEqual([
+      {
+        store: 'garden',
+        put: {
+          id: 'first',
+          createdAt: '2026-01-01T00:00:00.000Z',
+          updatedAt: '2026-03-04T15:30:00.000Z',
+          name: 'Back Forty',
+          hardinessZone: '9b',
+        },
+      },
+    ]);
   });
 });
 

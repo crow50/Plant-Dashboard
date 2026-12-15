@@ -47,6 +47,19 @@ describe('the Garden store', () => {
     expect(second.getSnapshot('garden')).toEqual([created]);
   });
 
+  it('keeps an edit to the Garden after reopening', async () => {
+    const name = freshName();
+    const first = await open(name);
+    const created = await first.createGarden(backForty);
+
+    await first.updateGarden({ name: 'Front Yard', hardinessZone: '9a' });
+    first.close();
+
+    expect((await open(name)).getSnapshot('garden')).toMatchObject([
+      { id: created.id, name: 'Front Yard', hardinessZone: '9a' },
+    ]);
+  });
+
   it('tells subscribers when a slice changes, and keeps each snapshot stable otherwise', async () => {
     const store = await open(freshName());
     const gardens = store.getSnapshot('garden');
