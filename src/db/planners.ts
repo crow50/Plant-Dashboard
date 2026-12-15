@@ -47,7 +47,7 @@ export interface NewArea {
   kind: AreaKind;
   permacultureZone?: number;
   sheltered: boolean;
-  frostFree: boolean;
+  heated: boolean;
   parentAreaId?: string;
   containerSize?: string;
   containerMaterial?: string;
@@ -69,7 +69,7 @@ function areaFields(input: NewArea) {
     kind: input.kind,
     ...(zone !== undefined && { permacultureZone: zone }),
     sheltered: input.sheltered,
-    frostFree: input.frostFree,
+    heated: input.heated,
     ...(input.parentAreaId && { parentAreaId: input.parentAreaId }),
     ...(container && input.containerSize && { containerSize: input.containerSize }),
     ...(container && input.containerMaterial && { containerMaterial: input.containerMaterial }),

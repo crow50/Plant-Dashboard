@@ -13,7 +13,7 @@ export interface Garden extends StoredRecord {
   hardinessZone: string;
 }
 
-/** One fixed, app-owned list (issue #56). A kind only presets Sheltered and Frost-free and shows container fields. */
+/** One fixed, app-owned list (issue #56). A kind only presets Sheltered and Heated and shows container fields. */
 export const AREA_KINDS = [
   'bed',
   'container',
@@ -39,8 +39,8 @@ export interface Area extends StoredRecord {
   permacultureZone?: number;
   /** Rain does not reach it. */
   sheltered: boolean;
-  /** Frost does not reach it: indoors, or a heated greenhouse. An unheated one is Sheltered but not Frost-free. */
-  frostFree: boolean;
+  /** It is kept warm in winter: indoors, or a greenhouse with a heater. An unheated greenhouse is Sheltered but not Heated. */
+  heated: boolean;
   /** One level of nesting: the parent has no parent of its own. */
   parentAreaId?: string;
   /** Only on a Container. */

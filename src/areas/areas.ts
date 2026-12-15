@@ -4,15 +4,15 @@ import { AREA_KINDS, type Area, type AreaKind, type SoilOverrides } from '../db/
 
 export { AREA_KINDS };
 
-const KINDS: Record<AreaKind, { label: string; sheltered: boolean; frostFree: boolean }> = {
-  bed: { label: 'Bed', sheltered: false, frostFree: false },
-  container: { label: 'Container', sheltered: false, frostFree: false },
-  indoorShelf: { label: 'Indoor shelf', sheltered: true, frostFree: true },
+const KINDS: Record<AreaKind, { label: string; sheltered: boolean; heated: boolean }> = {
+  bed: { label: 'Bed', sheltered: false, heated: false },
+  container: { label: 'Container', sheltered: false, heated: false },
+  indoorShelf: { label: 'Indoor shelf', sheltered: true, heated: true },
   // Unheated unless the owner says otherwise.
-  greenhouse: { label: 'Greenhouse', sheltered: true, frostFree: false },
-  guild: { label: 'Guild', sheltered: false, frostFree: false },
-  orchard: { label: 'Orchard', sheltered: false, frostFree: false },
-  other: { label: 'Other', sheltered: false, frostFree: false },
+  greenhouse: { label: 'Greenhouse', sheltered: true, heated: false },
+  guild: { label: 'Guild', sheltered: false, heated: false },
+  orchard: { label: 'Orchard', sheltered: false, heated: false },
+  other: { label: 'Other', sheltered: false, heated: false },
 };
 
 export const kindLabel = (kind: AreaKind) => KINDS[kind].label;
@@ -20,7 +20,7 @@ export const kindLabel = (kind: AreaKind) => KINDS[kind].label;
 /** What a new Area of this kind starts with. The owner can always change it. */
 export const kindPreset = (kind: AreaKind) => ({
   sheltered: KINDS[kind].sheltered,
-  frostFree: KINDS[kind].frostFree,
+  heated: KINDS[kind].heated,
 });
 
 const parentOf = (area: Area, areas: readonly Area[]) =>

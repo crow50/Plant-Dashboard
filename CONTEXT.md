@@ -110,9 +110,9 @@ _Avoid_: Skip, postpone
 An Area that rain does not reach, such as a greenhouse, an indoor shelf or a windowsill, heated or not. "Count rain as watering" never applies to Plants in a Sheltered Area.
 _Avoid_: Indoor, covered
 
-**Frost-free**:
-An Area that frost does not reach: an indoor shelf, a windowsill or a heated greenhouse. An unheated greenhouse is Sheltered but not Frost-free. Separate from Sheltered because a roof keeps rain off without keeping the cold out.
-_Avoid_: Heated, protected
+**Heated**:
+An Area kept warm in winter: an indoor shelf, a windowsill or a greenhouse with a heater. An unheated greenhouse is Sheltered but not Heated. Separate from Sheltered because a roof keeps rain off without keeping the cold out. It describes the Area, not a guarantee that frost never reaches it.
+_Avoid_: Frost-free, protected
 
 **Log Entry**:
 A record that care actually happened, on a real calendar date (today unless you backdate it). Completing a Task creates a Log Entry, and the next Task is created from the date it actually happened. Care logged without a Task still counts: it closes that Plant's open Task of the same kind. Rain counts as a watering, and entries made that way are marked as rain. Care for a whole Area is logged as one Log Entry per Plant.

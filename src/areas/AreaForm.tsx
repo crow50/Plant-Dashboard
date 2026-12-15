@@ -29,9 +29,9 @@ export default function AreaForm({
   const [kind, setKind] = useState<AreaKind>(initial?.kind ?? 'bed');
   const [zone, setZone] = useState(initial?.permacultureZone?.toString() ?? '');
   const [sheltered, setSheltered] = useState(initial?.sheltered ?? kindPreset(kind).sheltered);
-  const [frostFree, setFrostFree] = useState(initial?.frostFree ?? kindPreset(kind).frostFree);
+  const [heated, setHeated] = useState(initial?.heated ?? kindPreset(kind).heated);
   // Once the owner has chosen, changing the kind no longer decides it for them.
-  const [chosen, setChosen] = useState({ sheltered: initial !== undefined, frostFree: initial !== undefined });
+  const [chosen, setChosen] = useState({ sheltered: initial !== undefined, heated: initial !== undefined });
   const [parentId, setParentId] = useState(initial?.parentAreaId ?? initialParentId ?? '');
   const [size, setSize] = useState(initial?.containerSize ?? '');
   const [material, setMaterial] = useState(initial?.containerMaterial ?? '');
@@ -43,7 +43,7 @@ export default function AreaForm({
   function chooseKind(next: AreaKind) {
     setKind(next);
     if (!chosen.sheltered) setSheltered(kindPreset(next).sheltered);
-    if (!chosen.frostFree) setFrostFree(kindPreset(next).frostFree);
+    if (!chosen.heated) setHeated(kindPreset(next).heated);
   }
 
   async function save(event: React.FormEvent) {
@@ -57,7 +57,7 @@ export default function AreaForm({
         name,
         kind,
         sheltered,
-        frostFree,
+        heated,
         ...(zone !== '' && { permacultureZone: Number(zone) }),
         ...(parentId && { parentAreaId: parentId }),
         containerSize: size.trim(),
@@ -153,17 +153,17 @@ export default function AreaForm({
         <label className="flex items-center gap-2 text-garden-100">
           <input
             type="checkbox"
-            checked={frostFree}
+            checked={heated}
             onChange={e => {
-              setFrostFree(e.target.checked);
-              setChosen(c => ({ ...c, frostFree: true }));
+              setHeated(e.target.checked);
+              setChosen(c => ({ ...c, heated: true }));
             }}
           />
-          Frost-free
+          Heated
         </label>
         <p className="mt-1 text-xs text-garden-300">
-          Frost does not reach it: indoors, or a heated greenhouse. An unheated greenhouse is not
-          Frost-free.
+          Kept warm in winter: indoors, or a greenhouse with a heater. An unheated greenhouse keeps
+          rain off but not the cold.
         </p>
       </div>
       {parents.length > 0 && (
