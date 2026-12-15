@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
 @theme {
+          /* Self-hosted, so the app looks the same offline. */
+          --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
           --color-garden-50:  #f0f7e6;
           --color-garden-100: #dff0c0;
           --color-garden-200: #c0e085;

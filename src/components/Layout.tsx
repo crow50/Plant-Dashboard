@@ -1,59 +1,33 @@
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, Sprout, Package, Flower2, Settings } from 'lucide-react';
+import { CalendarCheck, Package, Settings, Sprout } from 'lucide-react';
 
-interface LayoutProps {
-  children: React.ReactNode;
-}
+const TABS = [
+  { to: '/', label: 'Today', Icon: CalendarCheck },
+  { to: '/garden', label: 'Garden', Icon: Sprout },
+  { to: '/shed', label: 'Shed', Icon: Package },
+  { to: '/settings', label: 'Settings', Icon: Settings },
+];
 
-export default function Layout({ children }: LayoutProps) {
+export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen flex flex-col">
-      <header className="bg-garden-800 border-b border-garden-700 px-4 py-3 flex items-center justify-between sticky top-0 z-50">
-        <div className="flex items-center gap-2">
-          <Flower2 className="text-garden-300" size={24} />
-          <span className="font-semibold text-lg text-white">Plant Dashboard</span>
-        </div>
-        <nav className="flex gap-1">
-          <NavLink
-            to="/dashboard"
-            className={({ isActive }) => isActive ? 'nav-link-active' : 'nav-link'}
-          >
-            <LayoutDashboard size={18} />
-            <span>Dashboard</span>
-          </NavLink>
-          <NavLink
-            to="/garden"
-            className={({ isActive }) => isActive ? 'nav-link-active' : 'nav-link'}
-          >
-            <Sprout size={18} />
-            <span>Garden</span>
-          </NavLink>
-          <NavLink
-            to="/shed"
-            className={({ isActive }) => isActive ? 'nav-link-active' : 'nav-link'}
-          >
-            <Package size={18} />
-            <span>Shed</span>
-          </NavLink>
-          <NavLink
-            to="/garden-center"
-            className={({ isActive }) => isActive ? 'nav-link-active' : 'nav-link'}
-          >
-            <Flower2 size={18} />
-            <span>Garden Center</span>
-          </NavLink>
-          <NavLink
-            to="/settings"
-            className={({ isActive }) => isActive ? 'nav-link-active' : 'nav-link'}
-          >
-            <Settings size={18} />
-            <span>Settings</span>
-          </NavLink>
-        </nav>
+    <div className="flex min-h-screen flex-col">
+      <header className="sticky top-0 z-40 border-b border-garden-700 bg-garden-800 px-4 pb-3 pt-[calc(0.75rem+env(safe-area-inset-top))]">
+        <span className="text-lg font-semibold text-white">Plant Dashboard</span>
       </header>
-      <main className="flex-1 p-4 max-w-7xl mx-auto w-full">
-        {children}
-      </main>
+      <main className="mx-auto w-full max-w-md flex-1 p-4 pb-28">{children}</main>
+      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-garden-700 bg-garden-800 px-2 pt-1 pb-[calc(0.25rem+env(safe-area-inset-bottom))]">
+        {TABS.map(({ to, label, Icon }) => (
+          <NavLink
+            key={to}
+            to={to}
+            end={to === '/'}
+            className={({ isActive }) => (isActive ? 'nav-link-active' : 'nav-link')}
+          >
+            <Icon size={20} aria-hidden />
+            <span>{label}</span>
+          </NavLink>
+        ))}
+      </nav>
     </div>
   );
 }

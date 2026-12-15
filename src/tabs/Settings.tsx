@@ -1,0 +1,48 @@
+import { useEffect } from 'react';
+import OldDataDownload from '../components/OldDataDownload';
+import { install, installPrompt } from '../pwa/install';
+import { checkPersistence, storageProtected } from '../pwa/storage';
+
+export default function SettingsTab() {
+  const canInstall = installPrompt.useValue() !== null;
+  const isProtected = storageProtected.useValue();
+  const installed = window.matchMedia('(display-mode: standalone)').matches;
+
+  useEffect(() => void checkPersistence(), []);
+
+  return (
+    <section className="space-y-4">
+      <h1 className="text-2xl font-semibold text-white">Settings</h1>
+
+      <div className="card space-y-2 p-4">
+        <h2 className="font-semibold text-white">App</h2>
+        {canInstall ? (
+          <button type="button" className="btn-primary" onClick={() => void install()}>
+            Install
+          </button>
+        ) : (
+          <p className="text-sm text-garden-200">
+            {installed
+              ? 'Installed.'
+              : "To install, open this page in Chrome and use its menu's Install app."}
+          </p>
+        )}
+      </div>
+
+      {isProtected !== null && (
+        <div className="card space-y-1 p-4">
+          <h2 className="font-semibold text-white">
+            Storage: {isProtected ? 'protected' : 'not protected'}
+          </h2>
+          {!isProtected && (
+            <p className="text-sm text-garden-200">
+              This device can clear app data, and there is no backup export yet.
+            </p>
+          )}
+        </div>
+      )}
+
+      <OldDataDownload />
+    </section>
+  );
+}

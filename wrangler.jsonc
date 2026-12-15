@@ -2,6 +2,8 @@
   "name": "plant-dashboard",
   "compatibility_date": "2024-05-04",
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    // Deep links such as /garden serve the app instead of a 404.
+    "not_found_handling": "single-page-application"
   }
 }

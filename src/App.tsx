@@ -1,10 +1,16 @@
-import { useSearchParams } from 'react-router-dom';
+import { Navigate, Route, Routes, useSearchParams } from 'react-router-dom';
 import FullScreen from './components/FullScreen';
+import Layout from './components/Layout';
+import UpdateBanner from './components/UpdateBanner';
 import { useRecords, useStoreStatus } from './db/react';
 import CreateGarden from './pages/CreateGarden';
-import GardenHome from './pages/GardenHome';
 import OnboardingPrototype from './pages/onboarding-prototype'; // PROTOTYPE (issue #55), remove with the hook below
 import TodayPrototype from './pages/today-prototype'; // PROTOTYPE (issue #42), remove with the hook below
+import { reloadIntoNewest } from './pwa/update';
+import GardenTab from './tabs/Garden';
+import SettingsTab from './tabs/Settings';
+import Shed from './tabs/Shed';
+import Today from './tabs/Today';
 
 export default function App() {
   const status = useStoreStatus();
@@ -24,14 +30,31 @@ export default function App() {
   if (status === 'update-required') return <UpdateRequired />;
   if (status === 'unavailable') return <StorageUnavailable />;
 
-  return garden ? <GardenHome garden={garden} /> : <CreateGarden />;
+  return (
+    <>
+      {garden ? (
+        <Layout>
+          <Routes>
+            <Route path="/" element={<Today />} />
+            <Route path="/garden" element={<GardenTab garden={garden} />} />
+            <Route path="/shed" element={<Shed />} />
+            <Route path="/settings" element={<SettingsTab />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Layout>
+      ) : (
+        <CreateGarden />
+      )}
+      <UpdateBanner />
+    </>
+  );
 }
 
 export function UpdateRequired() {
   return (
     <FullScreen title="Update required">
       <p>Your Garden was saved by a newer version of the app.</p>
-      <button type="button" className="btn-primary" onClick={() => window.location.reload()}>
+      <button type="button" className="btn-primary" onClick={() => void reloadIntoNewest()}>
         Reload
       </button>
     </FullScreen>

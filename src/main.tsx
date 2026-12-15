@@ -3,10 +3,18 @@ import ReactDOM from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import Root from './Root'
 import { openGardenStore } from './db/store'
+import { watchForInstall } from './pwa/install'
+import { registerServiceWorker } from './pwa/update'
+import '@fontsource-variable/inter'
 import './index.css'
+
+watchForInstall()
+registerServiceWorker()
 
 // Opened once, outside React, so StrictMode's double mount cannot open it twice.
 const opening = openGardenStore()
+// Root reports a failure. This stops the browser calling it unhandled before Root has mounted.
+opening.catch(() => {})
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
