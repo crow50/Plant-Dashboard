@@ -1,7 +1,11 @@
 import { describe, it, expect } from 'vitest';
-import { planCreateGarden, planPurge, planUpdateGarden } from './planners';
+import type { Area, Change } from './records';
+import { planCreateArea, planCreateGarden, planPurge, planUpdateArea, planUpdateGarden } from './planners';
 
 const ctx = { now: '2026-03-04T15:30:00.000Z', newId: () => 'new-id' };
+
+/** The Area a planner proposes to write. */
+const putArea = (changes: Change[]) => (changes[0] as { put: Area }).put;
 
 describe('creating a Garden', () => {
   it('puts one Garden stamped with an id and timestamps', () => {
@@ -108,5 +112,155 @@ describe('purging tombstones', () => {
     );
 
     expect(changes).toEqual([{ store: 'task', delete: 'synced' }]);
+  });
+});
+
+describe('creating an Area', () => {
+  const bed = { name: 'Raised beds', kind: 'bed', sheltered: false } as const;
+
+  it('puts one Area stamped with an id and timestamps, with no dismissed pairs yet', () => {
+    const changes = planCreateArea([], { ...bed, permacultureZone: 1 }, ctx);
+
+    expect(changes).toEqual([
+      {
+        store: 'area',
+        put: {
+          id: 'new-id',
+          createdAt: '2026-03-04T15:30:00.000Z',
+          updatedAt: '2026-03-04T15:30:00.000Z',
+          name: 'Raised beds',
+          kind: 'bed',
+          permacultureZone: 1,
+          sheltered: false,
+          dismissedPairs: [],
+        },
+      },
+    ]);
+  });
+
+  it('trims the name and refuses a blank one', () => {
+    const put = putArea(planCreateArea([], { ...bed, name: '  Herb bed ' }, ctx));
+    expect(put.name).toBe('Herb bed');
+    expect(() => planCreateArea([], { ...bed, name: '   ' }, ctx)).toThrow('An Area needs a name');
+  });
+
+  it('refuses a kind that is not on the list', () => {
+    expect(() => planCreateArea([], { ...bed, kind: 'meadow' as 'bed' }, ctx)).toThrow(
+      'That is not a kind of Area',
+    );
+  });
+
+  it.each([-1, 6, 1.5])('refuses Permaculture Zone %s: it is a whole number from 0 to 5', zone => {
+    expect(() => planCreateArea([], { ...bed, permacultureZone: zone }, ctx)).toThrow(
+      'Permaculture Zone is a whole number from 0 to 5',
+    );
+  });
+
+  it('accepts Zone 0 and leaves the Zone out when none is given', () => {
+    expect(putArea(planCreateArea([], { ...bed, permacultureZone: 0 }, ctx)).permacultureZone).toBe(0);
+    expect(putArea(planCreateArea([], bed, ctx))).not.toHaveProperty('permacultureZone');
+  });
+
+  it('keeps container size and material on a Container only', () => {
+    const container = { name: 'Patio pots', kind: 'container', sheltered: false } as const;
+    const fields = { containerSize: '5 gal', containerMaterial: 'terracotta' };
+
+    const kept = putArea(planCreateArea([], { ...container, ...fields }, ctx));
+    const dropped = putArea(planCreateArea([], { ...bed, ...fields }, ctx));
+
+    expect(kept).toMatchObject(fields);
+    expect(dropped).not.toHaveProperty('containerSize');
+    expect(dropped).not.toHaveProperty('containerMaterial');
+  });
+});
+
+describe('nesting Areas', () => {
+  const area = (id: string, extra: Record<string, unknown> = {}) => ({
+    id,
+    createdAt: ctx.now,
+    updatedAt: ctx.now,
+    name: id,
+    kind: 'bed' as const,
+    sheltered: false,
+    dismissedPairs: [],
+    ...extra,
+  });
+  const input = (parentAreaId: string) => ({
+    name: 'Tomato guild',
+    kind: 'guild' as const,
+    sheltered: false,
+    parentAreaId,
+  });
+
+  it('puts an Area inside another', () => {
+    const put = putArea(planCreateArea([area('orchard')], input('orchard'), ctx));
+    expect(put.parentAreaId).toBe('orchard');
+  });
+
+  it('refuses a parent that does not exist or was deleted', () => {
+    expect(() => planCreateArea([], input('missing'), ctx)).toThrow('That parent Area does not exist');
+    expect(() =>
+      planCreateArea([area('gone', { deletedAt: ctx.now })], input('gone'), ctx),
+    ).toThrow('That parent Area does not exist');
+  });
+
+  it('refuses a second level: the parent must not have a parent itself', () => {
+    const areas = [area('orchard'), area('guild', { parentAreaId: 'orchard' })];
+    expect(() => planCreateArea(areas, input('guild'), ctx)).toThrow(
+      'Areas nest only one level deep',
+    );
+  });
+});
+
+describe('editing an Area', () => {
+  const existing = {
+    id: 'bed-1',
+    createdAt: '2026-01-01T00:00:00.000Z',
+    updatedAt: '2026-01-01T00:00:00.000Z',
+    name: 'Raised beds',
+    kind: 'bed' as const,
+    permacultureZone: 1,
+    sheltered: false,
+    dismissedPairs: ['a+b'],
+  };
+  const edit = { name: 'Back beds', kind: 'bed' as const, sheltered: false };
+
+  it('changes what the owner set, keeping identity and dismissed pairs and stamping the change', () => {
+    const changes = planUpdateArea([existing], 'bed-1', edit, ctx);
+
+    expect(changes[0]).toEqual({
+      store: 'area',
+      put: {
+        id: 'bed-1',
+        createdAt: '2026-01-01T00:00:00.000Z',
+        updatedAt: '2026-03-04T15:30:00.000Z',
+        name: 'Back beds',
+        kind: 'bed',
+        sheltered: false,
+        dismissedPairs: ['a+b'],
+      },
+    });
+  });
+
+  it('refuses an Area that is not there', () => {
+    expect(() => planUpdateArea([existing], 'nope', edit, ctx)).toThrow('That Area does not exist');
+  });
+
+  it('refuses to nest an Area under itself or under its own child', () => {
+    const child = { ...existing, id: 'child', parentAreaId: 'bed-1' };
+    expect(() => planUpdateArea([existing], 'bed-1', { ...edit, parentAreaId: 'bed-1' }, ctx)).toThrow(
+      'An Area cannot be inside itself',
+    );
+    expect(() =>
+      planUpdateArea([existing, child], 'bed-1', { ...edit, parentAreaId: 'child' }, ctx),
+    ).toThrow('Areas nest only one level deep');
+  });
+
+  it('refuses to move an Area that holds others under a parent', () => {
+    const child = { ...existing, id: 'child', parentAreaId: 'bed-1' };
+    const other = { ...existing, id: 'other' };
+    expect(() =>
+      planUpdateArea([existing, child, other], 'bed-1', { ...edit, parentAreaId: 'other' }, ctx),
+    ).toThrow('Areas nest only one level deep');
   });
 });

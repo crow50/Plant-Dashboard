@@ -13,7 +13,42 @@ export interface Garden extends StoredRecord {
   hardinessZone: string;
 }
 
-export type Area = StoredRecord;
+/** One fixed, app-owned list (issue #56). A kind only presets Sheltered and shows container fields. */
+export const AREA_KINDS = [
+  'bed',
+  'container',
+  'indoorShelf',
+  'greenhouse',
+  'guild',
+  'orchard',
+  'other',
+] as const;
+
+export type AreaKind = (typeof AREA_KINDS)[number];
+
+/** Soil an Area sets; anything left out is inherited from its parent Area. */
+export interface SoilOverrides {
+  ph?: number;
+  texture?: string;
+}
+
+export interface Area extends StoredRecord {
+  name: string;
+  kind: AreaKind;
+  /** 0 to 5, nearest the house first. Unset inherits from the parent Area. */
+  permacultureZone?: number;
+  /** Neither rain nor frost reaches it. An unheated greenhouse is not Sheltered. */
+  sheltered: boolean;
+  /** One level of nesting: the parent has no parent of its own. */
+  parentAreaId?: string;
+  /** Only on a Container. */
+  containerSize?: string;
+  containerMaterial?: string;
+  soil?: SoilOverrides;
+  /** Companion and bad-neighbour warnings the owner dismissed here. Filled in by the Guild slice. */
+  dismissedPairs: string[];
+}
+
 export type Plant = StoredRecord;
 export type CustomPlantGuide = StoredRecord;
 export type Task = StoredRecord;

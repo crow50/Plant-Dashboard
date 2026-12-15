@@ -107,7 +107,7 @@ Hiding a Task from Today until a later day. It is the same Task, still counted o
 _Avoid_: Skip, postpone
 
 **Sheltered**:
-An Area that rain does not reach, such as a greenhouse, an indoor shelf or a windowsill. "Count rain as watering" never applies to Plants in a Sheltered Area.
+An Area that neither rain nor frost reaches, such as an indoor shelf or a windowsill. A greenhouse starts Sheltered, but an unheated one is not, so the owner can turn it off. "Count rain as watering" never applies to Plants in a Sheltered Area.
 _Avoid_: Indoor
 
 **Log Entry**:
