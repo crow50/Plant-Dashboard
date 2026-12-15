@@ -116,7 +116,7 @@ describe('purging tombstones', () => {
 });
 
 describe('creating an Area', () => {
-  const bed = { name: 'Raised beds', kind: 'bed', sheltered: false } as const;
+  const bed = { name: 'Raised beds', kind: 'bed', sheltered: false, frostFree: false } as const;
 
   it('puts one Area stamped with an id and timestamps, with no dismissed pairs yet', () => {
     const changes = planCreateArea([], { ...bed, permacultureZone: 1 }, ctx);
@@ -132,10 +132,20 @@ describe('creating an Area', () => {
           kind: 'bed',
           permacultureZone: 1,
           sheltered: false,
+    frostFree: false,
           dismissedPairs: [],
         },
       },
     ]);
+  });
+
+  it('keeps rain and frost apart: an unheated greenhouse is Sheltered but not Frost-free', () => {
+    const greenhouse = { name: 'Greenhouse', kind: 'greenhouse', sheltered: true, frostFree: false } as const;
+
+    expect(putArea(planCreateArea([], greenhouse, ctx))).toMatchObject({
+      sheltered: true,
+      frostFree: false,
+    });
   });
 
   it('trims the name and refuses a blank one', () => {
@@ -162,7 +172,7 @@ describe('creating an Area', () => {
   });
 
   it('keeps container size and material on a Container only', () => {
-    const container = { name: 'Patio pots', kind: 'container', sheltered: false } as const;
+    const container = { name: 'Patio pots', kind: 'container', sheltered: false, frostFree: false } as const;
     const fields = { containerSize: '5 gal', containerMaterial: 'terracotta' };
 
     const kept = putArea(planCreateArea([], { ...container, ...fields }, ctx));
@@ -182,6 +192,7 @@ describe('nesting Areas', () => {
     name: id,
     kind: 'bed' as const,
     sheltered: false,
+    frostFree: false,
     dismissedPairs: [],
     ...extra,
   });
@@ -189,6 +200,7 @@ describe('nesting Areas', () => {
     name: 'Tomato guild',
     kind: 'guild' as const,
     sheltered: false,
+    frostFree: false,
     parentAreaId,
   });
 
@@ -221,9 +233,10 @@ describe('editing an Area', () => {
     kind: 'bed' as const,
     permacultureZone: 1,
     sheltered: false,
+    frostFree: false,
     dismissedPairs: ['a+b'],
   };
-  const edit = { name: 'Back beds', kind: 'bed' as const, sheltered: false };
+  const edit = { name: 'Back beds', kind: 'bed' as const, sheltered: false, frostFree: false };
 
   it('changes what the owner set, keeping identity and dismissed pairs and stamping the change', () => {
     const changes = planUpdateArea([existing], 'bed-1', edit, ctx);
@@ -237,6 +250,7 @@ describe('editing an Area', () => {
         name: 'Back beds',
         kind: 'bed',
         sheltered: false,
+    frostFree: false,
         dismissedPairs: ['a+b'],
       },
     });

@@ -94,6 +94,8 @@ export function AreaPage() {
           <dd>{zone ?? 'Not set'}</dd>
           <dt>Sheltered</dt>
           <dd>{area.sheltered ? 'Yes' : 'No'}</dd>
+          <dt>Frost-free</dt>
+          <dd>{area.frostFree ? 'Yes' : 'No'}</dd>
           {area.kind === 'container' && (
             <>
               <dt>Container</dt>

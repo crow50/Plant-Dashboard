@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { NewArea } from '../db/planners';
 import type { Area, AreaKind } from '../db/records';
-import { AREA_KINDS, defaultSheltered, kindLabel } from './areas';
+import { AREA_KINDS, kindLabel, kindPreset } from './areas';
 
 const ZONES = [0, 1, 2, 3, 4, 5];
 
@@ -28,9 +28,10 @@ export default function AreaForm({
   const [name, setName] = useState(initial?.name ?? '');
   const [kind, setKind] = useState<AreaKind>(initial?.kind ?? 'bed');
   const [zone, setZone] = useState(initial?.permacultureZone?.toString() ?? '');
-  const [sheltered, setSheltered] = useState(initial?.sheltered ?? defaultSheltered(kind));
+  const [sheltered, setSheltered] = useState(initial?.sheltered ?? kindPreset(kind).sheltered);
+  const [frostFree, setFrostFree] = useState(initial?.frostFree ?? kindPreset(kind).frostFree);
   // Once the owner has chosen, changing the kind no longer decides it for them.
-  const [shelteredChosen, setShelteredChosen] = useState(initial !== undefined);
+  const [chosen, setChosen] = useState({ sheltered: initial !== undefined, frostFree: initial !== undefined });
   const [parentId, setParentId] = useState(initial?.parentAreaId ?? initialParentId ?? '');
   const [size, setSize] = useState(initial?.containerSize ?? '');
   const [material, setMaterial] = useState(initial?.containerMaterial ?? '');
@@ -41,7 +42,8 @@ export default function AreaForm({
 
   function chooseKind(next: AreaKind) {
     setKind(next);
-    if (!shelteredChosen) setSheltered(defaultSheltered(next));
+    if (!chosen.sheltered) setSheltered(kindPreset(next).sheltered);
+    if (!chosen.frostFree) setFrostFree(kindPreset(next).frostFree);
   }
 
   async function save(event: React.FormEvent) {
@@ -55,6 +57,7 @@ export default function AreaForm({
         name,
         kind,
         sheltered,
+        frostFree,
         ...(zone !== '' && { permacultureZone: Number(zone) }),
         ...(parentId && { parentAreaId: parentId }),
         containerSize: size.trim(),
@@ -136,13 +139,31 @@ export default function AreaForm({
             checked={sheltered}
             onChange={e => {
               setSheltered(e.target.checked);
-              setShelteredChosen(true);
+              setChosen(c => ({ ...c, sheltered: true }));
             }}
           />
           Sheltered
         </label>
         <p className="mt-1 text-xs text-garden-300">
-          Neither rain nor frost reaches it. An unheated greenhouse is not Sheltered.
+          Rain does not reach it, so rain is never counted as watering here. A greenhouse, heated
+          or not, is Sheltered.
+        </p>
+      </div>
+      <div>
+        <label className="flex items-center gap-2 text-garden-100">
+          <input
+            type="checkbox"
+            checked={frostFree}
+            onChange={e => {
+              setFrostFree(e.target.checked);
+              setChosen(c => ({ ...c, frostFree: true }));
+            }}
+          />
+          Frost-free
+        </label>
+        <p className="mt-1 text-xs text-garden-300">
+          Frost does not reach it: indoors, or a heated greenhouse. An unheated greenhouse is not
+          Frost-free.
         </p>
       </div>
       {parents.length > 0 && (

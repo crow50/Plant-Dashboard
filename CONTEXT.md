@@ -107,8 +107,12 @@ Hiding a Task from Today until a later day. It is the same Task, still counted o
 _Avoid_: Skip, postpone
 
 **Sheltered**:
-An Area that neither rain nor frost reaches, such as an indoor shelf or a windowsill. A greenhouse starts Sheltered, but an unheated one is not, so the owner can turn it off. "Count rain as watering" never applies to Plants in a Sheltered Area.
-_Avoid_: Indoor
+An Area that rain does not reach, such as a greenhouse, an indoor shelf or a windowsill, heated or not. "Count rain as watering" never applies to Plants in a Sheltered Area.
+_Avoid_: Indoor, covered
+
+**Frost-free**:
+An Area that frost does not reach: an indoor shelf, a windowsill or a heated greenhouse. An unheated greenhouse is Sheltered but not Frost-free. Separate from Sheltered because a roof keeps rain off without keeping the cold out.
+_Avoid_: Heated, protected
 
 **Log Entry**:
 A record that care actually happened, on a real calendar date (today unless you backdate it). Completing a Task creates a Log Entry, and the next Task is created from the date it actually happened. Care logged without a Task still counts: it closes that Plant's open Task of the same kind. Rain counts as a watering, and entries made that way are marked as rain. Care for a whole Area is logged as one Log Entry per Plant.
