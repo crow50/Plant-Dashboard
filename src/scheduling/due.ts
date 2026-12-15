@@ -1,5 +1,5 @@
 // When a Task falls due (issue #44). Pure: `today` is always an argument.
-import type { Recurrence, Stage } from '../db/records';
+import type { Recurrence, Stage, TaskKind } from '../db/records';
 import { addDays } from './dates';
 
 type SeasonWindow = NonNullable<Recurrence['window']>;
@@ -16,6 +16,16 @@ function nextWindowStart(date: string, { from }: SeasonWindow): string {
   const year = Number(date.slice(0, 4));
   const startIn = (y: number) => `${y}-${String(from).padStart(2, '0')}-01`;
   return startIn(year) >= date ? startIn(year) : startIn(year + 1);
+}
+
+/**
+ * What applies to a kind of Task. A Plant always needs some water, so water is never paused for a
+ * Stage and never held to a season: a Stage with no entry waters at the base interval, and the
+ * window is ignored. Dormancy only changes how often.
+ */
+export function effectiveRecurrence(kind: TaskKind, recurrence: Recurrence, stage: Stage): Recurrence {
+  if (kind !== 'water') return recurrence;
+  return { everyDays: recurrence.byStage?.[stage] ?? recurrence.everyDays };
 }
 
 /** Days between Tasks at this Stage, or null when the Stage has no Task of this kind. */
@@ -39,12 +49,14 @@ export function place(candidate: string, window: SeasonWindow | undefined, today
  * no Task of this kind.
  */
 export function nextDueDate(
+  kind: TaskKind,
   recurrence: Recurrence,
   stage: Stage,
   from: string,
   today: string,
 ): string | null {
-  const interval = intervalFor(recurrence, stage);
+  const { window, ...rest } = effectiveRecurrence(kind, recurrence, stage);
+  const interval = intervalFor(rest, stage);
   if (interval === null) return null;
-  return place(addDays(from, interval), recurrence.window, today);
+  return place(addDays(from, interval), window, today);
 }

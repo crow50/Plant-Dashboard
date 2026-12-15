@@ -12,7 +12,7 @@ import {
 } from '../db/records';
 import type { PlanContext } from '../db/planners';
 import { addDays, daysBetween } from './dates';
-import { intervalFor, nextDueDate, place } from './due';
+import { effectiveRecurrence, intervalFor, nextDueDate, place } from './due';
 
 /** What the scheduler needs to know about a Plant. `recurrence` is the effective one: the guide's default with the Plant's overrides. */
 export interface SchedulingPlant {
@@ -54,7 +54,7 @@ export function planAddPlantTasks({ plant, lastDone = {} }: AddPlant, today: str
   for (const [kind, recurrence] of kindsOf(plant)) {
     const done = lastDone[kind];
     const due = done
-      ? nextDueDate(recurrence, plant.stage, done, today)
+      ? nextDueDate(kind, recurrence, plant.stage, done, today)
       : nextWithoutHistory(kind, recurrence, plant.stage, today);
     if (due === null) continue;
     changes.push({ store: 'task', put: newTask(plant.id, kind, due, recurrence, ctx) });
@@ -65,12 +65,13 @@ export function planAddPlantTasks({ plant, lastDone = {} }: AddPlant, today: str
 /** Kinds due today on a new Plant with no history; every other kind is due one interval out (issue #44). */
 const DUE_ON_ADD: ReadonlySet<TaskKind> = new Set(['water']);
 
-/** A seasonal window still applies, so a Task outside its season waits for the window. */
+/** Other kinds outside their seasonal window wait for it; water has no window (see `effectiveRecurrence`). */
 function nextWithoutHistory(kind: TaskKind, recurrence: Recurrence, stage: Stage, today: string) {
-  const interval = intervalFor(recurrence, stage);
+  const { window, ...rest } = effectiveRecurrence(kind, recurrence, stage);
+  const interval = intervalFor(rest, stage);
   if (interval === null) return null;
   const anchor = DUE_ON_ADD.has(kind) ? today : addDays(today, interval);
-  return place(anchor, recurrence.window, today);
+  return place(anchor, window, today);
 }
 
 /** The records a care plan reads. Deleted ones are ignored. */
@@ -94,7 +95,7 @@ const isTaskKind = (kind: LogKind): kind is TaskKind =>
 /** The Task that follows one just closed, from care done on `from`; none when the kind or Stage has no interval. */
 function followUp(plant: SchedulingPlant, kind: TaskKind, from: string, today: string, ctx: PlanContext): Change[] {
   const recurrence = plant.recurrence[kind];
-  const due = recurrence ? nextDueDate(recurrence, plant.stage, from, today) : null;
+  const due = recurrence ? nextDueDate(kind, recurrence, plant.stage, from, today) : null;
   return recurrence && due !== null ? [{ store: 'task', put: newTask(plant.id, kind, due, recurrence, ctx) }] : [];
 }
 
@@ -197,7 +198,7 @@ export function planReplan({ plant, tasks, lastDone = {}, addedOn }: Replan, tod
     const open = ofPlant.find(t => t.kind === kind);
     if (open?.recurrence === null) continue;
     const recurrence = plant.recurrence[kind];
-    const due = recurrence ? nextDueDate(recurrence, plant.stage, lastDone[kind] ?? addedOn, today) : null;
+    const due = recurrence ? nextDueDate(kind, recurrence, plant.stage, lastDone[kind] ?? addedOn, today) : null;
 
     if (!recurrence || due === null) {
       if (open) changes.push({ store: 'task', put: { ...open, status: 'cancelled', updatedAt: ctx.now } });

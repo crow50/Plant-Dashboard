@@ -71,7 +71,7 @@ const zoneRange = z
 const recurrence = z.strictObject({
   everyDays: count,
   window: monthRange.optional(),
-  /** Days between Tasks per Stage. When present, a Stage it leaves out has no Task. */
+  /** Days between Tasks per Stage. When present, a Stage it leaves out has no Task, except water, which falls back to `everyDays`. */
   byStage: z.partialRecord(z.enum(STAGES), count).optional(),
 });
 

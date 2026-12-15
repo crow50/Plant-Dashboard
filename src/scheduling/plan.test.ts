@@ -68,7 +68,7 @@ describe('adding a Plant', () => {
   it('makes no Task for a kind the Plant Guide leaves out, or a Stage has no interval for', () => {
     const dormant = plant({
       stage: 'dormant',
-      recurrence: { water: { everyDays: 3, byStage: { vegetative: 3 } }, feed: { everyDays: 14 } },
+      recurrence: { harvest: { everyDays: 3, byStage: { fruiting: 3 } }, feed: { everyDays: 14 } },
     });
     const tasks = puts(planAddPlantTasks({ plant: dormant }, today, ctx()));
 
@@ -82,18 +82,21 @@ describe('adding a Plant', () => {
     expect(tasks.feed.dueDate).toBe('2026-04-01');
   });
 
-  it('is due today for water added inside its seasonal window', () => {
-    const seasonal = plant({ recurrence: { water: { everyDays: 3, window: { from: 3, to: 9 } } } });
+  it('is due today for water, whatever the season or Stage', () => {
+    const seasonal = plant({
+      stage: 'dormant',
+      recurrence: { water: { everyDays: 3, window: { from: 4, to: 9 }, byStage: { vegetative: 2 } } },
+    });
     const tasks = puts(planAddPlantTasks({ plant: seasonal }, today, ctx()));
 
     expect(tasks.water.dueDate).toBe(today);
   });
 
-  it('waits for the window start for water added outside its season, rather than being due today', () => {
-    const seasonal = plant({ recurrence: { water: { everyDays: 3, window: { from: 4, to: 9 } } } });
+  it('puts a kind that is not water outside its window at the window start', () => {
+    const seasonal = plant({ recurrence: { inspect: { everyDays: 3, window: { from: 4, to: 9 } } } });
     const tasks = puts(planAddPlantTasks({ plant: seasonal }, today, ctx()));
 
-    expect(tasks.water.dueDate).toBe('2026-04-01');
+    expect(tasks.inspect.dueDate).toBe('2026-04-01');
   });
 });
 
@@ -250,10 +253,18 @@ describe('logging care', () => {
   });
 
   it('makes no next Task when the Plant\'s Stage has no interval for the kind', () => {
-    const dormant = plant({ stage: 'dormant', recurrence: { water: { everyDays: 3, byStage: { vegetative: 3 } } } });
-    const changes = planLogCare({ plant: dormant, kind: 'water', date: today }, { tasks: [task()], logEntries: [] }, today, ctx());
+    const dormant = plant({ stage: 'dormant', recurrence: { feed: { everyDays: 3, byStage: { vegetative: 3 } } } });
+    const feed = task({ id: 't-feed', kind: 'feed' });
+    const changes = planLogCare({ plant: dormant, kind: 'feed', date: today }, { tasks: [feed], logEntries: [] }, today, ctx());
 
     expect(putTasks(changes)).toHaveLength(1);
+  });
+
+  it('makes the next water Task even when the Stage has no interval for it', () => {
+    const dormant = plant({ stage: 'dormant', recurrence: { water: { everyDays: 3, byStage: { vegetative: 2 } } } });
+    const changes = planLogCare({ plant: dormant, kind: 'water', date: today }, { tasks: [task()], logEntries: [] }, today, ctx());
+
+    expect(putTasks(changes)[1].dueDate).toBe('2026-03-13');
   });
 });
 
@@ -375,22 +386,32 @@ describe('re-planning after a Stage change or an override edit', () => {
   });
 
   it('cancels the open Task of a kind the new Stage has no interval for', () => {
-    const dormant = plant({ stage: 'dormant', recurrence: { water: { everyDays: 3, byStage: { vegetative: 3 } } } });
-    const changes = planReplan({ ...base, plant: dormant, tasks: [task()] }, today, ctx());
+    const dormant = plant({ stage: 'dormant', recurrence: { feed: { everyDays: 3, byStage: { vegetative: 3 } } } });
+    const feed = task({ id: 't-feed', kind: 'feed' });
+    const changes = planReplan({ ...base, plant: dormant, tasks: [feed] }, today, ctx());
 
-    expect(putTasks(changes)).toEqual([{ ...task(), status: 'cancelled', updatedAt: '2026-03-10T09:00:00.000Z' }]);
+    expect(putTasks(changes)).toEqual([{ ...feed, status: 'cancelled', updatedAt: '2026-03-10T09:00:00.000Z' }]);
   });
 
   it('makes a fresh Task from the last done date when the cause is reversed, never in the past', () => {
-    const awake = plant({ stage: 'vegetative', recurrence: { water: { everyDays: 3, byStage: { vegetative: 3 } } } });
+    const awake = plant({ stage: 'vegetative', recurrence: { feed: { everyDays: 3, byStage: { vegetative: 3 } } } });
     const changes = planReplan(
-      { ...base, lastDone: { water: '2026-01-05' }, plant: awake, tasks: [task({ status: 'cancelled' })] },
+      { ...base, lastDone: { feed: '2026-01-05' }, plant: awake, tasks: [task({ id: 't-feed', kind: 'feed', status: 'cancelled' })] },
       today,
       ctx(),
     );
 
     expect(putTasks(changes)).toHaveLength(1);
-    expect(putTasks(changes)[0]).toMatchObject({ status: 'open', kind: 'water', dueDate: '2026-03-10' });
+    expect(putTasks(changes)[0]).toMatchObject({ status: 'open', kind: 'feed', dueDate: '2026-03-10' });
+  });
+
+  it('keeps watering a dormant Plant, at the base interval when its Stage has no entry', () => {
+    const dormant = plant({ stage: 'dormant', recurrence: { water: { everyDays: 5, byStage: { vegetative: 2 } } } });
+    const changes = planReplan({ ...base, plant: dormant, tasks: [task({ dueDate: '2026-03-11' })] }, today, ctx());
+
+    expect(putTasks(changes)).toEqual([
+      { ...task(), dueDate: '2026-03-13', recurrence: { everyDays: 5, byStage: { vegetative: 2 } }, updatedAt: '2026-03-10T09:00:00.000Z' },
+    ]);
   });
 
   it('leaves one-off Tasks and other Plants alone', () => {
