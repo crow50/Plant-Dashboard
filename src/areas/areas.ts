@@ -1,4 +1,5 @@
 // What the screens know about Areas: names, kind presets, ordering and inheritance.
+import { isTopLevel } from '../db/nesting';
 import { AREA_KINDS, type Area, type AreaKind, type SoilOverrides } from '../db/records';
 
 export { AREA_KINDS };
@@ -40,7 +41,7 @@ const byZoneThenName = (areas: readonly Area[]) => (a: Area, b: Area) =>
 /** Nearest the house first; Areas with no Zone last; a child follows its parent. */
 export function orderAreas(areas: readonly Area[]) {
   const compare = byZoneThenName(areas);
-  const tops = areas.filter(area => !parentOf(area, areas)).sort(compare);
+  const tops = areas.filter(area => isTopLevel(area, areas)).sort(compare);
   return tops.map(area => ({
     area,
     children: areas.filter(child => child.parentAreaId === area.id).sort(compare),

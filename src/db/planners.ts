@@ -10,6 +10,7 @@ import {
   type StoreName,
   type StoredRecord,
 } from './records';
+import { parentChoices } from './nesting';
 
 export interface PlanContext {
   /** The current instant, ISO 8601. */
@@ -74,14 +75,15 @@ function areaFields(input: NewArea) {
   };
 }
 
-/** Areas nest one level: a child's parent has no parent, and an Area with children has none. */
 function checkNesting(live: Area[], id: string | undefined, parentAreaId: string | undefined) {
   if (!parentAreaId) return;
   if (parentAreaId === id) throw new Error('An Area cannot be inside itself');
-  const parent = live.find(area => area.id === parentAreaId);
-  if (!parent) throw new Error('That parent Area does not exist');
-  const hasChildren = id !== undefined && live.some(area => area.parentAreaId === id);
-  if (parent.parentAreaId || hasChildren) throw new Error('Areas nest only one level deep');
+  if (!live.some(area => area.id === parentAreaId)) {
+    throw new Error('That parent Area does not exist');
+  }
+  if (!parentChoices(live, id).some(area => area.id === parentAreaId)) {
+    throw new Error('Areas nest only one level deep');
+  }
 }
 
 const alive = (areas: Area[]) => areas.filter(area => !area.deletedAt);

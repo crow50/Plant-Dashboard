@@ -1,13 +1,14 @@
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useGardenStore, useRecords } from '../db/react';
-import type { Area } from '../db/records';
+import { isTopLevel, parentChoices } from '../db/nesting';
 import AreaForm from './AreaForm';
 import { effectiveSoil, effectiveZone, kindLabel } from './areas';
 
-/** Areas an Area may sit inside: top level, and not itself. A parent of others stays top level. */
-function possibleParents(areas: readonly Area[], self?: Area) {
-  if (self && areas.some(area => area.parentAreaId === self.id)) return [];
-  return areas.filter(area => !area.parentAreaId && area.id !== self?.id);
+/** Every Area, and the one named in the address (missing when the id matches none). */
+function useAreaInAddress() {
+  const areas = useRecords('area');
+  const { areaId } = useParams();
+  return { areas, area: areas.find(a => a.id === areaId) };
 }
 
 export function NewAreaPage() {
@@ -15,14 +16,15 @@ export function NewAreaPage() {
   const areas = useRecords('area');
   const navigate = useNavigate();
   const [params] = useSearchParams();
-  const parent = areas.find(area => area.id === params.get('parent'));
+  const parentId = params.get('parent');
+  const parents = parentChoices(areas);
 
   return (
     <AreaForm
       title="New Area"
       submitLabel="Add Area"
-      parents={possibleParents(areas)}
-      initialParentId={parent && !parent.parentAreaId ? parent.id : undefined}
+      parents={parents}
+      initialParentId={parents.find(area => area.id === parentId)?.id}
       onSave={async input => {
         const area = await store.createArea(input);
         navigate(`/garden/areas/${area.id}`, { replace: true });
@@ -34,10 +36,8 @@ export function NewAreaPage() {
 
 export function EditAreaPage() {
   const store = useGardenStore();
-  const areas = useRecords('area');
   const navigate = useNavigate();
-  const { areaId } = useParams();
-  const area = areas.find(a => a.id === areaId);
+  const { areas, area } = useAreaInAddress();
   if (!area) return <Navigate to="/garden" replace />;
 
   return (
@@ -45,7 +45,7 @@ export function EditAreaPage() {
       title="Edit Area"
       submitLabel="Save"
       initial={area}
-      parents={possibleParents(areas, area)}
+      parents={parentChoices(areas, area.id)}
       onSave={async input => {
         await store.updateArea(area.id, input);
         navigate(`/garden/areas/${area.id}`, { replace: true });
@@ -56,9 +56,7 @@ export function EditAreaPage() {
 }
 
 export function AreaPage() {
-  const areas = useRecords('area');
-  const { areaId } = useParams();
-  const area = areas.find(a => a.id === areaId);
+  const { areas, area } = useAreaInAddress();
   if (!area) return <Navigate to="/garden" replace />;
 
   const zone = effectiveZone(area, areas);
@@ -116,7 +114,7 @@ export function AreaPage() {
           )}
         </dl>
       </section>
-      {!parent && (
+      {isTopLevel(area, areas) && (
         <section className="space-y-2">
           <h2 className="text-lg font-semibold text-white">Areas inside</h2>
           {children.map(child => (
