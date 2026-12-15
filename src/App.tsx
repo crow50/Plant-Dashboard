@@ -1,4 +1,5 @@
 import { Navigate, Route, Routes, useSearchParams } from 'react-router-dom';
+import { AreaPage, EditAreaPage, NewAreaPage } from './areas/AreaPages';
 import FullScreen from './components/FullScreen';
 import Layout from './components/Layout';
 import UpdateBanner from './components/UpdateBanner';
@@ -37,6 +38,9 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Today />} />
             <Route path="/garden" element={<GardenTab garden={garden} />} />
+            <Route path="/garden/areas/new" element={<NewAreaPage />} />
+            <Route path="/garden/areas/:areaId" element={<AreaPage />} />
+            <Route path="/garden/areas/:areaId/edit" element={<EditAreaPage />} />
             <Route path="/shed" element={<Shed />} />
             <Route path="/settings" element={<SettingsTab />} />
             <Route path="*" element={<Navigate to="/" replace />} />

@@ -1,11 +1,15 @@
-// The Garden tab. Areas (#67) will list here.
+// The Garden tab: the Garden itself, then its Areas nearest the house first.
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { effectiveZone, kindLabel, orderAreas } from '../areas/areas';
 import GardenForm from '../components/GardenForm';
-import { useGardenStore } from '../db/react';
+import { useGardenStore, useRecords } from '../db/react';
+import type { Area } from '../db/records';
 import type { Garden } from '../db/records';
 
 export default function GardenTab({ garden }: { garden: Garden }) {
   const store = useGardenStore();
+  const areas = useRecords('area');
   const [editing, setEditing] = useState(false);
 
   if (editing) {
@@ -34,7 +38,45 @@ export default function GardenTab({ garden }: { garden: Garden }) {
           Edit
         </button>
       </section>
-      <p className="text-sm text-garden-300">Areas and Plants are not built yet.</p>
+      <section className="space-y-2">
+        <div className="flex items-center justify-between">
+          <h2 className="text-lg font-semibold text-white">Areas</h2>
+          <Link to="/garden/areas/new" className="btn-primary">
+            Add Area
+          </Link>
+        </div>
+        {areas.length === 0 && (
+          <p className="text-sm text-garden-300">
+            No Areas yet. An Area is a place where Plants live, like a bed or a windowsill.
+          </p>
+        )}
+        {orderAreas(areas).map(({ area, children }) => (
+          <div key={area.id} className="space-y-2">
+            <AreaRow area={area} areas={areas} />
+            {children.map(child => (
+              <div key={child.id} className="ml-6">
+                <AreaRow area={child} areas={areas} />
+              </div>
+            ))}
+          </div>
+        ))}
+      </section>
     </div>
+  );
+}
+
+function AreaRow({ area, areas }: { area: Area; areas: readonly Area[] }) {
+  const zone = effectiveZone(area, areas);
+  return (
+    <Link
+      to={`/garden/areas/${area.id}`}
+      className="card-sm flex items-center justify-between gap-3 p-3 text-white"
+    >
+      <span>
+        <span className="block font-medium">{area.name}</span>
+        <span className="text-sm text-garden-300">{kindLabel(area.kind)}</span>
+      </span>
+      {zone !== undefined && <span className="badge bg-garden-700 text-garden-100">Permaculture Zone {zone}</span>}
+    </Link>
   );
 }

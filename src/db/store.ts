@@ -10,14 +10,18 @@ import {
   type Snapshot,
 } from './migrations';
 import {
+  planCreateArea,
   planCreateGarden,
   planPurge,
+  planUpdateArea,
   planUpdateGarden,
+  type NewArea,
   type NewGarden,
   type PlanContext,
 } from './planners';
 import {
   STORE_NAMES,
+  type Area,
   type Change,
   type Garden,
   type LogEntry,
@@ -247,6 +251,15 @@ export async function openGardenStore({
 
     async updateGarden(input: NewGarden) {
       await execute(['garden'], ({ garden }, ctx) => planUpdateGarden(garden, input, ctx));
+    },
+
+    async createArea(input: NewArea) {
+      const [change] = await execute(['area'], ({ area }, ctx) => planCreateArea(area, input, ctx));
+      return (change as { put: Area }).put;
+    },
+
+    async updateArea(id: string, input: NewArea) {
+      await execute(['area'], ({ area }, ctx) => planUpdateArea(area, id, input, ctx));
     },
 
     close() {
