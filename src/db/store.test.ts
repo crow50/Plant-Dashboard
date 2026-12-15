@@ -1,0 +1,262 @@
+import 'fake-indexeddb/auto';
+import { openDB, type IDBPDatabase } from 'idb';
+import { describe, it, expect, afterEach, vi } from 'vitest';
+import { MIGRATIONS, type Migration } from './migrations';
+import {
+  openGardenStore,
+  UpdateRequiredError,
+  type GardenStore,
+  type Locks,
+  type StoreOptions,
+} from './store';
+
+const opened: GardenStore[] = [];
+let databases = 0;
+const freshName = () => `test-garden-${++databases}`;
+
+async function open(name: string, options: StoreOptions = {}) {
+  const store = await openGardenStore({ name, ...options });
+  opened.push(store);
+  return store;
+}
+
+afterEach(() => {
+  opened.splice(0).forEach(store => store.close());
+  vi.restoreAllMocks();
+});
+
+const backForty = { name: 'Back Forty', hardinessZone: '9b' };
+
+describe('the Garden store', () => {
+  it('starts with no Garden', async () => {
+    const store = await open(freshName());
+
+    expect(store.getSnapshot('garden')).toEqual([]);
+  });
+
+  it('reads a created Garden back after reopening', async () => {
+    const name = freshName();
+    const first = await open(name);
+    const created = await first.createGarden(backForty);
+    first.close();
+
+    const second = await open(name);
+
+    expect(created).toMatchObject(backForty);
+    expect(created.id).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+    expect(second.getSnapshot('garden')).toEqual([created]);
+  });
+
+  it('keeps an edit to the Garden after reopening', async () => {
+    const name = freshName();
+    const first = await open(name);
+    const created = await first.createGarden(backForty);
+
+    await first.updateGarden({ name: 'Front Yard', hardinessZone: '9a' });
+    first.close();
+
+    expect((await open(name)).getSnapshot('garden')).toMatchObject([
+      { id: created.id, name: 'Front Yard', hardinessZone: '9a' },
+    ]);
+  });
+
+  it('tells subscribers when a slice changes, and keeps each snapshot stable otherwise', async () => {
+    const store = await open(freshName());
+    const gardens = store.getSnapshot('garden');
+    const plants = store.getSnapshot('plant');
+    let notified = 0;
+    const unsubscribe = store.subscribe(() => notified++);
+
+    await store.createGarden(backForty);
+
+    expect(notified).toBe(1);
+    expect(store.getSnapshot('garden')).not.toBe(gardens);
+    expect(store.getSnapshot('garden')).toBe(store.getSnapshot('garden'));
+    expect(store.getSnapshot('plant')).toBe(plants);
+    unsubscribe();
+  });
+
+  it('rejects a write that fails and leaves memory and the database unchanged', async () => {
+    const name = freshName();
+    const store = await open(name);
+    const gardens = store.getSnapshot('garden');
+    let notified = 0;
+    store.subscribe(() => notified++);
+    vi.spyOn(IDBObjectStore.prototype, 'put').mockImplementationOnce(() => {
+      throw new DOMException('Storage is full', 'QuotaExceededError');
+    });
+
+    await expect(store.createGarden(backForty)).rejects.toMatchObject({ name: 'QuotaExceededError' });
+
+    expect(store.getSnapshot('garden')).toBe(gardens);
+    expect(notified).toBe(0);
+    expect((await open(name)).getSnapshot('garden')).toEqual([]);
+  });
+
+  it('never opens a database written by a newer version of the app', async () => {
+    const name = freshName();
+    (await openDB(name, 2)).close();
+
+    await expect(openGardenStore({ name })).rejects.toBeInstanceOf(UpdateRequiredError);
+  });
+
+  it('closes and asks for an update when another tab opens a newer version', async () => {
+    const name = freshName();
+    const store = await open(name);
+    let notified = 0;
+    store.subscribe(() => notified++);
+    expect(store.getStatus()).toBe('ready');
+
+    // Would stay blocked, and time out, if the store kept its connection open.
+    (await openDB(name, 2)).close();
+
+    expect(store.getStatus()).toBe('update-required');
+    expect(notified).toBe(1);
+    await expect(store.createGarden(backForty)).rejects.toBeInstanceOf(UpdateRequiredError);
+  });
+
+  it('runs data migrations on the stored records when it upgrades the database', async () => {
+    const name = freshName();
+    const first = await open(name);
+    await first.createGarden(backForty);
+    first.close();
+    const rename: Migration = {
+      version: 2,
+      data: s => ({ ...s, garden: s.garden.map(g => ({ ...g, name: 'Renamed' })) }),
+    };
+
+    const second = await open(name, { migrations: [...MIGRATIONS, rename] });
+
+    expect(second.getSnapshot('garden')).toMatchObject([{ name: 'Renamed' }]);
+  });
+
+  it('leaves the old version untouched when a migration fails', async () => {
+    const name = freshName();
+    const first = await open(name);
+    const created = await first.createGarden(backForty);
+    first.close();
+    const broken: Migration = {
+      version: 2,
+      data: () => {
+        throw new Error('bad step');
+      },
+    };
+
+    await expect(openGardenStore({ name, migrations: [...MIGRATIONS, broken] })).rejects.toThrow();
+
+    expect((await open(name)).getSnapshot('garden')).toEqual([created]);
+  });
+
+  it('shows what another tab wrote', async () => {
+    const name = freshName();
+    const thisTab = await open(name);
+    const otherTab = await open(name);
+    let notified = 0;
+    thisTab.subscribe(() => notified++);
+
+    const created = await otherTab.createGarden(backForty);
+
+    await vi.waitFor(() => expect(thisTab.getSnapshot('garden')).toEqual([created]));
+    expect(notified).toBe(1);
+  });
+});
+
+// A plain connection beside the store, to arrange and inspect what commands cannot reach yet.
+async function inDatabase<T>(name: string, work: (db: IDBPDatabase) => Promise<T>) {
+  const db = await openDB(name);
+  try {
+    return await work(db);
+  } finally {
+    db.close();
+  }
+}
+
+describe('tombstones when the app opens', () => {
+  const tombstone = (id: string) => ({
+    id,
+    createdAt: '2026-01-01T00:00:00.000Z',
+    updatedAt: '2026-01-02T00:00:00.000Z',
+    deletedAt: '2026-01-02T00:00:00.000Z',
+  });
+  const on = (instant: string) => ({ now: () => new Date(instant) });
+  const bury = (name: string, id: string) => inDatabase(name, db => db.put('plant', tombstone(id)));
+  const buried = (name: string) => inDatabase(name, db => db.getAllKeys('plant'));
+
+  /** A database that already exists, so later opens find something to purge. */
+  async function seeded(id: string) {
+    const name = freshName();
+    (await open(name, on('2026-01-01T12:00:00'))).close();
+    await bury(name, id);
+    return name;
+  }
+
+  it('purges those more than 90 days old', async () => {
+    const name = await seeded('old');
+
+    await open(name, on('2026-06-01T12:00:00'));
+
+    expect(await buried(name)).toEqual([]);
+  });
+
+  it('does so once a day', async () => {
+    const name = await seeded('old');
+    (await open(name, on('2026-06-01T08:00:00'))).close();
+
+    await bury(name, 'another');
+    (await open(name, on('2026-06-01T20:00:00'))).close();
+    expect(await buried(name)).toEqual(['another']);
+
+    await open(name, on('2026-06-02T08:00:00'));
+    expect(await buried(name)).toEqual([]);
+  });
+
+  it('leaves it to the tab that holds the lock, and tries again next open', async () => {
+    const name = await seeded('old');
+    const heldElsewhere: Locks = { request: async (_name, _options, run) => run(null) };
+
+    (await open(name, { ...on('2026-06-01T08:00:00'), locks: heldElsewhere })).close();
+    expect(await buried(name)).toEqual(['old']);
+
+    await open(name, on('2026-06-01T09:00:00'));
+    expect(await buried(name)).toEqual([]);
+  });
+
+  it('still opens the Garden when the purge fails', async () => {
+    const name = await seeded('old');
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    vi.spyOn(IDBObjectStore.prototype, 'delete').mockImplementationOnce(() => {
+      throw new DOMException('Storage is full', 'QuotaExceededError');
+    });
+
+    const store = await open(name, on('2026-06-01T08:00:00'));
+
+    expect(store.getStatus()).toBe('ready');
+    expect(await buried(name)).toEqual(['old']);
+  });
+});
+
+describe('Log Entries', () => {
+  const entry = (id: string, plantId: string, date: string, deletedAt?: string) => ({
+    id,
+    plantId,
+    date,
+    createdAt: '2026-04-01T00:00:00.000Z',
+    updatedAt: '2026-04-01T00:00:00.000Z',
+    ...(deletedAt && { deletedAt }),
+  });
+
+  it('are read on demand for one Plant, oldest first, without deleted ones', async () => {
+    const name = freshName();
+    const store = await open(name);
+    await inDatabase(name, async db => {
+      await db.put('logEntry', entry('later', 'fig', '2026-03-20'));
+      await db.put('logEntry', entry('earlier', 'fig', '2026-03-02'));
+      await db.put('logEntry', entry('gone', 'fig', '2026-03-10', '2026-03-11T00:00:00.000Z'));
+      await db.put('logEntry', entry('other-plant', 'pear', '2026-03-05'));
+    });
+
+    const entries = await store.logEntriesFor('fig');
+
+    expect(entries.map(e => e.id)).toEqual(['earlier', 'later']);
+  });
+});
