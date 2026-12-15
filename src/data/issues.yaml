@@ -1,0 +1,32 @@
+# Pests, diseases and deficiencies that Plant Guides name in `risks`. Carried over from the old
+# list as guides need them.
+bird-damage:
+  name: Bird damage
+  kind: pest
+  description: Birds eat the fruit or seeds.
+  prevention: Cover with netting or use visual deterrents.
+gray-mold:
+  name: Gray mold (Botrytis)
+  kind: disease
+  description: A fungus that covers flowers, leaves or fruit in gray mould in damp weather.
+  prevention: Remove infected parts, keep flowers dry and let air move through the plant.
+iron-chlorosis:
+  name: Iron chlorosis
+  kind: deficiency
+  description: Leaves turn yellow while their veins stay green, often because the soil pH is high.
+  prevention: Keep the soil pH in the plant's range; chelated iron helps in the meantime.
+root-rot:
+  name: Root rot
+  kind: disease
+  description: Roots decay in waterlogged soil, and the plant weakens or dies suddenly.
+  prevention: Plant where water drains well, raise the bed if needed and do not overwater.
+spotted-wing-drosophila:
+  name: Spotted wing drosophila
+  kind: pest
+  description: A small fruit fly that lays eggs in ripening fruit, which the larvae then spoil.
+  prevention: Pick ripe fruit often and clear away fallen or soft fruit.
+stem-blight:
+  name: Stem blight
+  kind: disease
+  description: A fungus that browns and kills canes, sometimes the whole bush.
+  prevention: Avoid stress from drought or a heavy crop on a young plant; prune out infected wood.

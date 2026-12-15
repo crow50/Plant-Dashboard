@@ -1,10 +1,12 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
+import { plantGuides } from './scripts/plantGuidesPlugin.ts'
 
 export default defineConfig({
   plugins: [
     react(),
+    plantGuides(),
     VitePWA({
       // The owner applies an update, so a half-filled form is never lost (issue #47).
       registerType: 'prompt',

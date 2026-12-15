@@ -1,0 +1,148 @@
+import { describe, expect, it } from 'vitest';
+import { checkGuides } from './check';
+
+const ISSUES = `
+root-rot:
+  name: Root rot
+  kind: disease
+  description: Roots decay in wet soil.
+  prevention: Plant where water drains.
+`;
+
+/** The least a built-in guide may hold. */
+const MINIMAL = `
+name: Fig
+lifecycle: perennial
+layer: understory
+uses: [fruit]
+tasks:
+  water: { everyDays: 3 }
+sources:
+  - name: One
+reviews: { core: null, feeding: null, companions: null }
+revision: 1
+revisedOn: 2026-12-14
+`;
+
+const check = (guides: Record<string, string>, issues = ISSUES) => {
+  const files = Object.fromEntries(Object.entries(guides).map(([id, text]) => [`${id}.yaml`, text]));
+  return checkGuides(files, issues);
+};
+const errorsOf = (guide: string) => check({ fig: guide }).errors.join('\n');
+
+describe('a built-in guide file', () => {
+  it('is bundled under the id its filename gives', () => {
+    const { errors, data } = check({ fig: MINIMAL });
+    expect(errors).toEqual([]);
+    expect(data.guides).toMatchObject([{ id: 'fig', name: 'Fig', revisedOn: '2026-12-14' }]);
+  });
+
+  it.each(['name', 'lifecycle', 'layer', 'uses', 'tasks', 'sources', 'reviews', 'revision', 'revisedOn'])(
+    'must have %s',
+    (field) => {
+      const without = MINIMAL.replace(new RegExp(`^${field}:.*(\\n  .*)*\\n`, 'm'), '');
+      expect(errorsOf(without)).toContain(`fig.yaml: ${field}`);
+    },
+  );
+
+  it('rejects a key the schema does not know', () => {
+    expect(errorsOf(`${MINIMAL}maxTempF: 90\n`)).toContain('maxTempF');
+  });
+
+  it('rejects a value outside a fixed list', () => {
+    expect(errorsOf(MINIMAL.replace('[fruit]', '[fruits]'))).toContain('fig.yaml: uses.0');
+  });
+
+  it('needs at least one Task default', () => {
+    expect(errorsOf(MINIMAL.replace(/tasks:\n.*\n/, 'tasks: {}\n'))).toContain('fig.yaml: tasks');
+  });
+
+  it('is reported by name when it is not YAML', () => {
+    expect(errorsOf('name: [')).toContain('fig.yaml');
+  });
+
+  it('must be named as a lowercase slug ending in .yaml', () => {
+    expect(checkGuides({ 'Fig Tree.yml': MINIMAL }, ISSUES).errors.join()).toContain('Fig Tree.yml');
+  });
+});
+
+describe('feeding amounts', () => {
+  const amount = `feedingPlan:
+  vegetative: { emphasis: nitrogen, amount: { min: 1, max: 3, unit: oz } }
+`;
+
+  it('need a maximum rate', () => {
+    expect(errorsOf(MINIMAL + amount)).toContain('maxRate');
+  });
+
+  it('are accepted within a maximum rate in the same unit', () => {
+    expect(errorsOf(`${MINIMAL}${amount}maxRate: { amount: 3, unit: oz }\n`)).toBe('');
+  });
+
+  it('may not exceed the maximum rate', () => {
+    expect(errorsOf(`${MINIMAL}${amount}maxRate: { amount: 2, unit: oz }\n`)).toContain('above maxRate');
+  });
+
+  it('are written in the unit of the maximum rate', () => {
+    expect(errorsOf(`${MINIMAL}${amount}maxRate: { amount: 3, unit: cup }\n`)).toContain('unit of maxRate');
+  });
+});
+
+describe('references', () => {
+  const companion = (id: string) =>
+    `companions:\n  - { guideId: ${id}, reason: Shade, evidence: folk }\n`;
+  const tombstone = 'retired: { on: 2026-12-14, reason: Merged into fig }\n';
+
+  it('must name a built-in guide that exists', () => {
+    expect(errorsOf(MINIMAL + companion('comfrey'))).toContain('comfrey');
+    expect(check({ fig: MINIMAL + companion('comfrey'), comfrey: MINIMAL }).errors).toEqual([]);
+  });
+
+  it('may not point at a retired guide', () => {
+    const { errors } = check({ fig: MINIMAL + companion('old-fig'), 'old-fig': tombstone });
+    expect(errors.join()).toContain('old-fig');
+  });
+
+  it('must name a known issue', () => {
+    expect(errorsOf(`${MINIMAL}risks:\n  - { issueId: root-rot }\n`)).toBe('');
+    expect(errorsOf(`${MINIMAL}risks:\n  - { issueId: gremlins }\n`)).toContain('gremlins');
+  });
+});
+
+describe('a retired guide', () => {
+  it('is bundled apart from the live ones', () => {
+    const { errors, data } = check({
+      fig: MINIMAL,
+      'old-fig': 'retired: { on: 2026-12-14, reason: Merged, replacedBy: fig }\n',
+    });
+    expect(errors).toEqual([]);
+    expect(data.guides.map((g) => g.id)).toEqual(['fig']);
+    expect(data.retiredGuides).toMatchObject([{ id: 'old-fig', retired: { replacedBy: 'fig' } }]);
+  });
+
+  it('holds no content', () => {
+    expect(errorsOf(`${MINIMAL}retired: { on: 2026-12-14, reason: Merged }\n`)).toContain('name');
+  });
+});
+
+describe('a review stamp', () => {
+  const stamped = MINIMAL.replace(
+    'core: null',
+    'core: { by: owner, on: 2026-12-14, revision: 1 }',
+  );
+  const sources = (second: string) =>
+    stamped.replace('  - name: One', `  - { name: One, accessed: 2026-12-14 }\n  - ${second}`);
+
+  it('needs two sources, each with an accessed date', () => {
+    expect(errorsOf(sources('{ name: Two, accessed: 2026-12-14 }'))).toBe('');
+    expect(errorsOf(sources('{ name: Two }'))).toContain('accessed');
+    expect(errorsOf(stamped.replace('- name: One', '- { name: One, accessed: 2026-12-14 }'))).toContain(
+      'two sources',
+    );
+  });
+
+  it('cannot be for a later revision than the guide has', () => {
+    const later = sources('{ name: Two, accessed: 2026-12-14 }').replace('revision: 1 }', 'revision: 2 }');
+    expect(errorsOf(later)).toContain('reviews.core');
+  });
+});
