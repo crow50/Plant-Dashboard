@@ -1,6 +1,6 @@
-// Shared by the backup tests: a small, valid Garden.
-import type { Snapshot } from '../db/migrations';
-import type { Area, Garden } from '../db/records';
+// Shared by the merge and backup tests: a small, valid Garden.
+import type { Snapshot } from './migrations';
+import type { Area, Garden } from './records';
 
 export const T0 = '2026-03-04T15:30:00.000Z';
 

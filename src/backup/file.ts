@@ -117,6 +117,12 @@ const HEADER = v.object({
   gardenId: text,
 });
 
+const notABackup: ParseResult = {
+  ok: false,
+  reason: 'not-a-backup',
+  message: "This file isn't a Plant Dashboard backup.",
+};
+
 const invalid = (message: string): ParseResult => ({ ok: false, reason: 'invalid', message });
 
 const isObject = (value: unknown): value is Record<string, unknown> =>
@@ -146,10 +152,10 @@ export function parseBackup(raw: string, chain: readonly Migration[] = MIGRATION
   try {
     file = JSON.parse(raw);
   } catch {
-    return { ok: false, reason: 'not-a-backup', message: "This file isn't a Plant Dashboard backup." };
+    return notABackup;
   }
   if (!isObject(file)) {
-    return { ok: false, reason: 'not-a-backup', message: "This file isn't a Plant Dashboard backup." };
+    return notABackup;
   }
   if (!('format' in file)) {
     return {
@@ -160,7 +166,7 @@ export function parseBackup(raw: string, chain: readonly Migration[] = MIGRATION
     };
   }
   if (file.format !== FORMAT) {
-    return { ok: false, reason: 'not-a-backup', message: "This file isn't a Plant Dashboard backup." };
+    return notABackup;
   }
 
   const { schemaVersion } = file;

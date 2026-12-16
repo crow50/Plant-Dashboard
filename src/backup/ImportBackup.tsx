@@ -3,15 +3,10 @@ import { format } from 'date-fns';
 import { useRef, useState } from 'react';
 import { useGardenStore } from '../db/react';
 import { STORE_NAMES, type StoreName } from '../db/records';
-import { exportBackup } from './actions';
+import DownloadCopy from './DownloadCopy';
 import { parseBackup, type BackupHeader } from './file';
-import {
-  countRecords,
-  importChoices,
-  importedCount,
-  type ImportChoices,
-  type ImportMode,
-} from './import';
+import type { ImportMode } from '../db/merge';
+import { countRecords, importChoices, importedCount, type ImportChoices } from './import';
 import { afterImport } from './reminder';
 import { updateBackupState } from './state';
 import type { Snapshot } from '../db/migrations';
@@ -82,6 +77,10 @@ export default function ImportBackup() {
   const choices = pending?.choices;
   const counts = pending ? countRecords(pending.snapshot) : null;
   const gardenName = pending?.snapshot.garden[0]?.name;
+  // A restore onto an empty device overwrites nothing; every other import may.
+  const overwrites = choices !== undefined && choices.kind !== 'restore';
+  const replacing = overwrites && mode === 'replace';
+  const confirmLabel = !overwrites ? 'Restore' : mode === 'merge' ? 'Merge' : 'Replace';
 
   return (
     <div className="space-y-3">
@@ -143,20 +142,16 @@ export default function ImportBackup() {
               This backup is of a different Garden. Importing it replaces the Garden on this device.
             </p>
           )}
-          {choices.kind !== 'restore' && mode === 'replace' && (
+          {replacing && (
             <p className="text-sm text-amber-200">
               Replace removes everything on this device that is not in the file.
             </p>
           )}
-          {choices.kind !== 'restore' && (
-            <button type="button" className="text-sm text-garden-300 underline" onClick={() => void exportBackup(store)}>
-              Download current data first
-            </button>
-          )}
+          {overwrites && <DownloadCopy>Download current data first</DownloadCopy>}
 
           <div className="flex gap-2">
-            <button type="button" className={mode === 'replace' && choices.kind !== 'restore' ? 'btn-danger' : 'btn-primary'} disabled={busy} onClick={() => void confirm()}>
-              {choices.kind === 'restore' ? 'Restore' : mode === 'merge' ? 'Merge' : 'Replace'}
+            <button type="button" className={replacing ? 'btn-danger' : 'btn-primary'} disabled={busy} onClick={() => void confirm()}>
+              {confirmLabel}
             </button>
             <button type="button" className="btn-secondary" disabled={busy} onClick={reset}>
               Cancel

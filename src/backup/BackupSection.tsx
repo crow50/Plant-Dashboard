@@ -3,6 +3,7 @@ import { format } from 'date-fns';
 import { useState } from 'react';
 import { useGardenStore } from '../db/react';
 import { eraseDevice, exportBackup } from './actions';
+import DownloadCopy from './DownloadCopy';
 import ImportBackup from './ImportBackup';
 import { backupState } from './state';
 
@@ -44,9 +45,7 @@ export default function BackupSection() {
             <p className="text-sm text-garden-100">
               This erases your Garden from this device. It cannot be undone.
             </p>
-            <button type="button" className="text-sm text-garden-300 underline" onClick={() => void run(() => exportBackup(store))}>
-              Download a copy first
-            </button>
+            <DownloadCopy>Download a copy first</DownloadCopy>
             <div className="flex gap-2">
               <button type="button" className="btn-danger" onClick={() => void run(() => eraseDevice(store))}>
                 Erase everything

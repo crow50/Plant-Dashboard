@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { MIGRATIONS, type Migration } from '../db/migrations';
 import { buildBackup, parseBackup } from './file';
-import { bed, garden, gardenSnapshot, T0 } from './fixtures';
+import { bed, garden, gardenSnapshot, T0 } from '../db/fixtures';
 
 const meta = { exportedAt: '2026-03-05T08:00:00.000Z', deviceId: 'device-1' };
 

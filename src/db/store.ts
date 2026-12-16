@@ -2,6 +2,7 @@
 // and only after the commit is memory updated.
 import { format } from 'date-fns';
 import { openDB, type IDBPDatabase, type IDBPTransaction } from 'idb';
+import { planImport, type ImportMode } from './merge';
 import {
   latestVersion,
   MIGRATIONS,
@@ -9,7 +10,6 @@ import {
   type Migration,
   type Snapshot,
 } from './migrations';
-import { planImport, type ImportMode } from '../backup/import';
 import {
   planCreateArea,
   planCreateGarden,
