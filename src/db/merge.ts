@@ -1,7 +1,7 @@
 // The sync merge rules, shared by import and (later) Drive sync: union by `id`, last writer wins
 // on `updatedAt`, a tombstone beats an older edit, and one Log Entry survives per Task.
 import type { Snapshot } from './migrations';
-import { STORE_NAMES, type Change, type LogEntry, type Records, type StoreName, type StoredRecord } from './records';
+import { STORE_NAMES, type Change, type LogEntry, type StoredRecord } from './records';
 
 export type ImportMode = 'merge' | 'replace';
 
@@ -14,37 +14,34 @@ function winner<R extends StoredRecord>(local: R, incoming: R): R {
   return local;
 }
 
-function mergeStore<S extends StoreName>(store: S, local: Records[S][], incoming: Records[S][]) {
-  const known = new Map<string, Records[S]>(local.map(record => [record.id, record]));
-  const changes: Change[] = [];
-  for (const record of incoming) {
-    const mine = known.get(record.id);
-    if (!mine || winner(mine, record) === record) {
-      changes.push({ store, put: record } as Change);
-      known.set(record.id, record);
-    }
-  }
-  return { changes, merged: [...known.values()] };
+/** The file's records that are new to the device or win over its copy, by id. */
+function incomingWinners<R extends StoredRecord>(local: R[], incoming: R[]) {
+  const mine = new Map(local.map(record => [record.id, record]));
+  const wins = (record: R) => {
+    const held = mine.get(record.id);
+    return !held || winner(held, record) === record;
+  };
+  return new Map(incoming.filter(wins).map(record => [record.id, record]));
 }
 
-/** Two live entries for one Task cannot both stand: the later is kept and the other tombstoned. */
-function dedupeByTask(entries: LogEntry[], written: Map<string, Change>, now: string) {
-  const byTask = new Map<string, LogEntry>();
+/** Two live entries for one Task cannot both stand: every one but the latest. */
+function supersededEntries(entries: Iterable<LogEntry>) {
   const later = (a: LogEntry, b: LogEntry) =>
     a.updatedAt !== b.updatedAt ? a.updatedAt > b.updatedAt : a.id > b.id;
-  for (const entry of entries.filter(e => isLive(e) && e.taskId)) {
-    const kept = byTask.get(entry.taskId!);
+  const byTask = new Map<string, LogEntry>();
+  const superseded: LogEntry[] = [];
+  for (const entry of entries) {
+    if (!isLive(entry) || !entry.taskId) continue;
+    const kept = byTask.get(entry.taskId);
     if (!kept) {
-      byTask.set(entry.taskId!, entry);
+      byTask.set(entry.taskId, entry);
       continue;
     }
     const [keep, lose] = later(entry, kept) ? [entry, kept] : [kept, entry];
-    byTask.set(entry.taskId!, keep);
-    written.set(lose.id, {
-      store: 'logEntry',
-      put: { ...lose, deletedAt: now, updatedAt: now },
-    });
+    byTask.set(entry.taskId, keep);
+    superseded.push(lose);
   }
+  return superseded;
 }
 
 export function planImport(
@@ -65,18 +62,14 @@ export function planImport(
     });
   }
 
-  const changes: Change[] = [];
-  for (const store of STORE_NAMES) {
-    const merged = mergeStore(store, local[store], file[store]);
+  return STORE_NAMES.flatMap(store => {
+    const writes = incomingWinners<StoredRecord>(local[store], file[store]);
     if (store === 'logEntry') {
-      const written = new Map<string, Change>(
-        merged.changes.map(change => [(change as { put: StoredRecord }).put.id, change]),
-      );
-      dedupeByTask(merged.merged as LogEntry[], written, now);
-      changes.push(...written.values());
-    } else {
-      changes.push(...merged.changes);
+      const merged = new Map([...local.logEntry, ...writes.values()].map(e => [e.id, e as LogEntry]));
+      for (const lose of supersededEntries(merged.values())) {
+        writes.set(lose.id, { ...lose, deletedAt: now, updatedAt: now });
+      }
     }
-  }
-  return changes;
+    return [...writes.values()].map(put => ({ store, put }) as Change);
+  });
 }

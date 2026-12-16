@@ -1,7 +1,7 @@
 // The checks that need the guide files as they are on main (issue #57): revisions, stamps and
 // ids that are never deleted or reused.
 import { parse } from 'yaml';
-import { REVIEW_SECTIONS } from './schema.ts';
+import { REVIEW_SECTIONS } from './constants.ts';
 
 type Raw = Record<string, unknown>;
 type Stamp = { revision: number } | null | undefined;

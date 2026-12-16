@@ -1,4 +1,5 @@
 // What an import offers, as pure logic (issue #54). The changes it makes come from `db/merge`.
+import type { ImportMode } from '../db/merge';
 import type { Snapshot } from '../db/migrations';
 import { STORE_NAMES, type Change, type StoreName, type StoredRecord } from '../db/records';
 
@@ -30,6 +31,14 @@ export function importChoices(
   const oldest = Date.parse(now) - MERGE_WINDOW_DAYS * 24 * 60 * 60 * 1000;
   return { kind: 'same-garden', canMerge: Date.parse(file.exportedAt) > oldest };
 }
+
+/** Merge is the default wherever it is offered. */
+export const defaultMode = (choices: ImportChoices): ImportMode =>
+  choices.kind === 'same-garden' && choices.canMerge ? 'merge' : 'replace';
+
+export const sameChoices = (a: ImportChoices, b: ImportChoices) =>
+  a.kind === b.kind &&
+  (a.kind !== 'same-garden' || a.canMerge === (b as typeof a).canMerge);
 
 /** How many live records an import wrote. */
 export const importedCount = (changes: Change[]) =>

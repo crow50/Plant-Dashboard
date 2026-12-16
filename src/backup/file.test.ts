@@ -156,6 +156,25 @@ describe('validating every record', () => {
     expect(invalidMessage(file => (file.logEntry = [{ ...entry, kind: 'dance' }]))).toMatch(/^logEntry/);
   });
 
+  it("checks how a Task repeats, so a bad season or Stage cannot reach the scheduler", () => {
+    const task = (recurrence: object) => ({
+      id: 't1', createdAt: T0, updatedAt: T0,
+      plantId: 'p1', kind: 'feed', dueDate: '2026-03-06', status: 'open', recurrence,
+    });
+    const sound = { everyDays: 14, window: { from: 3, to: 9 }, byStage: { fruiting: 7 }, pausedStages: ['dormant'] };
+
+    expect(parseBackup(JSON.stringify({ ...backupObject(), task: [task(sound)] })).ok).toBe(true);
+    for (const bad of [
+      { window: { from: 0, to: 9 } },
+      { window: 'spring' },
+      { byStage: { fruiting: 'often' } },
+      { pausedStages: 'dormant' },
+      { pausedStages: ['asleep'] },
+    ]) {
+      expect(invalidMessage(file => (file.task = [task({ ...sound, ...bad })]))).toMatch(/^task/);
+    }
+  });
+
   it('rejects a file whose Garden is not the one it names', () => {
     expect(invalidMessage(file => (file.gardenId = 'other'))).toMatch(/^garden/);
     expect(invalidMessage(file => (file.garden = []))).toMatch(/^garden/);

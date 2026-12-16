@@ -13,8 +13,6 @@ import {
   USES,
 } from './constants.ts';
 
-export * from './constants.ts';
-
 const text = z.string().trim().min(1);
 const date = z.iso.date();
 const count = z.number().int().positive();

@@ -1,7 +1,7 @@
 import { format } from 'date-fns';
 import type { GardenStore } from '../db/store';
 import { buildBackup } from './file';
-import { afterBackup, INITIAL } from './reminder';
+import { afterExport, INITIAL } from './reminder';
 import { deviceId, updateBackupState } from './state';
 
 function download(fileName: string, text: string) {
@@ -22,7 +22,7 @@ export async function exportBackup(store: GardenStore) {
     deviceId: deviceId(),
   });
   download(`plant-dashboard-${format(now, 'yyyy-MM-dd')}.json`, text);
-  updateBackupState(state => afterBackup(state, now.toISOString(), 'export'));
+  updateBackupState(state => afterExport(state, now.toISOString()));
 }
 
 export async function eraseDevice(store: GardenStore) {

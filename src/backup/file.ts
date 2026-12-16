@@ -8,15 +8,8 @@ import {
   type Migration,
   type Snapshot,
 } from '../db/migrations';
-import {
-  AREA_KINDS,
-  NON_TASK_LOG_KINDS,
-  STORE_NAMES,
-  TASK_STATUSES,
-  type Records,
-  type StoreName,
-} from '../db/records';
-import { TASK_KINDS } from '../guides/constants';
+import { STORE_NAMES, type StoreName } from '../db/records';
+import { SCHEMAS, text, timestamp } from './schemas';
 
 export const FORMAT = 'plant-dashboard';
 
@@ -35,80 +28,21 @@ export type ParseResult =
 
 export function buildBackup(
   snapshot: Snapshot,
-  { exportedAt, deviceId, compactedThrough = null }: Omit<BackupHeader, 'gardenId' | 'compactedThrough'> & {
-    compactedThrough?: string | null;
-  },
-  chain: readonly Migration[] = MIGRATIONS,
+  { exportedAt, deviceId }: Pick<BackupHeader, 'exportedAt' | 'deviceId'>,
 ) {
   const [garden] = snapshot.garden;
   if (!garden) throw new Error('There is no Garden to back up');
   return JSON.stringify({
     format: FORMAT,
-    schemaVersion: latestVersion(chain),
+    schemaVersion: latestVersion(MIGRATIONS),
     exportedAt,
     deviceId,
-    compactedThrough,
+    // Drive sync (#84) will be the first to drop old tombstones and say so here.
+    compactedThrough: null,
     gardenId: garden.id,
     ...snapshot,
   });
 }
-
-const text = v.pipe(v.string(), v.minLength(1));
-const timestamp = v.pipe(v.string(), v.isoTimestamp());
-const calendarDate = v.pipe(v.string(), v.isoDate());
-
-// Loose objects: a field this version does not know is kept, so a backup never loses data.
-const stored = {
-  id: text,
-  createdAt: timestamp,
-  updatedAt: timestamp,
-  deletedAt: v.optional(timestamp),
-};
-
-const record = <E extends v.ObjectEntries>(entries: E) =>
-  v.looseObject({ ...stored, ...entries });
-
-const SCHEMAS: { [S in StoreName]: v.GenericSchema<unknown, Records[S]> } = {
-  garden: record({ name: v.string(), hardinessZone: v.string() }),
-  area: record({
-    name: v.string(),
-    kind: v.picklist(AREA_KINDS),
-    permacultureZone: v.optional(v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(5))),
-    sheltered: v.boolean(),
-    heated: v.boolean(),
-    parentAreaId: v.optional(v.string()),
-    containerSize: v.optional(v.string()),
-    containerMaterial: v.optional(v.string()),
-    soil: v.optional(
-      v.looseObject({ ph: v.optional(v.number()), texture: v.optional(v.string()) }),
-    ),
-    dismissedPairs: v.array(v.string()),
-  }),
-  plant: record({}),
-  customPlantGuide: record({}),
-  task: record({
-    plantId: text,
-    kind: v.picklist(TASK_KINDS),
-    dueDate: calendarDate,
-    status: v.picklist(TASK_STATUSES),
-    recurrence: v.nullable(
-      v.looseObject({ everyDays: v.pipe(v.number(), v.integer(), v.minValue(1)) }),
-    ),
-    snoozedUntil: v.optional(calendarDate),
-    logEntryId: v.optional(v.string()),
-  }) as v.GenericSchema<unknown, Records['task']>,
-  logEntry: record({
-    date: calendarDate,
-    kind: v.picklist([...TASK_KINDS, ...NON_TASK_LOG_KINDS]),
-    plantId: v.optional(v.string()),
-    taskId: v.optional(v.string()),
-    supplyId: v.optional(v.string()),
-    source: v.optional(v.literal('rain')),
-    note: v.optional(v.string()),
-  }),
-  supply: record({}),
-  soilTest: record({}),
-};
 
 const HEADER = v.object({
   exportedAt: timestamp,

@@ -6,9 +6,16 @@ import { STORE_NAMES, type StoreName } from '../db/records';
 import DownloadCopy from './DownloadCopy';
 import { parseBackup, type BackupHeader } from './file';
 import type { ImportMode } from '../db/merge';
-import { countRecords, importChoices, importedCount, type ImportChoices } from './import';
-import { afterImport } from './reminder';
-import { updateBackupState } from './state';
+import {
+  countRecords,
+  defaultMode,
+  importChoices,
+  importedCount,
+  sameChoices,
+  type ImportChoices,
+} from './import';
+import { afterUserChange } from './reminder';
+import { nowIso, updateBackupState } from './state';
 import type { Snapshot } from '../db/migrations';
 
 const LABELS: Record<StoreName, string> = {
@@ -49,17 +56,34 @@ export default function ImportBackup() {
       setMessage({ text: parsed.message, failed: true });
       return reset();
     }
-    const choices = importChoices(await store.readSnapshot(), parsed.header, new Date().toISOString());
-    setMode(choices.kind === 'same-garden' && choices.canMerge ? 'merge' : 'replace');
-    setPending({ header: parsed.header, snapshot: parsed.snapshot, choices });
+    preview(parsed.header, parsed.snapshot, await choicesFor(parsed.header));
+  }
+
+  const choicesFor = async (header: BackupHeader) =>
+    importChoices(await store.readSnapshot(), header, nowIso());
+
+  function preview(header: BackupHeader, snapshot: Snapshot, choices: ImportChoices) {
+    setMode(defaultMode(choices));
+    setPending({ header, snapshot, choices });
   }
 
   async function confirm() {
     if (!pending) return;
     setBusy(true);
+    setMessage(null);
     try {
+      // The device may have changed, or the file aged, while the preview was open.
+      const choices = await choicesFor(pending.header);
+      if (!sameChoices(choices, pending.choices)) {
+        preview(pending.header, pending.snapshot, choices);
+        setMessage({
+          text: 'What can be imported has changed since this preview. Check it and confirm again.',
+          failed: true,
+        });
+        return;
+      }
       const changes = await store.importSnapshot(pending.snapshot, mode);
-      updateBackupState(state => afterImport(state, new Date().toISOString()));
+      updateBackupState(state => afterUserChange(state, nowIso()));
       setMessage({ text: `Imported ${importedCount(changes)} records`, failed: false });
       reset();
     } catch (error) {

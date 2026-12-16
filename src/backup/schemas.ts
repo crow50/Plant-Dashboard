@@ -1,0 +1,77 @@
+// One schema per store (issue #52). The type annotation makes the compiler reject a schema that
+// has fallen behind its record type, so a new required field has to be validated here.
+import * as v from 'valibot';
+import {
+  AREA_KINDS,
+  NON_TASK_LOG_KINDS,
+  TASK_STATUSES,
+  type Records,
+  type StoreName,
+} from '../db/records';
+import { STAGES, TASK_KINDS } from '../guides/constants';
+
+export const text = v.pipe(v.string(), v.minLength(1));
+export const timestamp = v.pipe(v.string(), v.isoTimestamp());
+const calendarDate = v.pipe(v.string(), v.isoDate());
+
+// Loose objects: a field this version does not know is kept, so a backup never loses data.
+const stored = {
+  id: text,
+  createdAt: timestamp,
+  updatedAt: timestamp,
+  deletedAt: v.optional(timestamp),
+};
+
+const days = v.pipe(v.number(), v.integer(), v.minValue(1));
+const month = v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(12));
+const stage = v.picklist(STAGES);
+
+const recurrence = v.looseObject({
+  everyDays: days,
+  window: v.optional(v.looseObject({ from: month, to: month })),
+  byStage: v.optional(v.record(stage, days)),
+  pausedStages: v.optional(v.array(stage)),
+});
+
+const record = <E extends v.ObjectEntries>(entries: E) =>
+  v.looseObject({ ...stored, ...entries });
+
+export const SCHEMAS: { [S in StoreName]: v.GenericSchema<unknown, Records[S]> } = {
+  garden: record({ name: v.string(), hardinessZone: v.string() }),
+  area: record({
+    name: v.string(),
+    kind: v.picklist(AREA_KINDS),
+    permacultureZone: v.optional(v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(5))),
+    sheltered: v.boolean(),
+    heated: v.boolean(),
+    parentAreaId: v.optional(v.string()),
+    containerSize: v.optional(v.string()),
+    containerMaterial: v.optional(v.string()),
+    soil: v.optional(
+      v.looseObject({ ph: v.optional(v.number()), texture: v.optional(v.string()) }),
+    ),
+    dismissedPairs: v.array(v.string()),
+  }),
+  plant: record({}),
+  customPlantGuide: record({}),
+  task: record({
+    plantId: text,
+    kind: v.picklist(TASK_KINDS),
+    dueDate: calendarDate,
+    status: v.picklist(TASK_STATUSES),
+    recurrence: v.nullable(recurrence),
+    snoozedUntil: v.optional(calendarDate),
+    logEntryId: v.optional(v.string()),
+  }),
+  logEntry: record({
+    date: calendarDate,
+    kind: v.picklist([...TASK_KINDS, ...NON_TASK_LOG_KINDS]),
+    plantId: v.optional(v.string()),
+    taskId: v.optional(v.string()),
+    supplyId: v.optional(v.string()),
+    source: v.optional(v.literal('rain')),
+    note: v.optional(v.string()),
+  }),
+  supply: record({}),
+  soilTest: record({}),
+};

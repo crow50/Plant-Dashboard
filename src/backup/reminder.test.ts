@@ -1,10 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import {
-  afterBackup,
   afterDismiss,
-  afterImport,
+  afterExport,
   afterUserChange,
-  bannerText,
+  bannerMessage,
   INITIAL,
   readState,
   showBanner,
@@ -24,24 +23,16 @@ describe('when changes first go unbacked', () => {
 
   it('starts over from the next change after a backup', () => {
     const dirty = afterUserChange(INITIAL, day(1));
-    const backedUp = afterBackup(dirty, day(3), 'export');
+    const backedUp = afterExport(dirty, day(3));
 
-    expect(backedUp).toMatchObject({ dirtySince: null, lastBackupAt: day(3), lastExportedAt: day(3) });
+    expect(backedUp).toMatchObject({ dirtySince: null, lastBackupAt: day(3) });
     expect(afterUserChange(backedUp, day(5)).dirtySince).toBe(day(5));
   });
 
-  it('counts a Drive sync as a backup but not as an export', () => {
-    const synced = afterBackup(INITIAL, day(3), 'sync');
+  it('leaves the last backup where it was when something changes afterwards', () => {
+    const changed = afterUserChange(afterExport(INITIAL, day(1)), day(2));
 
-    expect(synced).toMatchObject({ lastBackupAt: day(3), lastExportedAt: null });
-  });
-
-  it('marks an import as unbacked without counting it as a backup', () => {
-    const backedUp = afterBackup(INITIAL, day(1), 'export');
-
-    const imported = afterImport(backedUp, day(2));
-
-    expect(imported).toMatchObject({ dirtySince: day(2), lastBackupAt: day(1) });
+    expect(changed).toMatchObject({ dirtySince: day(2), lastBackupAt: day(1) });
   });
 });
 
@@ -50,7 +41,7 @@ describe('the backup banner', () => {
 
   it('stays away when nothing has changed since the last backup', () => {
     expect(showBanner(INITIAL, day(30))).toBe(false);
-    expect(showBanner(afterBackup(dirtyOn(1), day(2), 'export'), day(30))).toBe(false);
+    expect(showBanner(afterExport(dirtyOn(1), day(2)), day(30))).toBe(false);
   });
 
   it('appears once the oldest unbacked change is 7 days old, not before', () => {
@@ -70,28 +61,17 @@ describe('the backup banner', () => {
   it('goes away on a backup even while dismissed', () => {
     const dismissed = afterDismiss(dirtyOn(1), day(9));
 
-    expect(showBanner(afterBackup(dismissed, day(10), 'sync'), day(30))).toBe(false);
+    expect(showBanner(afterExport(dismissed, day(10)), day(30))).toBe(false);
   });
 });
 
 describe('the banner wording', () => {
-  it('points to Sync now when Drive is connected, otherwise to Export', () => {
-    expect(bannerText({ driveConnected: true, storageProtected: true })).toEqual({
-      message: "Changes from the last 7+ days aren't backed up.",
-      action: 'sync',
-      actionLabel: 'Sync now',
-    });
-    expect(bannerText({ driveConnected: false, storageProtected: true })).toMatchObject({
-      action: 'export',
-      actionLabel: 'Export',
-    });
-  });
-
   it('adds a warning when the device can clear app data', () => {
-    expect(bannerText({ driveConnected: false, storageProtected: false }).message).toBe(
+    expect(bannerMessage(true)).toBe("Changes from the last 7+ days aren't backed up.");
+    expect(bannerMessage(null)).toBe("Changes from the last 7+ days aren't backed up.");
+    expect(bannerMessage(false)).toBe(
       "Changes from the last 7+ days aren't backed up. This device can clear app data.",
     );
-    expect(bannerText({ driveConnected: false, storageProtected: null }).message).not.toContain('clear');
   });
 });
 
@@ -103,7 +83,7 @@ describe('reading saved state', () => {
   });
 
   it('reads back what was saved', () => {
-    const state = afterBackup(afterUserChange(INITIAL, day(1)), day(2), 'export');
+    const state = afterExport(afterUserChange(INITIAL, day(1)), day(2));
 
     expect(readState(JSON.stringify(state))).toEqual(state);
   });

@@ -2,42 +2,38 @@
 // takes the current instant (ISO 8601) so none reads a clock.
 
 export interface BackupState {
-  /** The later of the last successful Drive sync and the last Export. */
+  /** The last Export. */
   lastBackupAt: string | null;
   /** The first change after `lastBackupAt`, or null when nothing is unbacked. */
   dirtySince: string | null;
   /** The banner stays hidden until then. */
   dismissedUntil: string | null;
-  /** The last Export, which a sync does not touch. */
-  lastExportedAt: string | null;
 }
 
 export const INITIAL: BackupState = {
   lastBackupAt: null,
   dirtySince: null,
   dismissedUntil: null,
-  lastExportedAt: null,
 };
 
 const REMIND_AFTER_DAYS = 7;
 const DAY = 24 * 60 * 60 * 1000;
 const plusDays = (iso: string, days: number) => new Date(Date.parse(iso) + days * DAY).toISOString();
 
-/** The owner changed something. Changes merged from Drive never come through here. */
+/**
+ * The owner changed something, a confirmed Import included: unbacked from now, though not itself a
+ * backup. Changes merged from Drive never come through here.
+ */
 export const afterUserChange = (state: BackupState, now: string): BackupState => ({
   ...state,
   dirtySince: state.dirtySince ?? now,
 });
 
-export const afterBackup = (state: BackupState, now: string, via: 'export' | 'sync'): BackupState => ({
+export const afterExport = (state: BackupState, now: string): BackupState => ({
   ...state,
   lastBackupAt: now,
   dirtySince: null,
-  lastExportedAt: via === 'export' ? now : state.lastExportedAt,
 });
-
-/** A confirmed Import changed this device but is not itself a backup. */
-export const afterImport = afterUserChange;
 
 export const afterDismiss = (state: BackupState, now: string): BackupState => ({
   ...state,
@@ -50,20 +46,10 @@ export function showBanner(state: BackupState, now: string) {
   return !state.dismissedUntil || Date.parse(now) >= Date.parse(state.dismissedUntil);
 }
 
-export function bannerText({
-  driveConnected,
-  storageProtected,
-}: {
-  driveConnected: boolean;
-  /** Null until the browser has said. */
-  storageProtected: boolean | null;
-}) {
+/** `storageProtected` is null until the browser has said. */
+export function bannerMessage(storageProtected: boolean | null) {
   const base = `Changes from the last ${REMIND_AFTER_DAYS}+ days aren't backed up.`;
-  return {
-    message: storageProtected === false ? `${base} This device can clear app data.` : base,
-    action: driveConnected ? ('sync' as const) : ('export' as const),
-    actionLabel: driveConnected ? 'Sync now' : 'Export',
-  };
+  return storageProtected === false ? `${base} This device can clear app data.` : base;
 }
 
 const isTimestamp = (value: unknown): value is string | null =>

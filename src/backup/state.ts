@@ -23,6 +23,8 @@ export function updateBackupState(change: (state: BackupState) => BackupState) {
   backupState.set(next);
 }
 
+export const nowIso = () => new Date().toISOString();
+
 /** Names this device in the files it writes. */
 export function deviceId() {
   let id = localStorage.getItem(DEVICE_KEY);
