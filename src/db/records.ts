@@ -1,4 +1,5 @@
 // The stored shape of a Garden (issue #41). Each slice adds its own fields as it is built.
+import type { GuideContent, STAGES, TASK_KINDS } from '../guides/schema';
 
 export interface StoredRecord {
   id: string;
@@ -53,16 +54,49 @@ export interface Area extends StoredRecord {
 
 export type Plant = StoredRecord;
 export type CustomPlantGuide = StoredRecord;
-export type Task = StoredRecord;
+export type TaskKind = (typeof TASK_KINDS)[number];
+export type Stage = (typeof STAGES)[number];
+
+/** How a Task repeats (issue #44). The Plant Guide supplies the default per kind; a Plant can override it. */
+export type Recurrence = NonNullable<NonNullable<GuideContent['tasks']>[TaskKind]>;
+
+export const TASK_STATUSES = ['open', 'done', 'skipped', 'cancelled'] as const;
+export type TaskStatus = (typeof TASK_STATUSES)[number];
+
+/** Upcoming care for one Plant (issue #44). At most one is open per Plant and kind. */
+export interface Task extends StoredRecord {
+  plantId: string;
+  kind: TaskKind;
+  /** Local calendar date, YYYY-MM-DD. */
+  dueDate: string;
+  status: TaskStatus;
+  /** Null for a one-off Task, which creates no next Task. */
+  recurrence: Recurrence | null;
+  /** Hidden from Today until this date, though still overdue from `dueDate`. */
+  snoozedUntil?: string;
+  /** The Log Entry that closed it as done. */
+  logEntryId?: string;
+}
+
+/** Entries that record something other than care, and never touch Tasks. */
+export const NON_TASK_LOG_KINDS = ['stage', 'move', 'note'] as const;
+
+/** Care kinds that drive Tasks, plus entries that never touch them. */
+export type LogKind = TaskKind | (typeof NON_TASK_LOG_KINDS)[number];
+
 export type Supply = StoredRecord;
 export type SoilTest = StoredRecord;
 
 export interface LogEntry extends StoredRecord {
   /** Local calendar date, YYYY-MM-DD. */
   date: string;
+  kind: LogKind;
   plantId?: string;
   taskId?: string;
   supplyId?: string;
+  /** Set when "Count rain as watering" wrote it. */
+  source?: 'rain';
+  note?: string;
 }
 
 export interface Records {

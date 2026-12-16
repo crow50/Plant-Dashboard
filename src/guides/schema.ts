@@ -68,12 +68,19 @@ const zoneRange = z
   .strictObject({ min: zone, max: zone })
   .refine(...ordered<{ min: string; max: string }>(zoneRank));
 
-const recurrence = z.strictObject({
-  everyDays: count,
-  window: monthRange.optional(),
-  /** Days between Tasks per Stage. When present, a Stage it leaves out has no Task. */
-  byStage: z.partialRecord(z.enum(STAGES), count).optional(),
-});
+const recurrence = z
+  .strictObject({
+    everyDays: count,
+    window: monthRange.optional(),
+    /** Days between Tasks per Stage. A Stage it leaves out uses `everyDays`. */
+    byStage: z.partialRecord(z.enum(STAGES), count).optional(),
+    /** Stages with no Task of this kind, such as no feeding while dormant. Water is never paused. */
+    pausedStages: z.array(z.enum(STAGES)).min(1).optional(),
+  })
+  .refine(
+    (r) => !r.pausedStages?.some((stage) => r.byStage?.[stage] !== undefined),
+    'a Stage is both paused and given an interval',
+  );
 
 const feeding = z.strictObject({
   emphasis: z.enum(EMPHASES),

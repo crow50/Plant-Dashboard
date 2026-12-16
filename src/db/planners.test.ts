@@ -73,6 +73,13 @@ describe('purging tombstones', () => {
   // 2026-03-03T00:00:00Z is exactly 90 days before this.
   const now = '2026-06-01T00:00:00.000Z';
 
+  const task = {
+    plantId: 'p',
+    kind: 'water' as const,
+    dueDate: '2026-01-01',
+    status: 'open' as const,
+    recurrence: null,
+  };
   const record = (id: string, deletedAt?: string) => ({
     id,
     createdAt: '2026-01-01T00:00:00.000Z',
@@ -89,7 +96,7 @@ describe('purging tombstones', () => {
           record('exactly-90', '2026-03-03T00:00:00.000Z'),
           record('recent', '2026-05-30T00:00:00.000Z'),
         ],
-        logEntry: [{ ...record('entry', '2026-02-01T00:00:00.000Z'), date: '2026-01-15' }],
+        logEntry: [{ ...record('entry', '2026-02-01T00:00:00.000Z'), date: '2026-01-15', kind: 'water' as const }],
       },
       { now, lastSyncAt: null },
     );
@@ -104,8 +111,8 @@ describe('purging tombstones', () => {
     const changes = planPurge(
       {
         task: [
-          record('synced', '2026-01-10T00:00:00.000Z'),
-          record('unsynced', '2026-02-10T00:00:00.000Z'),
+          { ...task, ...record('synced', '2026-01-10T00:00:00.000Z') },
+          { ...task, ...record('unsynced', '2026-02-10T00:00:00.000Z') },
         ],
       },
       { now, lastSyncAt: '2026-02-01T00:00:00.000Z' },
