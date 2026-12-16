@@ -15,3 +15,5 @@ change to the manifest, service worker, database version or Drive sync.
       empty device (after "Erase this device's data") brings the Garden back.
 - [ ] After a Replace import with Drive connected, the next sync raises the normal Garden-id prompt
       (once Drive sync exists).
+- [ ] Leave a Chrome tab of the app in the background for 15 minutes or more, then Erase and Restore in
+      the installed app. Both finish at once.

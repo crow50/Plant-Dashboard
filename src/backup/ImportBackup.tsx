@@ -3,6 +3,7 @@ import { format } from 'date-fns';
 import { useRef, useState } from 'react';
 import { useGardenStore } from '../db/react';
 import { STORE_NAMES, type StoreName } from '../db/records';
+import { requestPersistence } from '../pwa/storage';
 import DownloadCopy from './DownloadCopy';
 import { parseBackup, type BackupHeader } from './file';
 import type { ImportMode } from '../db/merge';
@@ -18,15 +19,16 @@ import { afterUserChange } from './reminder';
 import { importResult, nowIso, updateBackupState } from './state';
 import type { Snapshot } from '../db/migrations';
 
-const LABELS: Record<StoreName, string> = {
-  garden: 'Garden',
-  area: 'Areas',
-  plant: 'Plants',
-  customPlantGuide: 'Custom Plant Guides',
-  task: 'Tasks',
-  logEntry: 'Log Entries',
-  supply: 'Supplies',
-  soilTest: 'Soil Tests',
+/** How the preview counts each store: one of them, then more. */
+const LABELS: Record<StoreName, [string, string]> = {
+  garden: ['Garden', 'Gardens'],
+  area: ['Area', 'Areas'],
+  plant: ['Plant', 'Plants'],
+  customPlantGuide: ['Custom Plant Guide', 'Custom Plant Guides'],
+  task: ['Task', 'Tasks'],
+  logEntry: ['Log Entry', 'Log Entries'],
+  supply: ['Supply', 'Supplies'],
+  soilTest: ['Soil Test', 'Soil Tests'],
 };
 
 interface Pending {
@@ -90,6 +92,9 @@ export default function ImportBackup() {
       }
       const changes = await store.importSnapshot(pending.snapshot, mode);
       updateBackupState(state => afterUserChange(state, nowIso()));
+      // A restore is this device's first Garden, so ask as creating one does. Not awaited: some
+      // browsers ask the owner, and the Garden is already saved.
+      if (pending.choices.kind === 'restore') void requestPersistence();
       const count = importedCount(changes);
       importResult.set(`Imported ${count} ${count === 1 ? 'record' : 'records'}`);
       reset();
@@ -143,7 +148,7 @@ export default function ImportBackup() {
           <ul className="text-sm text-garden-200">
             {STORE_NAMES.filter(name => counts[name] > 0).map(name => (
               <li key={name}>
-                {counts[name]} {LABELS[name]}
+                {counts[name]} {LABELS[name][counts[name] === 1 ? 0 : 1]}
               </li>
             ))}
           </ul>

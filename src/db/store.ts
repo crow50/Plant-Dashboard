@@ -137,13 +137,24 @@ export async function openGardenStore({
   const channel = new BroadcastChannel(name);
   let loaded: () => void;
   const firstLoad = new Promise<void>(resolve => (loaded = resolve));
-  channel.onmessage = async ({ data }: MessageEvent<Written[]>) => {
+  // A hidden tab does not read: a phone can freeze one partway through, and its open transaction
+  // then holds up every write in the other windows. It catches up when it is looked at again.
+  const unread = new Map<string, Written>();
+  async function catchUp() {
     await firstLoad;
-    if (status !== 'ready') return;
-    const changes = await Promise.all(data.map(reread));
+    if (status !== 'ready' || document.visibilityState === 'hidden' || unread.size === 0) return;
+    const written = [...unread.values()];
+    unread.clear();
+    const changes = await Promise.all(written.map(reread));
     changes.forEach(remember);
     notify();
+  }
+  channel.onmessage = ({ data }: MessageEvent<Written[]>) => {
+    for (const written of data) unread.set(`${written.store} ${written.id}`, written);
+    void catchUp();
   };
+  const onVisibilityChange = () => void catchUp();
+  document.addEventListener('visibilitychange', onVisibilityChange);
 
   async function reread({ store, id }: Written): Promise<Change> {
     const record = await db.get(store, id);
@@ -294,6 +305,7 @@ export async function openGardenStore({
     },
 
     close() {
+      document.removeEventListener('visibilitychange', onVisibilityChange);
       channel.close();
       db.close();
     },

@@ -3,7 +3,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from '../App';
-import { gardenSnapshot } from '../db/fixtures';
+import { bed, gardenSnapshot } from '../db/fixtures';
 import { StoreContext } from '../db/react';
 import { openGardenStore, type GardenStore } from '../db/store';
 import BackupBanner from './BackupBanner';
@@ -131,6 +131,23 @@ describe('importing', () => {
   });
 });
 
+describe('the preview', () => {
+  const counted = () =>
+    [...screen.getByTestId('import-preview').querySelectorAll('li')].map(li => li.textContent);
+
+  it('counts one record in the singular and more in the plural', async () => {
+    show(<ImportBackup />);
+    const two = { ...gardenSnapshot, area: [bed, { ...bed, id: 'area-2' }] };
+
+    pick(backupFile());
+    await screen.findByTestId('import-preview');
+    expect(counted()).toEqual(['1 Garden', '1 Area']);
+
+    pick(buildBackup(two, { exportedAt: new Date().toISOString(), deviceId: 'device-1' }));
+    await waitFor(() => expect(counted()).toEqual(['1 Garden', '2 Areas']));
+  });
+});
+
 describe('reading the picked file', () => {
   const preview = () => screen.queryByTestId('import-preview');
 
@@ -195,6 +212,31 @@ describe('restoring onto an empty device', () => {
     expect(screen.queryByText('Set up your Garden')).toBeNull();
     click('OK');
     expect(screen.queryByText('Imported 2 records')).toBeNull();
+  });
+});
+
+describe('protecting what was restored', () => {
+  const persist = vi.fn(async () => true);
+
+  beforeEach(() => {
+    persist.mockClear();
+    Object.defineProperty(navigator, 'storage', {
+      configurable: true,
+      value: { persist, persisted: async () => true },
+    });
+  });
+
+  afterEach(() => void Reflect.deleteProperty(navigator, 'storage'));
+
+  it('asks the browser to keep the data after a restore, as creating a Garden does', async () => {
+    show(<ImportBackup />);
+    pick(backupFile());
+    await screen.findByTestId('import-preview');
+    expect(persist).not.toHaveBeenCalled();
+
+    click('Restore');
+
+    await waitFor(() => expect(persist).toHaveBeenCalled());
   });
 });
 

@@ -161,6 +161,43 @@ describe('the Garden store', () => {
   });
 });
 
+describe('a tab the owner is not looking at', () => {
+  const visibility = (state: DocumentVisibilityState) =>
+    vi.spyOn(document, 'visibilityState', 'get').mockReturnValue(state);
+
+  /** Resolves once a message another tab posts has had time to be handled. */
+  const delivered = (name: string) =>
+    new Promise<void>(resolve => {
+      const channel = new BroadcastChannel(name);
+      channel.onmessage = () => {
+        channel.close();
+        setTimeout(resolve, 20);
+      };
+    });
+
+  // A phone can freeze a hidden tab partway through a read, and every other window's write then
+  // waits on that open transaction.
+  it('does not read another tab\'s writes until it is looked at again', async () => {
+    const name = freshName();
+    const hiddenTab = await open(name);
+    const otherTab = await open(name);
+    visibility('hidden');
+    const reads = vi.spyOn(IDBObjectStore.prototype, 'get');
+    const arrived = delivered(name);
+
+    const created = await otherTab.createGarden(backForty);
+    await arrived;
+
+    expect(reads).not.toHaveBeenCalled();
+    expect(hiddenTab.getSnapshot('garden')).toEqual([]);
+
+    visibility('visible');
+    document.dispatchEvent(new Event('visibilitychange'));
+
+    await vi.waitFor(() => expect(hiddenTab.getSnapshot('garden')).toEqual([created]));
+  });
+});
+
 // A plain connection beside the store, to arrange and inspect what commands cannot reach yet.
 async function inDatabase<T>(name: string, work: (db: IDBPDatabase) => Promise<T>) {
   const db = await openDB(name);
