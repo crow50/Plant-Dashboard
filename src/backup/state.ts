@@ -23,6 +23,9 @@ export function updateBackupState(change: (state: BackupState) => BackupState) {
   backupState.set(next);
 }
 
+/** The line reporting the last import. Outside the screens, as a restore replaces the one it began on. */
+export const importResult = signal<string | null>(null);
+
 export const nowIso = () => new Date().toISOString();
 
 /** Names this device in the files it writes. */

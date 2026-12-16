@@ -170,9 +170,29 @@ describe('validating every record', () => {
       { byStage: { fruiting: 'often' } },
       { pausedStages: 'dormant' },
       { pausedStages: ['asleep'] },
+      { pausedStages: [] },
+      // Paused and given an interval at once, which a Plant Guide is refused too.
+      { pausedStages: ['fruiting'] },
     ]) {
       expect(invalidMessage(file => (file.task = [task({ ...sound, ...bad })]))).toMatch(/^task/);
     }
+  });
+
+  it('rejects Areas nested in a way the app does not allow', () => {
+    const at = (id: string, parentAreaId?: string) => ({ ...bed, id, parentAreaId });
+    for (const areas of [
+      [at('a', 'a')],
+      [at('a', 'b'), at('b', 'a')],
+      [at('a'), at('b', 'a'), at('c', 'b')],
+    ]) {
+      expect(invalidMessage(file => (file.area = areas))).toMatch(/^area.*one level/);
+    }
+  });
+
+  it('accepts an Area inside another, or inside one that is gone', () => {
+    const areas = [bed, { ...bed, id: 'inside', parentAreaId: bed.id }, { ...bed, id: 'orphan', parentAreaId: 'gone' }];
+
+    expect(parseBackup(JSON.stringify({ ...backupObject(), area: areas })).ok).toBe(true);
   });
 
   it('rejects a file whose Garden is not the one it names', () => {

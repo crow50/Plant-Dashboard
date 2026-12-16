@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { bed, gardenSnapshot, garden, T0 } from './fixtures';
 import type { Snapshot } from './migrations';
 import { planImport } from './merge';
-import type { Area, Change, LogEntry } from './records';
+import type { Area, Change, LogEntry, Task } from './records';
 
 const NOW = '2026-03-10T09:00:00.000Z';
 const ctx = { now: NOW };
@@ -123,5 +123,87 @@ describe('replacing this device with a file', () => {
 
     expect(deletes(changes).sort()).toEqual(['area-1', 'garden-1']);
     expect(puts(changes)['other-garden']).toBeDefined();
+  });
+});
+
+describe('open Tasks after a merge', () => {
+  const task = (id: string, overrides: Partial<Task> = {}): Task => ({
+    id, createdAt: T0, updatedAt: T0, plantId: 'p1', kind: 'water',
+    dueDate: '2026-03-06', status: 'open', recurrence: { everyDays: 3 },
+    ...overrides,
+  });
+  const merge = (mine: Task[], theirs: Task[]) =>
+    // Cloned, as a parsed file never shares an object with what the device holds.
+    puts(planImport(snapshotOf({ task: mine }), structuredClone(snapshotOf({ task: theirs })), 'merge', ctx));
+  const cancelled = { status: 'cancelled', updatedAt: NOW };
+
+  it('keeps the latest due date for a Plant and kind, and cancels the rest', () => {
+    const changes = merge(
+      [task('mine', { dueDate: '2026-03-07', updatedAt: '2026-03-09T00:00:00.000Z' })],
+      [task('theirs', { dueDate: '2026-03-12' })],
+    );
+
+    expect(changes.theirs).toMatchObject({ status: 'open' });
+    expect(changes.mine).toMatchObject(cancelled);
+  });
+
+  it('cancels the incoming Task when the device has the later due date', () => {
+    const changes = merge([task('mine', { dueDate: '2026-03-12' })], [task('theirs')]);
+
+    expect(changes.mine).toBeUndefined();
+    expect(changes.theirs).toMatchObject(cancelled);
+  });
+
+  it('breaks a tie on due date by the later update', () => {
+    const changes = merge(
+      [task('mine', { updatedAt: '2026-03-05T00:00:00.000Z' })],
+      [task('theirs')],
+    );
+
+    expect(changes.theirs).toMatchObject(cancelled);
+  });
+
+  it('leaves other Plants, other kinds and closed Tasks alone', () => {
+    const changes = merge(
+      [task('mine')],
+      [task('feed', { kind: 'feed' }), task('other', { plantId: 'p2' }), task('done', { status: 'done' })],
+    );
+
+    expect(Object.values(changes).map(c => (c as Task).status).sort()).toEqual(['done', 'open', 'open']);
+    expect(changes.mine).toBeUndefined();
+  });
+});
+
+describe('Area nesting after a merge', () => {
+  const later = '2026-03-06T00:00:00.000Z';
+  const latest = '2026-03-08T00:00:00.000Z';
+  const merge = (mine: Area[], theirs: Area[]) =>
+    puts(planImport(snapshotOf({ area: mine }), structuredClone(snapshotOf({ area: theirs })), 'merge', ctx));
+
+  it('breaks a loop the two sides made between them, keeping the newer link', () => {
+    const changes = merge(
+      [area('a', { parentAreaId: 'b', updatedAt: later }), area('b')],
+      [area('a'), area('b', { parentAreaId: 'a', updatedAt: latest })],
+    );
+
+    expect(changes.b).toMatchObject({ parentAreaId: 'a' });
+    expect(changes.a).toMatchObject({ updatedAt: NOW });
+    expect((changes.a as Area).parentAreaId).toBeUndefined();
+  });
+
+  it('keeps nesting one level deep', () => {
+    const changes = merge(
+      [area('a'), area('b', { parentAreaId: 'a', updatedAt: later }), area('c')],
+      [area('a'), area('b'), area('c', { parentAreaId: 'b', updatedAt: latest })],
+    );
+
+    expect((changes.b as Area).parentAreaId).toBeUndefined();
+    expect(changes.c).toMatchObject({ parentAreaId: 'b' });
+  });
+
+  it('leaves sound nesting as it is', () => {
+    const nested = [area('a'), area('b', { parentAreaId: 'a' }), area('c', { parentAreaId: 'a' })];
+
+    expect(merge(nested, nested).b).toBeUndefined();
   });
 });

@@ -8,6 +8,7 @@ import {
   type Migration,
   type Snapshot,
 } from '../db/migrations';
+import { brokenLinks } from '../db/nesting';
 import { STORE_NAMES, type StoreName } from '../db/records';
 import { SCHEMAS, text, timestamp } from './schemas';
 
@@ -133,6 +134,11 @@ export function parseBackup(raw: string, chain: readonly Migration[] = MIGRATION
   for (const store of STORE_NAMES) {
     const problem = firstProblem(store, migrated[store]);
     if (problem) return invalid(problem);
+  }
+  const [misplaced] = brokenLinks(migrated.area);
+  if (misplaced) {
+    const at = migrated.area.indexOf(misplaced) + 1;
+    return invalid(`area: record ${at}, Areas nest only one level deep, never inside themselves`);
   }
   if (migrated.garden.length !== 1 || migrated.garden[0].id !== header.output.gardenId) {
     return invalid('garden: expected exactly one Garden, the one the header names');

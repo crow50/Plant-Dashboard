@@ -9,6 +9,7 @@ import {
   type StoreName,
 } from '../db/records';
 import { STAGES, TASK_KINDS } from '../guides/constants';
+import { pausedAndTimed } from '../guides/recurrence';
 
 export const text = v.pipe(v.string(), v.minLength(1));
 export const timestamp = v.pipe(v.string(), v.isoTimestamp());
@@ -26,12 +27,16 @@ const days = v.pipe(v.number(), v.integer(), v.minValue(1));
 const month = v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(12));
 const stage = v.picklist(STAGES);
 
-const recurrence = v.looseObject({
-  everyDays: days,
-  window: v.optional(v.looseObject({ from: month, to: month })),
-  byStage: v.optional(v.record(stage, days)),
-  pausedStages: v.optional(v.array(stage)),
-});
+// The same rules a Plant Guide's recurrence is held to (`guides/schema.ts`).
+const recurrence = v.pipe(
+  v.looseObject({
+    everyDays: days,
+    window: v.optional(v.looseObject({ from: month, to: month })),
+    byStage: v.optional(v.record(stage, days)),
+    pausedStages: v.optional(v.pipe(v.array(stage), v.minLength(1))),
+  }),
+  v.check(r => !pausedAndTimed(r), 'a Stage is both paused and given an interval'),
+);
 
 const record = <E extends v.ObjectEntries>(entries: E) =>
   v.looseObject({ ...stored, ...entries });

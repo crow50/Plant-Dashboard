@@ -2,24 +2,26 @@
 import { format } from 'date-fns';
 import { useState } from 'react';
 import { useGardenStore } from '../db/react';
-import { eraseDevice, exportBackup } from './actions';
+import { eraseDevice } from './actions';
 import DownloadCopy from './DownloadCopy';
 import ImportBackup from './ImportBackup';
 import { backupState } from './state';
+import { useExport } from './useExport';
 
 export default function BackupSection() {
   const store = useGardenStore();
   const { lastBackupAt } = backupState.useValue();
   const [confirmingErase, setConfirmingErase] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [eraseFailed, setEraseFailed] = useState(false);
+  const exporting = useExport();
 
-  async function run(action: () => Promise<void>) {
-    setFailed(false);
+  async function erase() {
+    setEraseFailed(false);
     try {
-      await action();
+      await eraseDevice(store);
     } catch (error) {
       console.error(error);
-      setFailed(true);
+      setEraseFailed(true);
     }
   }
 
@@ -29,15 +31,11 @@ export default function BackupSection() {
       <p className="text-sm text-garden-200">
         Last backed up: {lastBackupAt ? format(new Date(lastBackupAt), 'PPP') : 'never'}
       </p>
-      <button type="button" className="btn-primary" onClick={() => void run(() => exportBackup(store))}>
+      <button type="button" className="btn-primary" onClick={exporting.start}>
         Export
       </button>
+      {exporting.failure}
       <ImportBackup />
-      {failed && (
-        <p role="alert" className="text-sm text-red-300">
-          Couldn't finish, nothing changed.
-        </p>
-      )}
 
       <div className="space-y-2 border-t border-garden-700 pt-4">
         {confirmingErase ? (
@@ -47,7 +45,7 @@ export default function BackupSection() {
             </p>
             <DownloadCopy>Download a copy first</DownloadCopy>
             <div className="flex gap-2">
-              <button type="button" className="btn-danger" onClick={() => void run(() => eraseDevice(store))}>
+              <button type="button" className="btn-danger" onClick={() => void erase()}>
                 Erase everything
               </button>
               <button type="button" className="btn-secondary" onClick={() => setConfirmingErase(false)}>
@@ -59,6 +57,11 @@ export default function BackupSection() {
           <button type="button" className="btn-danger" onClick={() => setConfirmingErase(true)}>
             Erase this device's data
           </button>
+        )}
+        {eraseFailed && (
+          <p role="alert" className="text-sm text-red-300">
+            Couldn't finish, nothing changed.
+          </p>
         )}
       </div>
     </div>

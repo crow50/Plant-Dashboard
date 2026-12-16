@@ -15,7 +15,7 @@ import {
   type ImportChoices,
 } from './import';
 import { afterUserChange } from './reminder';
-import { nowIso, updateBackupState } from './state';
+import { importResult, nowIso, updateBackupState } from './state';
 import type { Snapshot } from '../db/migrations';
 
 const LABELS: Record<StoreName, string> = {
@@ -37,26 +37,35 @@ interface Pending {
 
 export default function ImportBackup() {
   const store = useGardenStore();
-  const picker = useRef<HTMLInputElement>(null);
+  // Counts the picks, so that a slow read of an earlier file is dropped.
+  const latestPick = useRef(0);
   const [pending, setPending] = useState<Pending | null>(null);
   const [mode, setMode] = useState<ImportMode>('merge');
-  const [message, setMessage] = useState<{ text: string; failed: boolean } | null>(null);
+  const [problem, setProblem] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  const reset = () => {
-    setPending(null);
-    if (picker.current) picker.current.value = '';
-  };
+  const reset = () => setPending(null);
 
-  async function choose(file: File | undefined) {
-    setMessage(null);
+  async function choose(input: HTMLInputElement) {
+    const file = input.files?.[0];
+    // Cleared so that picking the same file again is still a change.
+    input.value = '';
     if (!file) return;
-    const parsed = parseBackup(await file.text());
-    if (!parsed.ok) {
-      setMessage({ text: parsed.message, failed: true });
-      return reset();
+    const pick = ++latestPick.current;
+    const overtaken = () => pick !== latestPick.current;
+    reset();
+    setProblem(null);
+    importResult.set(null);
+    try {
+      const parsed = parseBackup(await file.text());
+      if (overtaken()) return;
+      if (!parsed.ok) return setProblem(parsed.message);
+      const choices = await choicesFor(parsed.header);
+      if (!overtaken()) preview(parsed.header, parsed.snapshot, choices);
+    } catch (error) {
+      console.error(error);
+      if (!overtaken()) setProblem("Couldn't read that file. Nothing was changed.");
     }
-    preview(parsed.header, parsed.snapshot, await choicesFor(parsed.header));
   }
 
   const choicesFor = async (header: BackupHeader) =>
@@ -70,29 +79,26 @@ export default function ImportBackup() {
   async function confirm() {
     if (!pending) return;
     setBusy(true);
-    setMessage(null);
+    setProblem(null);
     try {
       // The device may have changed, or the file aged, while the preview was open.
       const choices = await choicesFor(pending.header);
       if (!sameChoices(choices, pending.choices)) {
         preview(pending.header, pending.snapshot, choices);
-        setMessage({
-          text: 'What can be imported has changed since this preview. Check it and confirm again.',
-          failed: true,
-        });
+        setProblem('What can be imported has changed since this preview. Check it and confirm again.');
         return;
       }
       const changes = await store.importSnapshot(pending.snapshot, mode);
       updateBackupState(state => afterUserChange(state, nowIso()));
-      setMessage({ text: `Imported ${importedCount(changes)} records`, failed: false });
+      const count = importedCount(changes);
+      importResult.set(`Imported ${count} ${count === 1 ? 'record' : 'records'}`);
       reset();
     } catch (error) {
       console.error(error);
       const quota = (error as Error).name === 'QuotaExceededError';
-      setMessage({
-        text: `Couldn't save, nothing changed.${quota ? ' Free up space on this device, or export first.' : ''}`,
-        failed: true,
-      });
+      setProblem(
+        `Couldn't save, nothing changed.${quota ? ' Free up space on this device, or export first.' : ''}`,
+      );
     } finally {
       setBusy(false);
     }
@@ -113,18 +119,18 @@ export default function ImportBackup() {
           Import a backup
         </label>
         <input
-          ref={picker}
           id="import-backup"
           type="file"
           accept=".json,application/json"
           className="block w-full text-sm text-garden-200"
-          onChange={event => void choose(event.target.files?.[0])}
+          disabled={busy}
+          onChange={event => void choose(event.target)}
         />
       </div>
 
-      {message && (
-        <p role={message.failed ? 'alert' : 'status'} className={message.failed ? 'text-sm text-red-300' : 'text-sm text-garden-200'}>
-          {message.text}
+      {problem && (
+        <p role="alert" className="text-sm text-red-300">
+          {problem}
         </p>
       )}
 

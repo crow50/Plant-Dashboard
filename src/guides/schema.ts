@@ -12,6 +12,7 @@ import {
   UNITS,
   USES,
 } from './constants.ts';
+import { pausedAndTimed } from './recurrence.ts';
 
 const text = z.string().trim().min(1);
 const date = z.iso.date();
@@ -42,10 +43,7 @@ const recurrence = z
     /** Stages with no Task of this kind, such as no feeding while dormant. Water is never paused. */
     pausedStages: z.array(z.enum(STAGES)).min(1).optional(),
   })
-  .refine(
-    (r) => !r.pausedStages?.some((stage) => r.byStage?.[stage] !== undefined),
-    'a Stage is both paused and given an interval',
-  );
+  .refine((r) => !pausedAndTimed(r), 'a Stage is both paused and given an interval');
 
 const feeding = z.strictObject({
   emphasis: z.enum(EMPHASES),

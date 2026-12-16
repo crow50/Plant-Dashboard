@@ -1,7 +1,18 @@
 // The sync merge rules, shared by import and (later) Drive sync: union by `id`, last writer wins
-// on `updatedAt`, a tombstone beats an older edit, and one Log Entry survives per Task.
+// on `updatedAt`, a tombstone beats an older edit. Two sound sides can still merge into something
+// unsound, so afterwards: one Log Entry per Task, one open Task per Plant and kind, and Areas
+// nested one level deep.
 import type { Snapshot } from './migrations';
-import { STORE_NAMES, type Change, type LogEntry, type StoredRecord } from './records';
+import { brokenLinks } from './nesting';
+import {
+  STORE_NAMES,
+  type Area,
+  type Change,
+  type LogEntry,
+  type StoreName,
+  type StoredRecord,
+  type Task,
+} from './records';
 
 export type ImportMode = 'merge' | 'replace';
 
@@ -24,25 +35,44 @@ function incomingWinners<R extends StoredRecord>(local: R[], incoming: R[]) {
   return new Map(incoming.filter(wins).map(record => [record.id, record]));
 }
 
-/** Two live entries for one Task cannot both stand: every one but the latest. */
-function supersededEntries(entries: Iterable<LogEntry>) {
-  const later = (a: LogEntry, b: LogEntry) =>
-    a.updatedAt !== b.updatedAt ? a.updatedAt > b.updatedAt : a.id > b.id;
-  const byTask = new Map<string, LogEntry>();
-  const superseded: LogEntry[] = [];
-  for (const entry of entries) {
-    if (!isLive(entry) || !entry.taskId) continue;
-    const kept = byTask.get(entry.taskId);
-    if (!kept) {
-      byTask.set(entry.taskId, entry);
+/** All but the best record of each group. */
+function superseded<R>(records: R[], groupOf: (record: R) => string, beats: (a: R, b: R) => boolean) {
+  const best = new Map<string, R>();
+  const beaten: R[] = [];
+  for (const record of records) {
+    const held = best.get(groupOf(record));
+    if (held === undefined) {
+      best.set(groupOf(record), record);
       continue;
     }
-    const [keep, lose] = later(entry, kept) ? [entry, kept] : [kept, entry];
-    byTask.set(entry.taskId, keep);
-    superseded.push(lose);
+    const [keep, lose] = beats(record, held) ? [record, held] : [held, record];
+    best.set(groupOf(record), keep);
+    beaten.push(lose);
   }
-  return superseded;
+  return beaten;
 }
+
+const newer = (a: StoredRecord, b: StoredRecord) =>
+  a.updatedAt !== b.updatedAt ? a.updatedAt > b.updatedAt : a.id > b.id;
+
+/** What to rewrite in a merged store, so that it holds what the app's own commands allow. */
+const REPAIRS: Partial<Record<StoreName, (merged: never[], now: string) => StoredRecord[]>> = {
+  logEntry: (entries: LogEntry[], now) =>
+    superseded(
+      entries.filter(entry => isLive(entry) && entry.taskId),
+      entry => entry.taskId!,
+      newer,
+    ).map(entry => ({ ...entry, deletedAt: now, updatedAt: now })),
+  // The latest due date stays open, then the later update (issue #44).
+  task: (tasks: Task[], now) =>
+    superseded(
+      tasks.filter(task => isLive(task) && task.status === 'open'),
+      task => `${task.plantId} ${task.kind}`,
+      (a, b) => (a.dueDate !== b.dueDate ? a.dueDate > b.dueDate : newer(a, b)),
+    ).map(task => ({ ...task, status: 'cancelled', updatedAt: now })),
+  area: (areas: Area[], now) =>
+    brokenLinks(areas).map(area => ({ ...area, parentAreaId: undefined, updatedAt: now })),
+};
 
 export function planImport(
   local: Snapshot,
@@ -64,12 +94,11 @@ export function planImport(
 
   return STORE_NAMES.flatMap(store => {
     const writes = incomingWinners<StoredRecord>(local[store], file[store]);
-    if (store === 'logEntry') {
-      const merged = new Map([...local.logEntry, ...writes.values()].map(e => [e.id, e as LogEntry]));
-      for (const lose of supersededEntries(merged.values())) {
-        writes.set(lose.id, { ...lose, deletedAt: now, updatedAt: now });
-      }
-    }
+    const merged = new Map(
+      [...(local[store] as StoredRecord[]), ...writes.values()].map(record => [record.id, record]),
+    );
+    const repaired = REPAIRS[store]?.([...merged.values()] as never[], now) ?? [];
+    for (const record of repaired) writes.set(record.id, record);
     return [...writes.values()].map(put => ({ store, put }) as Change);
   });
 }
