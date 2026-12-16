@@ -260,3 +260,124 @@ describe('Log Entries', () => {
     expect(entries.map(e => e.id)).toEqual(['earlier', 'later']);
   });
 });
+
+describe('backing up and restoring', () => {
+  const kitchen = { name: 'Kitchen', kind: 'bed' as const, sheltered: false, heated: false };
+
+  it('reads every record of every store, tombstones included', async () => {
+    const name = freshName();
+    const store = await open(name);
+    const created = await store.createGarden(backForty);
+    await inDatabase(name, async db => {
+      await db.put('logEntry', {
+        id: 'l1', createdAt: created.createdAt, updatedAt: created.createdAt, date: '2026-03-02', kind: 'water',
+      });
+      await db.put('plant', {
+        id: 'gone', createdAt: created.createdAt, updatedAt: created.createdAt, deletedAt: created.createdAt,
+      });
+    });
+
+    const snapshot = await store.readSnapshot();
+
+    expect(snapshot.garden).toEqual([created]);
+    expect(snapshot.logEntry.map(e => e.id)).toEqual(['l1']);
+    expect(snapshot.plant.map(p => p.id)).toEqual(['gone']);
+    expect(snapshot.area).toEqual([]);
+  });
+
+  it('restores a snapshot on an empty device, into memory and the database', async () => {
+    const source = await open(freshName());
+    await source.createGarden(backForty);
+    await source.createArea(kitchen);
+    const snapshot = await source.readSnapshot();
+    const name = freshName();
+    const target = await open(name);
+
+    const changes = await target.importSnapshot(snapshot, 'replace');
+
+    expect(changes.length).toBe(2);
+    expect(target.getSnapshot('garden')).toEqual(snapshot.garden);
+    expect(target.getSnapshot('area')).toEqual(snapshot.area);
+    target.close();
+    expect((await open(name)).getSnapshot('area')).toEqual(snapshot.area);
+  });
+
+  it('replaces what the device holds, deleting records the file lacks', async () => {
+    const source = await open(freshName());
+    await source.createGarden(backForty);
+    const snapshot = await source.readSnapshot();
+    const target = await open(freshName());
+    await target.createGarden({ name: 'Other', hardinessZone: '5a' });
+    await target.createArea(kitchen);
+
+    await target.importSnapshot(snapshot, 'replace');
+
+    expect(target.getSnapshot('garden')).toEqual(snapshot.garden);
+    expect(target.getSnapshot('area')).toEqual([]);
+    expect((await target.readSnapshot()).area).toEqual([]);
+  });
+
+  it('merges without deleting what the file lacks', async () => {
+    const store = await open(freshName());
+    await store.createGarden(backForty);
+    const area = await store.createArea(kitchen);
+    const snapshot = { ...(await store.readSnapshot()), area: [] };
+
+    await store.importSnapshot(snapshot, 'merge');
+
+    expect(store.getSnapshot('area')).toEqual([area]);
+  });
+
+  it('writes nothing when the import fails part way', async () => {
+    const name = freshName();
+    const store = await open(name);
+    await store.createGarden(backForty);
+    const source = await open(freshName());
+    await source.createGarden({ name: 'Other', hardinessZone: '5a' });
+    await source.createArea(kitchen);
+    const incoming = await source.readSnapshot();
+    const before = await store.readSnapshot();
+    const gardens = store.getSnapshot('garden');
+    const realPut = IDBObjectStore.prototype.put;
+    let puts = 0;
+    vi.spyOn(IDBObjectStore.prototype, 'put').mockImplementation(function (this: IDBObjectStore, ...args) {
+      if (++puts === 2) throw new DOMException('Storage is full', 'QuotaExceededError');
+      return realPut.apply(this, args);
+    });
+
+    await expect(store.importSnapshot(incoming, 'replace')).rejects.toMatchObject({
+      name: 'QuotaExceededError',
+    });
+
+    expect(store.getSnapshot('garden')).toBe(gardens);
+    expect(await store.readSnapshot()).toEqual(before);
+  });
+
+  it('erases every record on the device', async () => {
+    const name = freshName();
+    const store = await open(name);
+    await store.createGarden(backForty);
+    await store.createArea(kitchen);
+
+    await store.eraseAll();
+
+    expect(store.getSnapshot('garden')).toEqual([]);
+    expect(store.getSnapshot('area')).toEqual([]);
+    const snapshot = await store.readSnapshot();
+    expect(Object.values(snapshot).flat()).toEqual([]);
+  });
+
+  it("tells the owner's own changes apart from imports, erasing and housekeeping", async () => {
+    const changed: string[] = [];
+    const store = await open(freshName(), { onUserChange: now => changed.push(now) });
+    const source = await open(freshName());
+    await source.createGarden(backForty);
+
+    await store.createGarden(backForty);
+    expect(changed).toHaveLength(1);
+
+    await store.importSnapshot(await source.readSnapshot(), 'replace');
+    await store.eraseAll();
+    expect(changed).toHaveLength(1);
+  });
+});

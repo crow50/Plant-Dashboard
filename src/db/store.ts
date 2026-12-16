@@ -9,9 +9,11 @@ import {
   type Migration,
   type Snapshot,
 } from './migrations';
+import { planImport, type ImportMode } from '../backup/import';
 import {
   planCreateArea,
   planCreateGarden,
+  planErase,
   planPurge,
   planUpdateArea,
   planUpdateGarden,
@@ -61,6 +63,8 @@ export interface StoreOptions {
   migrations?: readonly Migration[];
   now?: () => Date;
   locks?: Locks;
+  /** Called after the owner's own command commits; not after an import, an erase or housekeeping. */
+  onUserChange?: (now: string) => void;
 }
 
 type UpgradeTransaction = IDBPTransaction<unknown, string[], 'versionchange'>;
@@ -100,6 +104,7 @@ export async function openGardenStore({
   migrations = MIGRATIONS,
   now = () => new Date(),
   locks = globalThis.navigator?.locks,
+  onUserChange,
 }: StoreOptions = {}) {
   const listeners = new Set<() => void>();
   const notify = () => listeners.forEach(listener => listener());
@@ -164,6 +169,7 @@ export async function openGardenStore({
   async function execute<S extends StoreName>(
     storeNames: S[],
     plan: (records: { [K in S]: Records[K][] }, ctx: PlanContext) => Change[],
+    { user = true } = {},
   ) {
     if (status === 'update-required') throw new UpdateRequiredError();
     if (status === 'unavailable') throw new Error('Storage unavailable');
@@ -189,6 +195,7 @@ export async function openGardenStore({
       changes.forEach(remember);
       notify();
       channel.postMessage(changes.map(change => ({ store: change.store, id: idOf(change) })));
+      if (user) onUserChange?.(now().toISOString());
       return changes;
     } catch (error) {
       try {
@@ -207,6 +214,7 @@ export async function openGardenStore({
     // Drive sync (#84) will supply the last successful sync and share this lock.
     await execute([...STORE_NAMES], (records, ctx) =>
       planPurge(records, { now: ctx.now, lastSyncAt: null }),
+      { user: false },
     );
     localStorage.setItem(key, today);
   }
@@ -233,6 +241,29 @@ export async function openGardenStore({
     subscribe(listener: () => void) {
       listeners.add(listener);
       return () => void listeners.delete(listener);
+    },
+
+    /** Every record of every store, tombstones included: what an export writes. */
+    async readSnapshot(): Promise<Snapshot> {
+      const tx = db.transaction([...STORE_NAMES]);
+      const entries = await Promise.all(
+        STORE_NAMES.map(async name => [name, await tx.objectStore(name).getAll()] as const),
+      );
+      return Object.fromEntries(entries) as Snapshot;
+    },
+
+    /** One transaction: either the whole file is written or nothing is. */
+    async importSnapshot(file: Snapshot, mode: ImportMode) {
+      return execute(
+        [...STORE_NAMES],
+        (records, ctx) => planImport(records as Snapshot, file, mode, ctx),
+        { user: false },
+      );
+    },
+
+    /** Removes everything from this device. */
+    async eraseAll() {
+      await execute([...STORE_NAMES], records => planErase(records), { user: false });
     },
 
     async logEntriesFor(plantId: string) {

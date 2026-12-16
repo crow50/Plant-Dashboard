@@ -1,0 +1,169 @@
+// Import, always preview then confirm (issue #54).
+import { format } from 'date-fns';
+import { useRef, useState } from 'react';
+import { useGardenStore } from '../db/react';
+import { STORE_NAMES, type StoreName } from '../db/records';
+import { exportBackup } from './actions';
+import { parseBackup, type BackupHeader } from './file';
+import {
+  countRecords,
+  importChoices,
+  importedCount,
+  type ImportChoices,
+  type ImportMode,
+} from './import';
+import { afterImport } from './reminder';
+import { updateBackupState } from './state';
+import type { Snapshot } from '../db/migrations';
+
+const LABELS: Record<StoreName, string> = {
+  garden: 'Garden',
+  area: 'Areas',
+  plant: 'Plants',
+  customPlantGuide: 'Custom Plant Guides',
+  task: 'Tasks',
+  logEntry: 'Log Entries',
+  supply: 'Supplies',
+  soilTest: 'Soil Tests',
+};
+
+interface Pending {
+  header: BackupHeader;
+  snapshot: Snapshot;
+  choices: ImportChoices;
+}
+
+export default function ImportBackup() {
+  const store = useGardenStore();
+  const picker = useRef<HTMLInputElement>(null);
+  const [pending, setPending] = useState<Pending | null>(null);
+  const [mode, setMode] = useState<ImportMode>('merge');
+  const [message, setMessage] = useState<{ text: string; failed: boolean } | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  const reset = () => {
+    setPending(null);
+    if (picker.current) picker.current.value = '';
+  };
+
+  async function choose(file: File | undefined) {
+    setMessage(null);
+    if (!file) return;
+    const parsed = parseBackup(await file.text());
+    if (!parsed.ok) {
+      setMessage({ text: parsed.message, failed: true });
+      return reset();
+    }
+    const choices = importChoices(await store.readSnapshot(), parsed.header, new Date().toISOString());
+    setMode(choices.kind === 'same-garden' && choices.canMerge ? 'merge' : 'replace');
+    setPending({ header: parsed.header, snapshot: parsed.snapshot, choices });
+  }
+
+  async function confirm() {
+    if (!pending) return;
+    setBusy(true);
+    try {
+      const changes = await store.importSnapshot(pending.snapshot, mode);
+      updateBackupState(state => afterImport(state, new Date().toISOString()));
+      setMessage({ text: `Imported ${importedCount(changes)} records`, failed: false });
+      reset();
+    } catch (error) {
+      console.error(error);
+      const quota = (error as Error).name === 'QuotaExceededError';
+      setMessage({
+        text: `Couldn't save, nothing changed.${quota ? ' Free up space on this device, or export first.' : ''}`,
+        failed: true,
+      });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const choices = pending?.choices;
+  const counts = pending ? countRecords(pending.snapshot) : null;
+  const gardenName = pending?.snapshot.garden[0]?.name;
+
+  return (
+    <div className="space-y-3">
+      <div>
+        <label className="label" htmlFor="import-backup">
+          Import a backup
+        </label>
+        <input
+          ref={picker}
+          id="import-backup"
+          type="file"
+          accept=".json,application/json"
+          className="block w-full text-sm text-garden-200"
+          onChange={event => void choose(event.target.files?.[0])}
+        />
+      </div>
+
+      {message && (
+        <p role={message.failed ? 'alert' : 'status'} className={message.failed ? 'text-sm text-red-300' : 'text-sm text-garden-200'}>
+          {message.text}
+        </p>
+      )}
+
+      {pending && choices && counts && (
+        <div className="card-sm space-y-3 p-3" data-testid="import-preview">
+          <h3 className="font-semibold text-white">{gardenName}</h3>
+          <p className="text-sm text-garden-200">
+            Backed up {format(new Date(pending.header.exportedAt), 'PPP')}
+          </p>
+          <ul className="text-sm text-garden-200">
+            {STORE_NAMES.filter(name => counts[name] > 0).map(name => (
+              <li key={name}>
+                {counts[name]} {LABELS[name]}
+              </li>
+            ))}
+          </ul>
+
+          {choices.kind === 'same-garden' && (
+            <fieldset className="space-y-2 text-sm text-garden-100">
+              <legend className="sr-only">How to import</legend>
+              {choices.canMerge ? (
+                <label className="flex gap-2">
+                  <input type="radio" name="mode" checked={mode === 'merge'} onChange={() => setMode('merge')} />
+                  <span>Merge: keep the newer version of each record, and delete nothing here</span>
+                </label>
+              ) : (
+                <p className="text-garden-200">
+                  This backup is over 90 days old, so it can only replace what is on this device.
+                </p>
+              )}
+              <label className="flex gap-2">
+                <input type="radio" name="mode" checked={mode === 'replace'} onChange={() => setMode('replace')} />
+                <span>Replace this device's Garden with the file</span>
+              </label>
+            </fieldset>
+          )}
+          {choices.kind === 'different-garden' && (
+            <p className="text-sm text-garden-100">
+              This backup is of a different Garden. Importing it replaces the Garden on this device.
+            </p>
+          )}
+          {choices.kind !== 'restore' && mode === 'replace' && (
+            <p className="text-sm text-amber-200">
+              Replace removes everything on this device that is not in the file.
+            </p>
+          )}
+          {choices.kind !== 'restore' && (
+            <button type="button" className="text-sm text-garden-300 underline" onClick={() => void exportBackup(store)}>
+              Download current data first
+            </button>
+          )}
+
+          <div className="flex gap-2">
+            <button type="button" className={mode === 'replace' && choices.kind !== 'restore' ? 'btn-danger' : 'btn-primary'} disabled={busy} onClick={() => void confirm()}>
+              {choices.kind === 'restore' ? 'Restore' : mode === 'merge' ? 'Merge' : 'Replace'}
+            </button>
+            <button type="button" className="btn-secondary" disabled={busy} onClick={reset}>
+              Cancel
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

@@ -141,3 +141,10 @@ export function planPurge(
     list.filter(expired).map(record => ({ store, delete: record.id })),
   );
 }
+
+/** Deletes every record of every store, tombstones included. */
+export function planErase(records: { [S in StoreName]?: Records[S][] }): Change[] {
+  return (Object.entries(records) as [StoreName, StoredRecord[]][]).flatMap(([store, list]) =>
+    list.map(record => ({ store, delete: record.id })),
+  );
+}

@@ -1,0 +1,172 @@
+import { describe, it, expect } from 'vitest';
+import { MIGRATIONS, type Migration } from '../db/migrations';
+import { buildBackup, parseBackup } from './file';
+import { bed, garden, gardenSnapshot, T0 } from './fixtures';
+
+const meta = { exportedAt: '2026-03-05T08:00:00.000Z', deviceId: 'device-1' };
+
+/** A valid backup as a plain object, for a test to break in one place. */
+const backupObject = () => JSON.parse(buildBackup(gardenSnapshot, meta));
+
+const rejection = (text: string, chain?: readonly Migration[]) => {
+  const result = parseBackup(text, chain);
+  if (result.ok) throw new Error('expected the file to be rejected');
+  return result;
+};
+
+describe('writing a backup file', () => {
+  it('is one minified JSON object with the marker, version, header and eight stores', () => {
+    const text = buildBackup(gardenSnapshot, meta);
+
+    expect(text).not.toContain('\n');
+    expect(JSON.parse(text)).toEqual({
+      format: 'plant-dashboard',
+      schemaVersion: MIGRATIONS[MIGRATIONS.length - 1].version,
+      exportedAt: meta.exportedAt,
+      deviceId: 'device-1',
+      compactedThrough: null,
+      gardenId: 'garden-1',
+      garden: [garden],
+      area: [bed],
+      plant: [],
+      customPlantGuide: [],
+      task: [],
+      logEntry: [],
+      supply: [],
+      soilTest: [],
+    });
+  });
+
+  it('reads back as the same records', () => {
+    const result = parseBackup(buildBackup(gardenSnapshot, meta));
+
+    expect(result).toEqual({
+      ok: true,
+      header: {
+        exportedAt: meta.exportedAt,
+        deviceId: 'device-1',
+        compactedThrough: null,
+        gardenId: 'garden-1',
+      },
+      snapshot: gardenSnapshot,
+    });
+  });
+});
+
+describe('reading a file that is not a usable backup', () => {
+  it('rejects text that is not JSON', () => {
+    expect(rejection('not json at all')).toMatchObject({ reason: 'not-a-backup' });
+  });
+
+  it('rejects a file with no format marker as one from the old version', () => {
+    const old = JSON.stringify({ plants: [], settings: {} });
+
+    expect(rejection(old)).toMatchObject({
+      reason: 'old-version',
+      message: expect.stringContaining('old version'),
+    });
+  });
+
+  it('rejects a file whose marker names another app', () => {
+    const other = { ...backupObject(), format: 'something-else' };
+
+    expect(rejection(JSON.stringify(other))).toMatchObject({ reason: 'not-a-backup' });
+  });
+
+  it('refuses a newer schemaVersion before reading anything else', () => {
+    const newer = { ...backupObject(), schemaVersion: 999, area: 'garbage' };
+
+    expect(rejection(JSON.stringify(newer))).toMatchObject({ reason: 'update-required' });
+  });
+});
+
+describe('reading an older schemaVersion', () => {
+  const rename: Migration = {
+    version: 2,
+    data: s => ({ ...s, garden: s.garden.map(g => ({ ...g, name: 'Renamed' })) }),
+  };
+
+  it('migrates it through the chain before validating', () => {
+    const old = { ...backupObject(), schemaVersion: 1 };
+
+    const result = parseBackup(JSON.stringify(old), [...MIGRATIONS, rename]);
+
+    expect(result).toMatchObject({ ok: true, snapshot: { garden: [{ name: 'Renamed' }] } });
+  });
+
+  it('validates what the migration produced, not what the file said', () => {
+    const breaks: Migration = {
+      version: 2,
+      data: s => ({ ...s, garden: s.garden.map(g => ({ ...g, name: 7 as unknown as string })) }),
+    };
+    const old = { ...backupObject(), schemaVersion: 1 };
+
+    expect(rejection(JSON.stringify(old), [...MIGRATIONS, breaks])).toMatchObject({
+      reason: 'invalid',
+      message: expect.stringContaining('garden'),
+    });
+  });
+});
+
+describe('validating every record', () => {
+  const invalidMessage = (mutate: (file: ReturnType<typeof backupObject>) => void) => {
+    const file = backupObject();
+    mutate(file);
+    const result = rejection(JSON.stringify(file));
+    expect(result.reason).toBe('invalid');
+    return result.message;
+  };
+
+  it('names the store and the first problem', () => {
+    const message = invalidMessage(file => {
+      file.area[0].kind = 'swamp';
+    });
+
+    expect(message).toMatch(/^area/);
+    expect(message).toContain('kind');
+  });
+
+  it('rejects a store that is missing or not a list', () => {
+    expect(invalidMessage(file => delete file.supply)).toMatch(/^supply/);
+    expect(invalidMessage(file => (file.task = {}))).toMatch(/^task/);
+  });
+
+  it('rejects a record without an id or timestamps', () => {
+    expect(invalidMessage(file => delete file.area[0].id)).toMatch(/^area/);
+    expect(invalidMessage(file => (file.area[0].updatedAt = 'yesterday'))).toMatch(/^area/);
+  });
+
+  it('rejects two records in one store with the same id', () => {
+    const message = invalidMessage(file => file.area.push({ ...file.area[0] }));
+
+    expect(message).toMatch(/^area/);
+    expect(message).toContain('same id');
+  });
+
+  it('checks Tasks and Log Entries field by field', () => {
+    const task = {
+      id: 't1', createdAt: T0, updatedAt: T0,
+      plantId: 'p1', kind: 'water', dueDate: '2026-03-06', status: 'open', recurrence: { everyDays: 3 },
+    };
+    const entry = { id: 'l1', createdAt: T0, updatedAt: T0, date: '2026-03-06', kind: 'water', plantId: 'p1' };
+
+    expect(parseBackup(JSON.stringify({ ...backupObject(), task: [task], logEntry: [entry] })).ok).toBe(true);
+    expect(invalidMessage(file => (file.task = [{ ...task, dueDate: 'soon' }]))).toMatch(/^task/);
+    expect(invalidMessage(file => (file.task = [{ ...task, recurrence: { everyDays: 0 } }]))).toMatch(/^task/);
+    expect(invalidMessage(file => (file.logEntry = [{ ...entry, kind: 'dance' }]))).toMatch(/^logEntry/);
+  });
+
+  it('rejects a file whose Garden is not the one it names', () => {
+    expect(invalidMessage(file => (file.gardenId = 'other'))).toMatch(/^garden/);
+    expect(invalidMessage(file => (file.garden = []))).toMatch(/^garden/);
+  });
+
+  it('keeps fields a later version of a record adds, rather than dropping them', () => {
+    const file = backupObject();
+    file.area[0].futureField = { kept: true };
+
+    const result = parseBackup(JSON.stringify(file));
+
+    expect(result).toMatchObject({ ok: true, snapshot: { area: [{ futureField: { kept: true } }] } });
+  });
+});
