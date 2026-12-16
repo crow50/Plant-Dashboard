@@ -88,7 +88,7 @@ _Avoid_: Negative stock, overdraw
 ## Care
 
 **Task**:
-An upcoming piece of care for a single Plant: water, feed, amend, harvest, inspect. Recurring by default (interval from the Plant Guide, overridable per Plant) or one-off. A Plant has at most one open Task of each kind. You can create Tasks for every Plant in an Area at once; each Plant then keeps its own Task. A Task ends as done, Skipped, or cancelled (closed by the app because it no longer applies, such as after Removal). Water is the exception to "a Stage with no interval has no Task": a Plant always needs some water, so dormancy lengthens the interval and never pauses it, and no seasonal window holds a water Task back.
+An upcoming piece of care for a single Plant: water, feed, amend, harvest, inspect. Recurring by default (interval from the Plant Guide, overridable per Plant) or one-off. A Plant has at most one open Task of each kind. You can create Tasks for every Plant in an Area at once; each Plant then keeps its own Task. A Task ends as done, Skipped, or cancelled (closed by the app because it no longer applies, such as after Removal). A Plant Guide can pause a kind in a Stage (no feeding while dormant); a Stage it does not mention keeps the kind's interval, so leaving one out never drops a Task. Water is never paused: a Plant always needs some water, so dormancy lengthens the interval and no seasonal window holds a water Task back.
 _Avoid_: Reminder, event, due date
 
 **Schedule**:

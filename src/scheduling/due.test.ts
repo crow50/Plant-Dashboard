@@ -61,8 +61,27 @@ describe('Stage-conditioned intervals', () => {
     expect(nextDueDate('feed', byStage, 'dormant', '2026-03-01', '2026-03-01')).toBe('2026-03-31');
   });
 
-  it('is no Task at all for a Stage with no entry', () => {
-    expect(nextDueDate('feed', byStage, 'fruiting', '2026-03-01', '2026-03-01')).toBeNull();
+  it('falls back to the base interval for a Stage with no entry, so omitting one never drops the Task', () => {
+    expect(nextDueDate('amend', byStage, 'fruiting', '2026-03-01', '2026-03-01')).toBe('2026-03-08');
+  });
+});
+
+describe('pausing a kind in a Stage', () => {
+  const feed: Recurrence = { everyDays: 30, pausedStages: ['dormant'], byStage: { flowering: 14 } };
+
+  it('is no Task at all in a paused Stage', () => {
+    expect(nextDueDate('feed', feed, 'dormant', '2026-03-01', '2026-03-01')).toBeNull();
+  });
+
+  it('leaves the other Stages on their own interval', () => {
+    expect(nextDueDate('feed', feed, 'flowering', '2026-03-01', '2026-03-01')).toBe('2026-03-15');
+    expect(nextDueDate('feed', feed, 'vegetative', '2026-03-01', '2026-03-01')).toBe('2026-03-31');
+  });
+
+  it('never pauses water', () => {
+    const water: Recurrence = { everyDays: 3, pausedStages: ['dormant'] };
+
+    expect(nextDueDate('water', water, 'dormant', '2026-03-01', '2026-03-01')).toBe('2026-03-04');
   });
 });
 

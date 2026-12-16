@@ -57,6 +57,19 @@ describe('a built-in guide file', () => {
     expect(errorsOf(MINIMAL.replace(/tasks:\n.*\n/, 'tasks: {}\n'))).toContain('fig.yaml: tasks');
   });
 
+  it('may pause a Task kind in a Stage', () => {
+    const paused = MINIMAL.replace('  water: { everyDays: 3 }\n', '  water: { everyDays: 3 }\n  feed: { everyDays: 30, pausedStages: [dormant] }\n');
+    expect(errorsOf(paused)).toBe('');
+  });
+
+  it('rejects a Stage that is both paused and given an interval', () => {
+    const both = MINIMAL.replace(
+      '  water: { everyDays: 3 }\n',
+      '  water: { everyDays: 3 }\n  feed: { everyDays: 30, pausedStages: [dormant], byStage: { dormant: 60 } }\n',
+    );
+    expect(errorsOf(both)).toContain('fig.yaml: tasks.feed');
+  });
+
   it('is reported by name when it is not YAML', () => {
     expect(errorsOf('name: [')).toContain('fig.yaml');
   });

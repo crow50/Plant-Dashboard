@@ -20,18 +20,18 @@ function nextWindowStart(date: string, { from }: SeasonWindow): string {
 
 /**
  * What applies to a kind of Task. A Plant always needs some water, so water is never paused for a
- * Stage and never held to a season: a Stage with no entry waters at the base interval, and the
- * window is ignored. Dormancy only changes how often.
+ * Stage and never held to a season: it waters at the Stage's interval, or the base one. Dormancy
+ * only changes how often.
  */
 export function effectiveRecurrence(kind: TaskKind, recurrence: Recurrence, stage: Stage): Recurrence {
   if (kind !== 'water') return recurrence;
   return { everyDays: recurrence.byStage?.[stage] ?? recurrence.everyDays };
 }
 
-/** Days between Tasks at this Stage, or null when the Stage has no Task of this kind. */
+/** Days between Tasks at this Stage, or null when the guide pauses this kind in the Stage. */
 export function intervalFor(recurrence: Recurrence, stage: Stage): number | null {
-  if (!recurrence.byStage) return recurrence.everyDays;
-  return recurrence.byStage[stage] ?? null;
+  if (recurrence.pausedStages?.includes(stage)) return null;
+  return recurrence.byStage?.[stage] ?? recurrence.everyDays;
 }
 
 /**
@@ -45,8 +45,8 @@ export function place(candidate: string, window: SeasonWindow | undefined, today
 }
 
 /**
- * The due date of the Task that follows care done on `from`, or null when the Plant's Stage has
- * no Task of this kind.
+ * The due date of the Task that follows care done on `from`, or null when the guide pauses
+ * this kind in the Plant's Stage.
  */
 export function nextDueDate(
   kind: TaskKind,

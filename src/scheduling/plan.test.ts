@@ -65,10 +65,10 @@ describe('adding a Plant', () => {
     expect(tasks.inspect.dueDate).toBe('2026-03-10');
   });
 
-  it('makes no Task for a kind the Plant Guide leaves out, or a Stage has no interval for', () => {
+  it('makes no Task for a kind the Plant Guide leaves out, or pauses in the Stage', () => {
     const dormant = plant({
       stage: 'dormant',
-      recurrence: { harvest: { everyDays: 3, byStage: { fruiting: 3 } }, feed: { everyDays: 14 } },
+      recurrence: { harvest: { everyDays: 3, pausedStages: ['dormant'] }, feed: { everyDays: 14 } },
     });
     const tasks = puts(planAddPlantTasks({ plant: dormant }, today, ctx()));
 
@@ -252,8 +252,8 @@ describe('logging care', () => {
     expect(putLog(changes)).toMatchObject({ source: 'rain', note: 'Heavy shower' });
   });
 
-  it('makes no next Task when the Plant\'s Stage has no interval for the kind', () => {
-    const dormant = plant({ stage: 'dormant', recurrence: { feed: { everyDays: 3, byStage: { vegetative: 3 } } } });
+  it('makes no next Task when the guide pauses the kind in the Plant\'s Stage', () => {
+    const dormant = plant({ stage: 'dormant', recurrence: { feed: { everyDays: 3, pausedStages: ['dormant'] } } });
     const feed = task({ id: 't-feed', kind: 'feed' });
     const changes = planLogCare({ plant: dormant, kind: 'feed', date: today }, { tasks: [feed], logEntries: [] }, today, ctx());
 
@@ -385,8 +385,8 @@ describe('re-planning after a Stage change or an override edit', () => {
     expect(changes).toEqual([]);
   });
 
-  it('cancels the open Task of a kind the new Stage has no interval for', () => {
-    const dormant = plant({ stage: 'dormant', recurrence: { feed: { everyDays: 3, byStage: { vegetative: 3 } } } });
+  it('cancels the open Task of a kind the guide pauses in the new Stage', () => {
+    const dormant = plant({ stage: 'dormant', recurrence: { feed: { everyDays: 3, pausedStages: ['dormant'] } } });
     const feed = task({ id: 't-feed', kind: 'feed' });
     const changes = planReplan({ ...base, plant: dormant, tasks: [feed] }, today, ctx());
 
