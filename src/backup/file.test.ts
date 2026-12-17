@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { MIGRATIONS, type Migration } from '../db/migrations';
 import { buildBackup, parseBackup } from './file';
 import { bed, garden, gardenSnapshot, T0 } from '../db/fixtures';
+import type { Supply } from '../db/records';
 
 const meta = { exportedAt: '2026-03-05T08:00:00.000Z', deviceId: 'device-1' };
 
@@ -207,5 +208,50 @@ describe('validating every record', () => {
     const result = parseBackup(JSON.stringify(file));
 
     expect(result).toMatchObject({ ok: true, snapshot: { area: [{ futureField: { kept: true } }] } });
+  });
+});
+
+describe('Supplies in a backup file', () => {
+  const meal: Supply = {
+    id: 'meal',
+    createdAt: T0,
+    updatedAt: T0,
+    name: 'Feather meal',
+    category: 'fertilizer',
+    unit: 'lb',
+    quantity: 3.75,
+    density: 0.6,
+    npk: { n: 12, p: 0, k: 0 },
+    lowStockThreshold: 1,
+    purchaseDate: '2026-02-01',
+  };
+  const withSupply = () =>
+    JSON.parse(buildBackup({ ...gardenSnapshot, supply: [meal] }, meta));
+
+  const rejected = (breakIt: (supply: Record<string, unknown>) => void) => {
+    const file = withSupply();
+    breakIt(file.supply[0]);
+    return rejection(JSON.stringify(file)).message;
+  };
+
+  it('read back as the same records', () => {
+    const result = parseBackup(JSON.stringify(withSupply()));
+
+    expect(result.ok && result.snapshot.supply).toEqual([meal]);
+  });
+
+  it.each([
+    ['name', (s: Record<string, unknown>) => delete s.name],
+    ['category', (s: Record<string, unknown>) => (s.category = 'gadget')],
+    ['unit', (s: Record<string, unknown>) => (s.unit = 'bags')],
+    ['quantity', (s: Record<string, unknown>) => (s.quantity = -1)],
+    ['density', (s: Record<string, unknown>) => (s.density = 0)],
+    ['npk', (s: Record<string, unknown>) => (s.npk = '12-0-0')],
+    ['lowStockThreshold', (s: Record<string, unknown>) => (s.lowStockThreshold = '1')],
+  ])('are rejected over a bad %s', (field, breakIt) => {
+    const message = rejected(breakIt);
+
+    expect(message).toMatch(/^supply/);
+    expect(message).toContain(field);
   });
 });
