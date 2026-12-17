@@ -11,7 +11,7 @@ function check(passed, what) {
 }
 
 await onPhone(async phone => {
-  const { page, shot, tap, see, shell, keyboardShown, back, offline, overflow } = phone;
+  const { page, shot, tap, see, shell, keyboardShown, hideKeyboard, back, offline, overflow } = phone;
   const stock = page.getByTestId('stock');
   const fits = async screen => check((await overflow()) <= 0, `${screen} fits the screen`);
   const link = name => page.getByRole('link', { name, exact: true });
@@ -49,7 +49,7 @@ await onPhone(async phone => {
   await page.getByLabel('N-P-K').fill('12-4-8');
   await page.getByLabel('Weight', { exact: true }).fill('226');
   await page.getByLabel('Low-stock level (lb)').fill('5');
-  await page.getByLabel('Name').blur();
+  await hideKeyboard();
   await fits('the Supply form');
   await page.getByLabel('Weight', { exact: true }).scrollIntoViewIfNeeded();
   await shot('4-form-density');
@@ -63,6 +63,8 @@ await onPhone(async phone => {
   await page.getByLabel('Unit of the amount').selectOption('oz');
   await expect(page.getByRole('status')).toHaveText('32 oz ≈ 2 lb. 42 lb after.');
   await fits('restock');
+  await hideKeyboard();
+  await page.getByRole('status').scrollIntoViewIfNeeded();
   await shot('5-restock-preview');
   await button('Add').click();
   await expect(stock).toHaveText('42 lb');

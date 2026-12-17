@@ -123,9 +123,13 @@ export async function onPhone(walk) {
     undo.push(() => browser.close());
     const context = browser.contexts()[0];
     // Only the tab at our own address is ever touched: the others are not ours to read.
-    const page = await eventually('the tab', () =>
-      context.pages().find(candidate => candidate.url().startsWith(origin)),
-    );
+    const ownTabs = () => context.pages().filter(tab => tab.url().startsWith(origin));
+    // The one in front is the one real touches reach.
+    const page = await eventually('the tab', async () => {
+      for (const tab of ownTabs()) {
+        if ((await tab.evaluate(() => document.visibilityState)) === 'visible') return tab;
+      }
+    });
     page.setDefaultTimeout(30_000);
     const problems = [];
     page.on('pageerror', error => problems.push(error.message));
@@ -147,7 +151,7 @@ export async function onPhone(walk) {
     }
     undo.push(async () => {
       await clear();
-      await page.close();
+      for (const tab of ownTabs()) await tab.close();
     });
 
     const shots = process.env.PHONE_SHOTS ?? mkdtempSync(path.join(tmpdir(), 'phone-'));
@@ -167,13 +171,20 @@ export async function onPhone(walk) {
     };
     undo.push(() => shell('rm -f /sdcard/phone-ui.xml'));
 
+    const keyboardShown = () => shell('dumpsys input_method').includes('mInputShown=true');
+    const hideKeyboard = async () => {
+      await page.evaluate(() => document.activeElement?.blur());
+      await eventually('the keyboard to close', () => !keyboardShown());
+    };
+
     /**
      * A real touch on the middle of `locator`. Chrome shows Android none of the page's elements,
      * so the point on screen is worked out from where the page puts it: the page fills the bottom
-     * of Chrome's web view, under the toolbar while that is showing. Not for use with the keyboard
-     * already up.
+     * of Chrome's web view, under the toolbar while that is showing. The keyboard is closed first,
+     * since it would cover the page.
      */
     async function tap(locator) {
+      await hideKeyboard();
       await locator.evaluate(element => element.scrollIntoView({ block: 'center' }));
       await sleep(500);
       const at = await locator.evaluate(element => {
@@ -200,11 +211,15 @@ export async function onPhone(walk) {
       await sleep(1000);
     }
 
-    /** Waits for Android's own screen, pickers and dialogs included, to show this exact text. */
+    /**
+     * Waits for Android's own screen, pickers and dialogs included, to show this text. Trimmed,
+     * because Chrome pads the options of a list that has groups.
+     */
     const see = text =>
-      eventually(`"${text}" on screen`, () => screenXml().includes(`text="${text}"`));
+      eventually(`"${text}" on screen`, () =>
+        [...screenXml().matchAll(/ text="([^"]*)"/g)].some(([, shown]) => shown.trim() === text),
+      );
 
-    const keyboardShown = () => shell('dumpsys input_method').includes('mInputShown=true');
     const back = async () => {
       shell('input keyevent KEYCODE_BACK');
       await sleep(800);
@@ -227,7 +242,7 @@ export async function onPhone(walk) {
       page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 
     try {
-      await walk({ page, shot, tap, see, shell, keyboardShown, back, offline, overflow });
+      await walk({ page, shot, tap, see, shell, keyboardShown, hideKeyboard, back, offline, overflow });
     } catch (error) {
       await shot('failure').catch(() => {});
       throw error;
