@@ -2,6 +2,8 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import Root from './Root'
+import { afterUserChange } from './backup/reminder'
+import { updateBackupState } from './backup/state'
 import { openGardenStore } from './db/store'
 import { watchForInstall } from './pwa/install'
 import { registerServiceWorker } from './pwa/update'
@@ -12,7 +14,9 @@ watchForInstall()
 registerServiceWorker()
 
 // Opened once, outside React, so StrictMode's double mount cannot open it twice.
-const opening = openGardenStore()
+const opening = openGardenStore({
+  onUserChange: now => updateBackupState(state => afterUserChange(state, now)),
+})
 // Root reports a failure. This stops the browser calling it unhandled before Root has mounted.
 opening.catch(() => {})
 

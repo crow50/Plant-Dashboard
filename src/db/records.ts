@@ -1,5 +1,6 @@
 // The stored shape of a Garden (issue #41). Each slice adds its own fields as it is built.
-import type { GuideContent, STAGES, TASK_KINDS } from '../guides/schema';
+import type { STAGES, TASK_KINDS } from '../guides/constants';
+import type { GuideContent } from '../guides/schema';
 
 export interface StoredRecord {
   id: string;

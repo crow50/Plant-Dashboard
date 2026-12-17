@@ -3,13 +3,13 @@
 import { parse } from 'yaml';
 import type { z } from 'zod';
 import {
-  REVIEW_SECTIONS,
   builtInGuide,
   issueDictionary,
   tombstone,
   type BuiltInGuide,
   type GuideData,
 } from './schema.ts';
+import { REVIEW_SECTIONS } from './constants.ts';
 
 const FILENAME = /^([a-z0-9]+(?:-[a-z0-9]+)*)\.yaml$/;
 

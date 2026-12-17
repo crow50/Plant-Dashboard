@@ -2,51 +2,17 @@
 // the app imports only the types, so zod stays out of the bundle.
 import { z } from 'zod';
 
-export const LIFECYCLES = ['annual', 'biennial', 'perennial'] as const;
-export const LAYERS = [
-  'canopy',
-  'understory',
-  'shrub',
-  'herbaceous',
-  'ground-cover',
-  'root',
-  'vine',
-] as const;
-export const USES = [
-  'fruit',
-  'vegetable',
-  'nut',
-  'herb',
-  'tea',
-  'medicinal',
-  'spice',
-  'nitrogen-fixer',
-  'pollinator',
-  'biomass',
-  'ornamental',
-  'fibre',
-] as const;
-export const STAGES = ['seedling', 'vegetative', 'flowering', 'fruiting', 'dormant'] as const;
-export const TASK_KINDS = ['water', 'feed', 'amend', 'harvest', 'inspect'] as const;
-export const FEEDER_CLASSES = ['light', 'moderate', 'heavy'] as const;
-export const EMPHASES = ['balanced', 'nitrogen', 'phosphorus', 'potassium', 'low-nitrogen'] as const;
-/** Mass, volume and count units (issue #45). */
-export const UNITS = [
-  'g',
-  'kg',
-  'oz',
-  'lb',
-  'mL',
-  'L',
-  'tsp',
-  'tbsp',
-  'fl oz',
-  'cup',
-  'qt',
-  'gal',
-  'each',
-] as const;
-export const REVIEW_SECTIONS = ['core', 'feeding', 'companions'] as const;
+import {
+  EMPHASES,
+  FEEDER_CLASSES,
+  LAYERS,
+  LIFECYCLES,
+  STAGES,
+  TASK_KINDS,
+  UNITS,
+  USES,
+} from './constants.ts';
+import { pausedAndTimed } from './recurrence.ts';
 
 const text = z.string().trim().min(1);
 const date = z.iso.date();
@@ -77,10 +43,7 @@ const recurrence = z
     /** Stages with no Task of this kind, such as no feeding while dormant. Water is never paused. */
     pausedStages: z.array(z.enum(STAGES)).min(1).optional(),
   })
-  .refine(
-    (r) => !r.pausedStages?.some((stage) => r.byStage?.[stage] !== undefined),
-    'a Stage is both paused and given an interval',
-  );
+  .refine((r) => !pausedAndTimed(r), 'a Stage is both paused and given an interval');
 
 const feeding = z.strictObject({
   emphasis: z.enum(EMPHASES),

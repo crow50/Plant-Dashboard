@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes, useSearchParams } from 'react-router-dom';
 import { AreaPage, EditAreaPage, NewAreaPage } from './areas/AreaPages';
+import ImportNotice from './backup/ImportNotice';
 import FullScreen from './components/FullScreen';
 import Layout from './components/Layout';
 import UpdateBanner from './components/UpdateBanner';
@@ -50,6 +51,7 @@ export default function App() {
         <CreateGarden />
       )}
       <UpdateBanner />
+      <ImportNotice />
     </>
   );
 }

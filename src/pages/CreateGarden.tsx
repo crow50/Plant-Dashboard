@@ -1,5 +1,6 @@
 // The smallest way to make a Garden. Setup and onboarding (#68) replaces this screen.
 import { useNavigate } from 'react-router-dom';
+import ImportBackup from '../backup/ImportBackup';
 import GardenForm from '../components/GardenForm';
 import OldDataDownload from '../components/OldDataDownload';
 import { useGardenStore } from '../db/react';
@@ -22,6 +23,7 @@ export default function CreateGarden() {
           void requestPersistence();
         }}
       >
+        <ImportBackup />
         <OldDataDownload />
       </GardenForm>
     </main>
