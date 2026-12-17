@@ -28,3 +28,17 @@ exists is a Workers one.
 `public/icon.svg` is the source. The PNG and ICO files beside it were made with
 `@vite-pwa/assets-generator` (preset `minimal-2023`, background `#2d4a0f`); regenerate them after
 changing the artwork.
+
+## Security headers
+
+`public/_headers` sets the headers for every response (issue #98): a strict CSP, `X-Frame-Options`,
+`nosniff`, `Referrer-Policy: no-referrer`, a deny-by-default `Permissions-Policy` (location is
+allowed for setup), HSTS, COOP and CORP. Trusted Types are switched on by a meta tag in
+`index.html`, so they bind the page but not the service worker; `src/pwa/trustedTypes.ts` is the
+only policy and lets through the service worker's URL alone. `npm run build` fails if a header
+goes missing, and the `e2e` job checks them under `npm run preview`.
+
+- **Drive sync (#84)** must add Google's sign-in and Drive origins to the CSP and change COOP to
+  `same-origin-allow-popups`, or the sign-in popup cannot report back.
+- **A custom domain** needs nothing changed here. Once it is permanent, consider HSTS `preload`.
+- **COEP** is left off: the app needs no cross-origin isolation, and it would get in Google's way.
