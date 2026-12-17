@@ -14,7 +14,7 @@ import {
   type SupplyCategory,
 } from './records';
 import { parentChoices } from './nesting';
-import { hasNpk, inNewUnit, restocked, type UnitChange } from '../supplies/stock';
+import { CATEGORIES, inNewUnit, restocked, type UnitChange } from '../supplies/stock';
 import { needsDensity, round3, UNITS, type Npk, type Unit } from '../supplies/units';
 
 export interface PlanContext {
@@ -172,7 +172,7 @@ function supplyDetails(input: SupplyDetails) {
     name,
     category,
     ...(density !== undefined && { density }),
-    ...(npk && hasNpk(category) && { npk }),
+    ...(npk && CATEGORIES[category].hasNpk && { npk }),
     ...(lowStockThreshold !== undefined && {
       lowStockThreshold: stockAmount(lowStockThreshold, 'The low-stock level'),
     }),

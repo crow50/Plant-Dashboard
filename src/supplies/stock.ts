@@ -3,9 +3,23 @@
 import type { Supply, SupplyCategory } from '../db/records';
 import { convert, round3, type Unit } from './units';
 
-/** Only what goes on or into the soil carries an N-P-K label. */
-export const hasNpk = (category: SupplyCategory) =>
-  category === 'fertilizer' || category === 'soil' || category === 'amendment';
+interface Category {
+  label: string;
+  /** Only what goes on or into the soil carries an N-P-K label. */
+  hasNpk: boolean;
+  /** What a new one is counted in until the owner picks. */
+  unit: Unit;
+}
+
+export const CATEGORIES: Record<SupplyCategory, Category> = {
+  fertilizer: { label: 'Fertilizer', hasNpk: true, unit: 'lb' },
+  soil: { label: 'Soil and media', hasNpk: true, unit: 'lb' },
+  amendment: { label: 'Amendment', hasNpk: true, unit: 'lb' },
+  pesticide: { label: 'Pest control', hasNpk: false, unit: 'lb' },
+  tool: { label: 'Tool', hasNpk: false, unit: 'each' },
+  container: { label: 'Container', hasNpk: false, unit: 'each' },
+  other: { label: 'Other', hasNpk: false, unit: 'lb' },
+};
 
 export const needsRestock = ({ quantity }: Supply) => quantity <= 0;
 
@@ -33,15 +47,15 @@ export interface UnitChange {
 /** The stock and threshold in the new unit, or null when they cannot be converted. */
 export function inNewUnit(supply: Supply, { unit, how, density = supply.density }: UnitChange) {
   const { quantity, lowStockThreshold } = supply;
-  const change = (amount: number) => {
+  const toNewUnit = (amount: number) => {
     if (how === 'wrong-unit') return amount;
     const converted = convert(amount, supply.unit, unit, density);
     return converted === null ? null : round3(converted);
   };
-  const nextQuantity = change(quantity);
+  const nextQuantity = toNewUnit(quantity);
   if (nextQuantity === null) return null;
   return {
     quantity: nextQuantity,
-    ...(lowStockThreshold !== undefined && { lowStockThreshold: change(lowStockThreshold)! }),
+    ...(lowStockThreshold !== undefined && { lowStockThreshold: toNewUnit(lowStockThreshold)! }),
   };
 }

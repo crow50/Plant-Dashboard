@@ -4,7 +4,8 @@ import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { useGardenStore, useRecords } from '../db/react';
 import type { Supply } from '../db/records';
 import Failure from './Failure';
-import { amountOf, CATEGORY_LABELS, densityText, stockOf } from './labels';
+import { amountOf, densityText, stockOf } from './labels';
+import { CATEGORIES } from './stock';
 import { RestockPanel, StocktakePanel, UnitChangePanel } from './StockActions';
 import StockBadge from './StockBadge';
 import SupplyForm from './SupplyForm';
@@ -75,7 +76,8 @@ function SupplyDetail({ supply }: { supply: Supply }) {
   const toggle = (panel: typeof open) => setOpen(current => (current === panel ? undefined : panel));
   const Panel = PANELS.find(([panel]) => panel === open)?.[2];
 
-  const details = [
+  // A row with nothing to say is left out.
+  const details: [term: string, value: string | number | false | undefined][] = [
     ['N-P-K', supply.npk && formatNpk(supply.npk)],
     ['Density', supply.density && densityText(supply.density)],
     [
@@ -84,7 +86,7 @@ function SupplyDetail({ supply }: { supply: Supply }) {
     ],
     ['Bought on', supply.purchaseDate && day(supply.purchaseDate)],
     ['Expires on', supply.expiryDate && day(supply.expiryDate)],
-  ].filter(([, value]) => value);
+  ];
 
   return (
     <div className="space-y-4">
@@ -95,7 +97,7 @@ function SupplyDetail({ supply }: { supply: Supply }) {
         <div className="flex items-start justify-between gap-4">
           <div>
             <h1 className="text-2xl font-semibold text-white">{supply.name}</h1>
-            <p className="text-garden-200">{CATEGORY_LABELS[supply.category]}</p>
+            <p className="text-garden-200">{CATEGORIES[supply.category].label}</p>
           </div>
           <Link to={`/shed/${supply.id}/edit`} className="btn-secondary">
             Edit
@@ -107,14 +109,17 @@ function SupplyDetail({ supply }: { supply: Supply }) {
           </span>
           <StockBadge supply={supply} />
         </p>
-        {details.length > 0 && (
+        {details.some(([, value]) => value) && (
           <dl className="grid grid-cols-2 gap-2 text-sm text-garden-200">
-            {details.map(([term, value]) => (
-              <div key={term as string} className="contents">
-                <dt>{term}</dt>
-                <dd>{value}</dd>
-              </div>
-            ))}
+            {details.map(
+              ([term, value]) =>
+                value && (
+                  <div key={term} className="contents">
+                    <dt>{term}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ),
+            )}
           </dl>
         )}
       </section>

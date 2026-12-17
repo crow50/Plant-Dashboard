@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import UnitSelect from './UnitSelect';
-import { convert, densityFrom, formatAmount, type Unit } from './units';
+import { densityFrom, formatAmount, gramsPerCup, type Unit } from './units';
 
 interface DensityFieldProps {
   initial?: number;
@@ -13,7 +13,7 @@ interface DensityFieldProps {
 export default function DensityField({ initial, onChange, hint }: DensityFieldProps) {
   const [volume, setVolume] = useState<Unit>('cup');
   const [weight, setWeight] = useState(
-    initial === undefined ? '' : formatAmount(convert(1, 'cup', 'g', initial)!),
+    initial === undefined ? '' : formatAmount(gramsPerCup(initial)),
   );
   const [mass, setMass] = useState<Unit>('g');
 

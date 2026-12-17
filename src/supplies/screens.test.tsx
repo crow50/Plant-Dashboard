@@ -106,6 +106,19 @@ describe('the Shed', () => {
     expect(screen.queryByLabelText('Weight')).toBeNull();
   });
 
+  it('saves no density from a field that was put away', async () => {
+    show('/shed/new');
+
+    type('Name', 'Plant labels');
+    type('Quantity', '50');
+    type('Weight', '120');
+    type('Unit', 'each');
+    click('Add to Shed');
+
+    await waitFor(() => expect(supplies()).toHaveLength(1));
+    expect(supplies()[0].density).toBeUndefined();
+  });
+
   it('marks what has run out or is low', async () => {
     await store.createSupply({ ...meal, name: 'Empty', quantity: 0 });
     await store.createSupply({ ...meal, name: 'Short', quantity: 1, lowStockThreshold: 2 });
@@ -179,6 +192,17 @@ describe('a Supply in the Shed', () => {
     type('New unit', 'gal');
 
     expect((screen.getByLabelText('Weight') as HTMLInputElement).value).not.toBe('');
+  });
+
+  it('previews nothing from a weight below 0', async () => {
+    await showSupply();
+
+    click('Change unit');
+    type('New unit', 'L');
+    fireEvent.click(screen.getByLabelText('Convert'));
+    type('Weight', '-500');
+
+    expect(screen.queryByRole('status')).toBeNull();
   });
 
   it('keeps the numbers when the unit was picked wrongly', async () => {

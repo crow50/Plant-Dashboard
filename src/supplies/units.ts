@@ -45,6 +45,9 @@ export function convert(amount: number, from: Unit, to: Unit, density?: number):
   return (fromGroup === 'volume' ? base * density : base / density) / toSize;
 }
 
+/** A density the way it is asked for and shown. */
+export const gramsPerCup = (density: number) => density * MEASURES.cup[1];
+
 /** Amounts are kept to 3 decimals. */
 export const round3 = (amount: number) => Math.round((amount + Number.EPSILON) * 1000) / 1000;
 

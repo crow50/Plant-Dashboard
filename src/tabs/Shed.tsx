@@ -2,7 +2,8 @@
 import { Link } from 'react-router-dom';
 import { useRecords } from '../db/react';
 import { SUPPLY_CATEGORIES } from '../db/records';
-import { CATEGORY_LABELS, stockOf } from '../supplies/labels';
+import { stockOf } from '../supplies/labels';
+import { CATEGORIES } from '../supplies/stock';
 import StockBadge from '../supplies/StockBadge';
 import { formatNpk } from '../supplies/units';
 
@@ -30,7 +31,7 @@ export default function Shed() {
       )}
       {groups.map(({ category, items }) => (
         <section key={category} className="space-y-2">
-          <h2 className="text-lg font-semibold text-white">{CATEGORY_LABELS[category]}</h2>
+          <h2 className="text-lg font-semibold text-white">{CATEGORIES[category].label}</h2>
           {items.map(supply => (
             <Link
               key={supply.id}

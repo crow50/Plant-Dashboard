@@ -3,8 +3,7 @@ import type { NewSupply } from '../db/planners';
 import { SUPPLY_CATEGORIES, type Supply, type SupplyCategory } from '../db/records';
 import DensityField from './DensityField';
 import Failure from './Failure';
-import { CATEGORY_LABELS } from './labels';
-import { hasNpk } from './stock';
+import { CATEGORIES } from './stock';
 import UnitSelect from './UnitSelect';
 import { formatNpk, parseNpk, unitGroup, type Unit } from './units';
 import { useSave } from './useSave';
@@ -18,9 +17,6 @@ interface SupplyFormProps {
   onCancel: () => void;
 }
 
-const defaultUnit = (category: SupplyCategory): Unit =>
-  category === 'tool' || category === 'container' ? 'each' : 'lb';
-
 export default function SupplyForm({
   title,
   submitLabel,
@@ -33,7 +29,7 @@ export default function SupplyForm({
   const [quantity, setQuantity] = useState('');
   // Follows the category until the owner picks one.
   const [chosenUnit, setChosenUnit] = useState<Unit | undefined>(initial?.unit);
-  const unit = chosenUnit ?? defaultUnit(category);
+  const unit = chosenUnit ?? CATEGORIES[category].unit;
   const [npk, setNpk] = useState(initial?.npk ? formatNpk(initial.npk) : '');
   const [density, setDensity] = useState(initial?.density);
   const [threshold, setThreshold] = useState(initial?.lowStockThreshold?.toString() ?? '');
@@ -43,7 +39,7 @@ export default function SupplyForm({
 
   function submit(event: React.FormEvent) {
     event.preventDefault();
-    const labelled = hasNpk(category) && npk.trim() !== '';
+    const labelled = CATEGORIES[category].hasNpk && npk.trim() !== '';
     const parsed = labelled ? parseNpk(npk) : null;
     if (labelled && !parsed) return fail('Write N-P-K the way the label does, like 10-10-10.');
     void save(() =>
@@ -53,7 +49,8 @@ export default function SupplyForm({
         unit,
         quantity: Number(quantity),
         ...(parsed && { npk: parsed }),
-        density,
+        // A count has no density field, so it keeps only what it already had.
+        density: unitGroup(unit) === 'count' ? initial?.density : density,
         ...(threshold !== '' && { lowStockThreshold: Number(threshold) }),
         purchaseDate,
         expiryDate,
@@ -88,7 +85,7 @@ export default function SupplyForm({
         >
           {SUPPLY_CATEGORIES.map(c => (
             <option key={c} value={c}>
-              {CATEGORY_LABELS[c]}
+              {CATEGORIES[c].label}
             </option>
           ))}
         </select>
@@ -119,7 +116,7 @@ export default function SupplyForm({
           </div>
         </div>
       )}
-      {hasNpk(category) && (
+      {CATEGORIES[category].hasNpk && (
         <div>
           <label className="label" htmlFor="supply-npk">
             N-P-K
@@ -188,7 +185,7 @@ export default function SupplyForm({
       </div>
       <Failure message={failure} />
       <button type="submit" className="btn-primary w-full" disabled={saving}>
-        {submitLabel}
+        {failure ? 'Retry' : submitLabel}
       </button>
       <button type="button" className="btn-secondary w-full" onClick={onCancel}>
         Cancel

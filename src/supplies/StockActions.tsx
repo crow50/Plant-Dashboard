@@ -146,7 +146,7 @@ export function UnitChangePanel({ supply, onDone }: PanelProps) {
   const change: UnitChange | null =
     unit === supply.unit || !chosen
       ? null
-      : { unit, how: chosen, ...(asksDensity && density && { density }) };
+      : { unit, how: chosen, ...(asksDensity && density !== undefined && density > 0 && { density }) };
   const next = change && inNewUnit(supply, change);
 
   function submit(event: React.FormEvent) {
