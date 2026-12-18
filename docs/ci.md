@@ -30,6 +30,14 @@ workflow and bumped by hand.
 Reports stay in the run and its artifacts; nothing is uploaded to GitHub code scanning, which a
 private repository does not have without GitHub Advanced Security.
 
+## TypeScript 7
+
+TypeScript 7 is a native compiler with no JavaScript API, and typescript-eslint (peer range below
+6.1.0) still needs one. So `package.json` installs both: `typescript` is an alias of
+`@typescript/typescript6`, which tools such as typescript-eslint import, and `@typescript/native`
+is an alias of `typescript@^7`, which provides the `tsc` that `npm run typecheck` and
+`npm run build` run. Drop the alias once typescript-eslint supports TypeScript 7.
+
 ## Lint baseline
 
 `eslint-suppressions.json` lists the violations that already existed in legacy and prototype code.
