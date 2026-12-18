@@ -28,9 +28,10 @@ plantingWindows:
     months: { from: 12, to: 2 }
 
 tasks:
+  # Two or three times a week on sand in dry weather. Little in winter, but never let it dry out.
   water:
     everyDays: 3
-    byStage: { seedling: 3, vegetative: 3, flowering: 3, fruiting: 3, dormant: 14 }
+    byStage: { seedling: 3, vegetative: 3, flowering: 3, fruiting: 3, dormant: 7 }
   # April, June, August and October.
   feed: { everyDays: 60, window: { from: 4, to: 10 } }
   # Top up the pine bark.
@@ -51,8 +52,9 @@ feedingPlan:
     emphasis: nitrogen
     amount: { min: 1, max: 3, unit: oz }
     note: >-
-      A blueberry feed such as 12-4-8 with magnesium: about 1 oz per plant the first year, 2 oz
-      the second, 3 oz from the third. Spread it wide. Too much can kill the plant.
+      A blueberry feed such as 12-4-8 with magnesium: about 1 oz per plant the first year, spread
+      in a circle 2 feet wide; 2 oz the second year in a 3 foot circle; 3 oz from the third year in
+      a 4 foot circle. Too much can kill the plant.
   flowering: *established
   fruiting: *established
 
@@ -64,8 +66,8 @@ harvest:
       afterHarvest: continues
       amountUnit: lb
   regrowthAdvice: >-
-    Right after the last pick, trim the top of the bush, a few inches up to a quarter of the
-    canopy, to bring on the shoots that fruit next year. From the fourth or fifth year, also cut
+    Right after the last pick, trim the top of the bush, several inches up to a third of
+    the canopy, to bring on the shoots that fruit next year. From the fourth or fifth year, also cut
     out one to three of the oldest canes.
 
 # No companion entries yet: they link to other built-in guides.
@@ -89,21 +91,23 @@ risks:
 sources:
   - name: UF/IFAS, Blueberry Gardener's Guide (CIR1192/MG359)
     url: https://ask.ifas.ufl.edu/publication/MG359
-    accessed: 2026-12-14
+    accessed: 2026-12-18
+    note: feeding months, amounts and circles, pruning, watering in dry spells
   - name: UF/IFAS Gardening Solutions, Blueberries
     url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/blueberries/
-    accessed: 2026-12-14
+    accessed: 2026-12-18
+    note: winter watering, pruning
   - name: UF/IFAS, Protecting Blueberries from Freezes in Florida (HS216)
     url: https://ask.ifas.ufl.edu/publication/HS216
     accessed: 2026-12-14
     note: minTempF
   - name: Clemson HGIC, Blueberry
     url: https://hgic.clemson.edu/factsheet/blueberry/
-    accessed: 2026-12-14
-    note: picking interval, spacing
+    accessed: 2026-12-18
+    note: picking interval, spacing, watering in dry spells
   - name: UGA Extension, Home Garden Blueberries (Circular 946)
     url: https://fieldreport.caes.uga.edu/publications/C946/home-garden-blueberries/
-    accessed: 2026-12-14
+    accessed: 2026-12-18
     note: plant life, fertilising
   - name: NC State Extension Gardener Plant Toolbox, Vaccinium corymbosum
     url: https://plants.ces.ncsu.edu/plants/vaccinium-corymbosum/
@@ -113,7 +117,19 @@ sources:
     url: https://plants.usda.gov/plant-profile/VACO
     accessed: 2026-12-14
     note: perennial shrub
+  - name: NC State Extension, Blueberry Freeze Damage and Protection Measures
+    url: https://content.ces.ncsu.edu/blueberry-freeze-damage-and-protection-measures
+    accessed: 2026-12-18
+    note: minTempF
+  - name: MSU Extension, Critical Spring Temperatures for Blueberry
+    url: https://www.canr.msu.edu/blueberries/weather/critical-spring-temperatures
+    accessed: 2026-12-18
+    note: minTempF
+  - name: UF/IFAS, Nutrition and Fertilization Practices for Southern Highbush Blueberry in Florida (HS1356)
+    url: https://ask.ifas.ufl.edu/publication/HS1356
+    accessed: 2026-12-18
+    note: little feeding needed in spring
 
 reviews: { core: null, feeding: null, companions: null }
-revision: 1
-revisedOn: 2026-12-14
+revision: 2
+revisedOn: 2026-12-18
