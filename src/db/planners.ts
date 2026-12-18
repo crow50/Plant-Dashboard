@@ -9,8 +9,13 @@ import {
   type SoilOverrides,
   type StoreName,
   type StoredRecord,
+  type Supply,
+  SUPPLY_CATEGORIES,
+  type SupplyCategory,
 } from './records';
 import { parentChoices } from './nesting';
+import { CATEGORIES, inNewUnit, restocked, type UnitChange } from '../supplies/stock';
+import { needsDensity, round3, UNITS, type Npk, type Unit } from '../supplies/units';
 
 export interface PlanContext {
   /** The current instant, ISO 8601. */
@@ -119,6 +124,159 @@ export function planUpdateArea(
       put: { id, createdAt, updatedAt: ctx.now, ...areaFields(input), dismissedPairs },
     },
   ];
+}
+
+/** What the owner can edit on a Supply. The stock and its unit have their own commands. */
+export interface SupplyDetails {
+  name: string;
+  category: SupplyCategory;
+  density?: number;
+  npk?: Npk;
+  lowStockThreshold?: number;
+  purchaseDate?: string;
+  expiryDate?: string;
+}
+
+export interface NewSupply extends SupplyDetails {
+  unit: Unit;
+  quantity: number;
+}
+
+export interface Restock {
+  amount: number;
+  unit: Unit;
+  boughtOn?: string;
+}
+
+/** An amount of stock, as it will be kept. */
+function stockAmount(amount: number, what: string) {
+  if (!(Number.isFinite(amount) && amount >= 0)) throw new Error(`${what} is a number, 0 or more`);
+  return round3(amount);
+}
+
+function checkUnit(unit: Unit) {
+  if (!UNITS.includes(unit)) throw new Error('That is not a unit');
+}
+
+function checkDensity(density: number) {
+  if (!(Number.isFinite(density) && density > 0)) throw new Error('A density is above 0');
+}
+
+function supplyDetails(input: SupplyDetails) {
+  const name = input.name.trim();
+  if (!name) throw new Error('A Supply needs a name');
+  if (!SUPPLY_CATEGORIES.includes(input.category)) throw new Error('That is not a kind of Supply');
+  const { category, density, npk, lowStockThreshold, purchaseDate, expiryDate } = input;
+  if (density !== undefined) checkDensity(density);
+  return {
+    name,
+    category,
+    ...(density !== undefined && { density }),
+    ...(npk && CATEGORIES[category].hasNpk && { npk }),
+    ...(lowStockThreshold !== undefined && {
+      lowStockThreshold: stockAmount(lowStockThreshold, 'The low-stock level'),
+    }),
+    ...(purchaseDate && { purchaseDate }),
+    ...(expiryDate && { expiryDate }),
+  };
+}
+
+function liveSupply(supplies: Supply[], id: string) {
+  const supply = supplies.find(s => s.id === id && !s.deletedAt);
+  if (!supply) throw new Error('That Supply does not exist');
+  return supply;
+}
+
+const putSupply = (supply: Supply): Change[] => [{ store: 'supply', put: supply }];
+
+export function planCreateSupply(input: NewSupply, ctx: PlanContext): Change[] {
+  checkUnit(input.unit);
+  return putSupply({
+    id: ctx.newId(),
+    createdAt: ctx.now,
+    updatedAt: ctx.now,
+    ...supplyDetails(input),
+    unit: input.unit,
+    quantity: stockAmount(input.quantity, 'A quantity'),
+  });
+}
+
+export function planUpdateSupply(
+  supplies: Supply[],
+  id: string,
+  input: SupplyDetails,
+  ctx: PlanContext,
+): Change[] {
+  const { createdAt, unit, quantity } = liveSupply(supplies, id);
+  return putSupply({
+    id,
+    createdAt,
+    updatedAt: ctx.now,
+    ...supplyDetails(input),
+    unit,
+    quantity,
+  });
+}
+
+export function planRestock(
+  supplies: Supply[],
+  id: string,
+  { amount, unit, boughtOn }: Restock,
+  ctx: PlanContext,
+): Change[] {
+  const supply = liveSupply(supplies, id);
+  if (!(Number.isFinite(amount) && amount > 0)) throw new Error('Add an amount more than 0');
+  const quantity = restocked(supply, amount, unit);
+  if (quantity === null) throw new Error('Restock with a unit of the same group');
+  return putSupply({
+    ...supply,
+    quantity,
+    ...(boughtOn && { purchaseDate: boughtOn }),
+    updatedAt: ctx.now,
+  });
+}
+
+export function planStocktake(
+  supplies: Supply[],
+  id: string,
+  quantity: number,
+  ctx: PlanContext,
+): Change[] {
+  return putSupply({
+    ...liveSupply(supplies, id),
+    quantity: stockAmount(quantity, 'A quantity'),
+    updatedAt: ctx.now,
+  });
+}
+
+export function planChangeStockUnit(
+  supplies: Supply[],
+  id: string,
+  change: UnitChange,
+  ctx: PlanContext,
+): Change[] {
+  const supply = liveSupply(supplies, id);
+  checkUnit(change.unit);
+  if (change.density !== undefined) checkDensity(change.density);
+  const next = inNewUnit(supply, change);
+  if (!next) {
+    throw new Error(
+      needsDensity(supply.unit, change.unit)
+        ? 'Converting needs to know what it weighs'
+        : 'A count cannot be converted to or from a weight or volume',
+    );
+  }
+  return putSupply({
+    ...supply,
+    ...next,
+    ...(change.density !== undefined && { density: change.density }),
+    unit: change.unit,
+    updatedAt: ctx.now,
+  });
+}
+
+export function planDeleteSupply(supplies: Supply[], id: string, ctx: PlanContext): Change[] {
+  return putSupply({ ...liveSupply(supplies, id), deletedAt: ctx.now, updatedAt: ctx.now });
 }
 
 const TOMBSTONE_DAYS = 90;

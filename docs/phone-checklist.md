@@ -1,5 +1,8 @@
 # Phone checklist
 
+These are by hand. For the scripted walk and how the phone is shared, see
+[phone-testing.md](phone-testing.md).
+
 Run on the production address in Android Chrome: once on the first shell deploy, then after a
 change to the manifest, service worker, database version or Drive sync.
 

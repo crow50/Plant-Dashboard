@@ -13,12 +13,21 @@ import {
 import {
   planCreateArea,
   planCreateGarden,
+  planChangeStockUnit,
+  planCreateSupply,
+  planDeleteSupply,
   planErase,
   planPurge,
+  planRestock,
+  planStocktake,
   planUpdateArea,
   planUpdateGarden,
+  planUpdateSupply,
   type NewArea,
   type NewGarden,
+  type NewSupply,
+  type Restock,
+  type SupplyDetails,
   type PlanContext,
 } from './planners';
 import {
@@ -30,7 +39,9 @@ import {
   type Records,
   type StoreName,
   type StoredRecord,
+  type Supply,
 } from './records';
+import type { UnitChange } from '../supplies/stock';
 
 /** Every store but Log Entry, which grows without bound and is queried on demand. */
 export type MemoryStoreName = Exclude<StoreName, 'logEntry'>;
@@ -302,6 +313,31 @@ export async function openGardenStore({
 
     async updateArea(id: string, input: NewArea) {
       await execute(['area'], ({ area }, ctx) => planUpdateArea(area, id, input, ctx));
+    },
+
+    async createSupply(input: NewSupply) {
+      const [change] = await execute(['supply'], (_, ctx) => planCreateSupply(input, ctx));
+      return (change as { put: Supply }).put;
+    },
+
+    async updateSupply(id: string, input: SupplyDetails) {
+      await execute(['supply'], ({ supply }, ctx) => planUpdateSupply(supply, id, input, ctx));
+    },
+
+    async restockSupply(id: string, restock: Restock) {
+      await execute(['supply'], ({ supply }, ctx) => planRestock(supply, id, restock, ctx));
+    },
+
+    async stocktakeSupply(id: string, quantity: number) {
+      await execute(['supply'], ({ supply }, ctx) => planStocktake(supply, id, quantity, ctx));
+    },
+
+    async changeSupplyUnit(id: string, change: UnitChange) {
+      await execute(['supply'], ({ supply }, ctx) => planChangeStockUnit(supply, id, change, ctx));
+    },
+
+    async deleteSupply(id: string) {
+      await execute(['supply'], ({ supply }, ctx) => planDeleteSupply(supply, id, ctx));
     },
 
     close() {

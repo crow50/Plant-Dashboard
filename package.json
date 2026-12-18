@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "preview": "vite preview",
     "test": "vitest run",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "phone": "node scripts/phone/shed.mjs"
   },
   "dependencies": {
     "date-fns": "^4.0.0",

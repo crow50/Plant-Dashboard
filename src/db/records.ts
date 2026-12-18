@@ -1,6 +1,7 @@
 // The stored shape of a Garden (issue #41). Each slice adds its own fields as it is built.
 import type { STAGES, TASK_KINDS } from '../guides/constants';
 import type { GuideContent } from '../guides/schema';
+import type { Npk, Unit } from '../supplies/units';
 
 export interface StoredRecord {
   id: string;
@@ -85,7 +86,35 @@ export const NON_TASK_LOG_KINDS = ['stage', 'move', 'note'] as const;
 /** Care kinds that drive Tasks, plus entries that never touch them. */
 export type LogKind = TaskKind | (typeof NON_TASK_LOG_KINDS)[number];
 
-export type Supply = StoredRecord;
+export const SUPPLY_CATEGORIES = [
+  'fertilizer',
+  'soil',
+  'amendment',
+  'pesticide',
+  'tool',
+  'container',
+  'other',
+] as const;
+
+export type SupplyCategory = (typeof SUPPLY_CATEGORIES)[number];
+
+/** One item in the Shed (issue #45). */
+export interface Supply extends StoredRecord {
+  name: string;
+  category: SupplyCategory;
+  /** The stock unit, which `quantity` and `lowStockThreshold` are in. */
+  unit: Unit;
+  /** A stored counter, never below 0. */
+  quantity: number;
+  /** Grams per mL, what takes an amount between mass and volume. */
+  density?: number;
+  npk?: Npk;
+  /** At or under it the Shed says the Supply is low. */
+  lowStockThreshold?: number;
+  /** Local calendar dates, YYYY-MM-DD. */
+  purchaseDate?: string;
+  expiryDate?: string;
+}
 export type SoilTest = StoredRecord;
 
 export interface LogEntry extends StoredRecord {

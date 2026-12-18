@@ -4,12 +4,14 @@ import * as v from 'valibot';
 import {
   AREA_KINDS,
   NON_TASK_LOG_KINDS,
+  SUPPLY_CATEGORIES,
   TASK_STATUSES,
   type Records,
   type StoreName,
 } from '../db/records';
 import { STAGES, TASK_KINDS } from '../guides/constants';
 import { pausedAndTimed } from '../guides/recurrence';
+import { UNITS } from '../supplies/units';
 
 export const text = v.pipe(v.string(), v.minLength(1));
 export const timestamp = v.pipe(v.string(), v.isoTimestamp());
@@ -37,6 +39,9 @@ const recurrence = v.pipe(
   }),
   v.check(r => !pausedAndTimed(r), 'a Stage is both paused and given an interval'),
 );
+
+const stockAmount = v.pipe(v.number(), v.finite(), v.minValue(0));
+const percent = v.pipe(v.number(), v.minValue(0), v.maxValue(100));
 
 const record = <E extends v.ObjectEntries>(entries: E) =>
   v.looseObject({ ...stored, ...entries });
@@ -77,6 +82,16 @@ export const SCHEMAS: { [S in StoreName]: v.GenericSchema<unknown, Records[S]> }
     source: v.optional(v.literal('rain')),
     note: v.optional(v.string()),
   }),
-  supply: record({}),
+  supply: record({
+    name: v.string(),
+    category: v.picklist(SUPPLY_CATEGORIES),
+    unit: v.picklist(UNITS),
+    quantity: stockAmount,
+    density: v.optional(v.pipe(v.number(), v.finite(), v.gtValue(0))),
+    npk: v.optional(v.looseObject({ n: percent, p: percent, k: percent })),
+    lowStockThreshold: v.optional(stockAmount),
+    purchaseDate: v.optional(calendarDate),
+    expiryDate: v.optional(calendarDate),
+  }),
   soilTest: record({}),
 };
