@@ -6,10 +6,13 @@ import { afterUserChange } from './backup/reminder'
 import { updateBackupState } from './backup/state'
 import { openGardenStore } from './db/store'
 import { watchForInstall } from './pwa/install'
+import { setTrustedTypesPolicy } from './pwa/trustedTypes'
 import { registerServiceWorker } from './pwa/update'
 import '@fontsource-variable/inter'
 import './index.css'
 
+// Before anything that touches a Trusted Types sink, the service worker's registration included.
+setTrustedTypesPolicy()
 watchForInstall()
 registerServiceWorker()
 

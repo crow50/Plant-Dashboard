@@ -2,8 +2,26 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { plantGuides } from './scripts/plantGuidesPlugin.ts'
+import { readFileSync } from 'node:fs'
+
+// The headers public/_headers gives every path, so npm run preview (and the e2e test) serves
+// what Cloudflare does.
+function siteHeaders(): Record<string, string> {
+  const headers: Record<string, string> = {}
+  let inAll = false
+  for (const line of readFileSync('public/_headers', 'utf8').split('\n')) {
+    if (!line.trim() || line.startsWith('#')) continue
+    if (!/^\s/.test(line)) inAll = line.trim() === '/*'
+    else if (inAll) {
+      const at = line.indexOf(':')
+      headers[line.slice(0, at).trim()] = line.slice(at + 1).trim()
+    }
+  }
+  return headers
+}
 
 export default defineConfig({
+  preview: { headers: siteHeaders() },
   plugins: [
     react(),
     plantGuides(),
