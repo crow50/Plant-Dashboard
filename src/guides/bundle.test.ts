@@ -4,11 +4,15 @@ import { issues, plantGuides, retiredGuides } from 'virtual:plant-guides';
 describe('the bundled guides', () => {
   const blueberry = plantGuides.find((guide) => guide.id === 'blueberry');
 
-  it('include blueberry, ready for a person to review', () => {
+  it('include blueberry, with its core and feeding sections signed off by the owner', () => {
     expect(blueberry).toMatchObject({
       name: 'Blueberry',
       layer: 'shrub',
-      reviews: { core: null, feeding: null, companions: null },
+      reviews: {
+        core: { by: 'EJ', revision: blueberry?.revision },
+        feeding: { by: 'EJ', revision: blueberry?.revision },
+        companions: null,
+      },
     });
     expect(retiredGuides).toEqual([]);
   });
