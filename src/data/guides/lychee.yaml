@@ -1,0 +1,115 @@
+# Lychee (Litchi chinensis), the one species grown for fruit, tuned to Florida 9b, which is colder
+# than the coastal South Florida where UF/IFAS says it grows well.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Lychee
+lifecycle: perennial
+lifecycleNote: >-
+  A long-lived tree. A seedling may take 10 years or more to bear; an air-layered or grafted tree
+  bears in 3 to 5 years.
+layer: understory
+uses: [fruit]
+description: >-
+  An evergreen tree with clusters of sweet, red-skinned fruit in early summer. In Florida, grow a
+  named variety from an air layer or graft: 'Mauritius' bears most regularly, 'Brewster' has the
+  best flavour and resists anthracnose, and 'Hak Ip', 'Emperor' and 'Bosworth 3' suit home
+  gardens. A seedling does not come true to its parent.
+careNotes: >-
+  Needs well-drained, acid soil; on a wet site, plant on a mound. Water a young tree regularly. A
+  bearing tree flowers best after a cool, dry winter, so stop watering at the end of August and
+  hold off until it blooms unless there is a severe drought, then water from fruit set to
+  harvest. Keep it to about 10 to 15 feet by pruning right after harvest, and keep the low
+  branches.
+advisory: >-
+  UF/IFAS lists lychee for zones 10a to 11, so 9b is colder than it likes. Young trees are hurt at
+  28 to 32 F and need frost protection for about their first 3 years; a large tree can be badly
+  hurt or killed by several hours at 24 to 25 F. A seedling may not fruit for 10 years or more.
+
+sun: full-sun
+soilPh: { min: 5.0, max: 6.5 }
+spacing: 300 # inches
+zones: { min: 10a, max: 11b }
+# A young tree. A mature tree takes brief drops to about 26 F.
+minTempF: 32
+# Hours between 32 and 45 F that flowering needs (a California estimate).
+chillHours: 100
+
+tasks:
+  # Regular water while young. A bearing tree: none from September until it blooms.
+  water: { everyDays: 7 }
+  # Young trees about every 8 weeks; bearing trees from March through August only.
+  feed: { everyDays: 56, window: { from: 3, to: 8 }, pausedStages: [flowering] }
+  harvest: { everyDays: 7, window: { from: 5, to: 7 } }
+  # Look for webworm in new flower clusters, erinose mite, scale and leaf spots.
+  inspect: { everyDays: 14 }
+
+feederClass: moderate
+maxRate: { amount: 3, unit: lb }
+feedingPlan:
+  seedling:
+    emphasis: balanced
+    amount: { min: 0.25, max: 0.5, unit: lb }
+    note: >-
+      A complete feed with magnesium, such as 8-3-8-3 or 6-6-6-2, spread under the canopy about
+      every 8 weeks while the tree is young. Young trees burn easily, so never overdo it.
+  vegetative:
+    emphasis: balanced
+    amount: { min: 0.5, max: 2, unit: lb }
+    note: >-
+      The same feed, more as the tree grows: about 1 to 2 lb a time by its fourth year. No
+      nitrogen after August, or the tree grows leaves instead of flowers.
+  fruiting:
+    emphasis: balanced
+    amount: { min: 1, max: 3, unit: lb }
+    note: >-
+      A bearing tree gets 2 to 4 feeds between March and August, up to about 3 lb each from its
+      seventh year.
+
+harvest:
+  parts:
+    - part: fruit
+      when: >-
+        May to July, when the fruit is plump, fully coloured for its variety and sweet. Fruit
+        picked early stays sour.
+      how: Cut the stem a few inches behind the cluster rather than pulling single fruit.
+      afterHarvest: continues
+      amountUnit: lb
+  regrowthAdvice: >-
+    Prune right after harvest, before cool weather: cut upper limbs back to where they fork to
+    keep the tree about 10 to 15 feet tall, and keep the lower branches. No tip pruning after
+    August, or you cut off next year's flowers.
+
+neighbourNote: >-
+  Keep it 25 to 30 feet from buildings, other trees and power lines. Avoid ground where oaks grew,
+  which can carry mushroom root rot, and give it shelter from wind while young.
+
+risks:
+  - issueId: lychee-erinose-mite
+    note: The most damaging pest in Florida.
+  - issueId: anthracnose
+    note: Worst on 'Mauritius'; 'Brewster' resists it.
+  - issueId: scale-insects
+  - issueId: mushroom-root-rot
+    note: Most likely where oaks once grew.
+  - issueId: nematodes
+
+sources:
+  - name: UF/IFAS, Lychee Growing in the Florida Home Landscape (MG051)
+    url: https://ask.ifas.ufl.edu/publication/MG051
+    accessed: 2026-12-18
+    note: cold, varieties, propagation, soil, spacing, watering, feeding, pruning, harvest, pests
+  - name: UF/IFAS Gardening Solutions, Lychee
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/lychee/
+    accessed: 2026-12-18
+    note: zones, varieties, no nitrogen at bloom, erinose mite
+  - name: University of Hawaii CTAHR, Growing Lychee in Hawaii (F&N-2)
+    url: https://www3.ctahr.hawaii.edu/oc/freepubs/pdf/f_n-2.pdf
+    accessed: 2026-12-18
+    note: soil pH, dry cool period for flowering, spacing by variety
+  - name: UC Cooperative Extension Ventura County, Lychee
+    url: https://ucanr.edu/county/cooperative-extension-ventura-county/lychee
+    accessed: 2026-12-18
+    note: chill hours, frost protection while young, mature cold limit
+
+reviews: { core: null, feeding: null, companions: null }
+revision: 1
+revisedOn: 2026-12-18
