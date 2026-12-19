@@ -45,6 +45,16 @@ nematodes:
   kind: pest
   description: Microscopic worms that feed in roots, so the plant grows poorly and falls over easily.
   prevention: Start with clean plants and check their roots before planting.
+papaya-fruit-fly:
+  name: Papaya fruit fly
+  kind: pest
+  description: A wasp-like fly that lays eggs inside young papaya fruit; the larvae ruin it from within.
+  prevention: Cover small fruit with a paper bag or cloth and destroy fallen or damaged fruit.
+papaya-ringspot-virus:
+  name: Papaya ringspot virus
+  kind: disease
+  description: A virus spread by aphids that mottles and yellows leaves, rings the fruit and stunts the plant. There is no cure.
+  prevention: Remove infected plants at once and replant every 18 to 24 months.
 root-rot:
   name: Root rot
   kind: disease
