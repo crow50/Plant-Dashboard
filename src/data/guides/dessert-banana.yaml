@@ -1,0 +1,138 @@
+# Dessert (sweet, eaten fresh) banana, tuned to Florida 9b, where it freezes back most winters.
+# Plantains and cooking bananas get a guide of their own.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Dessert banana
+lifecycle: perennial
+lifecycleNote: >-
+  Each stalk flowers and fruits once, then dies. The clump (the mat) carries on from suckers.
+layer: understory
+uses: [fruit, biomass]
+description: >-
+  A giant herb with long paddle leaves and hanging bunches of sweet fruit eaten fresh. In central
+  Florida it often freezes to the ground in winter and regrows from the base, so fruit is not
+  certain every year. Disease-resistant varieties for Florida include 'Goldfinger' (FHIA-01),
+  'Mona Lisa' (FHIA-02) and 'Mysore'; 'Ice Cream' is also suggested for central Florida.
+careNotes: >-
+  Needs deep, well-drained soil rich in organic matter; on a wet site, plant on a mound. Keep the
+  ground weeded for a few feet around the clump and spread 2 to 6 inches of mulch. Keep three or
+  four stalks of different ages and remove extra suckers at ground level. Leave frost-browned
+  leaves on through winter, as they help insulate the plant, and trim them in spring.
+advisory: >-
+  A stalk needs about 10 to 15 months without a hard freeze to flower, so in 9b it may only fruit
+  after a mild winter. Choose a variety that resists Panama disease, such as 'Goldfinger',
+  'Mona Lisa' or 'Mysore'. Plant 'Apple' or 'Lady Finger' only where Panama disease has never
+  been, avoid 'Gros Michel', and expect 'Dwarf Cavendish' to fruit only after a frost-free winter.
+  Bananas stored
+  or left on the plant below about 58 to 60 F lose colour and quality, so never refrigerate green
+  fruit.
+
+sun: full-sun
+soilPh: { min: 5.5, max: 7.0 }
+# Dwarf types can be 8 feet apart, tall types at least 12.
+spacing: 120 # inches
+# Leaves and stalks are hurt at freezing. Below about 28 F the plant dies to the ground but
+# usually regrows from the base.
+minTempF: 32
+plantingWindows:
+  - zones: { min: 9b, max: 9b }
+    method: offset
+    months: { from: 3, to: 5 }
+
+tasks:
+  # About 1 to 1.5 inches a week, less in the cool months. Avoid soggy soil.
+  water:
+    everyDays: 4
+    byStage: { seedling: 3, vegetative: 4, flowering: 4, fruiting: 4, dormant: 10 }
+  # Every two months through the warm season.
+  feed: { everyDays: 60, window: { from: 3, to: 10 } }
+  # Check for extra suckers, weevils and leaf spots.
+  inspect: { everyDays: 14 }
+
+feederClass: heavy
+maxRate: { amount: 4, unit: lb }
+feedingPlan:
+  seedling:
+    emphasis: potassium
+    amount: { min: 0.5, max: 1, unit: lb }
+    note: >-
+      A high-potash feed such as 6-2-12 with 2 to 3 percent magnesium, spread evenly around the
+      clump and kept off the stalk.
+  vegetative:
+    emphasis: potassium
+    amount: { min: 1, max: 3, unit: lb }
+    note: >-
+      The same high-potash feed every two months, rising with the clump's age: about 1 lb from six
+      months, up to 3 lb by a year and a half.
+  flowering: &fruiting
+    emphasis: potassium
+    amount: { min: 3, max: 4, unit: lb }
+    note: >-
+      An established clump takes 3 to 4 lb of the high-potash feed every two months in the warm
+      season, less in winter.
+  fruiting: *fruiting
+
+harvest:
+  parts:
+    - part: fruit
+      when: >-
+        About 3 to 6 months after the flower stalk appears, when the fingers are plump and their
+        edges have rounded out, while still green.
+      how: >-
+        Cut off the whole bunch and hang it in a cool, shaded spot to ripen. Do not refrigerate it
+        green.
+      afterHarvest: ends-plant
+      amountUnit: lb
+  regrowthAdvice: >-
+    Cut the stalk that fruited at ground level, chop it and leave it as mulch. Keep one fruiting
+    stalk, one about half grown and one or two small sword suckers with narrow leaves; remove the
+    rest.
+
+neighbourNote: >-
+  Keep it about 10 feet or more from walls, and away from windows, power lines and other trees, as
+  a tall stalk can topple in strong wind. A warm spot on the south side, sheltered from wind, suits
+  it best.
+
+risks:
+  - issueId: fusarium-wilt
+    note: Panama disease. Present in Florida soils; 'Apple' and 'Lady Finger' are prone to it.
+  - issueId: sigatoka
+    note: Worse in wet weather; 'Dwarf Cavendish' is prone to it. Home plants often do fine unsprayed.
+  - issueId: banana-weevil
+    note: Use clean planting suckers and clear away old stalks.
+  - issueId: nematodes
+    note: Check the roots of a new sucker before planting.
+  - issueId: root-rot
+    note: In soil that stays wet after summer rain.
+
+sources:
+  - name: UF/IFAS, Banana Growing in the Florida Home Landscape (MG040)
+    url: https://ask.ifas.ufl.edu/publication/MG040
+    accessed: 2026-12-18
+    note: soil, spacing, planting, watering, feeding, cold, suckers, harvest, pests
+  - name: UF/IFAS TREC and Miami-Dade Extension, Banana cultivars for Florida (Crane et al.)
+    url: https://www.growables.org/information/TropicalFruit/documents/BananacultivarsforFlorida.pdf
+    accessed: 2026-12-18
+    note: dessert varieties and their disease resistance
+  - name: UF/IFAS Gardening Solutions, Bananas
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/bananas/
+    accessed: 2026-12-18
+    note: watering, feeding, suckers, varieties
+  - name: UF/IFAS Northwest District Extension, bananas after a freeze
+    url: https://nwdistrict.ifas.ufl.edu/hort/?p=13163
+    accessed: 2026-12-18
+    note: leave browned leaves on in winter, varieties
+  - name: Texas A&M AgriLife Extension, Banana fact sheet
+    url: https://aggie-horticulture.tamu.edu/fruit-nut/fact-sheets/banana
+    accessed: 2026-12-18
+    note: spacing, time to flower, cold kill, harvest, cut the fruited stalk
+  - name: University of Hawaii CTAHR, Banana general information
+    url: https://cms.ctahr.hawaii.edu/ckm/Home/Crops/Fruits-and-Nuts/Banana/Banana-General-Information
+    accessed: 2026-12-18
+    note: soil pH, spacing, suckers per clump, fruit storage temperature
+
+reviews:
+  core: { by: EJ, on: 2026-12-18, revision: 1 }
+  feeding: { by: EJ, on: 2026-12-18, revision: 1 }
+  companions: null
+revision: 1
+revisedOn: 2026-12-18

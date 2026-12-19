@@ -1,10 +1,20 @@
 # Pests, diseases and deficiencies that Plant Guides name in `risks`. Carried over from the old
 # list as guides need them.
+banana-weevil:
+  name: Banana weevil
+  kind: pest
+  description: A beetle whose grubs tunnel into the base and lower stalk of a banana, weakening it until it topples.
+  prevention: Plant clean suckers and clear away old, cut stalks.
 bird-damage:
   name: Bird damage
   kind: pest
   description: Birds eat the fruit or seeds.
   prevention: Cover with netting or use visual deterrents.
+fusarium-wilt:
+  name: Fusarium wilt (Panama disease)
+  kind: disease
+  description: A soil fungus that blocks the plant's water vessels, so leaves yellow and wilt and the plant dies. It stays in the soil for years.
+  prevention: Plant resistant varieties and clean planting material in soil where it has not occurred.
 gray-mold:
   name: Gray mold (Botrytis)
   kind: disease
@@ -15,11 +25,21 @@ iron-chlorosis:
   kind: deficiency
   description: Leaves turn yellow while their veins stay green, often because the soil pH is high.
   prevention: Keep the soil pH in the plant's range; chelated iron helps in the meantime.
+nematodes:
+  name: Root nematodes
+  kind: pest
+  description: Microscopic worms that feed in roots, so the plant grows poorly and falls over easily.
+  prevention: Start with clean plants and check their roots before planting.
 root-rot:
   name: Root rot
   kind: disease
   description: Roots decay in waterlogged soil, and the plant weakens or dies suddenly.
   prevention: Plant where water drains well, raise the bed if needed and do not overwater.
+sigatoka:
+  name: Sigatoka leaf spot
+  kind: disease
+  description: A fungus that streaks and spots banana leaves until they die early, which shrinks the bunch.
+  prevention: Remove badly spotted leaves and give the plant room for air to move.
 spotted-wing-drosophila:
   name: Spotted wing drosophila
   kind: pest
