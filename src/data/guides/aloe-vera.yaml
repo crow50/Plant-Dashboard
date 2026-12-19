@@ -9,7 +9,13 @@ layer: herbaceous
 uses: [medicinal, ornamental]
 description: >-
   A stemless succulent with thick, fleshy, grey-green leaves full of clear gel, grown for soothing
-  minor burns and cuts. It grows 1 to 2 feet tall and spreads by pups.
+  minor burns and cuts. It grows 1 to 2 feet tall and spreads by pups. How to tell it from
+  ornamental aloes: aloe vera has plain grey-green leaves (some forms have white flecks) edged with
+  small, soft white teeth, and yellow tube flowers on a tall summer spike. Soap aloe (Aloe
+  maculata), the aloe most often planted in Florida landscapes, has leaves marked with H-shaped
+  spots, sharp spines on the edges, and red to yellow flowers in a flat-topped cluster. Aloes cross
+  easily, so a garden aloe can be hard to name by sight; buy a plant labelled Aloe vera if you want
+  it for gel.
 careNotes: >-
   Plant it where water drains away fast, in the ground or in a pot with a large drainage hole and a
   gritty cactus mix. Let the soil dry out completely between waterings and water less in winter;
@@ -17,8 +23,11 @@ careNotes: >-
   it. Move a plant from shade into full sun gradually, or it can sunburn. Pull pups once they are a
   couple of inches tall, let the cut end dry for about a week, then replant.
 advisory: >-
-  The leaves are mildly toxic if eaten and harmful to cats, dogs and horses; the gel can irritate
-  some skin, so test a small patch first. Frost damages the leaves: give it cover in a hard freeze.
+  Use gel only from a plant you know is aloe vera, on the skin, and test a small patch first. Soap
+  aloe and other ornamental aloes are for looks: soap aloe's sap foams and can irritate skin. Under
+  the skin of every aloe leaf is a bitter yellow latex that acts as a strong laxative; keep it out
+  of the gel and do not eat the leaf. The leaves are harmful to cats, dogs and horses. Frost
+  damages the leaves, so cover the plant in a hard freeze.
 
 sun: full-sun
 spacing: 24 # inches
@@ -67,6 +76,26 @@ sources:
     url: https://blogs.ifas.ufl.edu/charlotteco/2025/11/25/one-of-the-most-popular-houseplants-aloe-easy-going-growing
     accessed: 2026-12-19
     note: drainage, overwatering and root rot, sunburn, side shoots
+  - name: UF/IFAS Gardening Solutions, Soap aloe
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/soap-aloe/
+    accessed: 2026-12-19
+    note: soap aloe looks, spines, flowers, grows statewide
+  - name: UF/IFAS Extension Charlotte County, Suds in the garden (R. Mitchell, 2022)
+    url: https://blogs.ifas.ufl.edu/charlotteco/2022/08/28/suds-in-the-garden/
+    accessed: 2026-12-19
+    note: soap aloe sap can irritate skin
+  - name: NIH National Center for Complementary and Integrative Health, Aloe vera
+    url: https://www.nccih.nih.gov/health/aloe-vera
+    accessed: 2026-12-19
+    note: gel versus latex, laxative and safety
+  - name: Wikipedia, Aloe vera
+    url: https://en.wikipedia.org/wiki/Aloe_vera
+    accessed: 2026-12-19
+    note: leaf teeth, flecks, yellow flowers
+  - name: Wikipedia, Aloe maculata
+    url: https://en.wikipedia.org/wiki/Aloe_maculata
+    accessed: 2026-12-19
+    note: H-shaped spots, flat-topped flowers, hybridizes easily
   - name: University of Arizona Cooperative Extension, Aloe Vera (Backyard Gardener, 2024)
     url: https://extension.arizona.edu/sites/extension.arizona.edu/files/attachment/AloeVera.pdf
     accessed: 2026-12-19
