@@ -37,16 +37,23 @@ browser (SDK, tunnel option) --POST /telemetry/envelope--> this site's Worker --
 
 ## Turning it on for a deployment
 
-Nothing is on until all three are done, and the first two are the owner's:
+Nothing reports until all three are done. The project and tunnel rule exist; the other two need the
+owner's Cloudflare login.
 
-1. **A GlitchTip project** for Plant Dashboard (its DSN is `https://<key>@<host>/<project id>`).
-   If the host is the public ingest (`glitchtip.earthtoorbit.space`), that tunnel's path rule must
-   list the new project id, as for any public project (`sentry/README.md`, "Adding another public project").
-2. **The Worker secret**: `npx wrangler secret put GLITCHTIP_DSN` and paste the DSN. It needs a
-   Cloudflare login. Until then the route answers `404` and a build with the DSN reports nowhere.
+1. **GlitchTip project: done.** `plant-dashboard`, project id **4** (IP scrubbing on), made on the
+   Pi. The public ingest host's tunnel lists it (`^/api/(2|3|4)/envelope/?$`, `sentry/README.md`).
+   The DSN (`https://<key>@glitchtip.earthtoorbit.space/4`) is in that README on the Pi, not in this repo.
+2. **The Worker secret**, from a checkout of this repo (once, with a Cloudflare login):
+
+   ```
+   npx wrangler secret put GLITCHTIP_DSN     # paste the DSN
+   ```
+
+   Until then the route answers `404` and nothing is forwarded.
 3. **The build variable** `VITE_SENTRY_DSN` (the same DSN; its key is a public ingest key and ends
-   up in the bundle) in the Cloudflare build settings, optionally `VITE_RELEASE` (a commit). Without
-   it Settings has no "Help fix bugs" card.
+   up in the bundle) in the Cloudflare dashboard: the `plant-dashboard` worker, Settings, Build,
+   Variables and secrets. Optionally `VITE_RELEASE`. Then redeploy. Without it Settings has no
+   "Help fix bugs" card.
 
 To stop: remove the secret (reports stop at once and the app is unaffected), or rotate the key in
 GlitchTip. A device's own switch is in Settings.
