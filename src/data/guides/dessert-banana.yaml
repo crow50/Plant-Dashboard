@@ -1,14 +1,17 @@
-# Banana, tuned to Florida 9b, where it freezes back most winters.
+# Dessert (sweet, eaten fresh) banana, tuned to Florida 9b, where it freezes back most winters.
+# Plantains and cooking bananas get a guide of their own.
 # Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
-name: Banana
+name: Dessert banana
 lifecycle: perennial
 lifecycleNote: >-
   Each stalk flowers and fruits once, then dies. The clump (the mat) carries on from suckers.
 layer: understory
 uses: [fruit, biomass]
 description: >-
-  A giant herb with long paddle leaves and hanging bunches of fruit. In central Florida it often
-  freezes to the ground in winter and regrows from the base, so fruit is not certain every year.
+  A giant herb with long paddle leaves and hanging bunches of sweet fruit eaten fresh. In central
+  Florida it often freezes to the ground in winter and regrows from the base, so fruit is not
+  certain every year. Disease-resistant varieties for Florida include 'Goldfinger' (FHIA-01),
+  'Mona Lisa' (FHIA-02) and 'Mysore'; 'Ice Cream' is also suggested for central Florida.
 careNotes: >-
   Needs deep, well-drained soil rich in organic matter; on a wet site, plant on a mound. Keep the
   ground weeded for a few feet around the clump and spread 2 to 6 inches of mulch. Keep three or
@@ -16,7 +19,10 @@ careNotes: >-
   leaves on through winter, as they help insulate the plant, and trim them in spring.
 advisory: >-
   A stalk needs about 10 to 15 months without a hard freeze to flower, so in 9b it may only fruit
-  after a mild winter. Choose disease-resistant varieties such as the FHIA types. Bananas stored
+  after a mild winter. Choose a variety that resists Panama disease, such as 'Goldfinger',
+  'Mona Lisa' or 'Mysore'. Plant 'Apple' or 'Lady Finger' only where Panama disease has never
+  been, avoid 'Gros Michel', and expect 'Dwarf Cavendish' to fruit only after a frost-free winter.
+  Bananas stored
   or left on the plant below about 58 to 60 F lose colour and quality, so never refrigerate green
   fruit.
 
@@ -88,9 +94,9 @@ neighbourNote: >-
 
 risks:
   - issueId: fusarium-wilt
-    note: Panama disease. Present in Florida soils; plant resistant varieties and clean suckers.
+    note: Panama disease. Present in Florida soils; 'Apple' and 'Lady Finger' are prone to it.
   - issueId: sigatoka
-    note: Worse in wet weather. Home plants often get by without spraying.
+    note: Worse in wet weather; 'Dwarf Cavendish' is prone to it. Home plants often do fine unsprayed.
   - issueId: banana-weevil
     note: Use clean planting suckers and clear away old stalks.
   - issueId: nematodes
@@ -103,6 +109,10 @@ sources:
     url: https://ask.ifas.ufl.edu/publication/MG040
     accessed: 2026-12-18
     note: soil, spacing, planting, watering, feeding, cold, suckers, harvest, pests
+  - name: UF/IFAS TREC and Miami-Dade Extension, Banana cultivars for Florida (Crane et al.)
+    url: https://www.growables.org/information/TropicalFruit/documents/BananacultivarsforFlorida.pdf
+    accessed: 2026-12-19
+    note: dessert varieties and their disease resistance
   - name: UF/IFAS Gardening Solutions, Bananas
     url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/bananas/
     accessed: 2026-12-18
@@ -122,4 +132,4 @@ sources:
 
 reviews: { core: null, feeding: null, companions: null }
 revision: 1
-revisedOn: 2026-12-18
+revisedOn: 2026-12-19
