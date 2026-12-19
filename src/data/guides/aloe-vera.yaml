@@ -1,0 +1,77 @@
+# Aloe vera (Aloe vera, also sold as Aloe barbadensis), the medicinal aloe, tuned to Florida 9b.
+# Ornamental aloes are other species and would get guides of their own.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Aloe vera
+lifecycle: perennial
+lifecycleNote: >-
+  A long-lived succulent that spreads into a clump by side shoots (pups).
+layer: herbaceous
+uses: [medicinal, ornamental]
+description: >-
+  A stemless succulent with thick, fleshy, grey-green leaves full of clear gel, grown for soothing
+  minor burns and cuts. It grows 1 to 2 feet tall and spreads by pups.
+careNotes: >-
+  Plant it where water drains away fast, in the ground or in a pot with a large drainage hole and a
+  gritty cactus mix. Let the soil dry out completely between waterings and water less in winter;
+  once established in the ground it can live on rain alone. Overwatering is the usual way to lose
+  it. Move a plant from shade into full sun gradually, or it can sunburn. Pull pups once they are a
+  couple of inches tall, let the cut end dry for about a week, then replant.
+advisory: >-
+  The leaves are mildly toxic if eaten and harmful to cats, dogs and horses; the gel can irritate
+  some skin, so test a small patch first. Frost damages the leaves: give it cover in a hard freeze.
+
+sun: full-sun
+spacing: 24 # inches
+# Frost hurts the leaves. Established plants in Jacksonville have come through the mid 20s.
+minTempF: 32
+
+tasks:
+  # Only when the soil has dried out completely; less in winter.
+  water:
+    everyDays: 14
+    byStage: { dormant: 30 }
+  # One light feed in spring.
+  feed: { everyDays: 365, window: { from: 3, to: 4 } }
+  # Remove pups and look for mealybugs, scale and soft, rotting leaves.
+  inspect: { everyDays: 30 }
+
+feederClass: light
+feedingPlan:
+  vegetative:
+    emphasis: balanced
+    note: A light dose of houseplant fertiliser in spring, at the label rate. It needs little else.
+
+harvest:
+  parts:
+    - part: leaf gel
+      when: Any time from a mature outer leaf, about an inch wide at the base.
+      how: Cut the leaf off at its base and slice it open for the gel.
+      afterHarvest: continues
+
+risks:
+  - issueId: root-rot
+    note: From overwatering, a pot that is too big or a saucer left full.
+  - issueId: mealybugs
+  - issueId: scale-insects
+
+sources:
+  - name: NC State Extension Gardener Plant Toolbox, Aloe vera
+    url: https://plants.ces.ncsu.edu/plants/aloe-vera/
+    accessed: 2026-12-19
+    note: zones, soil, light, watering, size, pests, toxicity
+  - name: University of North Florida Botanical Garden, Aloe vera
+    url: https://www.unf.edu/botanical-garden/plants/aloe-vera.html
+    accessed: 2026-12-19
+    note: cold in north Florida, soil, light
+  - name: UF/IFAS Extension Charlotte County, aloe growing (R. Mitchell, 2025)
+    url: https://blogs.ifas.ufl.edu/charlotteco/2025/11/25/one-of-the-most-popular-houseplants-aloe-easy-going-growing
+    accessed: 2026-12-19
+    note: drainage, overwatering and root rot, sunburn, side shoots
+  - name: University of Arizona Cooperative Extension, Aloe Vera (Backyard Gardener, 2024)
+    url: https://extension.arizona.edu/sites/extension.arizona.edu/files/attachment/AloeVera.pdf
+    accessed: 2026-12-19
+    note: potting mix, spring feed, pups, harvesting a leaf
+
+reviews: { core: null, feeding: null, companions: null }
+revision: 1
+revisedOn: 2026-12-19

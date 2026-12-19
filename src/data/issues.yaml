@@ -35,6 +35,11 @@ lychee-erinose-mite:
   kind: pest
   description: A tiny mite that makes leaves curl and grow a brown felt underneath, and can sharply cut the crop.
   prevention: Buy clean trees, and cut off and bin infested shoots.
+mealybugs:
+  name: Mealybugs
+  kind: pest
+  description: Small, white, cottony insects that cluster in leaf joints and suck sap, leaving sticky honeydew.
+  prevention: Check new plants before bringing them home, and wipe or prune out small clusters.
 mushroom-root-rot:
   name: Mushroom root rot
   kind: disease
