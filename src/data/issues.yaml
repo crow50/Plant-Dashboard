@@ -1,5 +1,10 @@
 # Pests, diseases and deficiencies that Plant Guides name in `risks`. Carried over from the old
 # list as guides need them.
+anthracnose:
+  name: Anthracnose
+  kind: disease
+  description: A fungus that makes dark, sunken spots on fruit, leaves or flowers, worst in warm, wet weather.
+  prevention: Grow resistant varieties, let air move through the canopy and clear away infected fruit.
 banana-weevil:
   name: Banana weevil
   kind: pest
@@ -25,6 +30,16 @@ iron-chlorosis:
   kind: deficiency
   description: Leaves turn yellow while their veins stay green, often because the soil pH is high.
   prevention: Keep the soil pH in the plant's range; chelated iron helps in the meantime.
+lychee-erinose-mite:
+  name: Lychee erinose mite
+  kind: pest
+  description: A tiny mite that makes leaves curl and grow a brown felt underneath, and can sharply cut the crop.
+  prevention: Buy clean trees, and cut off and bin infested shoots.
+mushroom-root-rot:
+  name: Mushroom root rot
+  kind: disease
+  description: A soil fungus, common where oaks grew, that rots the roots and can kill a tree; clusters of mushrooms may grow at its base.
+  prevention: Avoid planting where oaks grew or a tree died of it, and keep the root zone from staying wet.
 nematodes:
   name: Root nematodes
   kind: pest
@@ -35,6 +50,11 @@ root-rot:
   kind: disease
   description: Roots decay in waterlogged soil, and the plant weakens or dies suddenly.
   prevention: Plant where water drains well, raise the bed if needed and do not overwater.
+scale-insects:
+  name: Scale insects
+  kind: pest
+  description: Small, still insects that cling to bark or leaves and suck sap, leaving sticky honeydew and sooty mould.
+  prevention: Check bark and leaves often, prune out heavy patches and encourage the insects that eat them.
 sigatoka:
   name: Sigatoka leaf spot
   kind: disease
