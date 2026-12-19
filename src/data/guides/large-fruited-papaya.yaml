@@ -1,0 +1,125 @@
+# Large-fruited papaya ('Red Lady', 'Maradol', 'Tainung No. 1'), the types UF/IFAS names for
+# Florida, tuned to 9b, the cold edge of where it grows. Small Hawaiian 'Solo' types are more prone
+# to ringspot virus and would get a guide of their own.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Large-fruited papaya
+lifecycle: perennial
+lifecycleNote: >-
+  Short-lived. Because of ringspot virus, plan to replant every 18 to 24 months; in 9b a freeze may
+  end it sooner.
+layer: understory
+uses: [fruit, vegetable]
+description: >-
+  A fast, single-stemmed plant with a crown of big leaves and heavy fruit along the trunk. Florida
+  gardens grow large-fruited varieties such as 'Red Lady', 'Maradol' and 'Tainung No. 1'. Ripe
+  fruit is eaten fresh; green fruit can be cooked as a vegetable.
+careNotes: >-
+  Needs full sun, shelter from wind and soil that drains fast; on a wet site, plant on a mound.
+  Plants are male, female or bisexual and only females and bisexuals fruit, so set out two or
+  three seedlings near each other and thin out males once flowers show, after about 5 months.
+  Water often but never let the soil stay soggy. Bag young fruit in paper or cloth against the
+  papaya fruit fly.
+advisory: >-
+  Damaged or killed below 31 F, and it flowers poorly below 59 F, so in 9b expect a short life
+  and give it cold protection. Remove any plant with ringspot virus (yellow mottled leaves, rings
+  on the fruit) so it does not spread.
+
+sun: full-sun
+soilPh: { min: 4.5, max: 8.0 }
+spacing: 96 # inches
+zones: { min: 9b, max: 11b }
+minTempF: 31
+# Fruit from about 7 to 11 months after planting.
+daysToMaturity: { min: 210, max: 330 }
+plantingWindows:
+  # Start in containers in winter; set out once it warms in spring.
+  - zones: { min: 9b, max: 9b }
+    method: transplant
+    months: { from: 3, to: 5 }
+
+tasks:
+  # Every other day on sand in hot, dry weather; every 3 to 4 days on loam.
+  water: { everyDays: 2 }
+  # Small amounts every 2 weeks while young, then monthly once it flowers.
+  feed:
+    everyDays: 14
+    byStage: { flowering: 30, fruiting: 30 }
+  harvest: { everyDays: 7 }
+  # Look for ringspot, fruit fly, whitefly, mites and leaf spots.
+  inspect: { everyDays: 14 }
+
+feederClass: heavy
+maxRate: { amount: 2, unit: lb }
+feedingPlan:
+  seedling:
+    emphasis: balanced
+    amount: { min: 0.25, max: 0.5, unit: lb }
+    note: >-
+      A complete feed with magnesium, about every 2 weeks for the first 3 months. Small, frequent
+      feeds suit it best.
+  vegetative:
+    emphasis: balanced
+    amount: { min: 0.5, max: 0.75, unit: lb }
+    note: The same feed every 2 weeks from the fourth to the seventh month.
+  flowering: &bearing
+    emphasis: balanced
+    amount: { min: 1, max: 2, unit: lb }
+    note: >-
+      From about the eighth month, 1 to 2 lb of the same feed once a month, a little less in the
+      cool months.
+  fruiting: *bearing
+
+harvest:
+  parts:
+    - part: fruit
+      when: >-
+        When the skin starts turning from green to yellow; it finishes ripening on the counter in a
+        few days and keeps 4 to 7 days once ripe.
+      how: Twist or cut the fruit from the trunk.
+      afterHarvest: continues
+      amountUnit: lb
+    - part: green fruit
+      when: Any time while full-sized and still green, to cook as a vegetable.
+      how: Cut it from the trunk.
+      afterHarvest: continues
+      amountUnit: lb
+
+neighbourNote: >-
+  Keep it 7 to 10 feet from other plants, buildings and power lines, in a spot sheltered from wind;
+  a heavily loaded plant can topple.
+
+risks:
+  - issueId: papaya-ringspot-virus
+    note: The most important papaya disease in Florida.
+  - issueId: papaya-fruit-fly
+    note: Bag the fruit while small.
+  - issueId: root-rot
+    note: Comes quickly from too much water or poor drainage.
+  - issueId: nematodes
+    note: Hard to manage; grow in a container where they are known.
+  - issueId: anthracnose
+
+sources:
+  - name: UF/IFAS, Papaya Growing in the Florida Home Landscape (MG054)
+    url: https://ask.ifas.ufl.edu/publication/MG054
+    accessed: 2026-12-18
+    note: cold, varieties, sexes, soil, spacing, watering, feeding, harvest, pests
+  - name: UF/IFAS Gardening Solutions, Papaya
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/papaya.html
+    accessed: 2026-12-18
+    note: zones, cold protection, Solo types and ringspot, planting time, harvest
+  - name: Texas A&M AgriLife Extension, Papaya fact sheet
+    url: https://aggie-horticulture.tamu.edu/fruit-nut/fact-sheets/papaya
+    accessed: 2026-12-18
+    note: freeze damage and regrowth, spacing, time to fruit, root rot
+  - name: University of Hawaii, Commodity Fact Sheet PA-3(A) Papaya (1989)
+    url: https://scholarspace.manoa.hawaii.edu/server/api/core/bitstreams/4a132e8c-b164-4b53-afeb-6e7626ea5110/content
+    accessed: 2026-12-18
+    note: soil pH, sexes, harvest at colour break
+
+reviews:
+  core: { by: EJ, on: 2026-12-19, revision: 1 }
+  feeding: { by: EJ, on: 2026-12-19, revision: 1 }
+  companions: null
+revision: 1
+revisedOn: 2026-12-18
