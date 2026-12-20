@@ -1,0 +1,101 @@
+# Sweet basil (Ocimum basilicum, the 'Genovese' type), tuned to Florida 9b. Thai, lemon, holy and
+# other basils would get guides of their own.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Sweet basil
+lifecycle: annual
+lifecycleNote: >-
+  Grown as an annual in Florida. Letting it flower and set seed shortens its life.
+layer: herbaceous
+uses: [herb]
+description: >-
+  The large-leaved cooking basil used for pesto and fresh in summer dishes, such as 'Genovese'.
+  'Prospera', 'Rutgers Devotion' and 'Rutgers Obsession' are sweet basils bred to resist downy
+  mildew, Florida's worst basil disease.
+careNotes: >-
+  Sow in early spring once frost is past and nights stay above about 55 F, or again in early fall.
+  Give it sun with a little afternoon shade and moist, well-drained soil; a raised bed or pot
+  helps. Water at the base rather than over the leaves, and mulch to keep the soil evenly moist.
+  Pinch the tips to keep it bushy and pinch off flower buds as soon as they appear. Go easy on
+  fertiliser, as too much dulls the flavour.
+advisory: >-
+  Downy mildew is the main basil disease in Florida and every ordinary sweet basil catches it
+  easily. Choose a resistant variety, give plants room for air to move, keep the leaves dry and
+  pull any plant that yellows with grey fuzz underneath. Thai, lemon and red basils are less
+  prone to it. Leaves blacken and drop below about 40 F.
+
+sun: full-sun
+soilPh: { min: 5.8, max: 6.5 }
+spacing: 10 # inches
+minTempF: 40
+plantingWindows:
+  - zones: { min: 9b, max: 9b }
+    method: seed
+    months: { from: 3, to: 4 }
+  - zones: { min: 9b, max: 9b }
+    method: seed
+    months: { from: 9, to: 10 }
+
+tasks:
+  # Keep the soil evenly moist; water at the base.
+  water: { everyDays: 3 }
+  # A light feed now and then if growth slows and leaves pale.
+  feed: { everyDays: 45 }
+  # Pick tips and pinch off flower buds.
+  harvest: { everyDays: 7 }
+  # Check leaf undersides early in the morning for downy mildew.
+  inspect: { everyDays: 7 }
+
+feederClass: light
+feedingPlan:
+  seedling:
+    emphasis: balanced
+    note: >-
+      Work a balanced garden fertiliser into the bed before planting, at the label rate or as a
+      soil test advises.
+  vegetative:
+    emphasis: balanced
+    note: >-
+      A light side dressing about two months after planting if growth slows and the leaves pale.
+      More than that costs flavour.
+
+harvest:
+  parts:
+    - part: leaves
+      when: Any time once the plant is a few inches tall; the newest leaves taste best.
+      how: >-
+        Pick single leaves or pinch off branch tips just above one or two pairs of leaves, which
+        also makes the plant bushier.
+      afterHarvest: regrows
+      amountUnit: oz
+
+risks:
+  - issueId: basil-downy-mildew
+    note: The most damaging basil disease in Florida.
+  - issueId: fusarium-wilt
+    note: Choose resistant varieties such as 'Newton' or 'Prospera'.
+  - issueId: gray-mold
+    note: Gets in through picking cuts in wet weather.
+  - issueId: aphids
+  - issueId: root-rot
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Basil
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/basil/
+    accessed: 2026-12-20
+    note: planting time, cold, sun, soil, spacing, pinching, annual in Florida, downy mildew
+  - name: UF/IFAS, Florida Plant Disease Management Guide, Sweet Basil (PP113)
+    url: https://ask.ifas.ufl.edu/publication/PP113
+    accessed: 2026-12-20
+    note: downy mildew symptoms and control, resistant varieties
+  - name: UF/IFAS, Florida Vegetable Gardening Guide (VH021)
+    url: https://ask.ifas.ufl.edu/publication/VH021
+    accessed: 2026-12-20
+    note: garden soil pH and fertiliser practice
+  - name: Clemson HGIC, Basil
+    url: https://hgic.clemson.edu/factsheet/basil/
+    accessed: 2026-12-20
+    note: soil pH, spacing, feeding, pinching, harvest, pests, resistant varieties
+
+reviews: { core: null, feeding: null, companions: null }
+revision: 1
+revisedOn: 2026-12-20
