@@ -96,6 +96,9 @@ sources:
     accessed: 2026-12-20
     note: soil pH, spacing, feeding, pinching, harvest, pests, resistant varieties
 
-reviews: { core: null, feeding: null, companions: null }
+reviews:
+  core: { by: EJ, on: 2026-12-20, revision: 1 }
+  feeding: { by: EJ, on: 2026-12-20, revision: 1 }
+  companions: null
 revision: 1
 revisedOn: 2026-12-20
