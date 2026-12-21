@@ -55,6 +55,11 @@ owner's Cloudflare login.
    Variables and secrets. Optionally `VITE_RELEASE`. Then redeploy. Without it Settings has no
    "Help fix bugs" card.
 
+If a report does not arrive, post any valid envelope to `/telemetry/envelope` and read the answer: `404` secret not
+set, `400` not one event for this project (or the build's DSN differs from the secret's key or project), `413` too big,
+`502` with `X-Upstream: <status>` (the tracker refused it, for example `403` for a wrong key) or
+`X-Upstream: unreachable` (the Worker could not connect). `204` means it was forwarded.
+
 To stop: remove the secret (reports stop at once and the app is unaffected), or rotate the key in
 GlitchTip. A device's own switch is in Settings.
 
