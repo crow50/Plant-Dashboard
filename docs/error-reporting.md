@@ -37,12 +37,12 @@ browser (SDK, tunnel option) --POST /telemetry/envelope--> this site's Worker --
 
 ## Turning it on for a deployment
 
-Nothing reports until all three are done. The project and tunnel rule exist; the other two need the
+Nothing reports until all three are done. The project and tunnel rules exist; the other two need the
 owner's Cloudflare login.
 
 1. **GlitchTip project: done.** `plant-dashboard`, project id **4** (IP scrubbing on), made on the
    Pi. The public ingest host's tunnel lists it (`^/api/(2|3|4)/envelope/?$`, `sentry/README.md`).
-   The DSN (`https://<key>@glitchtip.earthtoorbit.space/4`) is in that README on the Pi, not in this repo.
+   The same project is reachable on `glitchtip.ernestbaker.me` (the host for this app and the other non-Rocket-Junkie apps). The DSN (`https://<key>@glitchtip.ernestbaker.me/4`) is in that README on the Pi, not in this repo.
 2. **The Worker secret**, from a checkout of this repo (once, with a Cloudflare login):
 
    ```
