@@ -96,7 +96,7 @@ export async function forwardEnvelope(
         method: 'POST',
         headers: { 'Content-Type': 'application/x-sentry-envelope' },
         body: text,
-        redirect: 'error',
+        redirect: 'manual',
         signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
       },
     );

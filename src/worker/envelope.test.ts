@@ -71,7 +71,7 @@ describe('forwardEnvelope', () => {
     expect(url).toBe('https://glitchtip.example/api/7/envelope/?sentry_key=abc123&sentry_version=7');
     expect(init.body).toBe(body);
     expect(init.headers).toEqual({ 'Content-Type': 'application/x-sentry-envelope' });
-    expect(init.redirect).toBe('error');
+    expect(init.redirect).toBe('manual'); // never follow a redirect: a 3xx is not ok, so it answers 502
   });
 
   it('is off, answering 404, until the secret is set', async () => {
