@@ -5,11 +5,21 @@ anthracnose:
   kind: disease
   description: A fungus that makes dark, sunken spots on fruit, leaves or flowers, worst in warm, wet weather.
   prevention: Grow resistant varieties, let air move through the canopy and clear away infected fruit.
+aphids:
+  name: Aphids
+  kind: pest
+  description: Small soft insects that cluster on new growth and suck sap, curling leaves and leaving sticky honeydew.
+  prevention: Spray them off with water or use insecticidal soap, and let ladybugs and other predators work.
 banana-weevil:
   name: Banana weevil
   kind: pest
   description: A beetle whose grubs tunnel into the base and lower stalk of a banana, weakening it until it topples.
   prevention: Plant clean suckers and clear away old, cut stalks.
+basil-downy-mildew:
+  name: Basil downy mildew
+  kind: disease
+  description: A water mould that yellows basil leaves between the veins and grows grey-purple fuzz underneath, then browns them. Spread by wind and on seed.
+  prevention: Grow resistant varieties from clean seed, space plants for air, keep leaves dry and pull infected plants.
 bird-damage:
   name: Bird damage
   kind: pest
