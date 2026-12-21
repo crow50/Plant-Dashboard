@@ -8,6 +8,7 @@ import { openGardenStore } from './db/store'
 import { watchForInstall } from './pwa/install'
 import { setTrustedTypesPolicy } from './pwa/trustedTypes'
 import { registerServiceWorker } from './pwa/update'
+import { startErrorReporting } from './telemetry/errorReporting'
 import '@fontsource-variable/inter'
 import './index.css'
 
@@ -15,6 +16,8 @@ import './index.css'
 setTrustedTypesPolicy()
 watchForInstall()
 registerServiceWorker()
+// Only if this device opted in (Settings), and only in a build made with a DSN.
+void startErrorReporting()
 
 // Opened once, outside React, so StrictMode's double mount cannot open it twice.
 const opening = openGardenStore({

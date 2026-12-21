@@ -71,3 +71,14 @@ Keep it honest: with one user and curated data, most "conflicts" are a person ch
 
 - **Keep claims apart from the chosen value** (source, field, value, retrieved-at), so a choice can be re-run when trust changes. A claim is an entity and its source an agent, `wasAttributedTo` it (see Provenance above).
 - **No library is chosen or installed.** The `truthdiscovery` package on PyPI is ruled out: its last release (1.0.4) is from March 2023 and it pins exact old versions of its dependencies (Flask 2.2.3, numpy 1.24.2, scipy 1.10.1, matplotlib 3.7.1 and more). It is Python, and this app is TypeScript anyway. Write a small, tested TypeScript function over the claim records, checked against the TruthFinder paper's worked example, in the first PR that computes a trust score.
+
+## API, MCP server and agent integration
+
+The household's standard for all its apps (decided in `crow50/libraryassembler`, ADR 0009, in open [PR #71](https://github.com/crow50/libraryassembler/pull/71) until it merges): a versioned JSON API, an MCP server on the same code, and documentation written for agents. It applies here, but **Plant Dashboard has no server that holds the data**: a Garden lives in IndexedDB on the device (ADR 0001), and the only server code is the `/telemetry/*` Worker route. So there is no API or MCP server to build today, and that is a gap to state, not to fill with a fake one.
+
+- **What an agent can use now:** the backup file (`src/backup/file.ts`, validated by `src/backup/schemas.ts`) is the one machine-readable interface to a Garden. Keep its schema versioned and documented; do not add a second export format.
+- **When a server or sync exists** (Drive sync, ADR 0001, or anything that stores Gardens off the device), raise an issue first, then follow ADR 0009 (read it in that PR): one service layer with thin fronts (pages, API, MCP), an API under `/api/v1` with reason codes and cursor paging, per-owner API keys shown once and stored hashed (never the session cookie), MCP tools shaped around tasks and without destructive actions, and a "For agents" page built from the OpenAPI document and the tool list.
+- **Provenance still applies to agents:** an API key's label is a software **agent** that `actedOnBehalfOf` the owner (PROV-DM), and the key's id is stored, never the key.
+- **Definition of done, once an API exists:** a feature is not finished until its API endpoint and a test for it exist.
+- **No language model calls from the app itself** without a decision recorded as an ADR (cost, privacy and provenance questions, as in ADR 0009).
+

@@ -3,6 +3,7 @@ import BackupSection from '../backup/BackupSection';
 import OldDataDownload from '../components/OldDataDownload';
 import { install, installPrompt } from '../pwa/install';
 import { checkPersistence, storageProtected } from '../pwa/storage';
+import ErrorReportingSection from '../telemetry/ErrorReportingSection';
 
 export default function SettingsTab() {
   const canInstall = installPrompt.useValue() !== null;
@@ -44,6 +45,8 @@ export default function SettingsTab() {
           )}
         </div>
       )}
+
+      <ErrorReportingSection />
 
       <OldDataDownload />
     </section>
