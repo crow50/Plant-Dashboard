@@ -37,11 +37,14 @@ export function parseDsn(value: unknown): Dsn | null {
   }
 }
 
-function reply(status: number): Response {
-  return new Response(null, {
-    status,
-    headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' },
-  });
+function reply(status: number, upstream?: string): Response {
+  const headers: Record<string, string> = {
+    'Cache-Control': 'no-store',
+    'X-Content-Type-Options': 'nosniff',
+  };
+  // Why a 502 happened, for whoever sets this up: the tracker's status code or "unreachable", never a body or URL.
+  if (upstream) headers['X-Upstream'] = upstream;
+  return new Response(null, { status, headers });
 }
 
 function json(line: string | undefined): Record<string, unknown> | null {
@@ -98,7 +101,7 @@ export async function forwardEnvelope(
       },
     );
   } catch {
-    return reply(502);
+    return reply(502, 'unreachable');
   }
-  return reply(upstream.ok ? 204 : 502);
+  return upstream.ok ? reply(204) : reply(502, String(upstream.status));
 }

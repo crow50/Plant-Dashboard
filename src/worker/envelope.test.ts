@@ -105,9 +105,13 @@ describe('forwardEnvelope', () => {
 
   it('answers 502 when the tracker fails or cannot be reached', async () => {
     const down = vi.fn(async () => new Response(null, { status: 500 }));
-    expect((await forwardEnvelope(post(envelope()), env(), down as unknown as typeof fetch)).status).toBe(502);
+    const refused = await forwardEnvelope(post(envelope()), env(), down as unknown as typeof fetch);
+    expect(refused.status).toBe(502);
+    expect(refused.headers.get('X-Upstream')).toBe('500');
     const dead = vi.fn(async () => { throw new TypeError('network'); });
-    expect((await forwardEnvelope(post(envelope()), env(), dead as unknown as typeof fetch)).status).toBe(502);
+    const lost = await forwardEnvelope(post(envelope()), env(), dead as unknown as typeof fetch);
+    expect(lost.status).toBe(502);
+    expect(lost.headers.get('X-Upstream')).toBe('unreachable');
   });
 
   it('never caches or sniffs what it answers', async () => {
