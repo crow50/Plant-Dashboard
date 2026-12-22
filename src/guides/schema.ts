@@ -3,6 +3,7 @@
 import { z } from 'zod';
 
 import {
+  ANIMALS,
   EMPHASES,
   FEEDER_CLASSES,
   LAYERS,
@@ -75,6 +76,23 @@ const neighbour = z.strictObject({
   evidence: z.enum(['documented', 'folk']),
 });
 
+/** A guide records what is reported, and never that a plant is safe (issue #128). */
+const CALLED_SAFE = /\b(?:non|not)[\s-]+(?:known\s+to\s+be\s+)?(?:toxic|poisonous)\b|\bharmless\b/i;
+const noneFound = z.strictObject({ status: z.literal('none-found') });
+const reported = z.strictObject({
+  status: z.literal('reported'),
+  note: text.refine((note) => !CALLED_SAFE.test(note), 'never say a plant is not toxic'),
+});
+/** The animals the sources cover; left out when they cover all of them. */
+const animals = z.array(z.enum(ANIMALS)).min(1).optional();
+const toxicity = z.strictObject({
+  people: z.discriminatedUnion('status', [noneFound, reported]),
+  pets: z.discriminatedUnion('status', [
+    noneFound.extend({ animals }),
+    reported.extend({ animals }),
+  ]),
+});
+
 /** The shape every Plant Guide shares, built-in or Custom. */
 export const guideContent = z.strictObject({
   name: text,
@@ -118,6 +136,8 @@ export const guideContent = z.strictObject({
   neighbourNote: text.optional(),
   risks: z.array(z.strictObject({ issueId: text, note: text.optional() })).optional(),
   advisory: text.optional(),
+  /** Built-in guides must have it (check.ts). */
+  toxicity: toxicity.optional(),
 });
 
 const stamp = z.strictObject({ by: text, on: date, revision: count }).nullable();

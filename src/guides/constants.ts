@@ -46,3 +46,6 @@ export const UNITS = [
   'each',
 ] as const;
 export const REVIEW_SECTIONS = ['core', 'feeding', 'companions'] as const;
+
+/** The pets a toxicity note can cover (issue #128). */
+export const ANIMALS = ['dogs', 'cats', 'horses'] as const;
