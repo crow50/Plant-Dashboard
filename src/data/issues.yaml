@@ -50,6 +50,11 @@ mealybugs:
   kind: pest
   description: Small, white, cottony insects that cluster in leaf joints and suck sap, leaving sticky honeydew.
   prevention: Check new plants before bringing them home, and wipe or prune out small clusters.
+mint-rust:
+  name: Mint rust
+  kind: disease
+  description: A fungus that raises small orange to brown spots under mint leaves, which then yellow and drop.
+  prevention: Keep the leaves dry by watering at the base early in the day, avoid overfeeding and cut out infected stems.
 mushroom-root-rot:
   name: Mushroom root rot
   kind: disease
