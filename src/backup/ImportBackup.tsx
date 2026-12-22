@@ -1,7 +1,7 @@
 // Import, always preview then confirm (issue #54).
 import { format } from 'date-fns';
 import { useRef, useState } from 'react';
-import { useGardenStore } from '../db/react';
+import { useGardenStore, useRecords } from '../db/react';
 import { STORE_NAMES, type StoreName } from '../db/records';
 import { requestPersistence } from '../pwa/storage';
 import DownloadCopy from './DownloadCopy';
@@ -39,6 +39,7 @@ interface Pending {
 
 export default function ImportBackup() {
   const store = useGardenStore();
+  const hasGarden = useRecords('garden').length > 0;
   // Counts the picks, so that a slow read of an earlier file is dropped.
   const latestPick = useRef(0);
   const [pending, setPending] = useState<Pending | null>(null);
@@ -175,7 +176,9 @@ export default function ImportBackup() {
           )}
           {choices.kind === 'different-garden' && (
             <p className="text-sm text-garden-100">
-              This backup is of a different Garden. Importing it replaces the Garden on this device.
+              {hasGarden
+                ? 'This backup is of a different Garden. Importing it replaces the Garden on this device.'
+                : 'This device holds data with no Garden. Importing this backup replaces it.'}
             </p>
           )}
           {replacing && (

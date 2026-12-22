@@ -31,8 +31,15 @@ export function buildBackup(
   snapshot: Snapshot,
   { exportedAt, deviceId }: Pick<BackupHeader, 'exportedAt' | 'deviceId'>,
 ) {
-  const [garden] = snapshot.garden;
-  if (!garden) throw new Error('There is no Garden to back up');
+  // Records can be left with no live Garden (issue #135). A file holds exactly one, so they are
+  // saved with a stand-in, and restoring the file brings them back.
+  const garden = snapshot.garden.find(g => !g.deletedAt) ?? {
+    id: crypto.randomUUID(),
+    createdAt: exportedAt,
+    updatedAt: exportedAt,
+    name: 'My Garden',
+    hardinessZone: '',
+  };
   return JSON.stringify({
     format: FORMAT,
     schemaVersion: latestVersion(MIGRATIONS),
@@ -42,6 +49,7 @@ export function buildBackup(
     compactedThrough: null,
     gardenId: garden.id,
     ...snapshot,
+    garden: [garden],
   });
 }
 
