@@ -3,6 +3,12 @@
   // Only /telemetry/envelope runs code (src/worker.ts). Everything else is a static file.
   "main": "src/worker.ts",
   "compatibility_date": "2024-05-04",
+  // The address the app moves to (issue #84): Drive sign-in is tied to one origin.
+  "routes": [{ "pattern": "plants.ernestbaker.me", "custom_domain": true }],
+  // Naming a route turns workers.dev and preview URLs off unless they are asked for. A Garden is
+  // stored under its address, so the old one stays up until the owner has moved.
+  "workers_dev": true,
+  "preview_urls": true,
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
