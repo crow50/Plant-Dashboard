@@ -80,6 +80,9 @@ sources:
     accessed: 2026-12-21
     note: native look-alikes that are not culinary rosemary
 
-reviews: { core: null, feeding: null, companions: null }
+reviews:
+  core: { by: EJ, on: 2026-12-21, revision: 1 }
+  feeding: { by: EJ, on: 2026-12-21, revision: 1 }
+  companions: null
 revision: 1
 revisedOn: 2026-12-21
