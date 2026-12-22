@@ -26,6 +26,24 @@ reviews:
 - `companions` covers `companions`, `badNeighbours` and `neighbourNote`.
 - `core` covers everything else except `sources`.
 
+## Toxicity
+
+Every built-in guide records it for people and pets (issue #128). A guide without it gets a build
+warning, which becomes an error once all guides have it.
+
+```yaml
+toxicity:
+  people: { status: none-found }
+  pets: { status: reported, note: Causes vomiting in dogs and cats., animals: [dogs, cats] }
+```
+
+- If any source reports toxicity for a group, it is `reported`, even when another lists none.
+- Never write that a plant is not toxic. With `none-found`, the app writes the wording itself.
+- `animals` names the pets the sources cover; leave it out when they cover dogs, cats and horses.
+- Sources for pets: ASPCA Animal Poison Control, then the NC State Plant Toolbox. For people:
+  MedlinePlus, or a peer-reviewed or extension source. List each in `sources` with `accessed`.
+- It is part of `core`, so adding it to a signed-off guide clears that stamp.
+
 ## Changing a guide
 
 The build compares the files with `main`:

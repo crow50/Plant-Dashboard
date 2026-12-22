@@ -31,9 +31,9 @@ export function plantGuides(): Plugin {
     Object.fromEntries(guidePaths().map((path) => [basename(path), read(path)]));
 
   const check = () => {
-    const { errors, data } = checkGuides(readGuides(), read(ISSUES_FILE));
+    const { errors, warnings, data } = checkGuides(readGuides(), read(ISSUES_FILE));
     fail(errors);
-    return data;
+    return { warnings, data };
   };
 
   const git = (...args: string[]) => {
@@ -83,14 +83,14 @@ export function plantGuides(): Plugin {
     },
     buildStart() {
       if (!building) return;
-      check();
+      for (const warning of check().warnings) this.warn(warning);
       compareWithMain((message) => this.warn(message));
     },
     resolveId: (id) => (id === MODULE_ID ? RESOLVED_ID : undefined),
     load(id) {
       if (id !== RESOLVED_ID) return;
       for (const path of [...guidePaths(), ISSUES_FILE]) this.addWatchFile(join(root, path));
-      const { guides, retiredGuides, issues } = check();
+      const { guides, retiredGuides, issues } = check().data;
       return Object.entries({ plantGuides: guides, retiredGuides, issues })
         .map(([name, value]) => `export const ${name} = ${JSON.stringify(value)};`)
         .join('\n');

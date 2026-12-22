@@ -79,6 +79,39 @@ describe('a built-in guide file', () => {
   });
 });
 
+describe('toxicity', () => {
+  const toxicity = (people: string, pets = '{ status: none-found }') =>
+    `${MINIMAL}toxicity:\n  people: ${people}\n  pets: ${pets}\n`;
+
+  it('is only a warning when a guide lacks it', () => {
+    const { errors, warnings } = check({ fig: MINIMAL });
+    expect(errors).toEqual([]);
+    expect(warnings).toEqual(['fig.yaml: toxicity: missing']);
+  });
+
+  it('is reported with a note, or none-found', () => {
+    const guide = toxicity(
+      '{ status: reported, note: The sap irritates skin. }',
+      '{ status: none-found, animals: [dogs, cats] }',
+    );
+    expect(check({ fig: guide })).toMatchObject({ errors: [], warnings: [] });
+  });
+
+  it.each([
+    '{ status: non-toxic }',
+    '{ status: reported }',
+    '{ status: none-found, note: Safe to eat. }',
+    '{ status: reported, note: The fruit is non-toxic. }',
+    '{ status: reported, note: Not known to be poisonous. }',
+  ])('rejects %s', (people) => {
+    expect(errorsOf(toxicity(people))).toContain('fig.yaml: toxicity.people');
+  });
+
+  it('needs both people and pets', () => {
+    expect(errorsOf(`${MINIMAL}toxicity:\n  people: { status: none-found }\n`)).toContain('toxicity.pets');
+  });
+});
+
 describe('feeding amounts', () => {
   const amount = `feedingPlan:
   vegetative: { emphasis: nitrogen, amount: { min: 1, max: 3, unit: oz } }

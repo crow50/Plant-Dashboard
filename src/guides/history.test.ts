@@ -54,6 +54,14 @@ describe('a guide compared with main', () => {
   });
 });
 
+describe('adding toxicity', () => {
+  it('clears the core stamp', () => {
+    const signed = { reviews: { core: stamp, feeding: null, companions: null } };
+    const toxicity = { people: { status: 'none-found' }, pets: { status: 'none-found' } };
+    expect(check(guide(signed), guide({ ...signed, ...bumped, toxicity }))).toContain('reviews.core');
+  });
+});
+
 describe('a stamped section', () => {
   const reviews = (section: string, value: object | null = stamp) => ({
     reviews: { core: null, feeding: null, companions: null, [section]: value },
