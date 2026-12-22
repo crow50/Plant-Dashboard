@@ -27,7 +27,7 @@ jobs:
         with:
           python-version: '3.13'
       # Semgrep runs from PyPI at a pinned version, so this job needs no third-party action. Bump the
-      # pin by hand when you want newer rules; Dependabot does not watch it.
+      # pin by hand, or let Renovate propose it (.github/renovate.json reads this line).
       - run: pip install semgrep==1.189.0
       - name: Semgrep
         run: >
