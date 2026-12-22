@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import ImportBackup from '../backup/ImportBackup';
 import GardenForm from '../components/GardenForm';
+import LeftoverData from '../components/LeftoverData';
 import OldDataDownload from '../components/OldDataDownload';
 import { useGardenStore } from '../db/react';
 import { requestPersistence } from '../pwa/storage';
@@ -29,7 +30,15 @@ export default function CreateGarden() {
   }
 
   return (
-    <main className="min-h-screen flex items-center justify-center p-4">
+    <main className="min-h-screen flex flex-col items-center justify-center gap-4 p-4">
+      <LeftoverData />
+      <section className="card w-full max-w-md space-y-3 p-6">
+        <h2 className="text-lg font-semibold text-white">I already have a Garden</h2>
+        <p className="text-sm text-garden-200">
+          Restore it from a backup: a plant-dashboard file made by Export, usually in Downloads.
+        </p>
+        <ImportBackup />
+      </section>
       <GardenForm
         title="Set up your Garden"
         submitLabel="Create Garden"
@@ -49,7 +58,6 @@ export default function CreateGarden() {
             Couldn't save, nothing changed.
           </p>
         )}
-        <ImportBackup />
         <OldDataDownload />
       </GardenForm>
     </main>

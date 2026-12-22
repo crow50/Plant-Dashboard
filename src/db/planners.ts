@@ -29,7 +29,7 @@ export interface NewGarden {
 }
 
 export function planCreateGarden(gardens: Garden[], input: NewGarden, ctx: PlanContext): Change[] {
-  if (gardens.length > 0) throw new Error('This device already has a Garden');
+  if (gardens.some(g => !g.deletedAt)) throw new Error('This device already has a Garden');
   const garden: Garden = {
     id: ctx.newId(),
     createdAt: ctx.now,
@@ -37,7 +37,11 @@ export function planCreateGarden(gardens: Garden[], input: NewGarden, ctx: PlanC
     name: input.name,
     hardinessZone: input.hardinessZone,
   };
-  return [{ store: 'garden', put: garden }];
+  // A deleted Garden is dropped: a backup holds exactly one (issue #121).
+  return [
+    ...gardens.map(old => ({ store: 'garden' as const, delete: old.id })),
+    { store: 'garden', put: garden },
+  ];
 }
 
 export function planUpdateGarden(gardens: Garden[], input: NewGarden, ctx: PlanContext): Change[] {

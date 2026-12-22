@@ -296,10 +296,10 @@ export async function openGardenStore({
     },
 
     async createGarden(input: NewGarden) {
-      const [change] = await execute(['garden'], ({ garden }, ctx) =>
+      const changes = await execute(['garden'], ({ garden }, ctx) =>
         planCreateGarden(garden, input, ctx),
       );
-      return (change as { put: Garden }).put;
+      return (changes[changes.length - 1] as { put: Garden }).put;
     },
 
     async updateGarden(input: NewGarden) {
