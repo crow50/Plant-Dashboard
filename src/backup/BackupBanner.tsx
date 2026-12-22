@@ -37,9 +37,9 @@ export default function BackupBanner() {
 
   return (
     <div role="status" className="card space-y-2 p-3 text-sm">
-      <div className="flex items-center justify-between gap-3">
-        <span className="text-garden-100">{never ? `Not backed up yet. ${ONLY_COPY}` : bannerMessage(isProtected)}</span>
-        <span className="flex shrink-0 gap-2">
+      <div className="space-y-3">
+        <p className="text-garden-100">{never ? `Not backed up yet. ${ONLY_COPY}` : bannerMessage(isProtected)}</p>
+        <div className="flex gap-2">
           <button type="button" className="btn-primary" onClick={exporting.start}>
             Export
           </button>
@@ -50,7 +50,7 @@ export default function BackupBanner() {
           >
             Dismiss
           </button>
-        </span>
+        </div>
       </div>
       {exporting.failure}
     </div>
