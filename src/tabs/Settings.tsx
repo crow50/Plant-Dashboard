@@ -3,6 +3,7 @@ import BackupSection from '../backup/BackupSection';
 import OldDataDownload from '../components/OldDataDownload';
 import { install, installPrompt } from '../pwa/install';
 import { checkPersistence, storageProtected } from '../pwa/storage';
+import ErrorReportingSection from '../telemetry/ErrorReportingSection';
 
 export default function SettingsTab() {
   const canInstall = installPrompt.useValue() !== null;
@@ -28,6 +29,7 @@ export default function SettingsTab() {
               : "To install, open this page in Chrome and use its menu's Install app."}
           </p>
         )}
+        <p className="text-sm text-garden-300">Version {__APP_VERSION__}</p>
       </div>
 
       <BackupSection />
@@ -44,6 +46,8 @@ export default function SettingsTab() {
           )}
         </div>
       )}
+
+      <ErrorReportingSection />
 
       <OldDataDownload />
     </section>

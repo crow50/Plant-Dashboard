@@ -8,6 +8,13 @@ in GitHub Actions.
 - A push to any other branch gets a preview URL, posted on its pull request.
 - To roll back, open the worker's Deployments in the Cloudflare dashboard and pick an earlier one.
 
+## One path runs code
+
+Everything is a static file except `/telemetry/*`, which `wrangler.jsonc` sends to the Worker in
+`src/worker.ts` (opt-in error reports; [error-reporting.md](error-reporting.md)). `main` there is
+what makes `npx wrangler deploy` ship a script as well as assets. The route does nothing until the
+`GLITCHTIP_DSN` secret is set.
+
 ## Dashboard settings
 
 These live in Cloudflare, not in the repository: production branch `main`, build command
