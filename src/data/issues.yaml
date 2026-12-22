@@ -70,6 +70,11 @@ papaya-ringspot-virus:
   kind: disease
   description: A virus spread by aphids that mottles and yellows leaves, rings the fruit and stunts the plant. There is no cure.
   prevention: Remove infected plants at once and replant every 18 to 24 months.
+powdery-mildew:
+  name: Powdery mildew
+  kind: disease
+  description: A fungus that dusts leaves and shoots with white powder, weakening growth; worst in humid, still air.
+  prevention: Give plants room and sun, water at the soil rather than over the leaves, and cut out badly affected shoots.
 root-rot:
   name: Root rot
   kind: disease
@@ -85,6 +90,11 @@ sigatoka:
   kind: disease
   description: A fungus that streaks and spots banana leaves until they die early, which shrinks the bunch.
   prevention: Remove badly spotted leaves and give the plant room for air to move.
+spider-mites:
+  name: Spider mites
+  kind: pest
+  description: Tiny mites on the undersides of leaves that cause fine speckling and webbing, worst in hot, dry weather.
+  prevention: Hose the leaves off now and then, avoid drought stress and let predatory insects work.
 spotted-wing-drosophila:
   name: Spotted wing drosophila
   kind: pest

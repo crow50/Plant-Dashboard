@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import {
   afterDismiss,
   afterExport,
+  afterImport,
   afterUserChange,
   bannerMessage,
   INITIAL,
@@ -86,5 +87,28 @@ describe('reading saved state', () => {
     const state = afterExport(afterUserChange(INITIAL, day(1)), day(2));
 
     expect(readState(JSON.stringify(state))).toEqual(state);
+  });
+});
+
+describe('after an Import', () => {
+  const exportedAt = '2026-03-01T00:00:00.000Z';
+  const now = '2026-03-05T00:00:00.000Z';
+
+  it('takes the file as the last backup when the device now holds just what it does', () => {
+    const state = { ...INITIAL, dirtySince: now };
+    expect(afterImport(state, { exportedAt, mode: 'replace', now })).toMatchObject({
+      lastBackupAt: exportedAt,
+      dirtySince: null,
+    });
+  });
+
+  it('stays unbacked after a merge, keeping any later backup date', () => {
+    const later = '2026-03-02T00:00:00.000Z';
+    expect(afterImport(INITIAL, { exportedAt, mode: 'merge', now })).toMatchObject({
+      lastBackupAt: exportedAt,
+      dirtySince: now,
+    });
+    const state = { ...INITIAL, lastBackupAt: later };
+    expect(afterImport(state, { exportedAt, mode: 'merge', now }).lastBackupAt).toBe(later);
   });
 });

@@ -60,12 +60,12 @@ function checkStamps({ reviews, sources, revision }: BuiltInGuide): string[] {
 
 /**
  * Checks the guide files (filename to text) and the issue dictionary. The data is complete only
- * when there are no errors.
+ * when there are no errors. A warning does not fail the build.
  */
 export function checkGuides(
   files: Record<string, string>,
   issuesText: string,
-): { errors: string[]; data: GuideData } {
+): { errors: string[]; warnings: string[]; data: GuideData } {
   const errors: string[] = [];
   const data: GuideData = {
     guides: [],
@@ -111,5 +111,10 @@ export function checkGuides(
     }
   }
 
-  return { errors, data };
+  // A warning until every guide has it, then an error (issue #128).
+  const warnings = data.guides
+    .filter((guide) => !guide.toxicity)
+    .map((guide) => `${guide.id}.yaml: toxicity: missing`);
+
+  return { errors, warnings, data };
 }

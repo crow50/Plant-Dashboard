@@ -1,0 +1,88 @@
+# Culinary rosemary (Salvia rosmarinus, formerly Rosmarinus officinalis), upright and trailing
+# forms, tuned to Florida 9b. Not Florida rosemary (Ceratiola ericoides) or false rosemary
+# (Conradina canescens), which are native scrub shrubs.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Culinary rosemary
+lifecycle: perennial
+lifecycleNote: An evergreen woody shrub that grows year-round in Florida.
+layer: shrub
+uses: [herb, ornamental]
+description: >-
+  The cooking herb, an evergreen shrub with needle-like, resinous leaves and small blue, pink or
+  white flowers. Upright kinds such as 'Tuscan Blue', 'Arp', 'Salem' and 'Officinalis' reach 4 to
+  6 feet; trailing kinds such as 'Prostratus' and 'Irene' make a ground cover. Both are the same
+  plant with the same care. The native Florida rosemary and false rosemary of sandy scrub are
+  different plants and are not for cooking.
+careNotes: >-
+  Buy a plant rather than starting from seed, which sprouts poorly; a 3-inch cutting roots in
+  about 8 weeks. Give it at least 6 hours of sun and very well-drained soil, ideally a raised or
+  mounded bed. Let the soil dry out thoroughly between waterings. Prune after it flowers to keep
+  it dense; it takes hard pruning well.
+advisory: >-
+  Overwatering is the most common way rosemary dies, through root rot, so err on the dry side.
+  It can need cover in a hard freeze in the colder parts of Florida.
+
+sun: full-sun
+soilPh: { min: 6.0, max: 7.0 }
+spacing: 36 # inches
+zones: { min: 8a, max: 10b }
+
+tasks:
+  # Every 1 to 2 weeks, only once the soil has dried out.
+  water: { everyDays: 10 }
+  # One light feed in early spring, only if growth is slow or pale.
+  feed: { everyDays: 365, window: { from: 2, to: 3 } }
+  harvest: { everyDays: 14 }
+  # Look for mites, mealybugs, scale and powdery mildew.
+  inspect: { everyDays: 30 }
+
+feederClass: light
+feedingPlan:
+  vegetative:
+    emphasis: balanced
+    note: >-
+      Only if it grows slowly or looks pale: one light feed in early spring, kept off the leaves.
+      Too much nitrogen draws sap-sucking insects.
+
+harvest:
+  parts:
+    - part: sprigs
+      when: Once the plant is a good size, any time of year.
+      how: Cut a few small branch tips; take no more than the plant can quickly regrow.
+      afterHarvest: regrows
+      amountUnit: oz
+  regrowthAdvice: Prune after flowering to keep the plant bushy and let air through it.
+
+risks:
+  - issueId: root-rot
+    note: The most common cause of death; comes from overwatering or poor drainage.
+  - issueId: powdery-mildew
+    note: Worse in humid weather and where air cannot move.
+  - issueId: spider-mites
+  - issueId: mealybugs
+  - issueId: scale-insects
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Rosemary
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/rosemary/
+    accessed: 2026-12-21
+    note: forms, size, sun, drainage, dry conditions, freeze cover, buy plants
+  - name: Texas A&M AgriLife Extension, Easy Gardening Rosemary (EHT-039)
+    url: https://aggie-horticulture.tamu.edu/wp-content/uploads/sites/10/2013/09/EHT039.pdf
+    accessed: 2026-12-21
+    note: soil pH, raised beds, watering, feeding, cuttings, pests and diseases
+  - name: NC State Extension Gardener Plant Toolbox, Salvia rosmarinus
+    url: https://plants.ces.ncsu.edu/plants/rosmarinus-officinalis/
+    accessed: 2026-12-21
+    note: name, zones, size, spacing, overwatering, pruning, cultivars, pests
+  - name: UF/IFAS Extension Escambia County, Florida rosemary and false rosemary (C. Stevenson, 2024)
+    url: https://blogs.ifas.ufl.edu/escambiaco/?p=38671
+    accessed: 2026-12-21
+    note: native look-alikes that are not culinary rosemary
+
+reviews:
+  core: { by: EJ, on: 2026-12-21, revision: 1 }
+  feeding: { by: EJ, on: 2026-12-21, revision: 1 }
+  companions: null
+revision: 1
+revisedOn: 2026-12-21

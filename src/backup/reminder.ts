@@ -20,9 +20,12 @@ const REMIND_AFTER_DAYS = 7;
 const DAY = 24 * 60 * 60 * 1000;
 const plusDays = (iso: string, days: number) => new Date(Date.parse(iso) + days * DAY).toISOString();
 
+/** Why a Garden that was never exported matters (issue #122). */
+export const ONLY_COPY =
+  'Your Garden is only on this device: removing the app or clearing its site data can delete it.';
+
 /**
- * The owner changed something, a confirmed Import included: unbacked from now, though not itself a
- * backup. Changes merged from Drive never come through here.
+ * The owner changed something: unbacked from now. Changes merged from Drive never come through here.
  */
 export const afterUserChange = (state: BackupState, now: string): BackupState => ({
   ...state,
@@ -35,16 +38,41 @@ export const afterExport = (state: BackupState, now: string): BackupState => ({
   dirtySince: null,
 });
 
+/**
+ * A confirmed Import: the picked file is a backup made at `exportedAt`. After a replace or restore
+ * the device holds just what it does. A merge may keep records the file lacks, so stays unbacked.
+ */
+export const afterImport = (
+  state: BackupState,
+  { exportedAt, mode, now }: { exportedAt: string; mode: 'merge' | 'replace'; now: string },
+): BackupState =>
+  mode === 'replace'
+    ? { ...state, lastBackupAt: exportedAt, dirtySince: null }
+    : {
+        ...afterUserChange(state, now),
+        lastBackupAt:
+          state.lastBackupAt && Date.parse(state.lastBackupAt) > Date.parse(exportedAt)
+            ? state.lastBackupAt
+            : exportedAt,
+      };
+
 export const afterDismiss = (state: BackupState, now: string): BackupState => ({
   ...state,
   dismissedUntil: plusDays(now, REMIND_AFTER_DAYS),
 });
 
+const dismissed = (state: BackupState, now: string) =>
+  state.dismissedUntil !== null && Date.parse(now) < Date.parse(state.dismissedUntil);
+
 export function showBanner(state: BackupState, now: string) {
   if (!state.dirtySince) return false;
   if (Date.parse(now) < Date.parse(plusDays(state.dirtySince, REMIND_AFTER_DAYS))) return false;
-  return !state.dismissedUntil || Date.parse(now) >= Date.parse(state.dismissedUntil);
+  return !dismissed(state, now);
 }
+
+/** A Garden with something in it and no backup at all is warned about without waiting. */
+export const showNeverBackedUp = (state: BackupState, hasData: boolean, now: string) =>
+  hasData && !state.lastBackupAt && !dismissed(state, now);
 
 /** `storageProtected` is null until the browser has said. */
 export function bannerMessage(storageProtected: boolean | null) {

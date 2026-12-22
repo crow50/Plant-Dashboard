@@ -2,6 +2,9 @@
 /// <reference types="vite-plugin-pwa/client" />
 declare module '*.css';
 
+/** The commit this build was made from (scripts/appVersion.ts). */
+declare const __APP_VERSION__: string;
+
 interface ImportMetaEnv {
   /** The error tracker project's DSN. Without it the build has no error reporting at all. */
   readonly VITE_SENTRY_DSN?: string;

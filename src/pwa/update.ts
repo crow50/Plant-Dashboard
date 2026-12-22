@@ -1,5 +1,6 @@
 // Service worker updates. A new version applies only when the owner asks for it (issue #47).
 import { registerSW } from 'virtual:pwa-register';
+import { watchForUpdates } from './checks';
 import { signal } from './signal';
 
 export const updateReady = signal(false);
@@ -7,6 +8,7 @@ export const updateReady = signal(false);
 export function registerServiceWorker() {
   registerSW({
     onNeedRefresh: () => updateReady.set(true),
+    onRegisteredSW: (_url, registration) => registration && watchForUpdates(registration),
     // The plugin would reload every tab once any one of them took the update. A tab reloads only
     // through reloadIntoNewest, so an open form elsewhere is left alone.
     onNeedReload: () => {},

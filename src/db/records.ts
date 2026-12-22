@@ -13,6 +13,7 @@ export interface StoredRecord {
 
 export interface Garden extends StoredRecord {
   name: string;
+  /** Empty until the owner chooses one: setup can be skipped (issue #118). */
   hardinessZone: string;
 }
 

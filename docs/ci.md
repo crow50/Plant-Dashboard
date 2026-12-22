@@ -24,8 +24,22 @@ A finding fails the run, which is how the owner hears about it; fix it or decide
   artifact for 90 days.
 
 `trivy` uses a third-party action, `aquasecurity/trivy-action`. If Actions is locked down to
-selected actions (see below), allow it there or the job is blocked. The Semgrep version is pinned in the
-workflow and bumped by hand.
+selected actions (see below), allow it there or the job is blocked. Renovate proposes new Semgrep
+versions: it reads the `pip install semgrep==` line in the workflow.
+
+`.github/workflows/gitleaks.yml` scans for committed secrets on every push and pull request
+(`gitleaks/gitleaks-action`, pinned). It is informational like the weekly scans: add `gitleaks` to the
+required checks only if you want it to block a merge. It checks the commits of the push or pull
+request; run it from the Actions tab ("Run workflow") to scan the whole history. It uses a third-party
+action, so allow `gitleaks/gitleaks-action` in the Actions settings below.
+
+## Dependency updates
+
+Renovate (`.github/renovate.json`) opens the update pull requests, on Monday mornings (Eastern),
+only for releases at least 3 days old. npm minor and patch updates arrive as one pull request,
+GitHub Actions as another, and majors one each. It replaced Dependabot version updates; Dependabot
+security alerts are a repository setting and are unaffected. Renovate runs as a GitHub App, so the
+repository owner has to install it for this repository (once).
 
 Reports stay in the run and its artifacts; nothing is uploaded to GitHub code scanning, which a
 private repository does not have without GitHub Advanced Security.
@@ -47,7 +61,7 @@ after a deletion. Do not add entries to it.
 
 ## Actions
 
-- Pin every action to a full commit SHA, with the release tag in a comment. Dependabot updates both.
+- Pin every action to a full commit SHA, with the release tag in a comment. Renovate updates both (`.github/renovate.json`).
 - Keep the workflow-level permission at `contents: read` and widen it per job only when needed.
 - Give every job a `timeout-minutes`.
 
