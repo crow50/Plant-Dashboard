@@ -5,6 +5,7 @@ import { useGardenStore } from '../db/react';
 import { eraseDevice } from './actions';
 import DownloadCopy from './DownloadCopy';
 import ImportBackup from './ImportBackup';
+import { ONLY_COPY } from './reminder';
 import { backupState } from './state';
 import { useExport } from './useExport';
 
@@ -31,6 +32,7 @@ export default function BackupSection() {
       <p className="text-sm text-garden-200">
         Last backed up: {lastBackupAt ? format(new Date(lastBackupAt), 'PPP') : 'never'}
       </p>
+      {!lastBackupAt && <p className="text-sm text-amber-200">{ONLY_COPY}</p>}
       <button type="button" className="btn-primary" onClick={exporting.start}>
         Export
       </button>

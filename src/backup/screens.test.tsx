@@ -98,7 +98,8 @@ describe('importing', () => {
 
     expect(await screen.findByText('Imported 2 records')).toBeTruthy();
     expect(names()).toEqual(['Back Forty']);
-    expect(backupState.get()).toMatchObject({ lastBackupAt: null, dirtySince: expect.any(String) });
+    // The restored file is this device's backup (issue #122).
+    expect(backupState.get()).toMatchObject({ lastBackupAt: expect.any(String), dirtySince: null });
   });
 
   it('asks again when the device gained a Garden after the preview', async () => {
@@ -301,6 +302,25 @@ describe('the Backup section', () => {
     click('Erase everything');
 
     await waitFor(() => expect(names()).toEqual([]));
+  });
+});
+
+describe('a Garden never backed up', () => {
+  it('is warned about once it holds something, until dismissed or exported', async () => {
+    await store.createGarden(backForty);
+    show(<BackupBanner />);
+    expect(screen.queryByRole('status')).toBeNull();
+
+    await act(() => store.createArea({ name: 'Bed', kind: 'bed', sheltered: false, heated: false }));
+    expect(screen.getByRole('status').textContent).toContain('Not backed up yet');
+
+    click('Export');
+    await waitFor(() => expect(screen.queryByRole('status')).toBeNull());
+  });
+
+  it('says in Settings what could be lost', () => {
+    show(<BackupSection />);
+    expect(screen.getByText(/only on this device/)).toBeTruthy();
   });
 });
 

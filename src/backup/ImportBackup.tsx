@@ -15,7 +15,7 @@ import {
   sameChoices,
   type ImportChoices,
 } from './import';
-import { afterUserChange } from './reminder';
+import { afterImport } from './reminder';
 import { importResult, nowIso, updateBackupState } from './state';
 import type { Snapshot } from '../db/migrations';
 
@@ -91,7 +91,8 @@ export default function ImportBackup() {
         return;
       }
       const changes = await store.importSnapshot(pending.snapshot, mode);
-      updateBackupState(state => afterUserChange(state, nowIso()));
+      const { exportedAt } = pending.header;
+      updateBackupState(state => afterImport(state, { exportedAt, mode, now: nowIso() }));
       // A restore is this device's first Garden, so ask as creating one does. Not awaited: some
       // browsers ask the owner, and the Garden is already saved.
       if (pending.choices.kind === 'restore') void requestPersistence();
