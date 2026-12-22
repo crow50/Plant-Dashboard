@@ -2,13 +2,13 @@
 import { useExport } from './useExport';
 
 export default function DownloadCopy({ children }: { children: string }) {
-  const { start, failure } = useExport();
+  const { start, result } = useExport();
   return (
     <>
       <button type="button" className="text-sm text-garden-300 underline" onClick={start}>
         {children}
       </button>
-      {failure}
+      {result}
     </>
   );
 }

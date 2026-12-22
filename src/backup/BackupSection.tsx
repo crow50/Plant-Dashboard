@@ -36,7 +36,7 @@ export default function BackupSection() {
       <button type="button" className="btn-primary" onClick={exporting.start}>
         Export
       </button>
-      {exporting.failure}
+      {exporting.result}
       <ImportBackup />
 
       <div className="space-y-2 border-t border-garden-700 pt-4">

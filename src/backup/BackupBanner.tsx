@@ -52,7 +52,7 @@ export default function BackupBanner() {
           </button>
         </span>
       </div>
-      {exporting.failure}
+      {exporting.result}
     </div>
   );
 }

@@ -1,7 +1,7 @@
 import { format } from 'date-fns';
 import type { GardenStore } from '../db/store';
 import { buildBackup } from './file';
-import { afterExport, INITIAL } from './reminder';
+import { INITIAL } from './reminder';
 import { deviceId, updateBackupState } from './state';
 
 function download(fileName: string, text: string) {
@@ -14,15 +14,19 @@ function download(fileName: string, text: string) {
   setTimeout(() => URL.revokeObjectURL(url), 10_000);
 }
 
-/** A plain download of everything on this device. Recorded as a backup when it is started. */
+/**
+ * A plain download of everything on this device. A browser does not say whether the file was saved, so
+ * this records no backup: the owner confirms it (`useExport`).
+ */
 export async function exportBackup(store: GardenStore) {
   const now = new Date();
   const text = buildBackup(await store.readSnapshot(), {
     exportedAt: now.toISOString(),
     deviceId: deviceId(),
   });
-  download(`plant-dashboard-${format(now, 'yyyy-MM-dd')}.json`, text);
-  updateBackupState(state => afterExport(state, now.toISOString()));
+  const fileName = `plant-dashboard-${format(now, 'yyyy-MM-dd')}.json`;
+  download(fileName, text);
+  return { fileName, exportedAt: now.toISOString() };
 }
 
 export async function eraseDevice(store: GardenStore) {

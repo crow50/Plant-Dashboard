@@ -288,6 +288,7 @@ describe('the Backup section', () => {
     expect(screen.getByText('Last backed up: never')).toBeTruthy();
 
     click('Export');
+    fireEvent.click(await screen.findByRole('button', { name: "Yes, it's there" }));
 
     await waitFor(() => expect(screen.queryByText('Last backed up: never')).toBeNull());
     expect(URL.createObjectURL).toHaveBeenCalled();
@@ -315,6 +316,7 @@ describe('a Garden never backed up', () => {
     expect(screen.getByRole('status').textContent).toContain('Not backed up yet');
 
     click('Export');
+    fireEvent.click(await screen.findByRole('button', { name: "Yes, it's there" }));
     await waitFor(() => expect(screen.queryByRole('status')).toBeNull());
   });
 

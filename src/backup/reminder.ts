@@ -32,10 +32,15 @@ export const afterUserChange = (state: BackupState, now: string): BackupState =>
   dirtySince: state.dirtySince ?? now,
 });
 
-export const afterExport = (state: BackupState, now: string): BackupState => ({
+export const afterExport = (
+  state: BackupState,
+  exportedAt: string,
+  changedSince = false,
+): BackupState => ({
   ...state,
-  lastBackupAt: now,
-  dirtySince: null,
+  lastBackupAt: exportedAt,
+  // The owner is asked about the file later, and may have changed something in between.
+  dirtySince: changedSince ? exportedAt : null,
 });
 
 /**
