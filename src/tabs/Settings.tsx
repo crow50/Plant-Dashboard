@@ -29,6 +29,7 @@ export default function SettingsTab() {
               : "To install, open this page in Chrome and use its menu's Install app."}
           </p>
         )}
+        <p className="text-sm text-garden-300">Version {__APP_VERSION__}</p>
       </div>
 
       <BackupSection />
