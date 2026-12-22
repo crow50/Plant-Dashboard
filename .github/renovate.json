@@ -1,0 +1,33 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "timezone": "America/New_York",
+  "schedule": ["before 6am on monday"],
+  "minimumReleaseAge": "3 days",
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Semgrep runs from PyPI at a pinned version in security.yml, which no built-in manager reads.",
+      "managerFilePatterns": ["/^\\.github/workflows/security\\.yml$/"],
+      "matchStrings": ["pip install semgrep==(?<currentValue>[0-9.]+)"],
+      "depNameTemplate": "semgrep",
+      "datasourceTemplate": "pypi"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "The weekly train, as Dependabot grouped it: minor and patch npm updates in one pull request. Majors stay out, so one breaking upgrade cannot hold back the rest.",
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "npm (minor and patch)"
+    },
+    {
+      "description": "Every GitHub Action in one pull request, digests included.",
+      "matchManagers": ["github-actions"],
+      "groupName": "actions"
+    }
+  ]
+}
