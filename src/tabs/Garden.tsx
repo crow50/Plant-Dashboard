@@ -1,6 +1,6 @@
 // The Garden tab: the Garden itself, then its Areas nearest the house first.
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { effectiveZone, kindLabel, orderAreas } from '../areas/areas';
 import GardenForm from '../components/GardenForm';
 import { useGardenStore, useRecords } from '../db/react';
@@ -10,7 +10,9 @@ import type { Garden } from '../db/records';
 export default function GardenTab({ garden }: { garden: Garden }) {
   const store = useGardenStore();
   const areas = useRecords('area');
-  const [editing, setEditing] = useState(false);
+  // Today's prompt for a missing zone opens the form straight away.
+  const { state } = useLocation();
+  const [editing, setEditing] = useState(Boolean(state?.editGarden));
 
   if (editing) {
     return (
@@ -32,7 +34,7 @@ export default function GardenTab({ garden }: { garden: Garden }) {
       <section className="card flex items-start justify-between gap-4 p-6">
         <div>
           <h1 className="text-2xl font-semibold text-white">{garden.name}</h1>
-          <p className="text-garden-200">Hardiness Zone {garden.hardinessZone}</p>
+          <p className="text-garden-200">Hardiness Zone {garden.hardinessZone || 'not set'}</p>
         </div>
         <button type="button" className="btn-secondary" onClick={() => setEditing(true)}>
           Edit

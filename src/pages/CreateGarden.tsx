@@ -1,4 +1,5 @@
 // The smallest way to make a Garden. Setup and onboarding (#68) replaces this screen.
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import ImportBackup from '../backup/ImportBackup';
 import GardenForm from '../components/GardenForm';
@@ -9,6 +10,23 @@ import { requestPersistence } from '../pwa/storage';
 export default function CreateGarden() {
   const store = useGardenStore();
   const navigate = useNavigate();
+  const [skipping, setSkipping] = useState(false);
+  const [skipFailed, setSkipFailed] = useState(false);
+
+  /** A Garden with no zone yet, which Today then asks for. */
+  async function skip() {
+    setSkipping(true);
+    setSkipFailed(false);
+    try {
+      await store.createGarden({ name: 'My Garden', hardinessZone: '' });
+      navigate('/', { replace: true });
+      void requestPersistence();
+    } catch (error) {
+      console.error(error);
+      setSkipFailed(true);
+      setSkipping(false);
+    }
+  }
 
   return (
     <main className="min-h-screen flex items-center justify-center p-4">
@@ -23,6 +41,14 @@ export default function CreateGarden() {
           void requestPersistence();
         }}
       >
+        <button type="button" className="btn-secondary w-full" disabled={skipping} onClick={() => void skip()}>
+          Skip for now
+        </button>
+        {skipFailed && (
+          <p role="alert" className="text-sm text-red-300">
+            Couldn't save, nothing changed.
+          </p>
+        )}
         <ImportBackup />
         <OldDataDownload />
       </GardenForm>
