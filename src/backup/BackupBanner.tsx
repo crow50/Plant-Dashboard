@@ -1,7 +1,9 @@
-// The Today banner for changes that have gone unbacked for a week (issue #54).
+// The Today banner for a Garden never backed up (issue #122), or with changes unbacked for a week
+// (issue #54).
 import { useEffect, useState } from 'react';
+import { useRecords } from '../db/react';
 import { checkPersistence, storageProtected } from '../pwa/storage';
-import { afterDismiss, bannerMessage, showBanner } from './reminder';
+import { afterDismiss, bannerMessage, ONLY_COPY, showBanner, showNeverBackedUp } from './reminder';
 import { backupState, nowIso, updateBackupState } from './state';
 import { useExport } from './useExport';
 
@@ -26,13 +28,17 @@ export default function BackupBanner() {
   const isProtected = storageProtected.useValue();
   useEffect(() => void checkPersistence(), []);
   const now = useNow();
+  const areas = useRecords('area');
+  const supplies = useRecords('supply');
+  const plants = useRecords('plant');
 
-  if (!showBanner(state, now)) return null;
+  const never = showNeverBackedUp(state, areas.length + supplies.length + plants.length > 0, now);
+  if (!never && !showBanner(state, now)) return null;
 
   return (
     <div role="status" className="card space-y-2 p-3 text-sm">
       <div className="flex items-center justify-between gap-3">
-        <span className="text-garden-100">{bannerMessage(isProtected)}</span>
+        <span className="text-garden-100">{never ? `Not backed up yet. ${ONLY_COPY}` : bannerMessage(isProtected)}</span>
         <span className="flex shrink-0 gap-2">
           <button type="button" className="btn-primary" onClick={exporting.start}>
             Export
