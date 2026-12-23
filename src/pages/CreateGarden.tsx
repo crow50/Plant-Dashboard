@@ -1,19 +1,33 @@
-// The first screen: a new Garden first, then getting an earlier one back. The fuller setup flow
-// (#68) replaces the form.
+// Setup (issue #55): the Garden's name and location, then its starter Areas. The first screen also
+// offers getting an earlier Garden back.
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import ImportBackup from '../backup/ImportBackup';
 import GardenForm from '../components/GardenForm';
 import LeftoverData from '../components/LeftoverData';
 import OldDataDownload from '../components/OldDataDownload';
-import { useGardenStore } from '../db/react';
+import { useGardenStore, useRecords } from '../db/react';
+import type { NewArea, NewGarden } from '../db/planners';
 import { requestPersistence } from '../pwa/storage';
+import StarterAreas from '../setup/StarterAreas';
 
 export default function CreateGarden() {
   const store = useGardenStore();
   const navigate = useNavigate();
   const [skipping, setSkipping] = useState(false);
   const [skipFailed, setSkipFailed] = useState(false);
+
+  // Areas left without a Garden come back with it, so none are proposed on top of them.
+  const hasAreas = useRecords('area').length > 0;
+  const [draft, setDraft] = useState<NewGarden | null>(null);
+  const [choosingAreas, setChoosingAreas] = useState(false);
+
+  async function create(garden: NewGarden, areas: NewArea[] = []) {
+    await store.createGarden(garden, areas);
+    navigate('/garden', { replace: true });
+    // Not awaited: some browsers ask the owner, and the Garden is already saved.
+    void requestPersistence();
+  }
 
   /** A Garden with no zone yet, which Today then asks for. */
   async function skip() {
@@ -30,6 +44,14 @@ export default function CreateGarden() {
     }
   }
 
+  if (choosingAreas && draft) {
+    return (
+      <main className="mx-auto flex min-h-screen w-full max-w-md flex-col justify-center px-4 py-8">
+        <StarterAreas onCreate={areas => create(draft, areas)} onBack={() => setChoosingAreas(false)} />
+      </main>
+    );
+  }
+
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-md flex-col gap-5 px-4 pt-[calc(env(safe-area-inset-top)+2rem)] pb-[calc(env(safe-area-inset-bottom)+2rem)]">
       <header className="flex flex-col items-center gap-2 text-center">
@@ -40,13 +62,12 @@ export default function CreateGarden() {
       <LeftoverData />
       <GardenForm
         title="Set up your Garden"
-        submitLabel="Create Garden"
-        initial={{ name: 'My Garden', hardinessZone: '' }}
+        submitLabel={hasAreas ? 'Create Garden' : 'Next'}
+        initial={draft ?? { name: 'My Garden', hardinessZone: '' }}
         onSave={async garden => {
-          await store.createGarden(garden);
-          navigate('/garden', { replace: true });
-          // Not awaited: some browsers ask the owner, and the Garden is already saved.
-          void requestPersistence();
+          if (hasAreas) return create(garden);
+          setDraft(garden);
+          setChoosingAreas(true);
         }}
       >
         <button

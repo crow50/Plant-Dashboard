@@ -285,3 +285,30 @@ describe('editing an Area', () => {
     ).toThrow('Areas nest only one level deep');
   });
 });
+
+describe("the Garden's location", () => {
+  const place = { zipCode: '32601', lat: 29.65, lon: -82.32, locationSource: 'zip' as const };
+  const existing = {
+    id: 'first',
+    createdAt: ctx.now,
+    updatedAt: ctx.now,
+    name: 'Back Forty',
+    hardinessZone: '9a',
+    ...place,
+  };
+
+  it('is stored with a new Garden', () => {
+    const [change] = planCreateGarden([], { name: 'Back Forty', hardinessZone: '9a', ...place }, ctx);
+    expect((change as { put: object }).put).toMatchObject(place);
+  });
+
+  it('is replaced whole on edit, so a ZIP does not outlive its coordinates', () => {
+    const [change] = planUpdateGarden(
+      [existing],
+      { name: 'Back Forty', hardinessZone: '9b', lat: 30, lon: -81, locationSource: 'device' },
+      ctx,
+    );
+    expect((change as { put: object }).put).not.toHaveProperty('zipCode');
+    expect((change as { put: object }).put).toMatchObject({ lat: 30, locationSource: 'device' });
+  });
+});

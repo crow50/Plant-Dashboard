@@ -15,7 +15,17 @@ export interface Garden extends StoredRecord {
   name: string;
   /** Empty until the owner chooses one: setup can be skipped (issue #118). */
   hardinessZone: string;
+  /** The ZIP code the coordinates came from. */
+  zipCode?: string;
+  /** Where the Garden is, for weather (issue #50). Both or neither. */
+  lat?: number;
+  lon?: number;
+  /** How the location was set: `manual` is by hand, a zone picked or coordinates typed. */
+  locationSource?: LocationSource;
 }
+
+export const LOCATION_SOURCES = ['zip', 'device', 'manual'] as const;
+export type LocationSource = (typeof LOCATION_SOURCES)[number];
 
 /** One fixed, app-owned list (issue #56). A kind only presets Sheltered and Heated and shows container fields. */
 export const AREA_KINDS = [

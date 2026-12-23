@@ -6,6 +6,7 @@ import GardenForm from '../components/GardenForm';
 import { useGardenStore, useRecords } from '../db/react';
 import type { Area } from '../db/records';
 import type { Garden } from '../db/records';
+import BackupStrip from '../setup/BackupStrip';
 
 export default function GardenTab({ garden }: { garden: Garden }) {
   const store = useGardenStore();
@@ -31,6 +32,7 @@ export default function GardenTab({ garden }: { garden: Garden }) {
 
   return (
     <div className="space-y-4">
+      <BackupStrip />
       <section className="card flex items-start justify-between gap-4 p-6">
         <div>
           <h1 className="text-2xl font-semibold text-white">{garden.name}</h1>
