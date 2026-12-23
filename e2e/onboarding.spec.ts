@@ -46,3 +46,19 @@ test('typed coordinates stand in when the phone gives no location', async ({ pag
   await page.getByLabel('State').selectOption('Florida');
   await expect(page.getByLabel('Hardiness Zone')).toHaveValue('9b');
 });
+
+test('each setup step, and the Garden after it, starts at the top', async ({ page }) => {
+  // Short enough that every page here scrolls.
+  await page.setViewportSize({ width: 384, height: 500 });
+  const scrolled = () => page.evaluate(() => window.scrollY);
+  await page.goto('/');
+  await page.getByLabel('Hardiness Zone').selectOption('9a');
+  await page.getByRole('button', { name: 'Next' }).click();
+  await expect.poll(scrolled).toBe(0);
+
+  await page.getByRole('radio', { name: 'Food forest or homestead' }).check();
+  await page.getByRole('button', { name: 'Create Garden' }).click();
+
+  await expect(page.getByRole('heading', { name: 'My Garden' })).toBeVisible();
+  expect(await scrolled()).toBe(0);
+});
