@@ -2,7 +2,7 @@
 // lock, serves this working copy's build to the phone, opens a tab of its own, and on the way out
 // clears what it stored and gives the phone back. See docs/phone-testing.md.
 import { execFileSync, spawn } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
 import path from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
@@ -20,10 +20,24 @@ const SERIAL_FILE = path.join(
 );
 const LOCK = process.env.PHONE_LOCK ?? path.join(homedir(), 'claude-workspace', '.phone-lock');
 
+const LOCK_MINUTES = 60;
+const NO_UNTIL_EXPIRES_MS = 2 * 60 * 60 * 1000;
+
+function lockExpiresAt(owner) {
+  const until = existsSync(owner)
+    ? readFileSync(owner, 'utf8').split('\n').find(line => line.startsWith('until '))
+    : undefined;
+  const parsed = until ? Date.parse(until.slice('until '.length)) : NaN;
+  return Number.isNaN(parsed) ? statSync(LOCK).mtimeMs + NO_UNTIL_EXPIRES_MS : parsed;
+}
+
 /**
- * Takes the phone and returns how to give it back. A lock already claimed under this name is used
- * and left in place, so a turn of several runs never looks free in between. The first line of
- * `owner` is the holder's name alone, which the other projects' scripts compare too.
+ * Takes the phone and returns how to give it back. The lock is the authority: a free phone is taken at
+ * once, without waiting for any other session to answer. A lock already claimed under this name is used
+ * and left in place, so a turn of several runs never looks free in between. A lock held by someone else
+ * is waited for, never removed, unless it has expired: its `until` line has passed, or, for a lock made
+ * without one, two hours have passed since the lock directory last changed. The first line of `owner` is
+ * the holder's name alone, which the other projects' scripts compare too.
  */
 function takeLock(who) {
   const owner = path.join(LOCK, 'owner');
@@ -33,12 +47,26 @@ function takeLock(who) {
     if (error.code !== 'EEXIST') throw error;
     const held = existsSync(owner) ? readFileSync(owner, 'utf8').trim() : 'an unnamed holder';
     if (held.split('\n')[0] === who) return () => {};
-    throw new Error(
-      `The phone is taken (${held.replaceAll('\n', ', ')}). Ask them; do not remove their lock.`,
-    );
+    if (Date.now() < lockExpiresAt(owner)) {
+      throw new Error(
+        `The phone is taken (${held.replaceAll('\n', ', ')}). Wait for it to clear or expire, or ask them; do not remove their lock.`,
+      );
+    }
+    console.error(`Taking over the expired phone lock of: ${held.split('\n')[0]}`);
+    rmSync(LOCK, { recursive: true, force: true });
+    mkdirSync(LOCK);
   }
-  writeFileSync(owner, `${who}\nPlant Dashboard phone test\nsince ${new Date().toISOString()}\n`);
-  return () => rmSync(LOCK, { recursive: true, force: true });
+  const now = new Date();
+  const until = new Date(now.getTime() + LOCK_MINUTES * 60 * 1000);
+  writeFileSync(
+    owner,
+    `${who}\nPlant Dashboard phone test\nsince ${now.toISOString()}\nuntil ${until.toISOString()}\n`,
+  );
+  // Gives it back only while it is still ours: after an expiry someone else may have taken it over.
+  return () => {
+    const first = existsSync(owner) ? readFileSync(owner, 'utf8').split('\n')[0] : undefined;
+    if (first === who) rmSync(LOCK, { recursive: true, force: true });
+  };
 }
 
 /** Retries until `attempt` returns something truthy. */

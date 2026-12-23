@@ -18,17 +18,25 @@ For the things only a deployed address can show (install, updates, Drive sign-in
 
 ## Sharing the phone
 
-Several agent sessions, from different projects, use the one phone.
+Several agent sessions, from different projects, use the one phone. **The lock is the authority.** Nobody has
+to answer you before you take it, and you do not wait for anyone who is not holding it.
 
-1. **Ask first.** Message every other session that could be on it and wait for each to answer. A
-   free lock is not proof that the phone is idle.
-2. **The lock** is the directory `~/claude-workspace/.phone-lock`, holder named on the first line
-   of `owner`. `npm run phone` takes and removes it itself, and refuses if someone else holds it.
-   For a turn of several runs, claim it first so it never looks free in between:
-   `mkdir ~/claude-workspace/.phone-lock && echo <name> > ~/claude-workspace/.phone-lock/owner`.
-   The runs then leave it in place; remove the directory when your turn ends.
-3. **Never remove another session's lock.** Ask that session.
-4. **Tell whoever is waiting** when you are done.
+1. **Look at the lock.** It is the directory `~/claude-workspace/.phone-lock`, holder named on the first line
+   of `owner`, with `since` and `until` lines.
+2. **No lock: take it now,** without waiting for other sessions to reply. `npm run phone` takes and gives back
+   the lock itself (60 minutes). For a turn of several runs, claim it first so it never looks free in between:
+   `mkdir ~/claude-workspace/.phone-lock` then write four lines into `owner`: your name, what for,
+   `since <ISO time>` and `until <ISO time>`. The runs then leave it in place; remove the directory when your
+   turn ends. rocket-junkie's `scripts/device/phone claim "<what for>" [minutes]` does the same.
+3. **Tell the other sessions once** (list them and send one message: what you are testing and until when). Do
+   not wait for replies: a session that had the phone would already hold the lock.
+4. **A lock is held: wait.** Do not remove it. It clears when the holder gives it back, or it **expires** at its
+   `until` time (a lock made without one expires two hours after it was made). `npm run phone` takes over an
+   expired lock and says so. If you need the phone sooner, ask the holder.
+5. **Tell whoever is waiting** when you are done.
+
+Why: on 2026-12-22 a session waited for every other session to answer before it took the phone, two never
+did, and it missed the launch it was there to test. A lock that is free is free.
 
 ## A run
 
