@@ -41,7 +41,11 @@ export default function LocationFields({ value, onChange }: Props) {
     const result = await lookupZip(zip);
     if (request !== latest.current) return;
     setBusy(false);
-    if (!result.ok) return setProblem(result.reason);
+    if (!result.ok) {
+      // What an earlier ZIP gave is not this one's: clear it rather than save it unnoticed.
+      if (value.locationSource === 'zip' && value.zipCode !== zip) onChange({ hardinessZone: '' });
+      return setProblem(result.reason);
+    }
     setAskState(false);
     setOfferCoordinates(false);
     onChange({
@@ -86,6 +90,8 @@ export default function LocationFields({ value, onChange }: Props) {
     latest.current++;
     setCoordinateProblem(null);
     setProblem(null);
+    // The same place again: the state and zone chosen for it stand.
+    if (value.locationSource === 'manual' && value.lat === read.lat && value.lon === read.lon) return;
     setPosition({ lat: read.lat, lon: read.lon }, 'manual');
   }
 
@@ -168,7 +174,7 @@ export default function LocationFields({ value, onChange }: Props) {
       {typing && (
         <fieldset className="space-y-2">
           <legend className="sr-only">Coordinates</legend>
-          {/* No decimal keypad: Android's has no minus sign, which every US longitude needs. */}
+          {/* Android's number keypad has no minus sign, so a US longitude is taken as west without one. */}
           <div className="flex gap-2">
             <div className="min-w-0 flex-1">
               <label className="label" htmlFor="latitude">
@@ -177,6 +183,7 @@ export default function LocationFields({ value, onChange }: Props) {
               <input
                 id="latitude"
                 className="input"
+                inputMode="decimal"
                 placeholder="29.65"
                 value={latitude}
                 onChange={e => setLatitude(e.target.value)}
@@ -185,12 +192,13 @@ export default function LocationFields({ value, onChange }: Props) {
             </div>
             <div className="min-w-0 flex-1">
               <label className="label" htmlFor="longitude">
-                Longitude
+                Longitude (west)
               </label>
               <input
                 id="longitude"
                 className="input"
-                placeholder="-82.32"
+                inputMode="decimal"
+                placeholder="82.32"
                 value={longitude}
                 onChange={e => setLongitude(e.target.value)}
                 onKeyDown={onCoordinateKey}

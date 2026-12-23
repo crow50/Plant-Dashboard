@@ -54,11 +54,13 @@ export function readCoordinates(latitude: string, longitude: string): Coordinate
   if (!(Math.abs(lon) <= 180)) {
     return { ok: false, message: 'Longitude is a number from -180 to 180.' };
   }
-  // The likely slip is a lost minus sign. Only the far Aleutians are east of 0.
-  if (lon >= 0 && lon < 170) {
-    return { ok: false, message: 'US longitudes are negative, such as -82.32.' };
+  // Typed without its minus sign: the number keypad has none. Only the far Aleutians are east of 0,
+  // and they start past 170. Nothing in the US is nearer 0 than 60, so that is some other mistake.
+  if (lon >= 0 && lon < 60) {
+    return { ok: false, message: 'US longitudes are 65 to 180 west, such as 82.32.' };
   }
-  return { ok: true, lat: roundCoordinate(lat), lon: roundCoordinate(lon) };
+  const west = lon > 0 && lon < 170 ? -lon : lon;
+  return { ok: true, lat: roundCoordinate(lat), lon: roundCoordinate(west) };
 }
 
 export function phonePosition() {

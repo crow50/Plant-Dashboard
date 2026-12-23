@@ -40,8 +40,8 @@ test('typed coordinates stand in when the phone gives no location', async ({ pag
   await page.goto('/');
   await page.getByRole('button', { name: "Use my phone's location" }).click();
   await page.getByLabel('Latitude').fill('29.653195');
-  await page.getByLabel('Longitude').fill('-82.3244');
-  await page.getByLabel('Longitude').press('Enter');
+  await page.getByLabel('Longitude (west)').fill('82.3244');
+  await page.getByLabel('Longitude (west)').press('Enter');
   await expect(page.getByText('Coordinates set: 29.65, -82.32.')).toBeVisible();
   await page.getByLabel('State').selectOption('Florida');
   await expect(page.getByLabel('Hardiness Zone')).toHaveValue('9b');

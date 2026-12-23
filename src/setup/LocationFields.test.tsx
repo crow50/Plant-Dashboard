@@ -89,7 +89,7 @@ describe('setting a location', () => {
   };
   const typeCoordinates = (lat: string, lon: string) => {
     pick('Latitude', lat);
-    pick('Longitude', lon);
+    pick('Longitude (west)', lon);
     fireEvent.click(screen.getByRole('button', { name: 'Use these coordinates' }));
   };
 
@@ -97,10 +97,41 @@ describe('setting a location', () => {
     render(<Held />);
     expect(screen.queryByLabelText('Latitude')).toBeNull();
     await failPhone();
-    typeCoordinates(' 29.653195 ', '-82.3244');
+    typeCoordinates(' 29.653195 ', '82.3244');
     expect(latest).toEqual({ hardinessZone: '', lat: 29.65, lon: -82.32, locationSource: 'manual' });
     pick('State', 'Florida');
     expect(latest).toMatchObject({ hardinessZone: '9b', lat: 29.65, locationSource: 'manual' });
+  });
+
+  it('keeps the state and zone when the same coordinates are used again', async () => {
+    render(<Held />);
+    await failPhone();
+    typeCoordinates('29.65', '-82.32');
+    pick('State', 'Florida');
+    typeCoordinates('29.65', '82.32');
+    expect(latest).toMatchObject({ hardinessZone: '9b', lat: 29.65, lon: -82.32 });
+    expect((screen.getByLabelText('State') as HTMLSelectElement).value).toBe('Florida');
+  });
+
+  it('clears what an earlier ZIP gave when another one fails', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) =>
+        url.includes('32601')
+          ? new Response(JSON.stringify({ zone: '9a', coordinates: { lat: '29.65', lon: '-82.32' } }))
+          : new Response('', { status: 404 }),
+      ),
+    );
+    render(<Held />);
+    const find = (zip: string) => {
+      pick('ZIP code (US)', zip);
+      fireEvent.click(screen.getByRole('button', { name: 'Find my zone' }));
+    };
+    find('32601');
+    await vi.waitFor(() => expect(latest.hardinessZone).toBe('9a'));
+    find('00000');
+    await screen.findByText(/Couldn't find that ZIP code/);
+    expect(latest).toEqual({ hardinessZone: '' });
   });
 
   it('refuses coordinates that cannot be right, and keeps the location as it was', async () => {
@@ -111,7 +142,7 @@ describe('setting a location', () => {
       ['91', '-82', 'Latitude'],
       ['29', 'west', 'Longitude is a number'],
       ['29', '-181', 'Longitude is a number'],
-      ['29.65', '82.32', 'negative'],
+      ['29.65', '29.65', '65 to 180 west'],
     ]) {
       typeCoordinates(lat, lon);
       expect(screen.getAllByRole('alert').map(a => a.textContent).join()).toContain(message);
