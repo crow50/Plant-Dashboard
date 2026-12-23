@@ -59,6 +59,9 @@ allowed for setup), HSTS, COOP and CORP. Trusted Types are switched on by a meta
 only policy and lets through the service worker's URL alone. `npm run build` fails if a header
 goes missing, and the `e2e` job checks them under `npm run preview`.
 
+- **`Cache-Control: no-transform`** keeps Cloudflare from injecting its Web Analytics beacon and
+  bot-detection script on the custom domain, which the CSP would only block. It also means Web
+  Analytics cannot be added to this app that way.
 - **Drive sync (#84)** must add Google's sign-in and Drive origins to the CSP and change COOP to
   `same-origin-allow-popups`, or the sign-in popup cannot report back.
 - **A custom domain** needs nothing changed here. Once it is permanent, consider HSTS `preload`.

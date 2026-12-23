@@ -5,9 +5,15 @@
 # Trusted Types are switched on by a meta tag in index.html instead of here, so they bind the
 # page but not the service worker's importScripts.
 #
+# no-transform stops Cloudflare writing its own scripts (Web Analytics, JavaScript Detections)
+# into pages on the custom domain. The rest of Cache-Control is what static assets send anyway.
+# It also stops compression, so scripts and styles are taken back out below. Pages cannot be listed
+# (any path serves index.html), so they stay under /* and go uncompressed.
+#
 # Drive sync (#84) must add Google's origins to the CSP and loosen COOP to
 # same-origin-allow-popups for the sign-in popup. A custom domain changes nothing here.
 /*
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
   Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://api.open-meteo.com https://phzmapi.org; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; frame-src 'none'; object-src 'none'
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
@@ -16,3 +22,15 @@
   Strict-Transport-Security: max-age=63072000; includeSubDomains
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-origin
+
+/assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+
+/sw.js
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+
+/workbox-*
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
