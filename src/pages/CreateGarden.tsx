@@ -1,6 +1,6 @@
 // Setup (issue #55): the Garden's name and location, then its starter Areas. The first screen also
 // offers getting an earlier Garden back.
-import { useState } from 'react';
+import { useLayoutEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import ImportBackup from '../backup/ImportBackup';
 import GardenForm from '../components/GardenForm';
@@ -9,7 +9,11 @@ import OldDataDownload from '../components/OldDataDownload';
 import { useGardenStore, useRecords } from '../db/react';
 import type { NewArea, NewGarden } from '../db/planners';
 import { requestPersistence } from '../pwa/storage';
-import StarterAreas from '../setup/StarterAreas';
+import StarterAreas, { type AreaChoice } from '../setup/StarterAreas';
+
+const scrollToTop = () => {
+  document.documentElement.scrollTop = 0;
+};
 
 export default function CreateGarden() {
   const store = useGardenStore();
@@ -21,6 +25,13 @@ export default function CreateGarden() {
   const hasAreas = useRecords('area').length > 0;
   const [draft, setDraft] = useState<NewGarden | null>(null);
   const [choosingAreas, setChoosingAreas] = useState(false);
+  const [choice, setChoice] = useState<AreaChoice>({ scale: null, unticked: [] });
+
+  // Each step, and the page that follows setup, starts at its top rather than where this one was.
+  useLayoutEffect(() => {
+    scrollToTop();
+    return scrollToTop;
+  }, [choosingAreas]);
 
   async function create(garden: NewGarden, areas: NewArea[] = []) {
     await store.createGarden(garden, areas);
@@ -47,7 +58,12 @@ export default function CreateGarden() {
   if (choosingAreas && draft) {
     return (
       <main className="mx-auto flex min-h-screen w-full max-w-md flex-col justify-center px-4 py-8">
-        <StarterAreas onCreate={areas => create(draft, areas)} onBack={() => setChoosingAreas(false)} />
+        <StarterAreas
+          choice={choice}
+          onChoice={setChoice}
+          onCreate={areas => create(draft, areas)}
+          onBack={() => setChoosingAreas(false)}
+        />
       </main>
     );
   }

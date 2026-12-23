@@ -4,14 +4,21 @@ import { kindLabel } from '../areas/areas';
 import type { NewArea } from '../db/planners';
 import { SCALES } from './starters';
 
+/** What the owner has picked. Held by the setup screen, so that Back and Next keep it. */
+export interface AreaChoice {
+  scale: (typeof SCALES)[number] | null;
+  unticked: string[];
+}
+
 interface Props {
+  choice: AreaChoice;
+  onChoice: (choice: AreaChoice) => void;
   onCreate: (areas: NewArea[]) => Promise<unknown>;
   onBack: () => void;
 }
 
-export default function StarterAreas({ onCreate, onBack }: Props) {
-  const [scale, setScale] = useState<(typeof SCALES)[number] | null>(null);
-  const [unticked, setUnticked] = useState<string[]>([]);
+export default function StarterAreas({ choice, onChoice, onCreate, onBack }: Props) {
+  const { scale, unticked } = choice;
   const [failure, setFailure] = useState<'quota' | 'other' | null>(null);
   const [saving, setSaving] = useState(false);
 
@@ -40,10 +47,7 @@ export default function StarterAreas({ onCreate, onBack }: Props) {
               type="radio"
               name="scale"
               checked={scale?.id === option.id}
-              onChange={() => {
-                setScale(option);
-                setUnticked([]);
-              }}
+              onChange={() => onChoice({ scale: option, unticked: [] })}
             />
             {option.title}
           </label>
@@ -61,9 +65,12 @@ export default function StarterAreas({ onCreate, onBack }: Props) {
                 type="checkbox"
                 checked={!unticked.includes(area.name)}
                 onChange={event =>
-                  setUnticked(list =>
-                    event.target.checked ? list.filter(n => n !== area.name) : [...list, area.name],
-                  )
+                  onChoice({
+                    scale,
+                    unticked: event.target.checked
+                      ? unticked.filter(n => n !== area.name)
+                      : [...unticked, area.name],
+                  })
                 }
               />
               <span className="min-w-0 flex-1">

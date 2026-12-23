@@ -46,3 +46,20 @@ test('typed coordinates stand in when the phone gives no location', async ({ pag
   await page.getByLabel('State').selectOption('Florida');
   await expect(page.getByLabel('Hardiness Zone')).toHaveValue('9b');
 });
+
+test('each setup step, and the Garden after it, starts at the top', async ({ page }) => {
+  // Shorter than the pages, or the browser clamps the old position to 0 by itself. A phone does not:
+  // its min-h-screen pages are taller than the window while the toolbar shows.
+  await page.setViewportSize({ width: 384, height: 280 });
+  const scrolled = () => page.evaluate(() => window.scrollY);
+  await page.goto('/');
+  await page.getByLabel('Hardiness Zone').selectOption('9a');
+  await page.getByRole('button', { name: 'Next' }).click();
+  await expect.poll(scrolled).toBe(0);
+
+  await page.getByRole('radio', { name: 'Food forest or homestead' }).check();
+  await page.getByRole('button', { name: 'Create Garden' }).click();
+
+  await expect(page.getByRole('heading', { name: 'My Garden' })).toBeVisible();
+  expect(await scrolled()).toBe(0);
+});
