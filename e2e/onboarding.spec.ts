@@ -48,8 +48,9 @@ test('typed coordinates stand in when the phone gives no location', async ({ pag
 });
 
 test('each setup step, and the Garden after it, starts at the top', async ({ page }) => {
-  // Short enough that every page here scrolls.
-  await page.setViewportSize({ width: 384, height: 500 });
+  // Shorter than the pages, or the browser clamps the old position to 0 by itself. A phone does not:
+  // its min-h-screen pages are taller than the window while the toolbar shows.
+  await page.setViewportSize({ width: 384, height: 280 });
   const scrolled = () => page.evaluate(() => window.scrollY);
   await page.goto('/');
   await page.getByLabel('Hardiness Zone').selectOption('9a');
