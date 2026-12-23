@@ -22,13 +22,27 @@ These live in Cloudflare, not in the repository: production branch `main`, build
 
 ## Keep
 
-- **The address.** A Garden is stored under the site's origin, so moving the app (another worker
-  name, a custom domain, Cloudflare Pages) leaves it behind at the old address. Settle the origin
-  before real use, and before creating the Drive OAuth client (#84).
+- **The address.** `https://plants.ernestbaker.me`, a custom domain on the worker, chosen before
+  creating the Drive OAuth client (#84). A Garden is stored under the site's origin, so changing
+  the address leaves it behind at the old one.
+- **The old address**, `plant-dashboard.baker5792.workers.dev`, until the Garden has been moved
+  (below). `workers_dev` in `wrangler.jsonc` keeps it on.
 - **The SPA fallback** (`not_found_handling` in `wrangler.jsonc`). Never add a `404.html`.
 
 Issue #47 planned Cloudflare Pages, with Workers static assets as the fallback. The project that
 exists is a Workers one.
+
+## Moving a Garden to the new address
+
+The two addresses are separate apps to the phone, each with its own data.
+
+1. In the old app: Settings, Export. Check the file is in Downloads.
+2. In Chrome, open `https://plants.ernestbaker.me`. Under "I already have a Garden", import that
+   file.
+3. Check the Areas, Plants and Supplies are there, then install the new app from Settings.
+4. Only then remove the old app. Until then, make changes in the new one only.
+
+Settings kept on the device, such as whether error reports are on, are not in the file.
 
 ## Icons
 

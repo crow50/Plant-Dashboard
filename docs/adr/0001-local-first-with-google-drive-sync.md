@@ -15,5 +15,5 @@ The decision stands. The Drive sync design (wayfinder map #36) sharpened its con
 - **Sync is foreground-only.** The browser-only Google sign-in gives roughly 1-hour access tokens and no refresh token, and renewal may need a tap. Sync runs on open, after edits, on return to online and on return to foreground. It does not run while the app is closed, and the app never promises "syncs in the background"; devices converge when each is next opened.
 - **A backend that holds a refresh token is the trigger to revisit.** It is the only route to true background sync.
 - **Merge is record-level last-writer-wins on `updatedAt`**, with tombstones, unioned by `id`.
-- **A fixed HTTPS origin and an OAuth client are prerequisites.** The `*.pages.dev` project name is the permanent origin, and it goes in the client's authorized JavaScript origins.
+- **A fixed HTTPS origin and an OAuth client are prerequisites.** `https://plants.ernestbaker.me` is the permanent origin (changed 2026-12-22 from the `*.pages.dev` name), and it goes in the client's authorized JavaScript origins.
 - **The export/import file stays as the safety net** and shares one format with the sync file.
