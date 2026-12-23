@@ -171,7 +171,7 @@ export async function onPhone(walk) {
       await page.reload();
     } else {
       await page
-        .getByRole('button', { name: 'Create Garden' })
+        .getByRole('heading', { name: 'Set up your Garden' })
         .waitFor()
         .catch(() => {
           throw new Error(`${origin} already holds a Garden on the phone; leaving it alone.`);

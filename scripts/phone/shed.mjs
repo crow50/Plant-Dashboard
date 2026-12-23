@@ -18,6 +18,8 @@ await onPhone(async phone => {
   const button = name => page.getByRole('button', { name, exact: true });
 
   await page.getByLabel('Hardiness Zone').selectOption('9b');
+  await button('Next').click();
+  await page.getByRole('radio', { name: 'A few pots or a windowsill' }).check();
   await button('Create Garden').click();
   await link('Shed').click();
   await expect(page.getByText(/how much of each you have left/)).toBeVisible();
