@@ -97,26 +97,80 @@ describe('setting a location', () => {
     render(<Held />);
     expect(screen.queryByLabelText('Latitude')).toBeNull();
     await failPhone();
-    typeCoordinates(' 29.653195 ', '-82.3244');
+    typeCoordinates(' 29.653195 ', '82.3244');
+    expect(screen.getByRole('status').textContent).toContain('29.65° N, 82.32° W');
     expect(latest).toEqual({ hardinessZone: '', lat: 29.65, lon: -82.32, locationSource: 'manual' });
     pick('State', 'Florida');
     expect(latest).toMatchObject({ hardinessZone: '9b', lat: 29.65, locationSource: 'manual' });
+  });
+
+  it('keeps the state and zone when the same coordinates are used again', async () => {
+    render(<Held />);
+    await failPhone();
+    typeCoordinates('29.65', '82.32');
+    pick('State', 'Florida');
+    typeCoordinates('29.65', '82.32');
+    expect(latest).toMatchObject({ hardinessZone: '9b', lat: 29.65, lon: -82.32 });
+    expect((screen.getByLabelText('State') as HTMLSelectElement).value).toBe('Florida');
+  });
+
+  it('clears what an earlier ZIP gave when another one fails', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) =>
+        url.includes('32601')
+          ? new Response(JSON.stringify({ zone: '9a', coordinates: { lat: '29.65', lon: '-82.32' } }))
+          : new Response('', { status: 404 }),
+      ),
+    );
+    render(<Held />);
+    const find = (zip: string) => {
+      pick('ZIP code (US)', zip);
+      fireEvent.click(screen.getByRole('button', { name: 'Find my zone' }));
+    };
+    find('32601');
+    await vi.waitFor(() => expect(latest.hardinessZone).toBe('9a'));
+    find('00000');
+    await screen.findByText(/Couldn't find that ZIP code/);
+    expect(latest).toEqual({ hardinessZone: '' });
   });
 
   it('refuses coordinates that cannot be right, and keeps the location as it was', async () => {
     render(<Held />);
     await failPhone();
     for (const [lat, lon, message] of [
-      ['', '-82', 'Latitude'],
-      ['91', '-82', 'Latitude'],
+      ['', '82', 'Latitude'],
+      ['91', '82', 'Latitude'],
       ['29', 'west', 'Longitude is a number'],
-      ['29', '-181', 'Longitude is a number'],
-      ['29.65', '82.32', 'negative'],
+      ['29', '181', 'Longitude is a number'],
+      // A sign is not read: the toggle says which way.
+      ['29.65', '-82.32', 'Longitude is a number'],
     ]) {
       typeCoordinates(lat, lon);
       expect(screen.getAllByRole('alert').map(a => a.textContent).join()).toContain(message);
       expect(latest).toEqual({ hardinessZone: '' });
     }
+  });
+
+  it('starts at north and west, and takes the direction the owner picks', async () => {
+    render(<Held />);
+    await failPhone();
+    const radio = (name: string) => screen.getByRole('radio', { name }) as HTMLInputElement;
+    expect([radio('North').checked, radio('West').checked]).toEqual([true, true]);
+
+    // American Samoa.
+    fireEvent.click(radio('South'));
+    typeCoordinates('14.27', '170.7');
+    expect(latest).toMatchObject({ lat: -14.27, lon: -170.7 });
+    expect(screen.getByRole('status').textContent).toContain('14.27° S, 170.7° W');
+
+    // Attu, past the date line.
+    fireEvent.click(radio('North'));
+    fireEvent.click(radio('East'));
+    typeCoordinates('52.9', '172.9');
+    expect(latest).toMatchObject({ lat: 52.9, lon: 172.9 });
+    typeCoordinates('29.65', '82.32');
+    expect(screen.getByRole('alert').textContent).toContain('Choose W');
   });
 
   it('does not offer them once a ZIP or a zone is in', async () => {

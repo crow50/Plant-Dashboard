@@ -39,10 +39,11 @@ test('typed coordinates stand in when the phone gives no location', async ({ pag
   });
   await page.goto('/');
   await page.getByRole('button', { name: "Use my phone's location" }).click();
-  await page.getByLabel('Latitude').fill('29.653195');
-  await page.getByLabel('Longitude').fill('-82.3244');
-  await page.getByLabel('Longitude').press('Enter');
-  await expect(page.getByText('Coordinates set: 29.65, -82.32.')).toBeVisible();
+  await page.getByLabel('Latitude', { exact: true }).fill('29.653195');
+  await expect(page.getByRole('radio', { name: 'West' })).toBeChecked();
+  await page.getByLabel('Longitude', { exact: true }).fill('82.3244');
+  await page.getByLabel('Longitude', { exact: true }).press('Enter');
+  await expect(page.getByText('Coordinates set: 29.65° N, 82.32° W.')).toBeVisible();
   await page.getByLabel('State').selectOption('Florida');
   await expect(page.getByLabel('Hardiness Zone')).toHaveValue('9b');
 });

@@ -44,21 +44,40 @@ export type Coordinates =
   | { ok: true; lat: number; lon: number }
   | { ok: false; message: string };
 
-const degrees = (text: string) => (text.trim() ? Number(text) : Number.NaN);
+export type NorthSouth = 'N' | 'S';
+export type EastWest = 'E' | 'W';
+
+/** Coordinates as a map writes them: degrees and a direction, with no minus sign. */
+export const writeCoordinates = (lat: number, lon: number) =>
+  `${Math.abs(lat)}° ${lat < 0 ? 'S' : 'N'}, ${Math.abs(lon)}° ${lon < 0 ? 'W' : 'E'}`;
+
+// No sign: the direction is chosen, not typed.
+const degrees = (text: string) => (/^(\d+\.?\d*|\.\d+)$/.test(text.trim()) ? Number(text) : Number.NaN);
 
 /** Coordinates typed by hand, for when the phone cannot give them (issue #68). US only. */
-export function readCoordinates(latitude: string, longitude: string): Coordinates {
+export function readCoordinates(
+  latitude: string,
+  northSouth: NorthSouth,
+  longitude: string,
+  eastWest: EastWest,
+): Coordinates {
   const lat = degrees(latitude);
   const lon = degrees(longitude);
-  if (!(Math.abs(lat) <= 90)) return { ok: false, message: 'Latitude is a number from -90 to 90.' };
-  if (!(Math.abs(lon) <= 180)) {
-    return { ok: false, message: 'Longitude is a number from -180 to 180.' };
+  if (!(lat <= 90)) {
+    return { ok: false, message: 'Latitude is a number from 0 to 90, with N or S beside it.' };
   }
-  // The likely slip is a lost minus sign. Only the far Aleutians are east of 0.
-  if (lon >= 0 && lon < 170) {
-    return { ok: false, message: 'US longitudes are negative, such as -82.32.' };
+  if (!(lon <= 180)) {
+    return { ok: false, message: 'Longitude is a number from 0 to 180, with E or W beside it.' };
   }
-  return { ok: true, lat: roundCoordinate(lat), lon: roundCoordinate(lon) };
+  // The likely slip is the wrong direction. Of the US, only the far Aleutians are east of 0.
+  if (eastWest === 'E' && lon < 170) {
+    return { ok: false, message: 'US longitudes are west, except past 170° E. Choose W.' };
+  }
+  return {
+    ok: true,
+    lat: roundCoordinate(northSouth === 'S' ? -lat : lat),
+    lon: roundCoordinate(eastWest === 'W' ? -lon : lon),
+  };
 }
 
 export function phonePosition() {
