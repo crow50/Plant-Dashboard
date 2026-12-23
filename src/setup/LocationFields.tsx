@@ -2,7 +2,15 @@
 // shows what will be saved, so nothing is stored that the owner has not seen.
 import { useRef, useState } from 'react';
 import type { NewGarden } from '../db/planners';
-import { lookupZip, phonePosition, readCoordinates } from './location';
+import CoordinateField from './CoordinateField';
+import {
+  lookupZip,
+  phonePosition,
+  readCoordinates,
+  writeCoordinates,
+  type EastWest,
+  type NorthSouth,
+} from './location';
 import { HARDINESS_ZONES, STATE_ZONES } from './zones';
 
 export type Location = Omit<NewGarden, 'name'>;
@@ -28,6 +36,9 @@ export default function LocationFields({ value, onChange }: Props) {
   const [offerCoordinates, setOfferCoordinates] = useState(false);
   const [latitude, setLatitude] = useState('');
   const [longitude, setLongitude] = useState('');
+  // Every US state is north and west of zero; the Zones are a US scale.
+  const [northSouth, setNorthSouth] = useState<NorthSouth>('N');
+  const [eastWest, setEastWest] = useState<EastWest>('W');
   const [coordinateProblem, setCoordinateProblem] = useState<string | null>(null);
   const typing = offerCoordinates && !zip;
   // Counts what the owner has done, so that a slow answer to an earlier question is dropped.
@@ -85,7 +96,7 @@ export default function LocationFields({ value, onChange }: Props) {
   }
 
   function applyCoordinates() {
-    const read = readCoordinates(latitude, longitude);
+    const read = readCoordinates(latitude, northSouth, longitude, eastWest);
     if (!read.ok) return setCoordinateProblem(read.message);
     latest.current++;
     setCoordinateProblem(null);
@@ -174,37 +185,35 @@ export default function LocationFields({ value, onChange }: Props) {
       {typing && (
         <fieldset className="space-y-2">
           <legend className="sr-only">Coordinates</legend>
-          {/* Android's number keypad has no minus sign, so a US longitude is taken as west without one. */}
-          <div className="flex gap-2">
-            <div className="min-w-0 flex-1">
-              <label className="label" htmlFor="latitude">
-                Latitude
-              </label>
-              <input
-                id="latitude"
-                className="input"
-                inputMode="decimal"
-                placeholder="29.65"
-                value={latitude}
-                onChange={e => setLatitude(e.target.value)}
-                onKeyDown={onCoordinateKey}
-              />
-            </div>
-            <div className="min-w-0 flex-1">
-              <label className="label" htmlFor="longitude">
-                Longitude (west)
-              </label>
-              <input
-                id="longitude"
-                className="input"
-                inputMode="decimal"
-                placeholder="82.32"
-                value={longitude}
-                onChange={e => setLongitude(e.target.value)}
-                onKeyDown={onCoordinateKey}
-              />
-            </div>
-          </div>
+          {/* The number keypad has no minus sign, so the direction is picked beside each number. */}
+          <CoordinateField
+            id="latitude"
+            label="Latitude"
+            placeholder="29.65"
+            value={latitude}
+            onChange={setLatitude}
+            onKeyDown={onCoordinateKey}
+            directions={[
+              ['N', 'North'],
+              ['S', 'South'],
+            ]}
+            direction={northSouth}
+            onDirection={setNorthSouth}
+          />
+          <CoordinateField
+            id="longitude"
+            label="Longitude"
+            placeholder="82.32"
+            value={longitude}
+            onChange={setLongitude}
+            onKeyDown={onCoordinateKey}
+            directions={[
+              ['E', 'East'],
+              ['W', 'West'],
+            ]}
+            direction={eastWest}
+            onDirection={setEastWest}
+          />
           {coordinateProblem && (
             <p role="alert" className="text-sm text-amber-200">
               {coordinateProblem}
@@ -254,7 +263,7 @@ export default function LocationFields({ value, onChange }: Props) {
       <p role="status" className="text-sm text-garden-200">
         {value.locationSource === 'manual' &&
           value.lat !== undefined &&
-          `Coordinates set: ${value.lat}, ${value.lon}. `}
+          `Coordinates set: ${writeCoordinates(value.lat, value.lon!)}. `}
         {state && value.hardinessZone && `A rough guess for ${state}. Change it if you know yours.`}
         {value.hardinessZone &&
           value.lat === undefined &&
