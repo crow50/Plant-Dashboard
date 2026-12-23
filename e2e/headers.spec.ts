@@ -19,6 +19,7 @@ test('sends the security headers and runs without a policy violation', async ({ 
   expect(headers['permissions-policy']).toContain('camera=()');
   expect(headers['strict-transport-security']).toContain('max-age=');
   expect(headers['cross-origin-opener-policy']).toBe('same-origin');
+  expect(headers['cache-control']).toContain('no-transform');
 
   await page.getByLabel('Hardiness Zone').selectOption('9b');
   await page.getByRole('button', { name: 'Create Garden' }).click();
