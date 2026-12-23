@@ -1,4 +1,5 @@
-// The smallest way to make a Garden. Setup and onboarding (#68) replaces this screen.
+// The first screen: a new Garden first, then getting an earlier one back. The fuller setup flow
+// (#68) replaces the form.
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import ImportBackup from '../backup/ImportBackup';
@@ -30,15 +31,13 @@ export default function CreateGarden() {
   }
 
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center gap-4 p-4">
+    <main className="mx-auto flex min-h-screen w-full max-w-md flex-col gap-5 px-4 pt-[calc(env(safe-area-inset-top)+2rem)] pb-[calc(env(safe-area-inset-bottom)+2rem)]">
+      <header className="flex flex-col items-center gap-2 text-center">
+        <img src="/icon.svg" alt="" width="72" height="72" className="rounded-2xl shadow-lg" />
+        <p className="text-2xl font-bold text-white">Plant Dashboard</p>
+        <p className="text-sm text-garden-200">Keep track of everything you grow and care for.</p>
+      </header>
       <LeftoverData />
-      <section className="card w-full max-w-md space-y-3 p-6">
-        <h2 className="text-lg font-semibold text-white">I already have a Garden</h2>
-        <p className="text-sm text-garden-200">
-          Restore it from a backup: a plant-dashboard file made by Export, usually in Downloads.
-        </p>
-        <ImportBackup />
-      </section>
       <GardenForm
         title="Set up your Garden"
         submitLabel="Create Garden"
@@ -50,7 +49,12 @@ export default function CreateGarden() {
           void requestPersistence();
         }}
       >
-        <button type="button" className="btn-secondary w-full" disabled={skipping} onClick={() => void skip()}>
+        <button
+          type="button"
+          className="block w-full py-1 text-sm text-garden-300 underline"
+          disabled={skipping}
+          onClick={() => void skip()}
+        >
           Skip for now
         </button>
         {skipFailed && (
@@ -58,8 +62,16 @@ export default function CreateGarden() {
             Couldn't save, nothing changed.
           </p>
         )}
-        <OldDataDownload />
       </GardenForm>
+      {/* Restore from Drive (#84) goes here too, above the file. */}
+      <section className="space-y-3 border-t border-garden-700 pt-5">
+        <h2 className="text-lg font-semibold text-white">I already have a Garden</h2>
+        <p className="text-sm text-garden-200">
+          Restore it from a backup: a plant-dashboard file made by Export, usually in Downloads.
+        </p>
+        <ImportBackup label="Restore from a backup file" />
+      </section>
+      <OldDataDownload />
     </main>
   );
 }

@@ -47,7 +47,9 @@ const show = (ui: React.ReactNode) =>
 
 const click = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
 
-const picker = () => screen.getByLabelText('Import a backup') as HTMLInputElement;
+// Setup names it for a restore.
+const picker = () =>
+  screen.getByLabelText(/^(Import a backup|Restore from a backup file)$/) as HTMLInputElement;
 
 const pickFile = (file: File) => {
   Object.defineProperty(picker(), 'files', { value: [file], configurable: true });
