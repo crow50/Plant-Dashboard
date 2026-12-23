@@ -31,3 +31,18 @@ test('a ZIP code gives the zone, and the ticked starter Areas make the Garden', 
   await expect(page.getByRole('heading', { name: 'Back Forty' })).toBeVisible();
   await expect(page.getByText('Back up your Garden')).toHaveCount(0);
 });
+
+test('typed coordinates stand in when the phone gives no location', async ({ page }) => {
+  await page.addInitScript(() => {
+    navigator.geolocation.getCurrentPosition = (_, refused) =>
+      refused!({ code: 1 } as GeolocationPositionError);
+  });
+  await page.goto('/');
+  await page.getByRole('button', { name: "Use my phone's location" }).click();
+  await page.getByLabel('Latitude').fill('29.653195');
+  await page.getByLabel('Longitude').fill('-82.3244');
+  await page.getByLabel('Longitude').press('Enter');
+  await expect(page.getByText('Coordinates set: 29.65, -82.32.')).toBeVisible();
+  await page.getByLabel('State').selectOption('Florida');
+  await expect(page.getByLabel('Hardiness Zone')).toHaveValue('9b');
+});

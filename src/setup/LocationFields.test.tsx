@@ -27,7 +27,7 @@ const phone = (getCurrentPosition: Geolocation['getCurrentPosition']) =>
     value: { getCurrentPosition },
   });
 
-const usePhone = () =>
+const tapPhone = () =>
   fireEvent.click(screen.getByRole('button', { name: "Use my phone's location" }));
 
 describe('setting a location', () => {
@@ -50,7 +50,7 @@ describe('setting a location', () => {
       found({ coords: { latitude: 29.653195, longitude: -82.3244 } } as GeolocationPosition),
     );
     render(<Held />);
-    usePhone();
+    tapPhone();
 
     await screen.findByLabelText('State');
     expect(latest.hardinessZone).toBe('');
@@ -64,7 +64,7 @@ describe('setting a location', () => {
     vi.spyOn(console, 'error').mockImplementation(() => {});
     phone((_, refused) => refused!({ code: 1 } as GeolocationPositionError));
     render(<Held />);
-    usePhone();
+    tapPhone();
     expect((await screen.findByRole('alert')).textContent).toContain("Couldn't get");
     expect(latest).toEqual({ hardinessZone: '' });
   });
@@ -79,5 +79,63 @@ describe('setting a location', () => {
     answer(new Response(JSON.stringify({ zone: '9a', coordinates: { lat: '1', lon: '1' } })));
     await new Promise(resolve => setTimeout(resolve));
     expect(latest.hardinessZone).toBe('5a');
+  });
+
+  const failPhone = async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    phone((_, refused) => refused!({ code: 1 } as GeolocationPositionError));
+    tapPhone();
+    await screen.findByText(/Couldn't get this phone's location/);
+  };
+  const typeCoordinates = (lat: string, lon: string) => {
+    pick('Latitude', lat);
+    pick('Longitude', lon);
+    fireEvent.click(screen.getByRole('button', { name: 'Use these coordinates' }));
+  };
+
+  it('takes typed coordinates when the phone gives none, rounded', async () => {
+    render(<Held />);
+    expect(screen.queryByLabelText('Latitude')).toBeNull();
+    await failPhone();
+    typeCoordinates(' 29.653195 ', '-82.3244');
+    expect(latest).toEqual({ hardinessZone: '', lat: 29.65, lon: -82.32, locationSource: 'manual' });
+    pick('State', 'Florida');
+    expect(latest).toMatchObject({ hardinessZone: '9b', lat: 29.65, locationSource: 'manual' });
+  });
+
+  it('refuses coordinates that cannot be right, and keeps the location as it was', async () => {
+    render(<Held />);
+    await failPhone();
+    for (const [lat, lon, message] of [
+      ['', '-82', 'Latitude'],
+      ['91', '-82', 'Latitude'],
+      ['29', 'west', 'Longitude is a number'],
+      ['29', '-181', 'Longitude is a number'],
+      ['29.65', '82.32', 'negative'],
+    ]) {
+      typeCoordinates(lat, lon);
+      expect(screen.getAllByRole('alert').map(a => a.textContent).join()).toContain(message);
+      expect(latest).toEqual({ hardinessZone: '' });
+    }
+  });
+
+  it('does not offer them once a ZIP or a zone is in', async () => {
+    render(<Held />);
+    pick('ZIP code (US)', '32601');
+    await failPhone();
+    expect(screen.queryByLabelText('Latitude')).toBeNull();
+
+    cleanup();
+    render(<Held />);
+    pick('Hardiness Zone', '7b');
+    await failPhone();
+    expect(screen.queryByLabelText('Latitude')).toBeNull();
+  });
+
+  it('takes the offer back when the owner picks a zone instead', async () => {
+    render(<Held />);
+    await failPhone();
+    pick('Hardiness Zone', '7b');
+    expect(screen.queryByLabelText('Latitude')).toBeNull();
   });
 });

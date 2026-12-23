@@ -2,7 +2,7 @@
 // shows what will be saved, so nothing is stored that the owner has not seen.
 import { useRef, useState } from 'react';
 import type { NewGarden } from '../db/planners';
-import { lookupZip, phonePosition } from './location';
+import { lookupZip, phonePosition, readCoordinates } from './location';
 import { HARDINESS_ZONES, STATE_ZONES } from './zones';
 
 export type Location = Omit<NewGarden, 'name'>;
@@ -15,7 +15,7 @@ interface Props {
 const PROBLEMS = {
   'not-found': "Couldn't find that ZIP code. Choose your zone below.",
   unreachable: "Couldn't reach the zone service. Choose your zone below.",
-  'no-position': "Couldn't get this phone's location. Choose your zone below.",
+  'no-position': "Couldn't get this phone's location.",
 };
 
 export default function LocationFields({ value, onChange }: Props) {
@@ -24,6 +24,12 @@ export default function LocationFields({ value, onChange }: Props) {
   const [problem, setProblem] = useState<keyof typeof PROBLEMS | 'short-zip' | null>(null);
   const [askState, setAskState] = useState(false);
   const [state, setState] = useState('');
+  // Offered when the phone gives no position and the owner has given neither a ZIP nor a zone.
+  const [offerCoordinates, setOfferCoordinates] = useState(false);
+  const [latitude, setLatitude] = useState('');
+  const [longitude, setLongitude] = useState('');
+  const [coordinateProblem, setCoordinateProblem] = useState<string | null>(null);
+  const typing = offerCoordinates && !zip;
   // Counts what the owner has done, so that a slow answer to an earlier question is dropped.
   const latest = useRef(0);
 
@@ -37,6 +43,7 @@ export default function LocationFields({ value, onChange }: Props) {
     setBusy(false);
     if (!result.ok) return setProblem(result.reason);
     setAskState(false);
+    setOfferCoordinates(false);
     onChange({
       hardinessZone: result.zone,
       zipCode: zip,
@@ -53,17 +60,41 @@ export default function LocationFields({ value, onChange }: Props) {
     try {
       const position = await phonePosition();
       if (request !== latest.current) return;
-      // A position gives no zone: the state is asked for, and the guess confirmed.
-      setZip('');
-      setState('');
-      setAskState(true);
-      onChange({ hardinessZone: '', ...position, locationSource: 'device' });
+      setOfferCoordinates(false);
+      setPosition(position, 'device');
     } catch (error) {
       console.error(error);
-      if (request === latest.current) setProblem('no-position');
+      if (request === latest.current) {
+        setProblem('no-position');
+        setOfferCoordinates(!zip && !value.hardinessZone);
+      }
     }
     if (request === latest.current) setBusy(false);
   }
+
+  /** A position gives no zone: the state is asked for, and the guess confirmed. */
+  function setPosition(position: { lat: number; lon: number }, locationSource: 'device' | 'manual') {
+    setZip('');
+    setState('');
+    setAskState(true);
+    onChange({ hardinessZone: '', ...position, locationSource });
+  }
+
+  function applyCoordinates() {
+    const read = readCoordinates(latitude, longitude);
+    if (!read.ok) return setCoordinateProblem(read.message);
+    latest.current++;
+    setCoordinateProblem(null);
+    setProblem(null);
+    setPosition({ lat: read.lat, lon: read.lon }, 'manual');
+  }
+
+  // Enter uses the coordinates rather than submitting the form.
+  const onCoordinateKey = (event: React.KeyboardEvent) => {
+    if (event.key !== 'Enter') return;
+    event.preventDefault();
+    applyCoordinates();
+  };
 
   function chooseState(name: string) {
     setState(name);
@@ -74,6 +105,8 @@ export default function LocationFields({ value, onChange }: Props) {
     latest.current++;
     setBusy(false);
     setState('');
+    setOfferCoordinates(false);
+    setProblem(null);
     const hasPosition = value.lat !== undefined;
     onChange({ ...value, hardinessZone, locationSource: hasPosition ? value.locationSource : 'manual' });
   }
@@ -127,7 +160,52 @@ export default function LocationFields({ value, onChange }: Props) {
       {problem && (
         <p role="alert" className="text-sm text-amber-200">
           {problem === 'short-zip' ? 'A ZIP code is 5 digits.' : PROBLEMS[problem]}
+          {problem === 'no-position' &&
+            (typing ? ' Enter your coordinates, or choose your zone below.' : ' Choose your zone below.')}
         </p>
+      )}
+
+      {typing && (
+        <fieldset className="space-y-2">
+          <legend className="sr-only">Coordinates</legend>
+          {/* No decimal keypad: Android's has no minus sign, which every US longitude needs. */}
+          <div className="flex gap-2">
+            <div className="min-w-0 flex-1">
+              <label className="label" htmlFor="latitude">
+                Latitude
+              </label>
+              <input
+                id="latitude"
+                className="input"
+                placeholder="29.65"
+                value={latitude}
+                onChange={e => setLatitude(e.target.value)}
+                onKeyDown={onCoordinateKey}
+              />
+            </div>
+            <div className="min-w-0 flex-1">
+              <label className="label" htmlFor="longitude">
+                Longitude
+              </label>
+              <input
+                id="longitude"
+                className="input"
+                placeholder="-82.32"
+                value={longitude}
+                onChange={e => setLongitude(e.target.value)}
+                onKeyDown={onCoordinateKey}
+              />
+            </div>
+          </div>
+          {coordinateProblem && (
+            <p role="alert" className="text-sm text-amber-200">
+              {coordinateProblem}
+            </p>
+          )}
+          <button type="button" className="btn-secondary w-full" onClick={applyCoordinates}>
+            Use these coordinates
+          </button>
+        </fieldset>
       )}
 
       {askState && (
@@ -166,6 +244,9 @@ export default function LocationFields({ value, onChange }: Props) {
         </select>
       </div>
       <p role="status" className="text-sm text-garden-200">
+        {value.locationSource === 'manual' &&
+          value.lat !== undefined &&
+          `Coordinates set: ${value.lat}, ${value.lon}. `}
         {state && value.hardinessZone && `A rough guess for ${state}. Change it if you know yours.`}
         {value.hardinessZone &&
           value.lat === undefined &&

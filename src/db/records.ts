@@ -20,7 +20,7 @@ export interface Garden extends StoredRecord {
   /** Where the Garden is, for weather (issue #50). Both or neither. */
   lat?: number;
   lon?: number;
-  /** How the location was set: `manual` is a zone picked by hand, with no coordinates. */
+  /** How the location was set: `manual` is by hand, a zone picked or coordinates typed. */
   locationSource?: LocationSource;
 }
 
