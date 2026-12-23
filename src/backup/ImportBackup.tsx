@@ -37,7 +37,7 @@ interface Pending {
   choices: ImportChoices;
 }
 
-export default function ImportBackup() {
+export default function ImportBackup({ label = 'Import a backup' }: { label?: string }) {
   const store = useGardenStore();
   const hasGarden = useRecords('garden').length > 0;
   // Counts the picks, so that a slow read of an earlier file is dropped.
@@ -121,18 +121,22 @@ export default function ImportBackup() {
 
   return (
     <div className="space-y-3">
+      {/* The browser's own file control is hidden but stays focusable; its label is the button. */}
       <div>
-        <label className="label" htmlFor="import-backup">
-          Import a backup
-        </label>
         <input
           id="import-backup"
           type="file"
           accept=".json,application/json"
-          className="block w-full text-sm text-garden-200"
+          className="peer sr-only"
           disabled={busy}
           onChange={event => void choose(event.target)}
         />
+        <label
+          className="btn-secondary block w-full cursor-pointer text-center peer-focus-visible:ring-2 peer-focus-visible:ring-garden-300 peer-disabled:opacity-50"
+          htmlFor="import-backup"
+        >
+          {label}
+        </label>
       </div>
 
       {problem && (
@@ -142,7 +146,12 @@ export default function ImportBackup() {
       )}
 
       {pending && choices && counts && (
-        <div className="card-sm space-y-3 p-3" data-testid="import-preview">
+        <div
+          // Below the button, which can be at the foot of the screen.
+          ref={node => node?.scrollIntoView?.({ block: 'nearest' })}
+          className="card-sm space-y-3 p-3"
+          data-testid="import-preview"
+        >
           <h3 className="font-semibold text-white">{gardenName}</h3>
           <p className="text-sm text-garden-200">
             Backed up {format(new Date(pending.header.exportedAt), 'PPP')}

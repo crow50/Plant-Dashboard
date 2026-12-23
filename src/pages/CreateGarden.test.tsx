@@ -35,12 +35,13 @@ describe('the setup screen', () => {
     localStorage.clear();
   });
 
-  it('offers a restore before a new Garden', async () => {
+  it('offers a new Garden first, then a restore', async () => {
     await firstLaunch();
 
     const headings = screen.getAllByRole('heading').map(h => h.textContent);
-    expect(headings).toEqual(['I already have a Garden', 'Set up your Garden']);
-    expect(screen.getByLabelText('Import a backup')).toBeTruthy();
+    expect(headings).toEqual(['Set up your Garden', 'I already have a Garden']);
+    expect(screen.getByText('Plant Dashboard')).toBeTruthy();
+    expect(screen.getByLabelText('Restore from a backup file')).toBeTruthy();
   });
 
   it('explains records left without a Garden, and a new Garden takes them in', async () => {
