@@ -3,6 +3,7 @@ import { appendFile, cp, mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { preview, type PreviewServer } from 'vite';
+import { createGarden } from './setup';
 
 // Issue #120. A server of its own, on a copy of the build, so the test can "deploy" to it.
 let dir: string;
@@ -23,8 +24,7 @@ test('an open app brought back finds a new version, and Settings names its own',
   page,
 }) => {
   await page.goto(server.resolvedUrls!.local[0]);
-  await page.getByLabel('Hardiness Zone').selectOption('9b');
-  await page.getByRole('button', { name: 'Create Garden' }).click();
+  await createGarden(page);
   await page.getByRole('link', { name: 'Settings' }).click();
   await expect(page.getByText(/^Version \d{4}-\d{2}-\d{2}/)).toBeVisible();
   await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));

@@ -23,10 +23,18 @@ export interface PlanContext {
   newId: () => string;
 }
 
-export interface NewGarden {
-  name: string;
-  hardinessZone: string;
-}
+export type NewGarden = Pick<
+  Garden,
+  'name' | 'hardinessZone' | 'zipCode' | 'lat' | 'lon' | 'locationSource'
+>;
+
+const LOCATION_FIELDS = ['zipCode', 'lat', 'lon', 'locationSource'] as const;
+
+/** The location fields that have a value, so that no record holds an empty one. */
+const located = (input: NewGarden) =>
+  Object.fromEntries(
+    LOCATION_FIELDS.filter(field => input[field] !== undefined).map(field => [field, input[field]]),
+  ) as Partial<NewGarden>;
 
 export function planCreateGarden(gardens: Garden[], input: NewGarden, ctx: PlanContext): Change[] {
   if (gardens.some(g => !g.deletedAt)) throw new Error('This device already has a Garden');
@@ -36,6 +44,7 @@ export function planCreateGarden(gardens: Garden[], input: NewGarden, ctx: PlanC
     updatedAt: ctx.now,
     name: input.name,
     hardinessZone: input.hardinessZone,
+    ...located(input),
   };
   // A deleted Garden is dropped: a backup holds exactly one (issue #121).
   return [
@@ -48,7 +57,11 @@ export function planUpdateGarden(gardens: Garden[], input: NewGarden, ctx: PlanC
   const [garden] = gardens;
   if (!garden) throw new Error('There is no Garden to edit');
   const { name, hardinessZone } = input;
-  return [{ store: 'garden', put: { ...garden, name, hardinessZone, updatedAt: ctx.now } }];
+  // The form always holds the whole location, so what it leaves out is gone.
+  const { zipCode, lat, lon, locationSource, ...kept } = garden;
+  return [
+    { store: 'garden', put: { ...kept, name, hardinessZone, ...located(input), updatedAt: ctx.now } },
+  ];
 }
 
 export interface NewArea {

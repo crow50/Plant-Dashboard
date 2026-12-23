@@ -44,6 +44,20 @@ describe('the setup screen', () => {
     expect(screen.getByLabelText('Restore from a backup file')).toBeTruthy();
   });
 
+  it('makes the Garden and the starter Areas left ticked', async () => {
+    await firstLaunch();
+    fireEvent.change(screen.getByLabelText('Hardiness Zone'), { target: { value: '9b' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+    fireEvent.click(await screen.findByRole('radio', { name: 'A few pots or a windowsill' }));
+    fireEvent.click(screen.getByRole('checkbox', { name: /Patio pots/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Create Garden' }));
+
+    await vi.waitFor(() => expect(store.getSnapshot('garden')).toHaveLength(1));
+    expect(store.getSnapshot('area')).toMatchObject([
+      { name: 'Kitchen windowsill', kind: 'indoorShelf', permacultureZone: 0, sheltered: true },
+    ]);
+  });
+
   it('explains records left without a Garden, and a new Garden takes them in', async () => {
     const [garden] = gardenSnapshot.garden;
     const deletedAt = '2026-12-01T00:00:00.000Z';

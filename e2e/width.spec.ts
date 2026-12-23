@@ -24,6 +24,10 @@ test('no screen is wider than the viewport', async ({ page }) => {
   await page.goto('/');
   await expectNoWiderThanViewport(page, 'Set up your Garden');
   await page.getByLabel('Hardiness Zone').selectOption('9b');
+  await click('button', 'Next');
+  await expectNoWiderThanViewport(page, 'What are you growing?');
+  await page.getByRole('radio', { name: 'Food forest or homestead' }).check();
+  await expectNoWiderThanViewport(page, 'What are you growing?');
   await click('button', 'Create Garden');
   await expectNoWiderThanViewport(page, 'My Garden');
   await click('button', 'Edit');

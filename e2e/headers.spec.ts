@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { createGarden } from './setup';
 
 // Issue #98. The preview server sends public/_headers (vite.config.ts), as Cloudflare does.
 test('sends the security headers and runs without a policy violation', async ({ page }) => {
@@ -21,8 +22,7 @@ test('sends the security headers and runs without a policy violation', async ({ 
   expect(headers['cross-origin-opener-policy']).toBe('same-origin');
   expect(headers['cache-control']).toContain('no-transform');
 
-  await page.getByLabel('Hardiness Zone').selectOption('9b');
-  await page.getByRole('button', { name: 'Create Garden' }).click();
+  await createGarden(page);
   await expect(page.getByRole('heading', { name: 'My Garden' })).toBeVisible();
   // The service worker registers through the Trusted Types policy.
   await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));

@@ -295,11 +295,14 @@ export async function openGardenStore({
       return entries.filter(entry => !entry.deletedAt);
     },
 
-    async createGarden(input: NewGarden) {
-      const changes = await execute(['garden'], ({ garden }, ctx) =>
-        planCreateGarden(garden, input, ctx),
-      );
-      return (changes[changes.length - 1] as { put: Garden }).put;
+    /** The Garden and its starter Areas: one transaction, so setup never half happens. */
+    async createGarden(input: NewGarden, areas: readonly NewArea[] = []) {
+      const changes = await execute(['garden', 'area'], (records, ctx) => [
+        ...planCreateGarden(records.garden, input, ctx),
+        ...areas.flatMap(area => planCreateArea(records.area, area, ctx)),
+      ]);
+      const written = changes.find(change => change.store === 'garden' && 'put' in change);
+      return (written as { put: Garden }).put;
     },
 
     async updateGarden(input: NewGarden) {

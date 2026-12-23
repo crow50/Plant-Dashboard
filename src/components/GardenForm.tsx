@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import type { NewGarden } from '../db/planners';
-
-const HARDINESS_ZONES = Array.from({ length: 13 }, (_, i) => [`${i + 1}a`, `${i + 1}b`]).flat();
+import LocationFields, { type Location } from '../setup/LocationFields';
 
 interface GardenFormProps {
   title: string;
@@ -21,7 +20,10 @@ export default function GardenForm({
   children,
 }: GardenFormProps) {
   const [name, setName] = useState(initial.name);
-  const [zone, setZone] = useState(initial.hardinessZone);
+  const [location, setLocation] = useState<Location>(() => {
+    const { hardinessZone, zipCode, lat, lon, locationSource } = initial;
+    return { hardinessZone, zipCode, lat, lon, locationSource };
+  });
   const [failure, setFailure] = useState<'quota' | 'other' | null>(null);
   const [saving, setSaving] = useState(false);
 
@@ -30,7 +32,7 @@ export default function GardenForm({
     setSaving(true);
     setFailure(null);
     try {
-      await onSave({ name: name.trim() || 'My Garden', hardinessZone: zone });
+      await onSave({ name: name.trim() || 'My Garden', ...location });
     } catch (error) {
       console.error(error);
       setFailure((error as Error).name === 'QuotaExceededError' ? 'quota' : 'other');
@@ -52,27 +54,7 @@ export default function GardenForm({
           onChange={e => setName(e.target.value)}
         />
       </div>
-      <div>
-        <label className="label" htmlFor="hardiness-zone">
-          Hardiness Zone
-        </label>
-        <select
-          id="hardiness-zone"
-          className="select"
-          required
-          value={zone}
-          onChange={e => setZone(e.target.value)}
-        >
-          <option value="" disabled>
-            Choose a zone
-          </option>
-          {HARDINESS_ZONES.map(z => (
-            <option key={z} value={z}>
-              {z}
-            </option>
-          ))}
-        </select>
-      </div>
+      <LocationFields value={location} onChange={setLocation} />
       {failure && (
         <p role="alert" className="text-sm text-red-300">
           Couldn't save, nothing changed.

@@ -4,7 +4,7 @@ test('the first screen names the app and restores from a button, not the raw fil
   await page.goto('/');
   await expect(page.getByText('Plant Dashboard', { exact: true })).toBeVisible();
 
-  const create = (await page.getByRole('button', { name: 'Create Garden' }).boundingBox())!;
+  const create = (await page.getByRole('button', { name: 'Next' }).boundingBox())!;
   const restore = page.getByText('Restore from a backup file');
   expect((await restore.boundingBox())!.y).toBeGreaterThan(create.y);
 

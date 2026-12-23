@@ -3,6 +3,7 @@
 import * as v from 'valibot';
 import {
   AREA_KINDS,
+  LOCATION_SOURCES,
   NON_TASK_LOG_KINDS,
   SUPPLY_CATEGORIES,
   TASK_STATUSES,
@@ -47,7 +48,14 @@ const record = <E extends v.ObjectEntries>(entries: E) =>
   v.looseObject({ ...stored, ...entries });
 
 export const SCHEMAS: { [S in StoreName]: v.GenericSchema<unknown, Records[S]> } = {
-  garden: record({ name: v.string(), hardinessZone: v.string() }),
+  garden: record({
+    name: v.string(),
+    hardinessZone: v.string(),
+    zipCode: v.optional(v.string()),
+    lat: v.optional(v.pipe(v.number(), v.minValue(-90), v.maxValue(90))),
+    lon: v.optional(v.pipe(v.number(), v.minValue(-180), v.maxValue(180))),
+    locationSource: v.optional(v.picklist(LOCATION_SOURCES)),
+  }),
   area: record({
     name: v.string(),
     kind: v.picklist(AREA_KINDS),
