@@ -17,6 +17,8 @@ const required = [
   /^\s+Strict-Transport-Security: max-age=\d+/m,
   /^\s+Cross-Origin-Opener-Policy: /m,
   /^\s+Cache-Control: public,.*no-transform/m,
+  // Scripts and styles must stay compressed.
+  /^\/assets\/\*\n\s+! Cache-Control\n\s+Cache-Control: public, max-age=0, must-revalidate$/m,
 ];
 const missing = required.filter(rule => !rule.test(headers)).map(String);
 if (!/require-trusted-types-for 'script'; trusted-types default/.test(html))
