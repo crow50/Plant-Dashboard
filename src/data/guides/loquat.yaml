@@ -1,0 +1,99 @@
+# Loquat (Eriobotrya japonica — 'Champagne', 'Advance', 'Golden Nugget'), tuned to Florida 9b.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Loquat
+lifecycle: perennial
+lifecycleNote: Evergreen shade and fruit tree reaching 20 to 35 feet; fruits in late winter and spring.
+layer: canopy
+uses: [fruit, pollinator, ornamental]
+description: >-
+  An attractive evergreen tree with glossy, leathery leaves that blooms in fall/winter and
+  yields sweet-tart yellow to orange plum-sized fruit from February through May, when little
+  else is fruiting in Florida. Grafted cultivars such as 'Champagne' and 'Advance' bear
+  earlier and more reliably than seedlings (which take 6 to 8 years to fruit).
+careNotes: >-
+  Plant in full sun in well-drained soil (loquats do not tolerate flooded soil), spaced 20 to
+  35 feet from buildings and power lines. Dig a wide hole (3 to 4 times the container diameter)
+  and avoid placing excess fertilizer or straight compost in the planting hole. Cross-pollination
+  improves fruit set and size, though trees are self-compatible. Water regularly for young
+  trees, then mainly during fruit development and droughts.
+advisory: >-
+  Mature trees tolerate cold down to 8°F to 10°F, but open flowers and young fruit are killed
+  below 27°F (this guide sets minTempF to 27 for cold alerts). Avoid eating or letting pets
+  chew the large dark brown seeds, which contain cyanogenic compounds. Excess nitrogen
+  encourages fire blight.
+
+sun: full-sun
+spacing: 240 # inches (20 ft; UF/IFAS Sumter gives 20–35 ft from buildings)
+zones: { min: 8a, max: 10b }
+minTempF: 27 # open flowers and young fruit killed below 27°F (tree survives to 8–10°F)
+
+tasks:
+  water:
+    everyDays: 7
+    byStage: { seedling: 3, vegetative: 10, flowering: 7, fruiting: 5, dormant: 14 }
+  # Young trees every 6–8 weeks; mature trees (year 4+) 2–3 times per year.
+  feed: { everyDays: 120, window: { from: 3, to: 10 } }
+  harvest: { everyDays: 5, window: { from: 2, to: 5 } }
+  inspect: { everyDays: 21 }
+
+feederClass: light
+feedingPlan:
+  seedling:
+    emphasis: balanced
+    note: UF/IFAS Sumter suggests light 6-6-6 every 6 to 8 weeks in year 1.
+  vegetative:
+    emphasis: balanced
+    note: Mature trees (year 4+) take 2 to 3 light feeds per year (6-6-6 or 8-3-9); excess nitrogen increases fire blight risk.
+
+harvest:
+  parts:
+    - part: fruit
+      when: February through May in Florida, when peel reaches full yellow-to-orange color and softens slightly.
+      how: Clip clusters carefully with shears; discard the large brown seeds.
+      afterHarvest: continues
+      amountUnit: lb
+
+risks:
+  - issueId: root-rot
+    note: Does not tolerate flooded or poorly drained soil.
+  - issueId: bird-damage
+  - issueId: aphids
+
+toxicity:
+  people:
+    status: reported
+    note: >-
+      UF/IFAS Sumter County notes loquat seeds are inedible, and NC State Plant Toolbox marks
+      loquat with low-severity poison characteristics. Eat only ripe pulp, avoid seeds, and
+      confirm the plant's identity.
+  pets:
+    status: reported
+    note: >-
+      NC State Plant Toolbox marks loquat with low-severity poison characteristics, and seeds
+      should not be chewed or swallowed by pets. Pick up fallen fruit and confirm which plant
+      you have.
+
+sources:
+  - name: UF/IFAS Ask IFAS MG050/HS5, Loquat Growing in the Florida Home Landscape
+    url: https://ask.ifas.ufl.edu/publication/MG050
+    accessed: 2026-12-24
+    note: 20-35 ft height, 8-10°F tree vs 27°F flowers/fruit, Feb-May harvest, well-drained soil, planting method, pollination
+  - name: UF/IFAS Extension Sumter County, Loquat Trees in Your Food Forest
+    url: https://blogs.ifas.ufl.edu/sumterco/2025/08/26/loquat-trees-in-your-food-forest-a-sweet-addition-to-central-florida-landscapes/
+    accessed: 2026-12-24
+    note: 20-35 ft spacing, 35-300 lb yield, feeding (6-6-6 / 8-3-9), watering, fire blight, inedible seeds
+  - name: UF/IFAS Gardening Solutions, Loquat
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/trees-and-shrubs/trees/loquat/
+    accessed: 2026-12-24
+    note: full sun, drought tolerance, well-drained soil, freeze damage to flowers/fruit
+  - name: NC State Extension Gardener Plant Toolbox, Eriobotrya japonica
+    url: https://plants.ces.ncsu.edu/plants/eriobotrya-japonica/
+    accessed: 2026-12-24
+    note: low-severity poison tag, 28°F bloom/fruit vs 10°F tree, fire blight, scab, leaf spot, drought/alkaline soil tolerance
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-24
