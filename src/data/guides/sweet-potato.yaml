@@ -1,0 +1,90 @@
+# Sweet potato (Ipomoea batatas), tuned to Florida 9b.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Sweet potato
+lifecycle: perennial
+lifecycleNote: >-
+  Botanically a tender perennial in frost-free climates, grown in Florida Zone 9b as a warm-season
+  crop harvested in fall after 120 to 150 days.
+layer: ground-cover
+uses: [vegetable, biomass]
+description: >-
+  A vigorous rambling groundcover vine (Ipomoea batatas) that smothers weeds in sandy Florida soil,
+  yields tender edible leaves all summer, and produces calorie-dense storage roots in fall.
+  UF/IFAS recommends cultivars such as 'Beauregard', 'Centennial', 'Covington', 'Georgia Jet',
+  and the bush-type 'Vardaman'; 'Stokes Purple' is also widely grown for purple flesh.
+careNotes: >-
+  Plant slips in spring after frost danger passes through the end of June, burying 2 nodes
+  underground. Space slips 12 to 14 inches apart in rows about 36 inches apart in full sun (6+
+  hours) or partial sun with well-drained sandy or loam soil. Vines can spread 15 feet or more.
+  Avoid excess fertilizer, which pushes lush leaves at the expense of tuber formation.
+advisory: >-
+  Excess nitrogen produces heavy vine growth and few tubers. Watch for sweet potato weevils,
+  wireworms, and nematodes in sandy Florida soils, and rotate beds each season.
+
+sun: full-sun
+spacing: 13 # inches (UF/IFAS Gardening Solutions: 12 to 14 in)
+daysToMaturity: { min: 120, max: 150 }
+zones: { min: 9a, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: cutting
+    months: { from: 3, to: 6 }
+
+tasks:
+  water: { everyDays: 5 }
+  feed: { everyDays: 60, window: { from: 4, to: 7 } }
+  harvest: { everyDays: 14, window: { from: 6, to: 11 } }
+  inspect: { everyDays: 30 }
+
+feederClass: light
+feedingPlan:
+  vegetative:
+    emphasis: low-nitrogen
+    note: >-
+      Avoid heavy fertilizer applications, especially nitrogen, which reduces tuber yield and
+      favors excess vine growth.
+
+harvest:
+  parts:
+    - part: young leaves and shoot tips
+      when: Throughout summer once vines are well established.
+      how: Snip tender tips sparingly so the plant keeps energy for root development.
+      afterHarvest: regrows
+      amountUnit: oz
+    - part: storage roots (tubers)
+      when: 120 to 150 days after planting, before hard freezes.
+      how: Loosen sandy soil carefully to avoid bruising or slicing roots, then cure before storage.
+      afterHarvest: ends-plant
+      amountUnit: lb
+
+risks:
+  - issueId: nematodes
+    note: Common in sandy Florida soils; rotate planting areas between seasons.
+
+toxicity:
+  people: { status: none-found }
+  pets:
+    status: none-found
+    animals: [dogs, cats, horses]
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Sweet Potatoes
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/sweet-potatoes/
+    accessed: 2026-12-24
+    note: zones 9a–11b, spring–June slip planting, spacing, avoid excess fertilizer, cultivars, 120–150 days
+  - name: "UF/IFAS Extension Pasco County, Heat-Tolerant Edibles: Sweet Potato (2026)"
+    url: https://blogs.ifas.ufl.edu/pascoco/2026/06/11/heat-tolerant-edibles-sweet-potato/
+    accessed: 2026-12-24
+    note: edible tubers and leaves, 6+ hrs sun, 15+ ft vines, cultivars, weevils/wireworms/nematodes
+  - name: ASPCA Animal Poison Control, Sweet Potato Vine
+    url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/sweet-potato-vine
+    accessed: 2026-12-24
+    note: Ipomoea batatas listing for dogs, cats, and horses (no toxicity reported)
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-24
