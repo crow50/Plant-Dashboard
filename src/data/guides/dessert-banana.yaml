@@ -131,8 +131,8 @@ sources:
     note: soil pH, spacing, suckers per clump, fruit storage temperature
 
 reviews:
-  core: { by: EJ, on: 2026-12-18, revision: 1 }
-  feeding: { by: EJ, on: 2026-12-18, revision: 1 }
+  core: { by: crow50, on: 2026-12-18, revision: 1 }
+  feeding: { by: crow50, on: 2026-12-18, revision: 1 }
   companions: null
 revision: 1
 revisedOn: 2026-12-18

@@ -12,7 +12,7 @@ const guide = (over: Partial<BuiltInGuide> = {}): BuiltInGuide =>
   ({
     id: 'g', name: 'Blueberry', feederClass: 'moderate', maxRate: { amount: 3, unit: 'oz' },
     feedingPlan: { vegetative: { emphasis: 'nitrogen', amount: { min: 1, max: 3, unit: 'oz' }, note: 'A blueberry feed.' } },
-    reviews: { core: null, feeding: { by: 'EJ', on: '2026-03-01', revision: 1 }, companions: null },
+    reviews: { core: null, feeding: { by: 'crow50', on: '2026-03-01', revision: 1 }, companions: null },
     ...over,
   }) as unknown as BuiltInGuide;
 

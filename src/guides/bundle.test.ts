@@ -9,8 +9,8 @@ describe('the bundled guides', () => {
       name: 'Blueberry',
       layer: 'shrub',
       reviews: {
-        core: { by: 'EJ', revision: blueberry?.revision },
-        feeding: { by: 'EJ', revision: blueberry?.revision },
+        core: { by: 'crow50', revision: blueberry?.revision },
+        feeding: { by: 'crow50', revision: blueberry?.revision },
         companions: null,
       },
     });
