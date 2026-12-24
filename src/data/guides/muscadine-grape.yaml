@@ -1,5 +1,5 @@
 # Muscadine grape (Vitis rotundifolia — self-fertile 'Carlos', 'Noble', 'Welder', 'Alachua';
-# female cultivars like 'Fry' require a self-fertile pollinator), tuned to Florida 9b.
+# 'Fry' pollinator need unverified; UF/IFAS lists 'Florida Fry' as self-fertile), tuned to Florida 9b.
 # Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
 name: Muscadine grape
 lifecycle: perennial
@@ -9,8 +9,9 @@ uses: [fruit]
 description: >-
   A vigorous native Southeastern grapevine naturally resistant to Pierce's disease, making it
   far easier to grow in Florida than bunch grapes. Cultivars such as 'Carlos', 'Noble',
-  'Welder' and 'Alachua' are widely used for wine, jellies and juice; female cultivars like
-  'Fry' require a self-fertile pollinator nearby.
+  'Welder' and 'Alachua' are widely used for wine, jellies and juice. UF/IFAS Gardening Solutions
+  lists 'Florida Fry' as self-fertile; whether 'Fry' needs a pollinator is unverified, so plant a
+  self-fertile cultivar nearby to be safe.
 careNotes: >-
   Train onto a strong trellis or overhead arbor in full sun. Use drip irrigation, clear away
   fallen leaf debris and mummified fruit, and prune during dormancy (mid-January to
@@ -70,7 +71,7 @@ sources:
   - name: UF/IFAS Gardening Solutions, Muscadine Grapes
     url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/muscadine-grapes/
     accessed: 2026-12-24
-    note: Pierce's disease resistance, 'Carlos'/'Noble'/'Welder'/'Alachua', mid-Jan to mid-Mar pruning, Jul-Sep harvest, pests/diseases
+    note: Pierce's disease resistance, 'Carlos'/'Noble'/'Welder'/'Alachua', 'Florida Fry' self-fertile, mid-Jan to mid-Mar pruning, Jul-Sep harvest, pests/diseases
   - name: ASPCApro, Toxic Component in Grapes and Raisins Identified
     url: https://www.aspcapro.org/resource/toxic-component-grapes-and-raisins-identified
     accessed: 2026-12-24
