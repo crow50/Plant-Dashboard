@@ -9,5 +9,7 @@ Sources: UF/IFAS Extension Santa Rosa County (2026), UF/IFAS Ask IFAS EP475.
 | Cultivars: 'Yellow Gal', 'Georgia Red', 'Louisiana Purple', 'Louisiana Ribbon' | Santa Rosa | none | Same |
 | Toxicity — people | none-found | none | `none-found` |
 | Toxicity — pets | none-found | none | `none-found` |
+| Spacing and minTempF (review 2026-12-24) | UF/IFAS Santa Rosa blog (1.0, FL): planting and fertilising notes; no spacing or minimum temperature figure | none | Open: 36 in kept as an estimate, flagged |
+| Planting timing (review 2026-12-24) | UF/IFAS Santa Rosa blog (1.0, FL): plant in fall, or in spring once frost risk has passed | none | Confirmed |
 
-Shaky points: no exact spacing or numeric `minTempF` in cited UF/IFAS pages.
+Shaky points (after review 2026-12-24): planting timing is confirmed by UF/IFAS Santa Rosa. No UF spacing or minimum temperature figure was found, so the 36 in spacing stays an estimate and is flagged.
