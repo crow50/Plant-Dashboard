@@ -5,6 +5,7 @@ import {
   planCareForArea,
   planCareForPlant,
   planCareForPlants,
+  planCountRainFor,
   planSkipTasks,
   planSnoozeTasks,
   planUndoSkip,
@@ -220,5 +221,24 @@ describe('Today batches', () => {
     expect(back[0]).not.toHaveProperty('snoozedUntil');
     const again = apply(snoozed, planUnsnooze(snoozed, { t1: '2026-03-20' }, ctx()), 'task');
     expect(again[0].snoozedUntil).toBe('2026-03-20');
+  });
+});
+
+describe('planCountRainFor', () => {
+  const outside = area();
+  const roof = area({ id: 'a2', sheltered: true });
+  const plants = [plant(), plant({ id: 'p2', areaId: 'a2' }), plant({ id: 'p3', removedOn: '2026-03-01' })];
+
+  it('waters, dated the day it fell, every growing Plant outdoors with an open water Task, due or not', () => {
+    const tasks = [task({ dueDate: '2026-03-20' }), task({ id: 't2', plantId: 'p2' }), task({ id: 't3', plantId: 'p3' })];
+    const changes = planCountRainFor(plants, [outside, roof], tasks, [], '2026-03-09', () => guideTasks, today, ctx());
+    const entries = puts(changes, 'logEntry');
+    expect(entries).toEqual([expect.objectContaining({ plantId: 'p1', date: '2026-03-09', kind: 'water', source: 'rain' })]);
+    expect(puts(changes, 'task').find(t => t.id === 't1')).toMatchObject({ status: 'done' });
+  });
+
+  it('does nothing for Plants with no open water Task, and refuses a future day', () => {
+    expect(planCountRainFor(plants, [outside], [], [], today, () => guideTasks, today, ctx())).toEqual([]);
+    expect(() => planCountRainFor(plants, [outside], [], [], '2026-03-11', () => guideTasks, today, ctx())).toThrow('not come');
   });
 });

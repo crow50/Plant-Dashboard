@@ -8,6 +8,7 @@ import {
   planCareForArea,
   planCareForPlant,
   planCareForPlants,
+  planCountRainFor,
   planSkipTasks,
   planSnoozeTasks,
   planUndoSkip,
@@ -425,6 +426,14 @@ export async function openGardenStore({
     async logCareForPlants(plantIds: string[], care: CareInput, guideTasksOf: (guideId: string) => GuideTasks) {
       const changes = await execute(['plant', 'task', 'logEntry'], ({ plant, task, logEntry }, ctx) =>
         planCareForPlants(plant, task, logEntry, plantIds, care, guideTasksOf, toLocalDate(now()), ctx),
+      );
+      return changes.flatMap(c => (c.store === 'logEntry' && 'put' in c ? [c.put.id] : []));
+    },
+
+    /** Rain-marked entries for the day it fell. Returns their ids, for Undo. */
+    async countRain(date: string, guideTasksOf: (guideId: string) => GuideTasks) {
+      const changes = await execute(['plant', 'area', 'task', 'logEntry'], ({ plant, area, task, logEntry }, ctx) =>
+        planCountRainFor(plant, area, task, logEntry, date, guideTasksOf, toLocalDate(now()), ctx),
       );
       return changes.flatMap(c => (c.store === 'logEntry' && 'put' in c ? [c.put.id] : []));
     },
