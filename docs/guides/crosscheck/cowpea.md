@@ -9,5 +9,6 @@ Sources: UF/IFAS Gardening Solutions (GS), UF/IFAS CREC (Cowpea), UF/IFAS EREC (
 | Plant after frost; drought-tolerant | GS | none | Seed Mar–Aug |
 | Toxicity — people | none-found | none | `none-found` |
 | Toxicity — pets | none-found | none | `none-found` |
+| Spacing and minTempF (review 2026-12-24) | UF/IFAS pages read (ERec weed ID; Citrus Research cover crops; Gardening Solutions southern peas): no spacing or minimum temperature figure | none | Open: 12 in kept as an estimate, flagged |
 
-Shaky points: no exact spacing or numeric `minTempF` published in cited UF/IFAS pages.
+Shaky points (after review 2026-12-24): no UF spacing or numeric minTempF in the pages read. The 12 in spacing has no UF source here and stays flagged for EJ.
