@@ -12,5 +12,7 @@ Poison Control (Plum — *Prunus*). Flatwoods plum (*Prunus umbellata*) will get
 | Wildlife: host for red-spotted purple butterfly | Pasco | GS mentions wildlife | Noted |
 | Toxicity — people | none-found (pits discarded in normal eating) | none | `none-found` |
 | Toxicity — pets | ASPCA (*Prunus*): cyanogenic glycosides in stems/leaves/seeds | none | `reported` (dogs, cats, horses) |
+| Upper zone 9 or 10 (review 2026-12-24) | UF/IFAS GS Chickasaw plum (1.0, FL): hardy to USDA zones 5 to 9; UF/IFAS Pasco blog (1.0, FL): zones 7 to 10 | equal weight | Disputed: kept 5a to 9b, flagged for EJ |
+| Pets: ASPCA plum (review 2026-12-24) | ASPCA plum (0.7): Prunus domestica toxic to dogs, cats, horses (cyanogenic glycosides in some species) | P. angustifolia not on the page | Kept reported; applied by genus; flagged |
 
-Shaky points: zone upper bound differs (9 vs 10); height ranges overlap broadly; ASPCA entry covers *Prunus domestica* / *Prunus* group rather than *P. angustifolia* specifically.
+Shaky points (after review 2026-12-24): the upper zone is disputed between two UF/IFAS sources of equal weight (GS 9, Pasco 10); shown, not decided. The ASPCA plum entry is applied to P. angustifolia by genus and flagged. Still open: height figures differ (GS 6 to 12 ft typical; Pasco 12 to 20 ft).
