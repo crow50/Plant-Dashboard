@@ -14,7 +14,7 @@ Poison Control (Sweet Potato Vine).
 | Pests: weevils, wireworms, nematodes, beetles | Pasco | none | `nematodes` (others not in `src/data/issues.yaml`) |
 | Toxicity — people | none-found | none | `none-found` |
 | Toxicity — pets | ASPCA lists *Ipomoea batatas* (no toxicity reported) | none | `none-found` for dogs, cats, horses |
+| 'Stokes Purple' (review 2026-12-24) | Not named in UF/IFAS GS or Pasco pages read | none | Removed from description |
+| Cultivars (review 2026-12-24) | UF/IFAS GS sweet potatoes (1.0, FL): 'Centennial' and 'Beauregard'; 'Vardaman' bush type | 'Covington' and 'Georgia Jet' not found in cited pages | Kept Beauregard, Centennial, Vardaman; the other two dropped |
 
-Shaky points: 'Stokes Purple' is not on the cited UF/IFAS lists; sweet potato weevils, wireworms,
-cucumber beetles, and flea beetles are not in `src/data/issues.yaml`; no numeric `minTempF` is
-published for sweet potato vines in the cited UF/IFAS pages.
+Shaky points (after review 2026-12-24): the cultivar list now matches the UF/IFAS sources read. Still open: sweet potato weevils, wireworms, cucumber beetles and flea beetles have no issues.yaml entries; no minTempF in the cited pages.
