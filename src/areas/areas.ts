@@ -38,7 +38,7 @@ export function effectiveSoil(area: Area, areas: readonly Area[]): SoilOverrides
 
 const NO_ZONE = 6;
 
-const byZoneThenName = (areas: readonly Area[]) => (a: Area, b: Area) =>
+export const byZoneThenName = (areas: readonly Area[]) => (a: Area, b: Area) =>
   (effectiveZone(a, areas) ?? NO_ZONE) - (effectiveZone(b, areas) ?? NO_ZONE) ||
   a.name.localeCompare(b.name);
 

@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom';
 import BackupBanner from '../backup/BackupBanner';
 import { useRecords } from '../db/react';
+import TodayWalk from '../today/TodayWalk';
 
-// Placeholder until the Today view (#75).
+// Today: backup and zone prompts, then "Walk the garden" (issue #75).
 export default function Today() {
   const [garden] = useRecords('garden');
 
@@ -18,10 +19,7 @@ export default function Today() {
           </Link>
         </div>
       )}
-      <p className="text-garden-200">Add Plants to your Areas and their Tasks appear here.</p>
-      <Link to="/garden" className="btn-secondary inline-block">
-        Go to Garden
-      </Link>
+      <TodayWalk />
     </section>
   );
 }

@@ -7,6 +7,11 @@ import {
   planAddPlant,
   planCareForArea,
   planCareForPlant,
+  planCareForPlants,
+  planSkipTasks,
+  planSnoozeTasks,
+  planUndoSkip,
+  planUnsnooze,
   planUndoLog,
   planDeletePlant,
   planRemovePlant,
@@ -408,6 +413,34 @@ export async function openGardenStore({
         planCareForArea(plant, task, logEntry, areaId, care, guideTasksOf, toLocalDate(now()), ctx),
       );
       return changes.flatMap(c => (c.store === 'logEntry' && 'put' in c ? [c.put.id] : []));
+    },
+
+    /** The same care for chosen Plants, from Today's "Done rest". Returns the entries' ids. */
+    async logCareForPlants(plantIds: string[], care: CareInput, guideTasksOf: (guideId: string) => GuideTasks) {
+      const changes = await execute(['plant', 'task', 'logEntry'], ({ plant, task, logEntry }, ctx) =>
+        planCareForPlants(plant, task, logEntry, plantIds, care, guideTasksOf, toLocalDate(now()), ctx),
+      );
+      return changes.flatMap(c => (c.store === 'logEntry' && 'put' in c ? [c.put.id] : []));
+    },
+
+    async skipTasks(taskIds: string[], guideTasksOf: (guideId: string) => GuideTasks) {
+      await execute(['plant', 'task'], ({ plant, task }, ctx) =>
+        planSkipTasks(plant, task, taskIds, guideTasksOf, toLocalDate(now()), ctx),
+      );
+    },
+
+    async undoSkip(taskIds: string[]) {
+      await execute(['task'], ({ task }, ctx) => planUndoSkip(task, taskIds, ctx));
+    },
+
+    async snoozeTasks(taskIds: string[], until: string) {
+      await execute(['task'], ({ task }, ctx) =>
+        planSnoozeTasks(task, taskIds, until, toLocalDate(now()), ctx),
+      );
+    },
+
+    async undoSnooze(previous: Record<string, string | undefined>) {
+      await execute(['task'], ({ task }, ctx) => planUnsnooze(task, previous, ctx));
     },
 
     async undoLog(entryIds: string[]) {

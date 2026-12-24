@@ -4,6 +4,11 @@ import {
   planAddPlant,
   planCareForArea,
   planCareForPlant,
+  planCareForPlants,
+  planSkipTasks,
+  planSnoozeTasks,
+  planUndoSkip,
+  planUnsnooze,
   planUndoLog,
   planDeletePlant,
   planRemovePlant,
@@ -180,5 +185,40 @@ describe('planUndoLog', () => {
     const entries2 = apply(entries, old, 'logEntry');
     const oldEntry = entries2.find(e => e.date === '2026-03-01')!;
     expect(planUndoLog(tasks, entries2, oldEntry.id, ctx())).toHaveLength(1);
+  });
+});
+
+describe('Today batches', () => {
+  it('logs care for the chosen Plants only', () => {
+    const plants = [plant(), plant({ id: 'p2' }), plant({ id: 'p3' })];
+    const changes = planCareForPlants(plants, [], [], ['p1', 'p3'], { kind: 'water', date: today }, () => guideTasks, today, ctx());
+    expect(puts(changes, 'logEntry').map(e => e.plantId).sort()).toEqual(['p1', 'p3']);
+  });
+
+  it('skip closes the Task with no Log Entry and starts the next one interval from today', () => {
+    const changes = planSkipTasks([plant()], [task({ dueDate: '2026-03-05' })], ['t1'], () => guideTasks, today, ctx());
+    expect(puts(changes, 'logEntry')).toHaveLength(0);
+    expect(puts(changes, 'task').find(t => t.id === 't1')).toMatchObject({ status: 'skipped' });
+    expect(puts(changes, 'task').find(t => t.id !== 't1')).toMatchObject({ status: 'open', dueDate: '2026-03-13' });
+    expect(() => planSkipTasks([plant()], [task({ status: 'done' })], ['t1'], () => guideTasks, today, ctx())).toThrow('no longer open');
+  });
+
+  it('undoing a skip opens the Task again and drops the next one', () => {
+    const before = [task()];
+    const skipped = planSkipTasks([plant()], before, ['t1'], () => guideTasks, today, ctx());
+    const tasks = apply(before, skipped, 'task');
+    const after = apply(tasks, planUndoSkip(tasks, ['t1'], ctx()), 'task').filter(t => !t.deletedAt);
+    expect(after).toEqual([expect.objectContaining({ id: 't1', status: 'open' })]);
+  });
+
+  it('snooze hides until a later day, and undo restores the earlier state', () => {
+    const changes = planSnoozeTasks([task()], ['t1'], '2026-03-11', today, ctx());
+    const snoozed = apply([task()], changes, 'task');
+    expect(snoozed[0].snoozedUntil).toBe('2026-03-11');
+    expect(() => planSnoozeTasks([task()], ['t1'], today, today, ctx())).toThrow('later day');
+    const back = apply(snoozed, planUnsnooze(snoozed, { t1: undefined }, ctx()), 'task');
+    expect(back[0]).not.toHaveProperty('snoozedUntil');
+    const again = apply(snoozed, planUnsnooze(snoozed, { t1: '2026-03-20' }, ctx()), 'task');
+    expect(again[0].snoozedUntil).toBe('2026-03-20');
   });
 });
