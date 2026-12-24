@@ -14,12 +14,16 @@ section with at least two of the guide's sources. Every source needs `accessed` 
 
 ```yaml
 reviews:
-  core: { by: <your name>, on: 2026-12-20, revision: 1 }
+  core: { by: crow50, on: 2026-12-20, revision: 1 }
   feeding: null
   companions: null
 ```
 
 `revision` is the guide's `revision` at the time you stamp. Stamping is not a content change.
+
+Stamps credit the owner as `crow50`, the name the app shows ("Reviewed by crow50"). The seven first guides
+were stamped as `EJ`; on 2026-12-24 `by` was renamed to `crow50` with `on` and `revision` unchanged. That is the
+same person under the name they want shown, not a new review.
 
 - `feeding` covers `feederClass`, `maxRate`, `feedingPlan` and `tasks.feed`. The app shows feeding
   amounts only when it is stamped.
