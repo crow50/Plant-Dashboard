@@ -1,0 +1,90 @@
+# Garlic chives (Allium tuberosum), tuned to Florida 9b.
+# Egyptian walking onion (Allium x proliferum) is a separate perennial allium and will get its own
+# guide later.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Garlic chives
+lifecycle: perennial
+lifecycleNote: >-
+  Clump-forming perennial allium hardy across USDA zones 3 to 9. Produces year-round flat,
+  garlic-scented greens in Florida without replanting bulbs each season.
+layer: herbaceous
+uses: [herb, pollinator]
+description: >-
+  A hardy perennial allium (Allium tuberosum) with wider, flat leaves and mild garlic-onion
+  flavor, topped by white star-shaped flower clusters that draw pollinators. Egyptian walking
+  onion (Allium x proliferum) is a separate perennial allium covered in its own guide.
+careNotes: >-
+  Plant in rich, well-drained soil between August and March in Florida. Give at least 6 hours of
+  sun, with light afternoon shade helpful during peak summer heat. Cut off spent flower heads if
+  you want to limit self-seeding. Drought- and salt-tolerant once established.
+advisory: >-
+  All Allium species (chives, garlic, onions) are toxic to dogs and cats. Plant out of reach of
+  pets and keep harvested clippings off the ground.
+
+sun: full-sun
+spacing: 8 # inches
+zones: { min: 3a, max: 9b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: seed
+    months: { from: 8, to: 3 }
+  - zones: { min: 9a, max: 9b }
+    method: division
+    months: { from: 8, to: 3 }
+
+tasks:
+  water: { everyDays: 5 }
+  feed: { everyDays: 60, window: { from: 9, to: 4 } }
+  harvest: { everyDays: 14 }
+  inspect: { everyDays: 30 }
+
+feederClass: light
+feedingPlan:
+  vegetative:
+    emphasis: balanced
+    note: Apply a light balanced fertilizer during active growth.
+
+harvest:
+  parts:
+    - part: leaves
+      when: Year-round once clumps are established.
+      how: Snip flat leaves 1 to 2 inches above the soil as needed.
+      afterHarvest: regrows
+      amountUnit: oz
+  regrowthAdvice: Deadhead spent flower stalks to prevent unwanted self-seeding across beds.
+
+risks:
+  - issueId: aphids
+  - issueId: powdery-mildew
+
+toxicity:
+  people: { status: none-found }
+  pets:
+    status: reported
+    animals: [dogs, cats]
+    note: >-
+      ASPCA warns that onion, garlic, and chives (Allium species) cause gastrointestinal irritation
+      and can damage red blood cells, leading to anemia. Cats are more susceptible, and dogs are
+      also at risk. Confirm the plant's identity and keep beds and kitchen trimmings away from pets.
+
+sources:
+  - name: "UF/IFAS Extension Pasco County, Spice Up Your Life: Chives (2024)"
+    url: https://blogs.ifas.ufl.edu/pascoco/2024/04/16/spice-up-your-life-chives/
+    accessed: 2026-12-24
+    note: Allium tuberosum, zones 3–9, Aug–Mar planting, afternoon shade in heat, balanced fertilizer, pests and diseases
+  - name: UF/IFAS Extension Monroe County, Chives (2021)
+    url: https://blogs.ifas.ufl.edu/monroeco/2021/08/31/chives-a-reliable-herb-in-a-keys-garden/
+    accessed: 2026-12-24
+    note: flat wider leaves, white star flowers, 6+ hrs sun, deadhead to limit self-seeding, drought/salt tolerance
+  - name: ASPCA Animal Poison Control, People Foods to Avoid Feeding Your Pets
+    url: https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets
+    accessed: 2026-12-24
+    note: Allium spp. GI irritation and red blood cell damage / anemia in dogs and cats
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-24
