@@ -82,6 +82,30 @@ await onPhone(async phone => {
   await expect(page.getByRole('heading', { name: 'History' })).toBeVisible();
   await expect(page.getByText(/bone meal/)).toBeVisible();
   check(true, 'care logged with a note shows in History');
+
+  // A guide of your own, then a Plant from it (issue #158).
+  await link('Garden').click();
+  await tap(page.getByRole('link', { name: 'Add a guide' }));
+  await tap(page.getByLabel('Name', { exact: true }));
+  check(keyboardShown(), 'a touch on the guide name opens the keyboard');
+  shell('input text "Gooseberry"');
+  await hideKeyboard();
+  await page.getByLabel('Lifecycle').selectOption('perennial');
+  await tap(page.getByLabel('Days between water Tasks'));
+  check(keyboardShown(), 'a touch on the water interval opens the keyboard');
+  shell('input text 4');
+  await hideKeyboard();
+  await fits('the guide form');
+  await shot('7-custom-guide');
+  await tap(button('Save guide'));
+  await expect(page.getByText('Your own Plant Guide')).toBeVisible();
+  await tap(link('Add a Plant'));
+  await page.getByLabel('Area').selectOption({ label: 'Herb bed' });
+  await tap(button('Add Plant'));
+  await expect(page.getByText('Facts: Your own guide.')).toBeVisible();
+  await expect(page.getByText('Due today')).toBeVisible();
+  await shot('8-custom-plant');
+  check(true, 'a Plant of your own guide starts with its Tasks');
 });
 
 console.log('The garden loop passed on the phone.');
