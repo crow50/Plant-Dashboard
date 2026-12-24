@@ -1,0 +1,79 @@
+# Sugarcane (Saccharum officinarum), tuned to Florida 9b.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Sugarcane
+lifecycle: perennial
+lifecycleNote: >-
+  Tall clumping grass that goes dormant in North/Central Florida freezes and resprouts from
+  established clumps in spring.
+layer: shrub
+uses: [biomass, vegetable]
+description: >-
+  A towering edible grass (Saccharum officinarum) for chewing, juicing/syrup, and heavy
+  chop-and-drop biomass mulch around fruit-tree rings. UF/IFAS notes chewing cultivars like
+  'Yellow Gal' and 'Georgia Red' and syrup cultivars like 'Louisiana Purple' and 'Louisiana
+  Ribbon'.
+careNotes: >-
+  Propagate from mature stem cuttings with 5 to 6 nodes (seed is unreliable). Best planted August
+  through November, or in spring after frost danger passes. Place in full sun and well-drained
+  soil in a low-traffic area. As a rule of thumb, feed about 1 lb of fertilizer per 10 feet of
+  row based on a soil test.
+advisory: >-
+  Leaf edges can be sharp and clumps grow tall and heavy; site away from narrow walkways and
+  structures.
+
+sun: full-sun
+spacing: 36 # inches
+zones: { min: 8b, max: 11b }
+
+plantingWindows:
+  - zones: { min: 8b, max: 9b }
+    method: cutting
+    months: { from: 8, to: 11 }
+  - zones: { min: 8b, max: 9b }
+    method: cutting
+    months: { from: 3, to: 5 }
+
+tasks:
+  water: { everyDays: 7, pausedStages: [dormant] }
+  feed: { everyDays: 90, window: { from: 3, to: 8 } }
+  harvest: { everyDays: 30, window: { from: 10, to: 12 } }
+  inspect: { everyDays: 30 }
+
+feederClass: heavy
+feedingPlan:
+  vegetative:
+    emphasis: balanced
+    note: General UF/IFAS rule of thumb is about 1 lb fertilizer per 10 feet of row, guided by soil testing.
+
+harvest:
+  parts:
+    - part: canes
+      when: Late fall before hard freezes.
+      how: Cut mature stalks cleanly near the ground; peel chewing cane before eating.
+      afterHarvest: regrows
+      amountUnit: each
+    - part: leaves (mulch)
+      when: Late fall harvest or seasonal cleanup.
+      how: Strip leaves for chop-and-drop mulch around fruit trees.
+      afterHarvest: regrows
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Extension Santa Rosa County, Sugarcane for Your Landscape (2026)
+    url: https://blogs.ifas.ufl.edu/santarosaco/2026/04/08/sugarcane-for-your-landscape/
+    accessed: 2026-12-24
+    note: chewing vs syrup cultivars, 5–6 node cuttings, Aug–Nov or spring planting, full sun, 1 lb per 10 ft rule
+  - name: "UF/IFAS Ask IFAS ENH1214/EP475, Landscape Design with Edibles"
+    url: https://ask.ifas.ufl.edu/publication/EP475
+    accessed: 2026-12-24
+    note: listed among North/Central Florida front-yard edibles
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-24
