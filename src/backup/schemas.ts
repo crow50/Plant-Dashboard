@@ -99,6 +99,9 @@ export const SCHEMAS: { [S in StoreName]: v.GenericSchema<unknown, Records[S]> }
     supplyId: v.optional(v.string()),
     source: v.optional(v.literal('rain')),
     note: v.optional(v.string()),
+    part: v.optional(v.string()),
+    amount: v.optional(v.pipe(v.number(), v.finite(), v.gtValue(0))),
+    unit: v.optional(v.picklist(UNITS)),
   }),
   supply: record({
     name: v.string(),

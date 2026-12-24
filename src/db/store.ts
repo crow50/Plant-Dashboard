@@ -5,11 +5,15 @@ import { openDB, type IDBPDatabase, type IDBPTransaction } from 'idb';
 import { planImport, type ImportMode } from './merge';
 import {
   planAddPlant,
+  planCareForArea,
+  planCareForPlant,
+  planUndoLog,
   planDeletePlant,
   planRemovePlant,
   planRestorePlant,
   planSetStage,
   planUpdatePlant,
+  type CareInput,
   type GuideTasks,
   type NewPlant,
   type PlantDetails,
@@ -387,6 +391,28 @@ export async function openGardenStore({
     async restorePlant(id: string, guideTasks: GuideTasks) {
       await execute(['plant', 'task', 'logEntry'], ({ plant, task, logEntry }, ctx) =>
         planRestorePlant(plant, task, logEntry, id, guideTasks, toLocalDate(now()), ctx),
+      );
+    },
+
+    /** Care done, from a Task or not. Returns the Log Entry's id, for an undo. */
+    async logCare(plantId: string, care: CareInput, guideTasks: GuideTasks) {
+      const changes = await execute(['plant', 'task', 'logEntry'], ({ plant, task, logEntry }, ctx) =>
+        planCareForPlant(plant, task, logEntry, plantId, care, guideTasks, toLocalDate(now()), ctx),
+      );
+      return (changes.find(c => c.store === 'logEntry') as { put: LogEntry }).put.id;
+    },
+
+    /** One entry per Plant growing in the Area. Returns their ids. */
+    async logAreaCare(areaId: string, care: CareInput, guideTasksOf: (guideId: string) => GuideTasks) {
+      const changes = await execute(['plant', 'task', 'logEntry'], ({ plant, task, logEntry }, ctx) =>
+        planCareForArea(plant, task, logEntry, areaId, care, guideTasksOf, toLocalDate(now()), ctx),
+      );
+      return changes.flatMap(c => (c.store === 'logEntry' && 'put' in c ? [c.put.id] : []));
+    },
+
+    async undoLog(entryIds: string[]) {
+      await execute(['task', 'logEntry'], ({ task, logEntry }, ctx) =>
+        entryIds.flatMap(id => planUndoLog(task, logEntry, id, ctx)),
       );
     },
 

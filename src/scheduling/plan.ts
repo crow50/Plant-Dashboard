@@ -11,6 +11,7 @@ import {
   type TaskKind,
 } from '../db/records';
 import type { PlanContext } from '../db/planners';
+import type { Unit } from '../supplies/units';
 import { addDays, daysBetween } from './dates';
 import { effectiveRecurrence, intervalFor, nextDueDate, place } from './due';
 
@@ -87,6 +88,10 @@ export interface Care {
   date: string;
   source?: 'rain';
   note?: string;
+  /** Harvest only. */
+  part?: string;
+  amount?: number;
+  unit?: Unit;
 }
 
 const isTaskKind = (kind: LogKind): kind is TaskKind =>
@@ -110,6 +115,9 @@ const openTask = (tasks: Task[], plantId: string, kind: TaskKind) =>
 export function planLogCare(care: Care, state: CareState, today: string, ctx: PlanContext): Change[] {
   const { plant, kind, date } = care;
   if (date > today) throw new Error('Care cannot be logged for a date in the future');
+  if (care.amount !== undefined && !(Number.isFinite(care.amount) && care.amount > 0)) {
+    throw new Error('An amount is a number above 0');
+  }
 
   const entry: LogEntry = {
     id: ctx.newId(),
@@ -120,6 +128,8 @@ export function planLogCare(care: Care, state: CareState, today: string, ctx: Pl
     plantId: plant.id,
     ...(care.source && { source: care.source }),
     ...(care.note && { note: care.note }),
+    ...(kind === 'harvest' && care.part && { part: care.part }),
+    ...(kind === 'harvest' && care.amount !== undefined && { amount: care.amount, ...(care.unit && { unit: care.unit }) }),
   };
   if (!isTaskKind(kind)) return [{ store: 'logEntry', put: entry }];
 

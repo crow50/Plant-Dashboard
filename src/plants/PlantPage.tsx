@@ -2,15 +2,17 @@ import { format, parseISO } from 'date-fns';
 import { useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { orderAreas } from '../areas/areas';
-import { useGardenStore, useRecords } from '../db/react';
-import { REMOVAL_REASONS, type Plant, type RemovalReason, type Stage } from '../db/records';
+import UndoToast, { type Toast } from '../components/UndoToast';
+import { useGardenStore, usePlantLog, useRecords } from '../db/react';
+import { REMOVAL_REASONS, type LogEntry, type LogKind, type Plant, type RemovalReason, type Stage, type TaskKind } from '../db/records';
 import { LAYERS, STAGES } from '../guides/constants';
 import type { BuiltInGuide } from '../guides/schema';
 import Toxicity from '../guides/Toxicity';
 import { toLocalDate } from '../scheduling/dates';
 import Failure from '../supplies/Failure';
 import { useSave } from '../supplies/useSave';
-import { everyText, guideById, KIND_LABELS, retiredGuideById, STAGE_LABELS, words } from './guides';
+import LogCare, { type Logged } from './LogCare';
+import { CARE_LABELS, everyText, guideById, KIND_LABELS, retiredGuideById, STAGE_LABELS, words } from './guides';
 
 const day = (date: string) => format(parseISO(date), 'PP');
 const REASON_LABELS: Record<RemovalReason, string> = {
@@ -36,6 +38,23 @@ function PlantDetail({ plant }: { plant: Plant }) {
   const area = areas.find(a => a.id === plant.areaId);
   const { save, saving, failure } = useSave();
   const [panel, setPanel] = useState<'edit' | 'remove' | 'delete'>();
+  const [logging, setLogging] = useState<LogKind>();
+  const [toast, setToast] = useState<Toast>();
+  const [endsPlant, setEndsPlant] = useState(false);
+  const log = usePlantLog(plant.id);
+  const today = toLocalDate(new Date());
+
+  const logged = ({ entryIds, message, endsPlant: ends }: Logged) => {
+    setLogging(undefined);
+    setEndsPlant(Boolean(ends));
+    setToast({ message, onUndo: () => store.undoLog(entryIds) });
+  };
+  /** Done today, from a Task's own button. */
+  const complete = (kind: TaskKind) =>
+    void save(async () => {
+      const entryId = await store.logCare(plant.id, { kind, date: today }, guide?.tasks ?? {});
+      setToast({ message: `${CARE_LABELS[kind]}: ${plant.name}.`, onUndo: () => store.undoLog([entryId]) });
+    });
   const toggle = (next: typeof panel) => setPanel(current => (current === next ? undefined : next));
   const layer = plant.layer ?? guide?.layer;
 
@@ -87,16 +106,61 @@ function PlantDetail({ plant }: { plant: Plant }) {
             {[...tasks]
               .sort((a, b) => a.dueDate.localeCompare(b.dueDate))
               .map(t => (
-                <li key={t.id} className="card-sm flex justify-between p-3">
-                  <span>{KIND_LABELS[t.kind]}</span>
-                  <span className="text-garden-300">
-                    {t.dueDate <= toLocalDate(new Date()) ? 'Due today' : `Due ${day(t.dueDate)}`}
+                <li key={t.id} className="card-sm flex items-center justify-between gap-3 p-3">
+                  <span>
+                    <span className="block">{KIND_LABELS[t.kind]}</span>
+                    <span className="text-garden-300">
+                      {t.dueDate < today ? `Overdue since ${day(t.dueDate)}` : t.dueDate === today ? 'Due today' : `Due ${day(t.dueDate)}`}
+                    </span>
                   </span>
+                  <button
+                    type="button"
+                    className="btn-secondary"
+                    disabled={saving}
+                    aria-label={`Mark ${KIND_LABELS[t.kind].toLowerCase()} done today`}
+                    onClick={() => complete(t.kind)}
+                  >
+                    Done
+                  </button>
                 </li>
               ))}
           </ul>
         </section>
       )}
+
+      {!plant.removedOn && (
+        <section className="space-y-2">
+          <h2 className="text-lg font-semibold text-white">Care</h2>
+          {logging === undefined ? (
+            <button type="button" className="btn-primary" onClick={() => setLogging('water')}>
+              Log care
+            </button>
+          ) : (
+            <LogCare target={{ plantId: plant.id, name: plant.name }} guide={guide} initialKind={logging} onLogged={logged} />
+          )}
+          {endsPlant && (
+            <div className="card-sm space-y-2 p-3 text-sm text-garden-100">
+              <p>Harvesting this part usually ends the Plant. Remove it from the Garden?</p>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  className="btn-secondary"
+                  onClick={() => {
+                    setEndsPlant(false);
+                    setPanel('remove');
+                  }}
+                >
+                  Remove it
+                </button>
+                <button type="button" className="btn-secondary" onClick={() => setEndsPlant(false)}>
+                  Keep it
+                </button>
+              </div>
+            </div>
+          )}
+        </section>
+      )}
+      <History plant={plant} entries={log} onUndo={ids => save(() => store.undoLog(ids))} />
 
       {guide ? <GuideFacts guide={guide} layer={layer} /> : <MissingGuide id={plant.guideId} />}
 
@@ -148,7 +212,50 @@ function PlantDetail({ plant }: { plant: Plant }) {
           </div>
         )}
       </section>
+      <UndoToast toast={toast} onClose={() => setToast(undefined)} />
     </div>
+  );
+}
+
+function History({
+  entries,
+  onUndo,
+}: {
+  plant: Plant;
+  entries: LogEntry[];
+  onUndo: (ids: string[]) => Promise<unknown>;
+}) {
+  if (entries.length === 0) return null;
+  return (
+    <section className="space-y-2">
+      <h2 className="text-lg font-semibold text-white">History</h2>
+      <ul className="space-y-1 text-sm text-garden-100">
+        {entries.slice(0, 20).map(entry => (
+          <li key={entry.id} className="card-sm flex items-center justify-between gap-3 p-3">
+            <span>
+              <span className="block">
+                {CARE_LABELS[entry.kind]}
+                {entry.part && `: ${entry.part}`}
+                {entry.amount !== undefined && ` ${entry.amount} ${entry.unit ?? ''}`.trimEnd()}
+                {entry.source === 'rain' && ' (rain)'}
+              </span>
+              <span className="text-garden-300">
+                {day(entry.date)}
+                {entry.note && ` · ${entry.note}`}
+              </span>
+            </span>
+            <button
+              type="button"
+              className="btn-secondary"
+              aria-label={`Remove the ${CARE_LABELS[entry.kind].toLowerCase()} entry from ${day(entry.date)}`}
+              onClick={() => void onUndo([entry.id])}
+            >
+              Undo
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 

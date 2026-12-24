@@ -1,4 +1,7 @@
+import { useState } from 'react';
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import UndoToast, { type Toast } from '../components/UndoToast';
+import LogCare from '../plants/LogCare';
 import PlantList from '../plants/PlantList';
 import { useGardenStore, useRecords } from '../db/react';
 import { isTopLevel, parentChoices } from '../db/nesting';
@@ -58,7 +61,10 @@ export function EditAreaPage() {
 
 export function AreaPage() {
   const { areas, area } = useAreaInAddress();
+  const store = useGardenStore();
   const allPlants = useRecords('plant');
+  const [logging, setLogging] = useState(false);
+  const [toast, setToast] = useState<Toast>();
   if (!area) return <Navigate to="/garden" replace />;
 
   const plants = allPlants.filter(p => p.areaId === area.id);
@@ -139,6 +145,21 @@ export function AreaPage() {
         <Link to={`/plants/new?area=${area.id}`} className="btn-primary block text-center">
           Add a Plant
         </Link>
+        {plants.some(p => !p.removedOn) &&
+          (logging ? (
+            <LogCare
+              target={{ areaId: area.id, name: area.name }}
+              onLogged={({ entryIds, message }) => {
+                setLogging(false);
+                setToast({ message, onUndo: () => store.undoLog(entryIds) });
+              }}
+            />
+          ) : (
+            <button type="button" className="btn-secondary w-full" onClick={() => setLogging(true)}>
+              Log care for the whole Area
+            </button>
+          ))}
+        <UndoToast toast={toast} onClose={() => setToast(undefined)} />
       </section>
     </div>
   );
