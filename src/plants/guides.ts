@@ -1,15 +1,45 @@
 // What the screens know about Plant Guides: lookup, search and plain words for their fields.
 import { plantGuides, retiredGuides } from 'virtual:plant-guides';
-import type { Garden, LogKind, Stage, TaskKind } from '../db/records';
-import type { BuiltInGuide } from '../guides/schema';
+import type { CustomPlantGuide, Garden, LogKind, Stage, TaskKind } from '../db/records';
+import type { BuiltInGuide, GuideContent } from '../guides/schema';
+
+/** A built-in guide, or a Custom one dressed the same way so every screen reads either (issue #158). */
+export type GuideView = BuiltInGuide & { custom?: true; archived?: boolean };
 
 export const guideById = (id: string): BuiltInGuide | undefined => plantGuides.find(g => g.id === id);
+
+/** A Custom Plant Guide as a guide view: no sources, no reviews (it is the owner's own), nothing invented. */
+export function customView(record: CustomPlantGuide): GuideView {
+  const { content } = record;
+  return {
+    ...content,
+    id: record.id,
+    layer: content.layer ?? 'herbaceous',
+    uses: content.uses ?? [],
+    tasks: content.tasks ?? {},
+    sources: [],
+    reviews: { core: null, feeding: null, companions: null },
+    revision: 0,
+    revisedOn: record.updatedAt.slice(0, 10),
+    custom: true,
+    ...(record.archived && { archived: true }),
+  } as GuideView;
+}
+
+/** Built-in guides first, then the owner's. A Plant keeps working with a guide archived or gone from the list. */
+export const lookupWith =
+  (custom: readonly CustomPlantGuide[]) =>
+  (id: string): GuideView | undefined => {
+    const own = custom.find(g => g.id === id && !g.deletedAt);
+    return guideById(id) ?? (own && customView(own));
+  };
 export const retiredGuideById = (id: string) => retiredGuides.find(g => g.id === id);
 
 /** Guides whose name or uses contain every word typed, by name. */
-export function searchGuides(query: string): BuiltInGuide[] {
+export function searchGuides(query: string, custom: readonly CustomPlantGuide[] = []): GuideView[] {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-  return plantGuides
+  const own = custom.filter(g => !g.deletedAt && !g.archived).map(customView);
+  return [...plantGuides, ...own]
     .filter(g => {
       const haystack = `${g.name} ${g.uses.join(' ')} ${g.layer}`.toLowerCase();
       return words.every(word => haystack.includes(word));
@@ -21,7 +51,7 @@ export function searchGuides(query: string): BuiltInGuide[] {
 const zoneRank = (zone: string) => parseInt(zone) * 2 + Number(zone.endsWith('b'));
 
 /** Whether a guide covers the Garden's zone: unknown when either side has none. */
-export function zoneFit(guide: BuiltInGuide, garden: Pick<Garden, 'hardinessZone'>) {
+export function zoneFit(guide: GuideView, garden: Pick<Garden, 'hardinessZone'>) {
   if (!guide.zones || !garden.hardinessZone) return 'unknown' as const;
   const rank = zoneRank(garden.hardinessZone);
   return rank >= zoneRank(guide.zones.min) && rank <= zoneRank(guide.zones.max)
@@ -66,3 +96,11 @@ export const CARE_LABELS: Record<LogKind, string> = {
   move: 'Moved',
   note: 'Note',
 };
+
+/** The content of a built-in guide as an editable copy: its own fields, none of the record's (reviews, sources, revision). */
+export function copyContent(guideId: string): { content: GuideContent; revision: number } | undefined {
+  const guide = guideById(guideId);
+  if (!guide) return undefined;
+  const { id: _id, reviews: _r, revision, revisedOn: _on, sources: _s, ...content } = guide;
+  return { content, revision };
+}

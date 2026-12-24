@@ -1,7 +1,7 @@
 import { format, parseISO } from 'date-fns';
 import { useState } from 'react';
 import { useGardenStore, useRecords } from '../db/react';
-import { guideById } from '../plants/guides';
+import { useGuides } from '../plants/useGuides';
 import { addDays } from '../scheduling/dates';
 import Failure from '../supplies/Failure';
 import { useSave } from '../supplies/useSave';
@@ -10,7 +10,6 @@ import { showsAsOf } from './forecast';
 import { likelyTomorrow, loadHandled, markHandled, rainOffers, unmarkHandled } from './rain';
 import { useForecast } from './useForecast';
 
-const guideTasksOf = (guideId: string) => guideById(guideId)?.tasks ?? {};
 
 /** Above the Area on Today: the rain offer, a quiet line about tomorrow, and the weather credit (issue #79). */
 export default function WeatherBanners({
@@ -22,6 +21,8 @@ export default function WeatherBanners({
   onCounted: (counted: { date: string; entryIds: string[]; restore: () => void }) => void;
 }) {
   const store = useGardenStore();
+  const { guideOf } = useGuides();
+  const guideTasksOf = (guideId: string) => guideOf(guideId)?.tasks ?? {};
   const [garden] = useRecords('garden');
   const { forecast, now } = useForecast(garden);
   const [handled, setHandled] = useState(loadHandled);

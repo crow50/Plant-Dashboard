@@ -6,7 +6,8 @@ import { useGardenStore, useRecentLog, useRecords } from '../db/react';
 import FeedHint from '../feeding/FeedHint';
 import { suggestFeed, type Suggestion } from '../feeding/suggest';
 import type { TaskKind } from '../db/records';
-import { CARE_LABELS, guideById, KIND_LABELS } from '../plants/guides';
+import { CARE_LABELS, KIND_LABELS } from '../plants/guides';
+import { useGuides } from '../plants/useGuides';
 import { toLocalDate } from '../scheduling/dates';
 import LogCare from '../plants/LogCare';
 import { snoozeOptions } from '../scheduling/plan';
@@ -26,7 +27,6 @@ function useToday() {
   return today;
 }
 
-const guideTasksOf = (guideId: string) => guideById(guideId)?.tasks ?? {};
 /** Whether every Plant would be fed the same Supply, amount and unit. */
 const identicalFeeds = (suggestions: (Suggestion | null)[]) => {
   const key = (s: Suggestion | null) => `${s?.supply?.id ?? ''}|${s?.amount?.amount ?? ''}|${s?.amount?.unit ?? ''}`;
@@ -43,13 +43,15 @@ export default function TodayWalk() {
 
 function Walk({ today }: { today: string }) {
   const store = useGardenStore();
+  const { guideOf } = useGuides();
+  const guideTasksOf = (guideId: string) => guideOf(guideId)?.tasks ?? {};
   const areas = useRecords('area');
   const plants = useRecords('plant');
   const tasks = useRecords('task');
   const supplies = useRecords('supply');
   const entries = useRecentLog(today);
   const suggestionFor = (row: DueRow): Suggestion | null => {
-    const guide = guideById(row.plant.guideId);
+    const guide = guideOf(row.plant.guideId);
     return row.task.kind === 'feed' && guide ? suggestFeed({ plant: row.plant, guide, supplies, entries, today }) : null;
   };
   const due = dueByArea(areas, plants, tasks, today);
@@ -211,7 +213,7 @@ function Walk({ today }: { today: string }) {
               <ul className="space-y-1">
                 {rows.map(row => {
                   const suggestion = suggestionFor(row);
-                  const guide = guideById(row.plant.guideId);
+                  const guide = guideOf(row.plant.guideId);
                   const opened = feeding === row.task.id;
                   return (
                     <li key={row.task.id} className="space-y-1">

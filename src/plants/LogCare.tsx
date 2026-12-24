@@ -3,13 +3,13 @@ import { drawable, drawsDown, previewDraw } from '../db/draw';
 import { overMaxRate } from '../feeding/suggest';
 import { useGardenStore, useRecords } from '../db/react';
 import type { LogKind } from '../db/records';
-import type { BuiltInGuide } from '../guides/schema';
 import { UNITS } from '../guides/constants';
 import { toLocalDate } from '../scheduling/dates';
 import Failure from '../supplies/Failure';
 import { useSave } from '../supplies/useSave';
 import { formatAmount, type Unit } from '../supplies/units';
-import { CARE_LABELS, guideById } from './guides';
+import { CARE_LABELS, type GuideView } from './guides';
+import { useGuides } from './useGuides';
 
 const PLANT_KINDS: LogKind[] = ['water', 'feed', 'amend', 'harvest', 'inspect', 'note'];
 /** A whole Area is logged at once, so no harvest (its parts differ by Plant) and no note. */
@@ -28,7 +28,7 @@ export default function LogCare({
   onLogged,
 }: {
   target: { plantId: string; name: string } | { areaId: string; name: string };
-  guide?: BuiltInGuide;
+  guide?: GuideView;
   initialKind?: LogKind;
   /** For a whole Area: how many Plants the entry is written for. */
   plantCount?: number;
@@ -39,6 +39,7 @@ export default function LogCare({
   onLogged: (logged: Logged) => void;
 }) {
   const store = useGardenStore();
+  const { guideOf } = useGuides();
   const today = toLocalDate(new Date());
   const forArea = 'areaId' in target;
   const kinds = forArea ? AREA_KINDS : PLANT_KINDS;
@@ -93,7 +94,7 @@ export default function LogCare({
               ...(amount && { amount: Number(amount), unit: shownUnit }),
             }),
           };
-          const guideTasksOf = (id: string) => guideById(id)?.tasks ?? {};
+          const guideTasksOf = (id: string) => guideOf(id)?.tasks ?? {};
           const draw = drawing
             ? { supplyId: supply.id, amount: amountNumber, unit: unitOfDraw, ...(bulk && mode && { mode }) }
             : undefined;

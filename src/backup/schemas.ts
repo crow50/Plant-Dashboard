@@ -11,7 +11,8 @@ import {
   type Records,
   type StoreName,
 } from '../db/records';
-import { LAYERS, STAGES, TASK_KINDS } from '../guides/constants';
+import { FEEDER_CLASSES, LAYERS, LIFECYCLES, STAGES, TASK_KINDS, USES } from '../guides/constants';
+import type { GuideContent } from '../guides/schema';
 import { pausedAndTimed } from '../guides/recurrence';
 import { UNITS } from '../supplies/units';
 
@@ -41,6 +42,18 @@ const recurrence = v.pipe(
   }),
   v.check(r => !pausedAndTimed(r), 'a Stage is both paused and given an interval'),
 );
+
+// What a Custom Plant Guide must hold to be usable; the rest of a guide is kept as written (loose).
+const guideContent = v.looseObject({
+  name: text,
+  lifecycle: v.picklist(LIFECYCLES),
+  layer: v.optional(v.picklist(LAYERS)),
+  uses: v.optional(v.array(v.picklist(USES))),
+  minTempF: v.optional(v.number()),
+  spacing: v.optional(v.pipe(v.number(), v.gtValue(0))),
+  feederClass: v.optional(v.picklist(FEEDER_CLASSES)),
+  tasks: v.optional(v.record(v.picklist(TASK_KINDS), recurrence)),
+});
 
 const stockAmount = v.pipe(v.number(), v.finite(), v.minValue(0));
 const percent = v.pipe(v.number(), v.minValue(0), v.maxValue(100));
@@ -81,7 +94,14 @@ export const SCHEMAS: { [S in StoreName]: v.GenericSchema<unknown, Records[S]> }
     removedOn: v.optional(calendarDate),
     removalReason: v.optional(v.picklist(REMOVAL_REASONS)),
   }),
-  customPlantGuide: record({}),
+  customPlantGuide: record({
+    content: v.custom<GuideContent>(
+      value => v.safeParse(guideContent, value).success,
+      'not a Plant Guide',
+    ),
+    archived: v.optional(v.boolean()),
+    copiedFrom: v.optional(v.looseObject({ guideId: text, revision: v.pipe(v.number(), v.integer()) })),
+  }),
   task: record({
     plantId: text,
     kind: v.picklist(TASK_KINDS),

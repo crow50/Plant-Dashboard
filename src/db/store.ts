@@ -4,6 +4,12 @@ import { format } from 'date-fns';
 import { openDB, type IDBPDatabase, type IDBPTransaction } from 'idb';
 import { planImport, type ImportMode } from './merge';
 import {
+  planArchiveCustomGuide,
+  planCreateCustomGuide,
+  planDeleteCustomGuide,
+  planUpdateCustomGuide,
+} from './guidePlanners';
+import {
   planAddPlant,
   planCareForArea,
   planCareForPlant,
@@ -26,6 +32,7 @@ import {
   type Removal,
 } from './plantPlanners';
 import { planDismissShortfall, type DrawInput } from './draw';
+import type { GuideContent } from '../guides/schema';
 import { toLocalDate } from '../scheduling/dates';
 import {
   latestVersion,
@@ -58,6 +65,7 @@ import {
   STORE_NAMES,
   type Area,
   type Change,
+  type CustomPlantGuide,
   type Garden,
   type LogEntry,
   type Plant,
@@ -373,6 +381,29 @@ export async function openGardenStore({
 
     async deleteSupply(id: string) {
       await execute(['supply'], ({ supply }, ctx) => planDeleteSupply(supply, id, ctx));
+    },
+
+    async createCustomGuide(content: GuideContent, copiedFrom?: CustomPlantGuide['copiedFrom']) {
+      const [change] = await execute(['customPlantGuide'], (_, ctx) => planCreateCustomGuide(content, copiedFrom, ctx));
+      return (change as { put: CustomPlantGuide }).put;
+    },
+
+    async updateCustomGuide(id: string, content: GuideContent) {
+      await execute(['customPlantGuide'], ({ customPlantGuide }, ctx) =>
+        planUpdateCustomGuide(customPlantGuide, id, content, ctx),
+      );
+    },
+
+    async archiveCustomGuide(id: string, archived: boolean) {
+      await execute(['customPlantGuide'], ({ customPlantGuide }, ctx) =>
+        planArchiveCustomGuide(customPlantGuide, id, archived, ctx),
+      );
+    },
+
+    async deleteCustomGuide(id: string) {
+      await execute(['customPlantGuide', 'plant'], ({ customPlantGuide, plant }, ctx) =>
+        planDeleteCustomGuide(customPlantGuide, plant, id, ctx),
+      );
     },
 
     /** A Plant from a guide, with the Tasks the guide starts it with. */

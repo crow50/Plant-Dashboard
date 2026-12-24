@@ -8,6 +8,7 @@ import UpdateBanner from './components/UpdateBanner';
 import { useRecords, useStoreStatus } from './db/react';
 import CreateGarden from './pages/CreateGarden';
 import AddPlantPage from './plants/AddPlantPage';
+import { CustomGuidePage, NewCustomGuidePage } from './plants/CustomGuidePages';
 import PlantPage from './plants/PlantPage';
 import { reloadIntoNewest } from './pwa/update';
 import GardenTab from './tabs/Garden';
@@ -33,6 +34,8 @@ export default function App() {
             <Route path="/garden/areas/:areaId" element={<AreaPage />} />
             <Route path="/garden/areas/:areaId/edit" element={<EditAreaPage />} />
             <Route path="/plants/new" element={<AddPlantPage />} />
+            <Route path="/guides/new" element={<NewCustomGuidePage />} />
+            <Route path="/guides/:guideId" element={<CustomGuidePage />} />
             <Route path="/plants/:plantId" element={<PlantPage />} />
             <Route path="/shed" element={<Shed />} />
             <Route path="/shed/new" element={<NewSupplyPage />} />

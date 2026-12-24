@@ -1,7 +1,7 @@
 // Feeding suggestions (issue #78, rules from #49): worked out fresh each time, never stored. Pure.
 import type { LogEntry, Plant, Supply } from '../db/records';
 import type { EMPHASES } from '../guides/constants';
-import type { BuiltInGuide } from '../guides/schema';
+import type { GuideView } from '../plants/guides';
 import { addDays } from '../scheduling/dates';
 import { convert, formatAmount, round3, type Npk, type Unit } from '../supplies/units';
 
@@ -57,7 +57,7 @@ export interface Suggestion {
 
 export interface Facts {
   plant: Plant;
-  guide: BuiltInGuide;
+  guide: GuideView;
   supplies: readonly Supply[];
   /** Recent Log Entries, at least a year back. */
   entries: readonly LogEntry[];
@@ -90,7 +90,8 @@ export function suggestFeed({ plant, guide, supplies, entries, today }: Facts): 
   const fitting = fertilisers(supplies).filter(s => fits(s.npk, plan.emphasis));
   const supply = pickSupply(fitting.filter(s => s.quantity > 0), plant.id, entries);
   const restock = supply ? null : (fitting.find(s => s.quantity <= 0) ?? null);
-  const reviewed = guide.reviews.feeding !== null;
+  // The owner's own guide is theirs to vouch for; a built-in one needs a person's review stamp.
+  const reviewed = guide.custom === true || guide.reviews.feeding !== null;
   const result: Suggestion = { emphasis: plan.emphasis, supply, restock, reviewed, ...(plan.note && { note: plan.note }) };
   if (!reviewed || !plan.amount) return result;
 
@@ -109,7 +110,7 @@ export function suggestFeed({ plant, guide, supplies, entries, today }: Facts): 
 }
 
 /** Whether a typed amount is above the guide's maximum rate (a warning, never a block). */
-export function overMaxRate(guide: BuiltInGuide | undefined, amount: number, unit: Unit): boolean {
+export function overMaxRate(guide: GuideView | undefined, amount: number, unit: Unit): boolean {
   if (!guide?.maxRate) return false;
   const cap = convert(guide.maxRate.amount, guide.maxRate.unit, unit);
   return cap !== null && amount > cap + 1e-9;

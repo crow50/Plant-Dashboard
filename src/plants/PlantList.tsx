@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom';
 import type { Plant } from '../db/records';
-import { guideById, STAGE_LABELS } from './guides';
+import { STAGE_LABELS } from './guides';
+import { useGuides } from './useGuides';
 
 /** The Plants of one Area: the ones still growing, then removed ones. */
 export default function PlantList({ plants }: { plants: readonly Plant[] }) {
+  const { guideOf } = useGuides();
   const sorted = [...plants].sort(
     (a, b) => Number(Boolean(a.removedOn)) - Number(Boolean(b.removedOn)) || a.name.localeCompare(b.name),
   );
@@ -14,7 +16,7 @@ export default function PlantList({ plants }: { plants: readonly Plant[] }) {
           <Link to={`/plants/${plant.id}`} className="card-sm flex items-center justify-between gap-3 p-3 text-white">
             <span>
               <span className="block font-medium">{plant.name}</span>
-              <span className="text-sm text-garden-300">{guideById(plant.guideId)?.name ?? 'Retired guide'}</span>
+              <span className="text-sm text-garden-300">{guideOf(plant.guideId)?.name ?? 'Retired guide'}</span>
             </span>
             <span className="badge bg-garden-700 text-garden-100">
               {plant.removedOn ? 'Removed' : STAGE_LABELS[plant.stage]}
