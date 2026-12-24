@@ -1,0 +1,80 @@
+# Chaya / Tree spinach (Cnidoscolus aconitifolius), tuned to Florida 9b.
+# CRUCIAL TOXICITY FLAG: Raw leaves contain hydrocyanic acid and MUST be boiled before eating.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Chaya
+lifecycle: perennial
+lifecycleNote: >-
+  Fast-growing leafy perennial shrub or small tree listed by UF/IFAS Sarasota County for USDA
+  zones 8a to 11.
+layer: shrub
+uses: [vegetable, pollinator]
+description: >-
+  Tree spinach (Cnidoscolus aconitifolius), a prolific heat-tolerant leafy shrub from Mexico
+  richer in iron than true spinach and high in potassium and calcium. Refoliates quickly after
+  harvest and attracts butterflies to its flowers.
+careNotes: >-
+  Grow in full to partial sun with high drought tolerance and medium salt tolerance. Harvest
+  leaves regularly to keep the shrub bushy and productive through summer.
+advisory: >-
+  CRITICAL: Raw chaya leaves contain hydrocyanic acid. UF/IFAS Extension Manatee County directs
+  boiling the leaves for 20 minutes before eating. Never eat raw leaves and keep raw trimmings
+  away from children and pets.
+
+sun: full-sun
+spacing: 48 # inches
+zones: { min: 8a, max: 11b }
+
+plantingWindows:
+  - zones: { min: 8a, max: 9b }
+    method: cutting
+    months: { from: 3, to: 6 }
+
+tasks:
+  water: { everyDays: 7 }
+  harvest: { everyDays: 14, window: { from: 4, to: 11 } }
+  inspect: { everyDays: 30 }
+
+feederClass: moderate
+feedingPlan:
+  vegetative:
+    emphasis: balanced
+    note: Minimal inputs once established; responds well to compost around the root zone.
+
+harvest:
+  parts:
+    - part: leaves
+      when: Throughout warm weather once shrub is well established.
+      how: Snip young leaves carefully and boil thoroughly for 20 minutes before eating.
+      afterHarvest: regrows
+      amountUnit: oz
+
+toxicity:
+  people:
+    status: reported
+    note: >-
+      Raw chaya (Cnidoscolus aconitifolius) leaves contain hydrocyanic acid and MUST be thoroughly
+      cooked—UF/IFAS Extension Manatee County specifies boiling for 20 minutes before eating. Never
+      consume raw, and confirm the plant's identity.
+  pets:
+    status: reported
+    animals: [dogs, cats, horses]
+    note: >-
+      Raw chaya leaves contain hydrocyanic acid (cyanogenic compounds). Keep raw foliage and
+      trimmings strictly away from pets, and confirm the plant's identity.
+
+sources:
+  - name: UF/IFAS Extension Manatee County, The Garden Bench — Tropical Spinach (Jan 2025)
+    url: https://sfyl.ifas.ufl.edu/media/sfylifasufledu/manatee/docs/pdfs/master-gardners/newsletters/January-2025--The-Garden-Bench-(2).pdf
+    accessed: 2026-12-24
+    note: fast-growing shrub, nutrition, raw hydrocyanic acid warning, boil 20 minutes
+  - name: "UF/IFAS Extension Sarasota County, Low-Maintenance Landscaping: Shrubs (2024)"
+    url: https://blogs.ifas.ufl.edu/sarasotaco/2024/04/30/low-maintenance-landscaping-shrubs/
+    accessed: 2026-12-24
+    note: zones 8a–11, full to partial sun, medium salt tolerance, high drought tolerance
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-24
