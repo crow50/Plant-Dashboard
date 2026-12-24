@@ -10,5 +10,7 @@ Holy basil / tulsi (*Ocimum tenuiflorum*) will get its own guide later.
 | No serious pests/diseases; sterile (no seed) | Santa Rosa | none | Same |
 | Toxicity — people | none-found | none | `none-found` |
 | Toxicity — pets | none-found | none | `none-found` |
+| Zones 10 to 11 and spacing (review 2026-12-24) | UF/IFAS Santa Rosa sheet (1.0, FL): USDA zones 10 to 11; plant spacing 24 to 36 in | none | Confirmed; guide spacing 30 in kept |
+| Frost tenderness (review 2026-12-24) | UF/IFAS Escambia blog (1.0, FL): frost tender in North Florida; some plants return in protected spots | none | Noted; 9b window removed (no source) |
 
-Shaky points: **Zone 9b edge** — Santa Rosa lists zones 10–11 for perennial survival; holy basil (*O. tenuiflorum*) deferred to its own guide.
+Shaky points (after review 2026-12-24): zones 10 to 11 and the 24 to 36 in spacing are confirmed by the Santa Rosa sheet. The 9a to 9b transplant window had no source and is removed. Still open: holy basil (O. tenuiflorum) stays for its own guide.

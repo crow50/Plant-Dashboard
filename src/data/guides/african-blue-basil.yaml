@@ -24,10 +24,6 @@ sun: full-sun
 spacing: 30 # inches (UF/IFAS Santa Rosa: 24 to 36 in)
 zones: { min: 10a, max: 11b }
 
-plantingWindows:
-  - zones: { min: 9a, max: 9b }
-    method: transplant
-    months: { from: 3, to: 5 }
 
 tasks:
   water: { everyDays: 3 }
