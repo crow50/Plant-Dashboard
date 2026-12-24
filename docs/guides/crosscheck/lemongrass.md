@@ -14,8 +14,7 @@ Extension Sarasota County (2023), ASPCA Animal Poison Control (Lemon Grass).
 | Harvest: stalks >= 1/2 in thick at ground level | GS (ground level), Nassau (1/2 in) | none | Same |
 | Toxicity — people | none-found | none | `none-found` |
 | Toxicity — pets | ASPCA: *Cymbopogon citratus* toxic to dogs, cats, horses | Prompt assumed safe around dogs in small amounts | `reported` for dogs, cats, horses per ASPCA |
+| Zones 10 to 11 versus 9b (review 2026-12-24) | UF/IFAS GS lemongrass (1.0, FL): hardiness 10 to 11; Sarasota (0.8, FL): 10 to 11; Nassau (0.8, FL): tender perennial grown as an annual in cooler areas | No: Nassau covers annual use | Kept 10a to 11b; 9b is annual use only |
+| Pets: ASPCA lemongrass (review 2026-12-24) | ASPCA lemon grass (0.7): toxic to dogs, cats, horses | informal 'small amounts safe' note is not in any source read | Kept reported; no change |
 
-Shaky points: **Zone 9b edge** — Sarasota County lists zones 10–11 while Nassau grows it in North
-Florida after frost; **pet toxicity conflict** — ASPCA explicitly lists *Cymbopogon citratus* as
-toxic to dogs, cats, and horses, overriding the informal note that small amounts are safe; no exact
-lethal `minTempF` is given by UF/IFAS sources.
+Shaky points (after review 2026-12-24): the zone range is settled by two UF/IFAS sources (10 to 11), so 9b is annual use only (Nassau), and the advisory now says so. Pet toxicity confirmed by ASPCA. Still open: numeric lethal minTempF (none in the UF pages read).
