@@ -26,7 +26,7 @@ spacing: 180 # inches (15 ft spread)
 zones: { min: 5a, max: 8b }
 
 plantingWindows:
-  - zones: { min: 8a, max: 9b }
+  - zones: { min: 8a, max: 8b }
     method: transplant
     months: { from: 12, to: 2 }
 

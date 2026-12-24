@@ -11,5 +11,6 @@ Sources: UF/IFAS Gardening Solutions (GS), UF/IFAS Ask IFAS ST086/ENH245 (ST086)
 | Pests/diseases: free of serious pests/diseases | ST086 | none | None listed |
 | Toxicity — people | GS: skin/seeds cause stomach pain, skin irritation; do not eat leaves/stems | none | `reported` |
 | Toxicity — pets | No ASPCA toxic listing found | none | `none-found` |
+| Zone 9b edge (review 2026-12-24) | UF/IFAS GS pawpaw (1.0, FL): hardy in zones 5A to 8B; more suitable for North Florida | none | Settled: 9b outside the UF range; planting window cut to 8a to 8b |
 
-Shaky points: **Zone 9b edge** — both UF/IFAS sources list zones 5a–8b, so Zone 9b is marginally warm for *Asimina triloba*; no numeric `minTempF` published; human caution on fruit skin, seeds, leaves, and stems.
+Shaky points (after review 2026-12-24): the 9b edge is settled against the UF/IFAS range (5a to 8b), and the planting window is cut to 8a to 8b. Still open: numeric minTempF (not published by UF); the fruit-skin, seed and leaf cautions are from the UF pages read and were not re-checked.
