@@ -28,7 +28,7 @@ advisory: >-
 sun: full-sun
 spacing: 300 # inches (25 ft; unpruned mature trees reach 30–65 ft)
 zones: { min: 9a, max: 11a }
-minTempF: 25 # grower field note for 'Brogdon' (flagged as shaky in crosscheck)
+minTempF: 25 # conservative cold alert; UF/IFAS MG213 says Brogdon may withstand the low 20s
 
 tasks:
   water:
@@ -72,7 +72,7 @@ sources:
   - name: UF/IFAS Ask IFAS MG213/CIR1034, Avocado Growing in the Florida Home Landscape
     url: https://ask.ifas.ufl.edu/publication/mg213
     accessed: 2026-12-24
-    note: tree size 30-65 ft, weak limbs, 3-15% oil, grafting, 'Lula' very susceptible to scab (not recommended for home landscape)
+    note: tree size 30-65 ft, weak limbs, 3-15% oil, grafting, 'Lula' very susceptible to scab (not recommended for home landscape); Brogdon may withstand the low 20s, cold-tolerant group 24 to 28°F
   - name: UF/IFAS Extension St. Lucie County, Growing Avocado in Florida
     url: https://blogs.ifas.ufl.edu/stlucieco/2021/08/03/growing-avocado-in-florida/
     accessed: 2026-12-24

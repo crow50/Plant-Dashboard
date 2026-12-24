@@ -10,5 +10,7 @@ Sources: UF/IFAS Ask IFAS `MG213` (MG213), UF/IFAS Extension St. Lucie County (S
 | Planting window (9b) | StLucie notes grafting Nov–Feb | No planting window months given | Omitted (flagged below) |
 | Toxicity — people | none found in read sources | none | `none-found` |
 | Toxicity — pets | ASPCA lists *P. americana* toxic to horses (persin; respiratory distress, heart failure, edema); ASPCA-PF adds birds, rabbits, ruminants | ASPCA primary concern is horses/birds/ruminants rather than dogs, though user flags dogs | `reported` under precaution rule |
+| 'Lula' not recommended (review 2026-12-24) | UF/IFAS MG213 (1.0, FL): 'very susceptible to scab and not recommended for planting in the home landscape' | none | Confirmed; guide already excludes it |
+| Cold alert 25°F (review 2026-12-24) | UF/IFAS MG213 (1.0, FL): Brogdon 'may withstand temperatures in the low 20s'; cold-tolerant group 24 to 28°F | grower note (0.3) replaced | Kept 25°F as a conservative alert; source changed |
 
-Shaky points: `'Lula'` is **not recommended** for home landscapes by UF/IFAS `MG213` due to avocado scab; `minTempF: 25` is from a Florida grower observation rather than UF/IFAS; no explicit Zone 9b planting window or numeric soil pH in read UF excerpts; laurel wilt is not yet in `issues.yaml`.
+Shaky points (after review 2026-12-24): 'Lula' confirmed as not recommended by MG213. minTempF 25 kept as a conservative cold alert, now cited to MG213 (UF says Brogdon survives the low 20s). Still open: 9b planting window and soil pH (not in the UF text read); laurel wilt has no issues.yaml entry.
