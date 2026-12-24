@@ -12,7 +12,7 @@ import {
   planSnoozeTasks,
   planUndoSkip,
   planUnsnooze,
-  planUndoLog,
+  planUndoLogs,
   planDeletePlant,
   planRemovePlant,
   planRestorePlant,
@@ -24,6 +24,7 @@ import {
   type PlantDetails,
   type Removal,
 } from './plantPlanners';
+import { planDismissShortfall, type DrawInput } from './draw';
 import { toLocalDate } from '../scheduling/dates';
 import {
   latestVersion,
@@ -400,17 +401,22 @@ export async function openGardenStore({
     },
 
     /** Care done, from a Task or not. Returns the Log Entry's id, for an undo. */
-    async logCare(plantId: string, care: CareInput, guideTasks: GuideTasks) {
-      const changes = await execute(['plant', 'task', 'logEntry'], ({ plant, task, logEntry }, ctx) =>
-        planCareForPlant(plant, task, logEntry, plantId, care, guideTasks, toLocalDate(now()), ctx),
+    async logCare(plantId: string, care: CareInput, guideTasks: GuideTasks, draw?: DrawInput) {
+      const changes = await execute(['plant', 'task', 'logEntry', 'supply'], ({ plant, task, logEntry, supply }, ctx) =>
+        planCareForPlant(plant, task, logEntry, plantId, care, guideTasks, toLocalDate(now()), ctx, draw && { ...draw, supplies: supply }),
       );
       return (changes.find(c => c.store === 'logEntry') as { put: LogEntry }).put.id;
     },
 
     /** One entry per Plant growing in the Area. Returns their ids. */
-    async logAreaCare(areaId: string, care: CareInput, guideTasksOf: (guideId: string) => GuideTasks) {
-      const changes = await execute(['plant', 'task', 'logEntry'], ({ plant, task, logEntry }, ctx) =>
-        planCareForArea(plant, task, logEntry, areaId, care, guideTasksOf, toLocalDate(now()), ctx),
+    async logAreaCare(
+      areaId: string,
+      care: CareInput,
+      guideTasksOf: (guideId: string) => GuideTasks,
+      draw?: DrawInput,
+    ) {
+      const changes = await execute(['plant', 'task', 'logEntry', 'supply'], ({ plant, task, logEntry, supply }, ctx) =>
+        planCareForArea(plant, task, logEntry, areaId, care, guideTasksOf, toLocalDate(now()), ctx, draw && { ...draw, supplies: supply }),
       );
       return changes.flatMap(c => (c.store === 'logEntry' && 'put' in c ? [c.put.id] : []));
     },
@@ -444,14 +450,18 @@ export async function openGardenStore({
     },
 
     async undoLog(entryIds: string[]) {
-      await execute(['task', 'logEntry'], ({ task, logEntry }, ctx) =>
-        entryIds.flatMap(id => planUndoLog(task, logEntry, id, ctx)),
+      await execute(['task', 'logEntry', 'supply'], ({ task, logEntry, supply }, ctx) =>
+        planUndoLogs(task, logEntry, supply, entryIds, ctx),
       );
     },
 
+    async dismissShortfall(entryId: string) {
+      await execute(['logEntry'], ({ logEntry }, ctx) => planDismissShortfall(logEntry, entryId, ctx));
+    },
+
     async deletePlant(id: string) {
-      await execute(['plant', 'task', 'logEntry'], ({ plant, task, logEntry }, ctx) =>
-        planDeletePlant(plant, task, logEntry, id, ctx),
+      await execute(['plant', 'task', 'logEntry', 'supply'], ({ plant, task, logEntry, supply }, ctx) =>
+        planDeletePlant(plant, task, logEntry, supply, id, ctx),
       );
     },
 

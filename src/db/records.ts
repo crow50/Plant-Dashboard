@@ -163,6 +163,14 @@ export interface LogEntry extends StoredRecord {
   part?: string;
   amount?: number;
   unit?: Unit;
+  /** On a feed or amend that drew from the Shed (issue #77): what was typed, and what left the stock. */
+  drawn?: { amount: number; unit: Unit };
+  /** In the Supply's own unit: exactly what came off its stock, which an undo gives back. */
+  stockDrawn?: number;
+  /** In the Supply's own unit: what the Shed did not have. The stock floors at 0. */
+  shortfall?: number;
+  /** The owner dismissed the shortfall note; the record stays. */
+  shortfallDismissed?: boolean;
 }
 
 export interface Records {

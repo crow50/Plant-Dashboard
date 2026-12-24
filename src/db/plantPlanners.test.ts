@@ -95,7 +95,7 @@ describe('remove, restore and delete', () => {
 
   it('delete tombstones the Plant, its Tasks and its Log Entries only', () => {
     const entry = (id: string, plantId: string): LogEntry => ({ id, ...stamp, date: '2026-03-02', kind: 'water', plantId });
-    const changes = planDeletePlant([plant()], [task(), task({ id: 't9', plantId: 'other' })], [entry('e1', 'p1'), entry('e2', 'other')], 'p1', ctx());
+    const changes = planDeletePlant([plant()], [task(), task({ id: 't9', plantId: 'other' })], [entry('e1', 'p1'), entry('e2', 'other')], [], 'p1', ctx());
     expect(changes.map(c => ('put' in c ? `${c.store}:${c.put.id}:${c.put.deletedAt ? 'gone' : 'live'}` : 'delete'))).toEqual([
       'plant:p1:gone',
       'task:t1:gone',

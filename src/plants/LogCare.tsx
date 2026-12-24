@@ -1,12 +1,13 @@
 import { useState } from 'react';
-import { useGardenStore } from '../db/react';
+import { drawable, drawsDown, previewDraw } from '../db/draw';
+import { useGardenStore, useRecords } from '../db/react';
 import type { LogKind } from '../db/records';
 import type { BuiltInGuide } from '../guides/schema';
 import { UNITS } from '../guides/constants';
 import { toLocalDate } from '../scheduling/dates';
 import Failure from '../supplies/Failure';
 import { useSave } from '../supplies/useSave';
-import type { Unit } from '../supplies/units';
+import { formatAmount, type Unit } from '../supplies/units';
 import { CARE_LABELS, guideById } from './guides';
 
 const PLANT_KINDS: LogKind[] = ['water', 'feed', 'amend', 'harvest', 'inspect', 'note'];
@@ -20,11 +21,14 @@ export default function LogCare({
   target,
   guide,
   initialKind = 'water',
+  plantCount = 1,
   onLogged,
 }: {
   target: { plantId: string; name: string } | { areaId: string; name: string };
   guide?: BuiltInGuide;
   initialKind?: LogKind;
+  /** For a whole Area: how many Plants the entry is written for. */
+  plantCount?: number;
   onLogged: (logged: Logged) => void;
 }) {
   const store = useGardenStore();
@@ -39,6 +43,26 @@ export default function LogCare({
   const [amount, setAmount] = useState('');
   const [unit, setUnit] = useState<Unit | ''>('');
   const { save, saving, failure } = useSave();
+  const shed = useRecords('supply')
+    .filter(drawable)
+    .sort((a, b) => a.name.localeCompare(b.name));
+  const [supplyId, setSupplyId] = useState(() => {
+    const last = lastDraw();
+    return shed.some(s => s.id === last?.supplyId) ? last!.supplyId : '';
+  });
+  const [drawAmount, setDrawAmount] = useState(() => (lastDraw()?.supplyId === supplyId ? String(lastDraw()?.amount ?? '') : ''));
+  const [drawUnit, setDrawUnit] = useState<Unit | ''>('');
+  const [mode, setMode] = useState<'each' | 'whole' | ''>('');
+  const supply = shed.find(s => s.id === supplyId);
+  const drawing = drawsDown(kind) && supply !== undefined;
+  const unitOfDraw = (drawUnit || (supply && (localStorage.getItem(UNIT_KEY + supply.id) as Unit | null)) || supply?.unit || 'lb') as Unit;
+  const amountNumber = Number(drawAmount);
+  const preview = drawing && amountNumber > 0 ? previewDraw(supply, amountNumber, unitOfDraw) : undefined;
+  const bulk = forArea && plantCount > 1;
+  const total = bulk && mode === 'whole' ? amountNumber : amountNumber * plantCount;
+  const bulkPreview = bulk && drawing && amountNumber > 0 && mode ? previewDraw(supply, total, unitOfDraw) : undefined;
+  const drawBlocked =
+    drawing && (!(amountNumber > 0) || preview === null || (bulk && !mode));
 
   const chosen = parts.find(p => p.part === (part || parts[0]?.part));
   const shownUnit = (unit || chosen?.amountUnit || 'each') as Unit;
@@ -59,10 +83,14 @@ export default function LogCare({
             }),
           };
           const guideTasksOf = (id: string) => guideById(id)?.tasks ?? {};
+          const draw = drawing
+            ? { supplyId: supply.id, amount: amountNumber, unit: unitOfDraw, ...(bulk && mode && { mode }) }
+            : undefined;
           const entryIds =
             'areaId' in target
-              ? await store.logAreaCare(target.areaId, care, guideTasksOf)
-              : [await store.logCare(target.plantId, care, guide?.tasks ?? {})];
+              ? await store.logAreaCare(target.areaId, care, guideTasksOf, draw)
+              : [await store.logCare(target.plantId, care, guide?.tasks ?? {}, draw)];
+          if (draw) rememberDraw(draw);
           setNote('');
           setAmount('');
           onLogged({
@@ -134,6 +162,77 @@ export default function LogCare({
           </div>
         </>
       )}
+      {drawsDown(kind) && shed.length > 0 && (
+        <fieldset className="space-y-2">
+          <legend className="label">Draw from the Shed</legend>
+          <select
+            aria-label="Supply"
+            className="select"
+            value={supplyId}
+            onChange={e => {
+              setSupplyId(e.target.value);
+              setDrawUnit('');
+            }}
+          >
+            <option value="">Don't deduct</option>
+            {shed.map(s => (
+              <option key={s.id} value={s.id}>
+                {s.name} ({formatAmount(s.quantity)} {s.unit})
+              </option>
+            ))}
+          </select>
+          {supply && (
+            <>
+              <div className="flex gap-2">
+                <div className="flex-1">
+                  <label htmlFor="draw-amount" className="label">
+                    Amount{bulk ? ' (per Plant, or for the whole Area)' : ''}
+                  </label>
+                  <input id="draw-amount" className="input" inputMode="decimal" value={drawAmount} onChange={e => setDrawAmount(e.target.value)} />
+                </div>
+                <div className="w-28">
+                  <label htmlFor="draw-unit" className="label">
+                    Unit
+                  </label>
+                  <select id="draw-unit" className="select" value={unitOfDraw} onChange={e => setDrawUnit(e.target.value as Unit)}>
+                    {UNITS.map(u => (
+                      <option key={u} value={u}>
+                        {u}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+              {bulk && (
+                <div role="radiogroup" aria-label="How the amount is meant" className="space-y-1 text-sm text-garden-100">
+                  {(['each', 'whole'] as const).map(m => (
+                    <label key={m} className="flex items-center gap-2">
+                      <input type="radio" name="draw-mode" checked={mode === m} onChange={() => setMode(m)} />
+                      {m === 'each'
+                        ? `${drawAmount || 'This much'} ${unitOfDraw} for each of the ${plantCount} Plants`
+                        : `${drawAmount || 'This much'} ${unitOfDraw} for the whole Area, shared out`}
+                      {amountNumber > 0 && ` (${formatAmount(m === 'each' ? amountNumber * plantCount : amountNumber)} ${unitOfDraw} in all)`}
+                    </label>
+                  ))}
+                </div>
+              )}
+              {preview === null && (
+                <p role="alert" className="text-sm text-red-300">
+                  {unitOfDraw} and {supply.unit} need the Supply's density to convert. Add one on its page, or choose "Don't deduct".
+                </p>
+              )}
+              {(bulkPreview ?? preview) && (
+                <p role="status" className="text-sm text-garden-200">
+                  Takes {formatAmount((bulkPreview ?? preview)!.want)} {supply.unit}.{' '}
+                  {(bulkPreview ?? preview)!.short > 0
+                    ? `Only ${formatAmount(supply.quantity)} ${supply.unit} in the Shed, so ${formatAmount((bulkPreview ?? preview)!.short)} ${supply.unit} short.`
+                    : `${formatAmount((bulkPreview ?? preview)!.left)} ${supply.unit} left.`}
+                </p>
+              )}
+            </>
+          )}
+        </fieldset>
+      )}
       <div>
         <label htmlFor="care-date" className="label">
           Date
@@ -150,7 +249,7 @@ export default function LogCare({
       <button
         type="submit"
         className="btn-primary w-full"
-        disabled={saving || !date || (kind === 'note' && !note.trim()) || (kind === 'harvest' && amount !== '' && !(Number(amount) > 0))}
+        disabled={saving || !date || drawBlocked || (kind === 'note' && !note.trim()) || (kind === 'harvest' && amount !== '' && !(Number(amount) > 0))}
       >
         Log it
       </button>
@@ -158,3 +257,24 @@ export default function LogCare({
   );
 }
 
+
+const LAST_KEY = 'plant-dashboard:last-draw';
+const UNIT_KEY = 'plant-dashboard:draw-unit:';
+
+/** The last Supply, amount and unit drawn, so the next feed starts there. */
+function lastDraw(): { supplyId: string; amount: number; unit: Unit } | undefined {
+  try {
+    return JSON.parse(localStorage.getItem(LAST_KEY) ?? 'null') ?? undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+function rememberDraw({ supplyId, amount, unit }: { supplyId: string; amount: number; unit: Unit }) {
+  try {
+    localStorage.setItem(LAST_KEY, JSON.stringify({ supplyId, amount, unit }));
+    localStorage.setItem(UNIT_KEY + supplyId, unit);
+  } catch {
+    // A full or blocked store only costs the pre-fill.
+  }
+}
