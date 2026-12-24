@@ -332,14 +332,16 @@ export function planCareForPlants(
   guideTasksOf: (guideId: string) => GuideTasks,
   today: string,
   ctx: PlanContext,
+  draw?: Drawing,
 ): Change[] {
   const chosen = alive(plants).filter(p => plantIds.includes(p.id) && !p.removedOn);
-  return planAreaLog(
+  const changes = planAreaLog(
     { ...care, plants: chosen.map(p => scheduling(p, guideTasksOf(p.guideId))) },
     { tasks, logEntries },
     today,
     ctx,
   );
+  return drawn(changes, care, draw, ctx);
 }
 
 const openTasks = (tasks: Task[], ids: string[]) => {

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { drawable, drawsDown, previewDraw } from '../db/draw';
+import { overMaxRate } from '../feeding/suggest';
 import { useGardenStore, useRecords } from '../db/react';
 import type { LogKind } from '../db/records';
 import type { BuiltInGuide } from '../guides/schema';
@@ -22,6 +23,8 @@ export default function LogCare({
   guide,
   initialKind = 'water',
   plantCount = 1,
+  lockedKind = false,
+  defaults,
   onLogged,
 }: {
   target: { plantId: string; name: string } | { areaId: string; name: string };
@@ -29,6 +32,10 @@ export default function LogCare({
   initialKind?: LogKind;
   /** For a whole Area: how many Plants the entry is written for. */
   plantCount?: number;
+  /** The kind is fixed (a Task's own care), so the choice is not shown. */
+  lockedKind?: boolean;
+  /** A suggestion's Supply, amount and unit: what the form starts with, all of it editable. */
+  defaults?: { supplyId?: string; amount?: number; unit?: Unit };
   onLogged: (logged: Logged) => void;
 }) {
   const store = useGardenStore();
@@ -47,11 +54,15 @@ export default function LogCare({
     .filter(drawable)
     .sort((a, b) => a.name.localeCompare(b.name));
   const [supplyId, setSupplyId] = useState(() => {
+    if (defaults) return defaults.supplyId ?? '';
     const last = lastDraw();
     return shed.some(s => s.id === last?.supplyId) ? last!.supplyId : '';
   });
-  const [drawAmount, setDrawAmount] = useState(() => (lastDraw()?.supplyId === supplyId ? String(lastDraw()?.amount ?? '') : ''));
-  const [drawUnit, setDrawUnit] = useState<Unit | ''>('');
+  const [drawAmount, setDrawAmount] = useState(() =>
+    defaults ? (defaults.amount === undefined ? '' : String(defaults.amount)) : lastDraw()?.supplyId === supplyId ? String(lastDraw()?.amount ?? '') : '',
+  );
+  const [drawUnit, setDrawUnit] = useState<Unit | ''>(defaults?.unit ?? '');
+  const [warned, setWarned] = useState(true);
   const [mode, setMode] = useState<'each' | 'whole' | ''>('');
   const supply = shed.find(s => s.id === supplyId);
   const drawing = drawsDown(kind) && supply !== undefined;
@@ -101,7 +112,7 @@ export default function LogCare({
         });
       }}
     >
-      <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="What happened">
+      <div className={lockedKind ? 'hidden' : 'flex flex-wrap gap-2'} role="radiogroup" aria-label="What happened">
         {kinds.map(k => (
           <button
             key={k}
@@ -215,6 +226,14 @@ export default function LogCare({
                     </label>
                   ))}
                 </div>
+              )}
+              {warned && overMaxRate(guide, amountNumber, unitOfDraw) && (
+                <p role="note" className="text-sm text-amber-200">
+                  That is above this guide's maximum rate. Check your product label.{' '}
+                  <button type="button" className="underline" onClick={() => setWarned(false)}>
+                    Dismiss
+                  </button>
+                </p>
               )}
               {preview === null && (
                 <p role="alert" className="text-sm text-red-300">

@@ -3,7 +3,9 @@ import { useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { orderAreas } from '../areas/areas';
 import UndoToast, { type Toast } from '../components/UndoToast';
-import { useGardenStore, usePlantLog, useRecords } from '../db/react';
+import { useGardenStore, usePlantLog, useRecentLog, useRecords } from '../db/react';
+import FeedHint from '../feeding/FeedHint';
+import { suggestFeed } from '../feeding/suggest';
 import { REMOVAL_REASONS, type LogEntry, type LogKind, type Plant, type RemovalReason, type Stage, type TaskKind } from '../db/records';
 import { LAYERS, STAGES } from '../guides/constants';
 import type { BuiltInGuide } from '../guides/schema';
@@ -43,6 +45,9 @@ function PlantDetail({ plant }: { plant: Plant }) {
   const [endsPlant, setEndsPlant] = useState(false);
   const log = usePlantLog(plant.id);
   const today = toLocalDate(new Date());
+  const supplies = useRecords('supply');
+  const recent = useRecentLog(today);
+  const suggestion = guide && !plant.removedOn ? suggestFeed({ plant, guide, supplies, entries: recent, today }) : null;
 
   const logged = ({ entryIds, message, endsPlant: ends }: Logged) => {
     setLogging(undefined);
@@ -109,6 +114,7 @@ function PlantDetail({ plant }: { plant: Plant }) {
                 <li key={t.id} className="card-sm flex items-center justify-between gap-3 p-3">
                   <span>
                     <span className="block">{KIND_LABELS[t.kind]}</span>
+                    {t.kind === 'feed' && <FeedHint suggestion={suggestion} />}
                     <span className="text-garden-300">
                       {t.dueDate < today ? `Overdue since ${day(t.dueDate)}` : t.dueDate === today ? 'Due today' : `Due ${day(t.dueDate)}`}
                     </span>
@@ -118,7 +124,7 @@ function PlantDetail({ plant }: { plant: Plant }) {
                     className="btn-secondary"
                     disabled={saving}
                     aria-label={`Mark ${KIND_LABELS[t.kind].toLowerCase()} done today`}
-                    onClick={() => complete(t.kind)}
+                    onClick={() => (t.kind === 'feed' ? setLogging('feed') : complete(t.kind))}
                   >
                     Done
                   </button>
@@ -136,7 +142,18 @@ function PlantDetail({ plant }: { plant: Plant }) {
               Log care
             </button>
           ) : (
-            <LogCare target={{ plantId: plant.id, name: plant.name }} guide={guide} initialKind={logging} onLogged={logged} />
+            <LogCare
+              key={logging}
+              target={{ plantId: plant.id, name: plant.name }}
+              guide={guide}
+              initialKind={logging}
+              defaults={
+                logging === 'feed' && suggestion
+                  ? { supplyId: suggestion.supply?.id ?? '', amount: suggestion.amount?.amount, unit: suggestion.amount?.unit }
+                  : undefined
+              }
+              onLogged={logged}
+            />
           )}
           {endsPlant && (
             <div className="card-sm space-y-2 p-3 text-sm text-garden-100">

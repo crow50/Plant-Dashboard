@@ -40,3 +40,23 @@ export function usePlantLog(plantId: string) {
   }, [store, plantId]);
   return entries;
 }
+
+/** The last year of Log Entries, read again after every change: what feeding suggestions look at. */
+export function useRecentLog(today: string, days = 400) {
+  const store = useGardenStore();
+  const [entries, setEntries] = useState<LogEntry[]>([]);
+  useEffect(() => {
+    let live = true;
+    const since = new Date(`${today}T12:00:00`);
+    since.setDate(since.getDate() - days);
+    const from = `${since.getFullYear()}-${String(since.getMonth() + 1).padStart(2, '0')}-${String(since.getDate()).padStart(2, '0')}`;
+    const load = () => void store.recentLog(from).then(found => live && setEntries(found));
+    load();
+    const unsubscribe = store.subscribe(load);
+    return () => {
+      live = false;
+      unsubscribe();
+    };
+  }, [store, today, days]);
+  return entries;
+}
