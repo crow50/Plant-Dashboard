@@ -14,7 +14,7 @@ proliferum*) is a separate species and will get its own guide later.
 | Pests/diseases: aphids, powdery mildew, thrips, leaf spot | Pasco | Monroe notes rarely has pests | `aphids`, `powdery-mildew` (only repo issue IDs) |
 | Toxicity — people | none-found | none | `none-found` |
 | Toxicity — pets | ASPCA: *Allium* spp. cause GI irritation & red blood cell damage/anemia (cats more susceptible, dogs at risk) | none | `reported` for dogs and cats |
+| Spacing 8 in (review 2026-12-24) | UF/IFAS Pasco and Monroe blogs (0.8, FL): no spacing figure | none | Kept 8 in as an estimate, flagged |
+| Thrips and leaf spot (review 2026-12-24) | UF/IFAS Pasco (0.8, FL) lists them | none | Confirmed; no issues.yaml entries (open) |
 
-Shaky points: `thrips` and `leaf spot` mentioned by Pasco are not in `src/data/issues.yaml`; no
-explicit `minTempF` or exact spacing figure from UF/IFAS (8 in estimated for clumping chives);
-Egyptian walking onion (*Allium x proliferum*) deferred to a separate guide.
+Shaky points (after review 2026-12-24): the 8 in spacing is still an estimate (no UF figure in the two blogs read). Thrips and leaf spot are real per Pasco but have no issues.yaml entries. Egyptian walking onion stays for its own guide.
