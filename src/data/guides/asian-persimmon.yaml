@@ -59,7 +59,8 @@ toxicity:
   pets:
     status: reported
     note: >-
-      Veterinary sources note persimmon seeds can cause small-intestine inflammation or
+      Unverified: a veterinary source note (not on the ASPCA people-foods page read 2026-12-24) says
+      persimmon seeds can cause small-intestine inflammation or
       obstruction if swallowed whole by dogs, and compacted fruit masses (phytobezoars) have
       been reported in horses. Rake up fallen fruit and confirm which plant you have.
 
@@ -72,10 +73,14 @@ sources:
     url: https://ask.ifas.ufl.edu/publication/mg242
     accessed: 2026-12-24
     note: "'Fuyu' and 'Jiro' recommended for north/north-central FL, harvest windows, Brix, thinning clusters"
+  - name: UF/IFAS Ask IFAS HS1389, Japanese Persimmon Production Areas and Suitability
+    url: https://ask.ifas.ufl.edu/publication/HS1389
+    accessed: 2026-12-24
+    note: 100–200 chill hours below 45°F, central and north Florida suit it better, soil pH 6 to 7, upland sites
   - name: ASPCA, People Foods to Avoid Feeding Your Pets
     url: https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets
     accessed: 2026-12-24
-    note: persimmon seeds noted as a physical/GI hazard in pets (small intestine inflammation/obstruction)
+    note: persimmon not listed on the page read 2026-12-24; the seed hazard is unverified
 
 reviews:
   core: null
