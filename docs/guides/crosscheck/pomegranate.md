@@ -11,5 +11,7 @@ Sources: UF/IFAS Gardening Solutions (GS), UF/IFAS Ask IFAS PP349 (PP349).
 | Diseases: anthracnose (*Colletotrichum*), leaf blotch, fruit spot | GS, PP349 | none | `anthracnose` (only repo issue ID) |
 | Toxicity — people | none-found | none | `none-found` |
 | Toxicity — pets | No ASPCA entry found | Third-party sites note mild GI upset from peel/seeds | `none-found` (advisory notes keeping peels away from pets) |
+| Zones 7 to 11 (review 2026-12-24) | UF/IFAS GS pomegranate (1.0, FL): hardiness zones 7 to 11 | none | Confirmed; guide 7a to 11b |
+| Leaf blotch and fruit spot (review 2026-12-24) | UF/IFAS GS pomegranate (1.0, FL): the diseases often observed on Florida trees | none | Confirmed; no issues.yaml entries yet (open) |
 
-Shaky points: ASPCA has no direct *Punica granatum* page; leaf blotch and fruit spot are not in `src/data/issues.yaml`; no numeric `minTempF` is given by UF/IFAS.
+Shaky points (after review 2026-12-24): zones and the two common diseases are confirmed by UF/IFAS GS. Still open: issues.yaml entries for leaf blotch and fruit spot; no ASPCA page for Punica granatum (not re-searched); no numeric minTempF in UF text read.
