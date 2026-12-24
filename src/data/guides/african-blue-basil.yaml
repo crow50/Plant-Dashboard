@@ -1,0 +1,71 @@
+# African blue basil (Ocimum kilimandscharicum x basilicum), tuned to Florida 9b.
+# Holy basil / tulsi (Ocimum tenuiflorum) is a separate species and will get its own guide later.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: African blue basil
+lifecycle: perennial
+lifecycleNote: >-
+  Sterile tender perennial hybrid hardy in USDA zones 10 to 11; acts as a heat-tolerant perennial
+  or long-season annual in Zone 9b depending on winter freezes.
+layer: herbaceous
+uses: [herb, pollinator]
+description: >-
+  A vigorous sterile basil hybrid (Ocimum kilimandscharicum x basilicum) reaching 1 to 3 feet
+  tall and wide. More heat-tolerant than standard sweet basil and a magnet for bees and
+  pollinators during all frost-free months. Has a slight camphor flavor; does not set seed so it
+  needs no pinching to keep blooming. Holy basil / tulsi (O. tenuiflorum) is covered separately.
+careNotes: >-
+  Plant in full sun to part shade spaced 24 to 36 inches apart. Has low drought tolerance, so
+  water consistently during dry spells. Propagate from stem cuttings and protect a backup cutting
+  indoors if hard freezes threaten.
+advisory: >-
+  Zone 9b is slightly colder than UF/IFAS's listed zones 10 to 11; expect dieback in hard freezes.
+
+sun: full-sun
+spacing: 30 # inches (UF/IFAS Santa Rosa: 24 to 36 in)
+zones: { min: 10a, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 3, to: 5 }
+
+tasks:
+  water: { everyDays: 3 }
+  feed: { everyDays: 30, window: { from: 3, to: 10 } }
+  harvest: { everyDays: 14 }
+  inspect: { everyDays: 30 }
+
+feederClass: moderate
+feedingPlan:
+  vegetative:
+    emphasis: balanced
+    note: Keep evenly moist and lightly fed through peak warm-season bloom.
+
+harvest:
+  parts:
+    - part: leaves and flowers
+      when: Any frost-free month once established.
+      how: Snip stems cleanly; no need to pinch flower spikes to prevent seeding.
+      afterHarvest: regrows
+      amountUnit: oz
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Extension Santa Rosa County, African Blue Basil (2022)
+    url: https://sfyl.ifas.ufl.edu/media/sfylifasufledu/santa-rosa/docs/pdfs/demo-garden/African-Blue-Basil.pdf
+    accessed: 2026-12-24
+    note: zones 10–11, 1–3 ft tall/wide, 24–36 in spacing, sterile/no pinching, camphor note, low drought tolerance
+  - name: "UF/IFAS Extension Escambia County, African Blue Basil: A Pollinator Favorite (2017)"
+    url: https://blogs.ifas.ufl.edu/escambiaco/2017/06/27/african-blue-basil-pollinator-favorite/
+    accessed: 2026-12-24
+    note: exceptional pollinator activity in frost-free months
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-24
