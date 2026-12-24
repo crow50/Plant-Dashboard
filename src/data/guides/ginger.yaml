@@ -22,7 +22,7 @@ advisory: >-
   rhizomes to rot before spring regrowth.
 
 sun: partial-shade
-spacing: 12 # inches
+spacing: 15 # inches (UF/IFAS Gardening Solutions: space pieces about 15 in apart)
 zones: { min: 9a, max: 11b }
 
 plantingWindows:
@@ -68,7 +68,7 @@ sources:
   - name: UF/IFAS Gardening Solutions, Ginger
     url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/ginger/
     accessed: 2026-12-24
-    note: partial shade, 2–3 ft tall, Feb/Mar planting, seed rhizomes, organic matter, harvest, freeze mulch
+    note: partial shade, 2–3 ft tall, 15 in spacing, Feb/Mar planting, seed rhizomes, organic matter, harvest, freeze mulch
   - name: UF/IFAS Assessment of Non-native Plants, Zingiber officinale (2026)
     url: https://assessment.ifas.ufl.edu/assessments/zingiber-officinale/
     accessed: 2026-12-24

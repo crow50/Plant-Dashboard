@@ -14,7 +14,7 @@ own guide later.
 | Cold care: mulch or containers for freezes | GS | No numeric `minTempF` | No `minTempF`; noted in advisory |
 | Toxicity — people | none-found | none | `none-found` |
 | Toxicity — pets | none-found (*Z. officinale* not listed; ASPCA lists ornamental *Hedychium gardnerianum* separately) | none | `none-found` |
+| Spacing (review 2026-12-24) | UF/IFAS GS ginger (1.0, FL): 'space pieces about 15 inches apart' | 12 in estimate | Changed to 15 in |
+| Pets: ASPCA Hedychium (review 2026-12-24) | ASPCA Kahili ginger is Hedychium, not Zingiber officinale | species differs | none-found kept (no ASPCA entry for Zingiber) |
 
-Shaky points: no exact spacing or numeric `minTempF` in cited UF/IFAS pages (12 in estimated);
-turmeric (*Curcuma longa*) deferred to its own guide; ASPCA lists Kahali ginger (*Hedychium*),
-not culinary *Z. officinale*.
+Shaky points (after review 2026-12-24): spacing settled to 15 in (GS). Still open: numeric minTempF (no figure in GS or the UF assessment read); turmeric stays for its own guide.
