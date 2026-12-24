@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes, useSearchParams } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import { AreaPage, EditAreaPage, NewAreaPage } from './areas/AreaPages';
 import ImportNotice from './backup/ImportNotice';
 import { EditSupplyPage, NewSupplyPage, SupplyPage } from './supplies/SupplyPages';
@@ -7,8 +7,6 @@ import Layout from './components/Layout';
 import UpdateBanner from './components/UpdateBanner';
 import { useRecords, useStoreStatus } from './db/react';
 import CreateGarden from './pages/CreateGarden';
-import OnboardingPrototype from './pages/onboarding-prototype'; // PROTOTYPE (issue #55), remove with the hook below
-import TodayPrototype from './pages/today-prototype'; // PROTOTYPE (issue #42), remove with the hook below
 import AddPlantPage from './plants/AddPlantPage';
 import PlantPage from './plants/PlantPage';
 import { reloadIntoNewest } from './pwa/update';
@@ -20,17 +18,6 @@ import Today from './tabs/Today';
 export default function App() {
   const status = useStoreStatus();
   const [garden] = useRecords('garden');
-  const [params] = useSearchParams();
-
-  // PROTOTYPE hooks: /?onboarding=A|B|C (issue #55) and /?variant=A|B|C (issue #42), dev only.
-  if (!import.meta.env.PROD && params.has('onboarding')) return <OnboardingPrototype />;
-  if (!import.meta.env.PROD && params.has('variant')) {
-    return (
-      <div className="p-4">
-        <TodayPrototype />
-      </div>
-    );
-  }
 
   if (status === 'update-required') return <UpdateRequired />;
   if (status === 'unavailable') return <StorageUnavailable />;
