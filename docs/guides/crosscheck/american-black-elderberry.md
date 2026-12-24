@@ -12,5 +12,7 @@ Sources: UF/IFAS Gardening Solutions `Elderberry` (GS), UF/IFAS Plant Directory 
 | `minTempF` | none numeric | none | Omitted (flagged below) |
 | Toxicity — people | GS (CNGs; raw green berries toxic; water hemlock look-alike), PD (raw berries toxic) | none | `reported` |
 | Toxicity — pets/livestock | PD (toxic to livestock), UI-VM (cyanide compound risk) | No standalone ASPCA page surfaced in search | `reported` under precaution rule |
+| Toxicity: raw berries and unripe parts (review 2026-12-24) | UF/IFAS plant directory (1.0, FL): berries toxic raw, edible cooked; 'toxic to livestock' | none | Kept: people reported; pets reported (livestock) |
+| Borers and leaf spot (review 2026-12-24) | UF/IFAS GS elderberry (1.0, FL): borers attracted to woody stems; leaf spots, cankers, powdery mildew | none | Confirmed; no issues.yaml entries yet (open) |
 
-Shaky points: no explicit calendar months for Zone 9b planting window; no numeric `minTempF`; soil pH approximated from "tolerates acidic and alkaline soils"; borers and leaf spot are not yet in `issues.yaml`; no standalone ASPCA page surfaced in search.
+Shaky points (after review 2026-12-24): toxicity and pests confirmed by UF/IFAS. Still open: 9b planting months, numeric minTempF, and soil pH, which is approximated (no UF pH read). Borer and leaf-spot issue entries are missing from issues.yaml.
