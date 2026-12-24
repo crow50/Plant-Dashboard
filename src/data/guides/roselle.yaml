@@ -1,0 +1,86 @@
+# Roselle / Florida cranberry (Hibiscus sabdariffa), tuned to Florida 9b.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Roselle
+lifecycle: annual
+lifecycleNote: Heat-loving woody annual shrub in Florida (short-lived perennial in frost-free pockets); save seed each fall.
+layer: shrub
+uses: [vegetable, tea, pollinator]
+description: >-
+  A heat-tolerant heirloom relative of hibiscus and okra, widely known as Florida cranberry or
+  Jamaican sorrel. Its fleshy red calyces (12 to 16 lb per healthy plant) make tart
+  cranberry-like sauces, jams and iced teas, while young leaves can be eaten raw or cooked as
+  greens.
+careNotes: >-
+  Start from seed or cuttings and plant outdoors in full sun in April or May once soils are
+  warm. Use well-drained soil amended with compost. Pinch early tips to encourage branching
+  and more flowering shoots. Water during dry spells without overwatering. Rotate planting
+  spots to reduce root-knot nematode buildup.
+advisory: >-
+  Harvest calyces before they turn brown and before frost or temperatures drop below 40°F
+  (this guide sets minTempF to 40). Separate the red calyces from the inner seed pods before
+  cooking.
+
+sun: full-sun
+soilPh: { min: 6.0, max: 7.0 }
+spacing: 36 # inches
+zones: { min: 8a, max: 11a }
+minTempF: 40 # harvest before frost or temps drop below 40°F (UF/IFAS St. Lucie)
+plantingWindows:
+  - zones: { min: 9b, max: 9b }
+    method: seed
+    months: { from: 4, to: 5 }
+  - zones: { min: 9b, max: 9b }
+    method: transplant
+    months: { from: 4, to: 5 }
+
+tasks:
+  water:
+    everyDays: 5
+    byStage: { seedling: 3, vegetative: 5, flowering: 4, fruiting: 4, dormant: 14 }
+  feed: { everyDays: 60, window: { from: 5, to: 9 } }
+  harvest: { everyDays: 7, window: { from: 10, to: 11 } }
+  inspect: { everyDays: 14 }
+
+feederClass: moderate
+feedingPlan:
+  vegetative:
+    emphasis: balanced
+    note: Amend soil with compost before planting; avoid excess nitrogen late in summer so energy goes to calyx production.
+
+harvest:
+  parts:
+    - part: fruit
+      when: October to November, when red calyces are plump and bright before turning brown or freezing.
+      how: Snip calyces from the plant and pop out the central seed capsule before using fresh, drying or freezing.
+      afterHarvest: continues
+      amountUnit: lb
+
+risks:
+  - issueId: nematodes
+    note: UF/IFAS St. Lucie warns to watch for root-knot nematodes and rotate beds.
+  - issueId: root-rot
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Roselle
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/roselle/
+    accessed: 2026-12-24
+    note: annual habit, April-May planting, 'Victor' cultivar, pinch for branching, harvest before browning, separate seeds
+  - name: "UF/IFAS Extension St. Lucie County, Roselle in Florida: A Heat-Tolerant Superfood"
+    url: https://blogs.ifas.ufl.edu/stlucieco/2026/07/08/roselle-in-florida-a-heat-tolerant-superfood-for-your-garden-and-kitchen/
+    accessed: 2026-12-24
+    note: Oct-Nov harvest, <40°F warning, 12-16 lb yield, full sun, well-drained soil, nematodes, edible leaves/calyces
+  - name: ASPCA Animal Poison Control, Hibiscus (genus reference)
+    url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/hibiscus
+    accessed: 2026-12-24
+    note: Hibiscus syriacus covered for dogs, cats and horses (no toxicity reported; H. sabdariffa not listed separately)
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-24
