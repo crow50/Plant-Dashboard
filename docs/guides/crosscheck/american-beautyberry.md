@@ -10,5 +10,6 @@ Sources: UF/IFAS Gardening Solutions (GS), UF/IFAS Extension Hernando County (20
 | Pruning: cut back bare branches before flowering | Hernando | none | Same |
 | Toxicity — people | none-found | none | `none-found` |
 | Toxicity — pets | none-found (not on ASPCA toxic list) | none | `none-found` |
+| Zones 8a to 10b (review 2026-12-24) | UF/IFAS Hernando blog (1.0, FL): zones 8A to 10B | nursery claim of 7 to 11 (0.5, region 0.4) | Kept 8a to 10b; the nursery claim is outweighed |
 
-Shaky points: zone range differs slightly between Hernando (8a–10b) and broader nursery claims (7–11).
+Shaky points (after review 2026-12-24): the zone range is settled by the UF/IFAS Hernando blog over the nursery claim (7 to 11). No other flags from the sources read.
