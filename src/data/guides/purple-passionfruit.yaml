@@ -26,7 +26,7 @@ advisory: >-
 sun: full-sun
 soilPh: { min: 6.0, max: 7.5 }
 spacing: 120 # inches (10 ft along trellis)
-zones: { min: 9b, max: 12a }
+zones: { min: 9b, max: 12a } # disputed: HS1406 says 9b and up; HS1467 says zones 10 to 12
 
 tasks:
   water:
@@ -60,12 +60,12 @@ toxicity:
     status: reported
     note: >-
       Ripe pulp and seeds are edible; unripe green fruit, leaves and stems of Passiflora edulis
-      contain cyanogenic glycosides and should not be eaten. Confirm plant identity.
+      contain cyanogenic glycosides and should not be eaten (precaution: not found in the UF/IFAS sources read 2026-12-24). Confirm plant identity.
   pets:
     status: reported
     note: >-
       While ripe pulp is food, unripe fruit, leaves and stems of Passiflora edulis contain
-      cyanogenic glycosides; treat vegetative parts with precaution around pets and confirm
+      cyanogenic glycosides (not found in the UF/IFAS sources read 2026-12-24: kept as a precaution); treat vegetative parts with care around pets and confirm
       which Passiflora species you have.
 
 sources:

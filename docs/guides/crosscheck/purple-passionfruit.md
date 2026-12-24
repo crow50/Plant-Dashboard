@@ -11,5 +11,7 @@ Sources: UF/IFAS Ask IFAS `HS1406` (HS1406), UF/IFAS Ask IFAS `HS1467` (HS1467),
 | Watering: regular/daily to prevent drop | HS1467 (daily) | none | Every 2–3 days active (adjust for rain/sand) |
 | `minTempF` & 9b planting window | none numeric in read excerpts | none | Omitted (flagged below) |
 | Toxicity — people & pets | Unripe fruit/leaves/stems contain cyanogenic glycosides | Note: ASPCA lists *P. incarnata* separately with no reported toxicity, not *P. edulis* vegetative parts | `reported` under precaution rule |
+| Zone 9b edge (review 2026-12-24) | UF/IFAS HS1406 (1.0, FL): 'USDA hardiness zones 9b and above are suggested'; UF/IFAS HS1467 (1.0, FL): 'pertains to zones 10 to 12' | Equal weight: a close contest | Disputed: kept 9b to 12a, flagged for EJ |
+| Unripe fruit and leaves toxicity (review 2026-12-24) | Not found in HS1406, HS1467 or HS1527 (UF/IFAS, 1.0, FL) | not found | Kept as a precaution; unverified |
 
-Shaky points: **Zone 9b cold-edge conflict** (`HS1406` says 9b+, `HS1467` says 10–12); no numeric `minTempF` or 9b planting window; no dedicated ASPCA page for *Passiflora edulis* (distinguish from native *P. incarnata*!).
+Shaky points (after review 2026-12-24): the 9b edge is disputed between two UF/IFAS factsheets of equal weight, so it is shown, not decided. Pet and people cyanogenic-glycoside warnings are not in the UF sources read; kept as a precaution. Still open: no ASPCA page for P. edulis (distinguish from native P. incarnata); no minTempF or planting window.
