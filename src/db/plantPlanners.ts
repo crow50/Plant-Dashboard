@@ -5,6 +5,8 @@ import {
   planAreaLog,
   planLogCare,
   planReplan,
+  planSkip,
+  planSnooze,
   type Care,
   type SchedulingPlant,
 } from '../scheduling/plan';
@@ -299,4 +301,85 @@ export function planUndoLog(tasks: Task[], logEntries: LogEntry[], entryId: stri
     changes.push({ store: 'task', put: { ...task, deletedAt: ctx.now, updatedAt: ctx.now } });
   }
   return changes;
+}
+
+/** The same care for chosen Plants (those with a Task ticked on Today): one entry each. */
+export function planCareForPlants(
+  plants: Plant[],
+  tasks: Task[],
+  logEntries: LogEntry[],
+  plantIds: string[],
+  care: CareInput,
+  guideTasksOf: (guideId: string) => GuideTasks,
+  today: string,
+  ctx: PlanContext,
+): Change[] {
+  const chosen = alive(plants).filter(p => plantIds.includes(p.id) && !p.removedOn);
+  return planAreaLog(
+    { ...care, plants: chosen.map(p => scheduling(p, guideTasksOf(p.guideId))) },
+    { tasks, logEntries },
+    today,
+    ctx,
+  );
+}
+
+const openTasks = (tasks: Task[], ids: string[]) => {
+  const found = alive(tasks).filter(t => ids.includes(t.id) && t.status === 'open');
+  if (found.length === 0) throw new Error('Those Tasks are no longer open');
+  return found;
+};
+
+/** Skip: not needed this time. Each closes with no Log Entry and the next comes one interval from today. */
+export function planSkipTasks(
+  plants: Plant[],
+  tasks: Task[],
+  taskIds: string[],
+  guideTasksOf: (guideId: string) => GuideTasks,
+  today: string,
+  ctx: PlanContext,
+): Change[] {
+  return openTasks(tasks, taskIds).flatMap(task => {
+    const plant = livePlant(plants, task.plantId);
+    return planSkip(task, scheduling(plant, guideTasksOf(plant.guideId)), today, ctx);
+  });
+}
+
+/** Snooze: hidden from Today until `until`, still overdue from the due date. */
+export function planSnoozeTasks(tasks: Task[], taskIds: string[], until: string, today: string, ctx: PlanContext): Change[] {
+  return openTasks(tasks, taskIds).flatMap(task => planSnooze(task, until, today, ctx));
+}
+
+/** Undo for a skip: the Task opens again and the one made for after it goes. */
+export function planUndoSkip(tasks: Task[], taskIds: string[], ctx: PlanContext): Change[] {
+  return alive(tasks)
+    .filter(t => taskIds.includes(t.id) && t.status === 'skipped')
+    .flatMap((skipped): Change[] => {
+      const next = alive(tasks).filter(
+        t =>
+          t.plantId === skipped.plantId &&
+          t.kind === skipped.kind &&
+          t.id !== skipped.id &&
+          t.createdAt === skipped.updatedAt,
+      );
+      if (next.some(t => t.status !== 'open')) throw new Error('Later care depends on this, so it cannot be undone');
+      return [
+        { store: 'task', put: { ...skipped, status: 'open', updatedAt: ctx.now } },
+        ...next.map((t): Change => ({ store: 'task', put: { ...t, deletedAt: ctx.now, updatedAt: ctx.now } })),
+      ];
+    });
+}
+
+/** Undo for a snooze: back to the date each Task was hidden until before, or not hidden. */
+export function planUnsnooze(
+  tasks: Task[],
+  previous: Record<string, string | undefined>,
+  ctx: PlanContext,
+): Change[] {
+  return alive(tasks)
+    .filter(t => t.id in previous)
+    .map((t): Change => {
+      const { snoozedUntil: _snoozed, ...rest } = t;
+      const before = previous[t.id];
+      return { store: 'task', put: { ...rest, ...(before && { snoozedUntil: before }), updatedAt: ctx.now } };
+    });
 }

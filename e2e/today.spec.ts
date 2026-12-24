@@ -1,0 +1,59 @@
+import { expect, test, type Page } from '@playwright/test';
+
+// Issue #75: walk the garden one Area at a time and clear the day's care.
+async function addPlant(page: Page, area: string, guide: string, name: string, zone?: string) {
+  await page.getByRole('link', { name: 'Garden', exact: true }).click();
+  await page.getByRole('link', { name: 'Add Area' }).click();
+  await page.getByLabel('Name').fill(area);
+  if (zone) await page.getByLabel(/Permaculture Zone/).selectOption(zone);
+  await page.getByRole('button', { name: 'Add Area' }).click();
+  await page.getByRole('link', { name: 'Add a Plant' }).click();
+  await page.getByLabel('Search Plant Guides').fill(guide);
+  await page.getByRole('button', { name: new RegExp(guide, 'i') }).first().click();
+  await page.getByLabel('Name').fill(name);
+  await page.getByRole('button', { name: 'Add Plant' }).click();
+  await expect(page.getByRole('heading', { name })).toBeVisible();
+}
+
+test.beforeEach(async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Skip for now' }).click();
+  await addPlant(page, 'Orchard', 'blueberry', 'Bluey', '4');
+  await addPlant(page, 'Herb bed', 'basil', 'Basil pot', '1');
+  await page.getByRole('link', { name: 'Today', exact: true }).click();
+});
+
+test('Areas come nearest first, a tap completes a Plant, and Undo brings it back', async ({ page }) => {
+  await expect(page.getByText('0 of 2 handled')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Herb bed' })).toBeVisible();
+  await expect(page.getByText('Area 1 of 2')).toBeVisible();
+
+  await page.getByRole('button', { name: 'Basil pot: mark water done' }).click();
+  await expect(page.getByText('1 of 2 handled')).toBeVisible();
+  await expect(page.getByRole('status').filter({ hasText: 'Watered: Basil pot' })).toBeVisible();
+  await expect(page.getByText('Nothing left to do in Herb bed.')).toBeVisible();
+
+  await page.getByRole('button', { name: 'Undo', exact: true }).click();
+  await expect(page.getByText('0 of 2 handled')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Basil pot: mark water done' })).toBeVisible();
+
+  await page.getByRole('button', { name: /Next Area: Orchard/ }).click();
+  await expect(page.getByRole('heading', { name: 'Orchard' })).toBeVisible();
+  await page.getByRole('button', { name: 'Bluey: mark water done' }).click();
+  await page.getByRole('button', { name: 'Previous Area' }).click();
+  await page.getByRole('button', { name: 'Basil pot: mark water done' }).click();
+  await expect(page.getByText('All done for today')).toBeVisible();
+});
+
+test('skip and snooze clear a group, and both can be undone', async ({ page }) => {
+  await page.getByRole('button', { name: 'Skip it' }).click();
+  await expect(page.getByText('1 of 2 handled')).toBeVisible();
+  await page.getByRole('button', { name: 'Undo', exact: true }).click();
+  await expect(page.getByText('0 of 2 handled')).toBeVisible();
+
+  await page.getByRole('button', { name: 'Snooze…' }).click();
+  await page.getByRole('button', { name: 'Tomorrow' }).click();
+  await expect(page.getByText('1 of 2 handled')).toBeVisible();
+  await page.getByRole('button', { name: 'Undo', exact: true }).click();
+  await expect(page.getByText('0 of 2 handled')).toBeVisible();
+});
