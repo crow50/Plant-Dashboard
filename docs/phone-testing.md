@@ -50,6 +50,12 @@ A run takes a few minutes. It opens one tab at `http://localhost:4180` (reached 
 clears that address's storage, closes its tab, removes its port mappings and returns to the home
 screen. Look at the screenshots: the script only checks text and that nothing runs off the side.
 
+`npm run phone:garden` walks the daily loop instead: skip setup, add an Area, add a Plant from a guide, walk
+Today (complete, undo, snooze), then log care with a note. It takes the lock and cleans up the same way.
+
+If a run says the phone is locked, or cannot find the tab, look at the screen: the screen sleeps after 30 seconds,
+and Samsung's "accidental touch protection" can cover it (swipe up to dismiss). Wake and swipe, then run at once.
+
 | Setting | Default | What it does |
 |---|---|---|
 | `PHONE_OWNER` | required | Name written in the lock |

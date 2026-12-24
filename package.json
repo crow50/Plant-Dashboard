@@ -12,7 +12,8 @@
     "test": "vitest run",
     "e2e": "playwright test",
     "screenshots": "npm run build && playwright test -c playwright.screenshots.config.ts",
-    "phone": "node scripts/phone/shed.mjs"
+    "phone": "node scripts/phone/shed.mjs",
+    "phone:garden": "node scripts/phone/garden.mjs"
   },
   "dependencies": {
     "@sentry/browser": "^11.28.0",
