@@ -1,0 +1,68 @@
+# American beautyberry (Callicarpa americana), tuned to Florida 9b.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: American beautyberry
+lifecycle: perennial
+lifecycleNote: >-
+  Tough Florida native deciduous shrub hardy in USDA zones 8a to 10b (widely listed 7 to 11).
+layer: shrub
+uses: [fruit, pollinator, ornamental]
+description: >-
+  A sprawling Florida native shrub (Callicarpa americana) reaching 3 to 8 feet tall and 4 to 8
+  feet wide with arching branches, lavender spring-to-summer blooms, and striking bright purple
+  fall berry clusters used for jellies and wildlife. Host plant for the spring azure butterfly
+  and snowberry clearwing moth.
+careNotes: >-
+  Plant in sandy or loamy well-drained soil in full sun (best fruiting) to filtered shade.
+  Drought-tolerant once established. Avoid coastal sites because it is not salt-tolerant. Cut
+  back bare branches by one-third (or down to 1 foot) before spring flowering for a denser shrub.
+advisory: >-
+  Not salt-tolerant; avoid oceanfront or salt-spray exposures.
+
+sun: partial-shade
+spacing: 60 # inches (4 to 8 ft wide)
+zones: { min: 8a, max: 10b }
+
+plantingWindows:
+  - zones: { min: 8a, max: 9b }
+    method: transplant
+    months: { from: 10, to: 3 }
+
+tasks:
+  water: { everyDays: 10, pausedStages: [dormant] }
+  harvest: { everyDays: 14, window: { from: 8, to: 11 } }
+  inspect: { everyDays: 30 }
+
+feederClass: light
+feedingPlan:
+  vegetative:
+    emphasis: balanced
+    note: Low-input native shrub; thrives without regular fertilizer.
+
+harvest:
+  parts:
+    - part: berries
+      when: Late summer through fall when clusters turn bright glossy purple.
+      how: Strip ripe berries from leaf axils for jelly, leaving some clusters for birds.
+      afterHarvest: continues
+      amountUnit: cup
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Beautyberry
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/trees-and-shrubs/shrubs/beautyberry/
+    accessed: 2026-12-24
+    note: 3–8 ft tall, 4–8 ft wide, full sun to heavy shade, drought tolerant, not salt tolerant
+  - name: UF/IFAS Extension Hernando County, American Beautyberry (2021)
+    url: https://blogs.ifas.ufl.edu/hernandoco/2021/11/05/american-beautyberry-an-easy-grow-beauty-and-biodiversity-knock-out/
+    accessed: 2026-12-24
+    note: zones 8a–10b, sandy/loamy soil, pruning before flowering, butterfly host
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-24
