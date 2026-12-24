@@ -1,6 +1,9 @@
 # CI and branch protection
 
-`.github/workflows/ci.yml` runs on every pull request and on pushes to `main`. Its five jobs are
+`.github/workflows/ci.yml` runs on pull requests, not on pushes to `main`: the checks ran on the pull
+request, and nothing here deploys (Cloudflare's Git integration does, [deploy.md](deploy.md)). A new commit
+cancels the older run on the same pull request, and a pull request that only touches Markdown, `docs/`,
+`.scratch/` or `.github/renovate.json` skips it. Its five jobs are
 the required checks: `lint`, `typecheck`, `test`, `build`, `e2e`. `build` also fails if the
 service worker has lost its offline fallback or a built-in Plant Guide fails its checks
 ([plant-guides.md](plant-guides.md)). `e2e` is one Playwright smoke test that opens a deep link
@@ -12,7 +15,7 @@ Node's version comes from `.nvmrc`.
 
 ## Security scans
 
-`.github/workflows/security.yml` runs every Monday (05:17 UTC) and on demand from the Actions
+`.github/workflows/security.yml` runs every Sunday (05:17 UTC) and on demand from the Actions
 tab. It never runs on pull requests, and its jobs (`semgrep`, `trivy`) are not required checks.
 A finding fails the run, which is how the owner hears about it; fix it or decide it is noise.
 
@@ -27,11 +30,12 @@ A finding fails the run, which is how the owner hears about it; fix it or decide
 selected actions (see below), allow it there or the job is blocked. Renovate proposes new Semgrep
 versions: it reads the `pip install semgrep==` line in the workflow.
 
-`.github/workflows/gitleaks.yml` scans for committed secrets on every push and pull request
-(`gitleaks/gitleaks-action`, pinned). It is informational like the weekly scans: add `gitleaks` to the
-required checks only if you want it to block a merge. It checks the commits of the push or pull
-request; run it from the Actions tab ("Run workflow") to scan the whole history. It uses a third-party
-action, so allow `gitleaks/gitleaks-action` in the Actions settings below.
+`.github/workflows/gitleaks.yml` scans for committed secrets (`gitleaks/gitleaks-action`, pinned). It is
+informational like the weekly scans: add `gitleaks` to the required checks only if you want it to block a merge. On a
+pull request it checks that pull request's commits (also when only documentation changed: a secret can sit in a
+Markdown file); every Sunday (04:41 UTC), and from the Actions tab ("Run workflow"), it scans the whole history. It
+does not run on a push, so a branch with a pull request is scanned once. It uses a third-party action, so allow
+`gitleaks/gitleaks-action` in the Actions settings below.
 
 ## Dependency updates
 
