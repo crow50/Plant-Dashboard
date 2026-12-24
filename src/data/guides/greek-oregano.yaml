@@ -27,7 +27,7 @@ advisory: >-
 
 sun: full-sun
 spacing: 18 # inches (UF/IFAS Santa Rosa County: 12 to 24 in)
-zones: { min: 5a, max: 9b }
+zones: { min: 5a, max: 9b } # disputed: UF/IFAS Santa Rosa says 5 to 10; Pasco says 5 to 9
 
 plantingWindows:
   - zones: { min: 9a, max: 9b }

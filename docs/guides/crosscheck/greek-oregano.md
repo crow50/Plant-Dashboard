@@ -16,8 +16,7 @@ oregano (*Coleus amboinicus*) is a separate species and will get its own guide l
 | Pests/diseases: aphids, spider mites, thrips, root rot | Pasco (pests), GS (drainage) | none | `aphids`, `spider-mites`, `root-rot` (no `thrips` issue ID in repo) |
 | Toxicity — people | none-found | none | `none-found` |
 | Toxicity — pets | ASPCA: *Origanum vulgare hirtum* toxic to dogs, cats, horses (mild vomiting/diarrhea) | Prompt noted pet flag only for Cuban oregano | `reported` for dogs, cats, horses; Cuban oregano (*Coleus amboinicus*) also flagged |
+| Upper zone 9 or 10 (review 2026-12-24) | UF/IFAS Santa Rosa demo sheet (0.8, FL): 5 through 10; UF/IFAS Pasco blog (0.8, FL): Italian oregano 5 to 9 | Equal weight | Disputed: kept 5a to 9b and flagged for EJ |
+| Pets: Greek oregano (review 2026-12-24) | ASPCA oregano (0.7): Origanum vulgare hirtum toxic to dogs, cats, horses | none | Confirmed; advisory kept |
 
-Shaky points: UF/IFAS Santa Rosa (zones 5–10) and Pasco (zones 5–9) differ slightly on upper zone;
-no source gives an exact lethal `minTempF`; `thrips` is mentioned by Pasco but is not in
-`src/data/issues.yaml`; ASPCA flags Greek oregano itself (not just Cuban oregano) as toxic to dogs,
-cats, and horses.
+Shaky points (after review 2026-12-24): the zone conflict is a tie between two UF/IFAS county sources, so it is disputed and flagged for EJ rather than decided. ASPCA confirms Greek oregano itself is toxic to pets. Still open: lethal minTempF (no figure in the sources read) and thrips (no issues.yaml entry).
