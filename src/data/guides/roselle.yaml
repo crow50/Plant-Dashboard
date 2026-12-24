@@ -17,14 +17,14 @@ careNotes: >-
   spots to reduce root-knot nematode buildup.
 advisory: >-
   Harvest calyces before they turn brown and before frost or temperatures drop below 40°F
-  (this guide sets minTempF to 40). Separate the red calyces from the inner seed pods before
+  (UF/IFAS Gardening Solutions and St. Lucie give 40°F as the harvest cutoff, not a plant-death
+  temperature). Separate the red calyces from the inner seed pods before
   cooking.
 
 sun: full-sun
 soilPh: { min: 6.0, max: 7.0 }
 spacing: 36 # inches
-zones: { min: 8a, max: 11a }
-minTempF: 40 # harvest before frost or temps drop below 40°F (UF/IFAS St. Lucie)
+zones: { min: 9a, max: 10b } # UF/IFAS Gardening Solutions: hardy only in zones 9 to 10
 plantingWindows:
   - zones: { min: 9b, max: 9b }
     method: seed
@@ -68,7 +68,7 @@ sources:
   - name: UF/IFAS Gardening Solutions, Roselle
     url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/roselle/
     accessed: 2026-12-24
-    note: annual habit, April-May planting, 'Victor' cultivar, pinch for branching, harvest before browning, separate seeds
+    note: annual habit, hardy only in zones 9 to 10 (sets the zone range), April-May planting, 'Victor' cultivar, pinch for branching, harvest before browning, separate seeds
   - name: "UF/IFAS Extension St. Lucie County, Roselle in Florida: A Heat-Tolerant Superfood"
     url: https://blogs.ifas.ufl.edu/stlucieco/2026/07/08/roselle-in-florida-a-heat-tolerant-superfood-for-your-garden-and-kitchen/
     accessed: 2026-12-24
