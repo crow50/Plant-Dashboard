@@ -26,7 +26,7 @@ advisory: >-
 
 sun: full-sun
 spacing: 480 # inches (40 ft; large canopy nut tree)
-zones: { min: 6a, max: 9b }
+zones: { min: 5b, max: 9a }
 
 tasks:
   water:
@@ -68,15 +68,15 @@ sources:
   - name: UF/IFAS Gardening Solutions, Pecan
     url: https://gardeningsolutions.ifas.ufl.edu/plants/trees-and-shrubs/trees/pecan/
     accessed: 2026-12-24
-    note: "'Elliott', 'Excel', 'Lakota', 'Sumner'; scab resistance requirement; full sun"
+    note: "'Elliott', 'Excel', 'Lakota', 'Sumner'; recommended for zones 5b to 9a; scab resistance requirement; full sun"
   - name: UF/IFAS Ask IFAS HS106, Pecan Cultivars for North Florida
     url: https://ask.ifas.ufl.edu/publication/HS106
     accessed: 2026-12-24
-    note: "'Elliott'/'Excel'/'Sumner' traits, scab resistance, protogynous flowering, black pecan aphid risk on 'Sumner'"
+    note: "'Elliott'/'Excel'/'Sumner' traits, scab resistance; 'Elliott' among the highest leaf-disease resistance in the 11-year Monticello trial; protogynous flowering; black pecan aphid risk on 'Sumner'"
   - name: ASPCA, People Foods to Avoid Feeding Your Pets
     url: https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets
     accessed: 2026-12-24
-    note: pecans high in fats/oils; vomiting, diarrhea, pancreatitis risk in pets
+    note: nuts (not the leaves or wood) are high in fats; ASPCA warns of vomiting, diarrhea and pancreatitis risk in pets (read 2026-12-24)
 
 reviews:
   core: null
