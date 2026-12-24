@@ -321,6 +321,12 @@ export async function openGardenStore({
       return entries.filter(entry => !entry.deletedAt);
     },
 
+    /** Log Entries dated on or after `since`, newest first: what suggestions and the producing count read. */
+    async recentLog(since: string) {
+      const entries: LogEntry[] = await db.getAllFromIndex('logEntry', 'date', IDBKeyRange.lowerBound(since));
+      return entries.filter(entry => !entry.deletedAt);
+    },
+
     /** The Garden and its starter Areas: one transaction, so setup never half happens. */
     async createGarden(input: NewGarden, areas: readonly NewArea[] = []) {
       const changes = await execute(['garden', 'area'], (records, ctx) => [
@@ -423,9 +429,14 @@ export async function openGardenStore({
     },
 
     /** The same care for chosen Plants, from Today's "Done rest". Returns the entries' ids. */
-    async logCareForPlants(plantIds: string[], care: CareInput, guideTasksOf: (guideId: string) => GuideTasks) {
-      const changes = await execute(['plant', 'task', 'logEntry'], ({ plant, task, logEntry }, ctx) =>
-        planCareForPlants(plant, task, logEntry, plantIds, care, guideTasksOf, toLocalDate(now()), ctx),
+    async logCareForPlants(
+      plantIds: string[],
+      care: CareInput,
+      guideTasksOf: (guideId: string) => GuideTasks,
+      draw?: DrawInput,
+    ) {
+      const changes = await execute(['plant', 'task', 'logEntry', 'supply'], ({ plant, task, logEntry, supply }, ctx) =>
+        planCareForPlants(plant, task, logEntry, plantIds, care, guideTasksOf, toLocalDate(now()), ctx, draw && { ...draw, supplies: supply }),
       );
       return changes.flatMap(c => (c.store === 'logEntry' && 'put' in c ? [c.put.id] : []));
     },

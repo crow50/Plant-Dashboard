@@ -2,10 +2,13 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { effectiveZone } from '../areas/areas';
 import UndoToast, { type Toast } from '../components/UndoToast';
-import { useGardenStore, useRecords } from '../db/react';
+import { useGardenStore, useRecentLog, useRecords } from '../db/react';
+import FeedHint from '../feeding/FeedHint';
+import { suggestFeed, type Suggestion } from '../feeding/suggest';
 import type { TaskKind } from '../db/records';
 import { CARE_LABELS, guideById, KIND_LABELS } from '../plants/guides';
 import { toLocalDate } from '../scheduling/dates';
+import LogCare from '../plants/LogCare';
 import { snoozeOptions } from '../scheduling/plan';
 import Failure from '../supplies/Failure';
 import { useSave } from '../supplies/useSave';
@@ -24,6 +27,11 @@ function useToday() {
 }
 
 const guideTasksOf = (guideId: string) => guideById(guideId)?.tasks ?? {};
+/** Whether every Plant would be fed the same Supply, amount and unit. */
+const identicalFeeds = (suggestions: (Suggestion | null)[]) => {
+  const key = (s: Suggestion | null) => `${s?.supply?.id ?? ''}|${s?.amount?.amount ?? ''}|${s?.amount?.unit ?? ''}`;
+  return suggestions.every(s => key(s) === key(suggestions[0]));
+};
 const SNOOZE_LABELS = ['Tomorrow', 'In 3 days', 'In a week'];
 
 /** "Walk the garden" (issue #75): one Area at a time, nearest the house first. */
@@ -38,6 +46,12 @@ function Walk({ today }: { today: string }) {
   const areas = useRecords('area');
   const plants = useRecords('plant');
   const tasks = useRecords('task');
+  const supplies = useRecords('supply');
+  const entries = useRecentLog(today);
+  const suggestionFor = (row: DueRow): Suggestion | null => {
+    const guide = guideById(row.plant.guideId);
+    return row.task.kind === 'feed' && guide ? suggestFeed({ plant: row.plant, guide, supplies, entries, today }) : null;
+  };
   const due = dueByArea(areas, plants, tasks, today);
   const remaining = due.reduce((sum, d) => sum + d.count, 0);
 
@@ -51,6 +65,8 @@ function Walk({ today }: { today: string }) {
   const [index, setIndex] = useState(0);
   const [toast, setToast] = useState<Toast>();
   const [snoozing, setSnoozing] = useState<TaskKind>();
+  // The feed form open under a Plant's row: tapping a feed row asks first, since it can draw from the Shed.
+  const [feeding, setFeeding] = useState<string>();
   const { save, saving, failure } = useSave();
   const [touch, setTouch] = useState<{ x: number; y: number }>();
 
@@ -72,6 +88,17 @@ function Walk({ today }: { today: string }) {
           : await store.logCareForPlants(rows.map(r => r.plant.id), { kind, date: today }, guideTasksOf);
       const what = rows.length === 1 ? rows[0].plant.name : `${rows.length} Plants`;
       setToast({ message: `${CARE_LABELS[kind]}: ${what}.`, onUndo: () => store.undoLog(ids) });
+    });
+
+  /** "Done rest" on a feed group whose Plants would all be fed the same: one draw each, from the same Supply. */
+  const doneFeed = (rows: DueRow[], suggestion: Suggestion | null) =>
+    save(async () => {
+      const draw =
+        suggestion?.supply && suggestion.amount
+          ? { supplyId: suggestion.supply.id, amount: suggestion.amount.amount, unit: suggestion.amount.unit, mode: 'each' as const }
+          : undefined;
+      const ids = await store.logCareForPlants(rows.map(r => r.plant.id), { kind: 'feed', date: today }, guideTasksOf, draw);
+      setToast({ message: `${CARE_LABELS.feed}: ${rows.length} Plants.`, onUndo: () => store.undoLog(ids) });
     });
 
   const skip = (rows: DueRow[], kind: TaskKind) =>
@@ -182,27 +209,65 @@ function Walk({ today }: { today: string }) {
                 {KIND_LABELS[kind]} <span className="text-garden-300">({rows.length})</span>
               </h3>
               <ul className="space-y-1">
-                {rows.map(row => (
-                  <li key={row.task.id}>
-                    <button
-                      type="button"
-                      className="card-sm flex min-h-12 w-full items-center justify-between gap-3 p-3 text-left text-white"
-                      disabled={saving}
-                      aria-label={`${row.plant.name}: mark ${KIND_LABELS[kind].toLowerCase()} done`}
-                      onClick={() => void done([row], kind)}
-                    >
-                      <span>{row.plant.name}</span>
-                      <span className="text-sm text-garden-300">
-                        {row.overdue > 0 ? `${row.overdue} day${row.overdue === 1 ? '' : 's'} overdue` : 'Due today'}
-                      </span>
-                    </button>
-                  </li>
-                ))}
+                {rows.map(row => {
+                  const suggestion = suggestionFor(row);
+                  const guide = guideById(row.plant.guideId);
+                  const opened = feeding === row.task.id;
+                  return (
+                    <li key={row.task.id} className="space-y-1">
+                      <button
+                        type="button"
+                        className="card-sm flex min-h-12 w-full items-center justify-between gap-3 p-3 text-left text-white"
+                        disabled={saving}
+                        aria-label={`${row.plant.name}: mark ${KIND_LABELS[kind].toLowerCase()} done`}
+                        aria-expanded={kind === 'feed' ? opened : undefined}
+                        onClick={() => (kind === 'feed' ? setFeeding(opened ? undefined : row.task.id) : void done([row], kind))}
+                      >
+                        <span>
+                          {row.plant.name}
+                          <FeedHint suggestion={suggestion} />
+                        </span>
+                        <span className="shrink-0 text-sm text-garden-300">
+                          {row.overdue > 0 ? `${row.overdue} day${row.overdue === 1 ? '' : 's'} overdue` : 'Due today'}
+                        </span>
+                      </button>
+                      {opened && (
+                        <LogCare
+                          key={row.task.id}
+                          target={{ plantId: row.plant.id, name: row.plant.name }}
+                          guide={guide}
+                          initialKind="feed"
+                          lockedKind
+                          defaults={{
+                            supplyId: suggestion?.supply?.id ?? '',
+                            amount: suggestion?.amount?.amount,
+                            unit: suggestion?.amount?.unit,
+                          }}
+                          onLogged={({ entryIds, message }) => {
+                            setFeeding(undefined);
+                            setToast({ message, onUndo: () => store.undoLog(entryIds) });
+                          }}
+                        />
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
               <div className="flex flex-wrap gap-2">
-                <button type="button" className="btn-primary" disabled={saving} onClick={() => void done(rows, kind)}>
-                  Done {rows.length === 1 ? 'it' : `rest (${rows.length})`}
-                </button>
+                {kind === 'feed' && rows.length > 1 && !identicalFeeds(rows.map(suggestionFor)) ? (
+                  <button type="button" className="btn-primary" disabled={saving} onClick={() => setFeeding(rows[0].task.id)}>
+                    Review each ({rows.length})
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    className="btn-primary"
+                    disabled={saving}
+                    onClick={() => (kind === 'feed' ? void doneFeed(rows, suggestionFor(rows[0])) : void done(rows, kind))}
+                  >
+                    Done {rows.length === 1 ? 'it' : `rest (${rows.length})`}
+                  </button>
+                )}
                 <button type="button" className="btn-secondary" disabled={saving} onClick={() => void skip(rows, kind)}>
                   Skip {rows.length === 1 ? 'it' : 'rest'}
                 </button>
