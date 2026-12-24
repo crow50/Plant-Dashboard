@@ -102,6 +102,12 @@ export const SCHEMAS: { [S in StoreName]: v.GenericSchema<unknown, Records[S]> }
     part: v.optional(v.string()),
     amount: v.optional(v.pipe(v.number(), v.finite(), v.gtValue(0))),
     unit: v.optional(v.picklist(UNITS)),
+    drawn: v.optional(
+      v.looseObject({ amount: v.pipe(v.number(), v.finite(), v.gtValue(0)), unit: v.picklist(UNITS) }),
+    ),
+    stockDrawn: v.optional(stockAmount),
+    shortfall: v.optional(v.pipe(v.number(), v.finite(), v.gtValue(0))),
+    shortfallDismissed: v.optional(v.boolean()),
   }),
   supply: record({
     name: v.string(),

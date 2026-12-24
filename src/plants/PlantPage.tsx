@@ -160,7 +160,7 @@ function PlantDetail({ plant }: { plant: Plant }) {
           )}
         </section>
       )}
-      <History plant={plant} entries={log} onUndo={ids => save(() => store.undoLog(ids))} />
+      <History plant={plant} entries={log} onUndo={ids => save(() => store.undoLog(ids))} onDismiss={id => save(() => store.dismissShortfall(id))} />
 
       {guide ? <GuideFacts guide={guide} layer={layer} /> : <MissingGuide id={plant.guideId} />}
 
@@ -220,11 +220,14 @@ function PlantDetail({ plant }: { plant: Plant }) {
 function History({
   entries,
   onUndo,
+  onDismiss,
 }: {
   plant: Plant;
   entries: LogEntry[];
   onUndo: (ids: string[]) => Promise<unknown>;
+  onDismiss: (id: string) => Promise<unknown>;
 }) {
+  const supplies = useRecords('supply');
   if (entries.length === 0) return null;
   return (
     <section className="space-y-2">
@@ -239,6 +242,19 @@ function History({
                 {entry.amount !== undefined && ` ${entry.amount} ${entry.unit ?? ''}`.trimEnd()}
                 {entry.source === 'rain' && ' (rain)'}
               </span>
+              {entry.drawn && (
+                <span className="block text-garden-300">
+                  Drew {entry.drawn.amount} {entry.drawn.unit} from {supplies.find(s => s.id === entry.supplyId)?.name ?? 'a Supply that is gone'}
+                </span>
+              )}
+              {entry.shortfall && !entry.shortfallDismissed && (
+                <span className="block text-amber-200">
+                  The Shed was {entry.shortfall} short.{' '}
+                  <button type="button" className="underline" onClick={() => void onDismiss(entry.id)}>
+                    Dismiss
+                  </button>
+                </span>
+              )}
               <span className="text-garden-300">
                 {day(entry.date)}
                 {entry.note && ` · ${entry.note}`}

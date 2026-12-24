@@ -10,6 +10,7 @@ import {
   type Care,
   type SchedulingPlant,
 } from '../scheduling/plan';
+import { drawsDown, giveBack, withDraw, type DrawInput } from './draw';
 import type { PlanContext } from './planners';
 import {
   REMOVAL_REASONS,
@@ -21,6 +22,7 @@ import {
   type RemovalReason,
   type Recurrence,
   type Stage,
+  type Supply,
   type Task,
   type TaskKind,
 } from './records';
@@ -211,6 +213,7 @@ export function planDeletePlant(
   plants: Plant[],
   tasks: Task[],
   logEntries: LogEntry[],
+  supplies: Supply[],
   id: string,
   ctx: PlanContext,
 ): Change[] {
@@ -228,6 +231,8 @@ export function planDeletePlant(
     ...alive(logEntries)
       .filter(e => e.plantId === id)
       .map((e): Change => ({ store: 'logEntry', put: gone(e) })),
+    // What its feeding drew comes back to the Shed. Removal never gives stock back; only Delete does.
+    ...giveBack(supplies, alive(logEntries).filter(e => e.plantId === id), ctx),
   ];
 }
 
@@ -241,15 +246,26 @@ export function planCareForPlant(
   guideTasks: GuideTasks,
   today: string,
   ctx: PlanContext,
+  draw?: Drawing,
 ): Change[] {
   const plant = livePlant(plants, plantId);
   if (plant.removedOn) throw new Error('That Plant has been removed');
-  return planLogCare(
+  const changes = planLogCare(
     { ...care, plant: scheduling(plant, guideTasks) },
     { tasks, logEntries },
     today,
     ctx,
   );
+  return drawn(changes, care, draw, ctx);
+}
+
+/** The Shed to draw from, and what to draw (issue #77). Only feed and amend entries draw. */
+export type Drawing = DrawInput & { supplies: Supply[] };
+
+function drawn(changes: Change[], care: CareInput, draw: Drawing | undefined, ctx: PlanContext): Change[] {
+  if (!draw) return changes;
+  if (!drawsDown(care.kind)) throw new Error('Only feed and amend entries draw from the Shed');
+  return withDraw(changes, draw.supplies, draw, ctx);
 }
 
 export type CareInput = Omit<Care, 'plant'>;
@@ -264,15 +280,17 @@ export function planCareForArea(
   guideTasksOf: (guideId: string) => GuideTasks,
   today: string,
   ctx: PlanContext,
+  draw?: Drawing,
 ): Change[] {
   const here = alive(plants).filter(p => p.areaId === areaId && !p.removedOn);
   if (here.length === 0) throw new Error('There are no Plants in that Area');
-  return planAreaLog(
+  const changes = planAreaLog(
     { ...care, plants: here.map(p => scheduling(p, guideTasksOf(p.guideId))) },
     { tasks, logEntries },
     today,
     ctx,
   );
+  return drawn(changes, care, draw, ctx);
 }
 
 /**
@@ -382,4 +400,19 @@ export function planUnsnooze(
       const before = previous[t.id];
       return { store: 'task', put: { ...rest, ...(before && { snoozedUntil: before }), updatedAt: ctx.now } };
     });
+}
+
+/** Undo for several entries at once: each entry's Tasks are put back and the Shed gets back what they drew. */
+export function planUndoLogs(
+  tasks: Task[],
+  logEntries: LogEntry[],
+  supplies: Supply[],
+  entryIds: string[],
+  ctx: PlanContext,
+): Change[] {
+  const entries = alive(logEntries).filter(e => entryIds.includes(e.id));
+  return [
+    ...entryIds.flatMap(id => planUndoLog(tasks, logEntries, id, ctx)),
+    ...giveBack(supplies, entries, ctx),
+  ];
 }

@@ -149,6 +149,7 @@ export function AreaPage() {
           (logging ? (
             <LogCare
               target={{ areaId: area.id, name: area.name }}
+              plantCount={plants.filter(p => !p.removedOn).length}
               onLogged={({ entryIds, message }) => {
                 setLogging(false);
                 setToast({ message, onUndo: () => store.undoLog(entryIds) });
