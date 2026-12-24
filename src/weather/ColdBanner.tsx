@@ -1,16 +1,17 @@
 import { format, parseISO } from 'date-fns';
 import { useState } from 'react';
 import { useRecords } from '../db/react';
-import { guideById } from '../plants/guides';
+import { useGuides } from '../plants/useGuides';
 import { addDays } from '../scheduling/dates';
 import { coldAlerts, dismissNight, isHidden, loadDismissed } from './cold';
 import type { Forecast } from './forecast';
 
-const limitOf = (plant: { guideId: string }) => guideById(plant.guideId)?.minTempF;
 
 /** One collapsible banner above the Area: the cold nights ahead and the Plants at risk (issue #80). Advisory only. */
 export default function ColdBanner({ forecast, today }: { forecast: Forecast; today: string }) {
   const plants = useRecords('plant');
+  const { guideOf } = useGuides();
+  const limitOf = (plant: { guideId: string }) => guideOf(plant.guideId)?.minTempF;
   const areas = useRecords('area');
   const [dismissed, setDismissed] = useState(loadDismissed);
   const [open, setOpen] = useState(false);

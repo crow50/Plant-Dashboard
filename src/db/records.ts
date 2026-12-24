@@ -65,7 +65,15 @@ export interface Area extends StoredRecord {
   dismissedPairs: string[];
 }
 
-export type CustomPlantGuide = StoredRecord;
+
+/** A Plant Guide the owner made, private to them and fully editable (issue #158). */
+export interface CustomPlantGuide extends StoredRecord {
+  content: GuideContent;
+  /** Hidden when adding a Plant. A guide still used by a Plant can be archived, never deleted. */
+  archived?: boolean;
+  /** For an editable copy of a built-in guide: which one, and its revision then. The copy does not follow later changes. */
+  copiedFrom?: { guideId: string; revision: number };
+}
 export type TaskKind = (typeof TASK_KINDS)[number];
 export type Stage = (typeof STAGES)[number];
 export type Layer = (typeof LAYERS)[number];

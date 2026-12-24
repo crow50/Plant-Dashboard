@@ -8,13 +8,13 @@ import FeedHint from '../feeding/FeedHint';
 import { suggestFeed } from '../feeding/suggest';
 import { REMOVAL_REASONS, type LogEntry, type LogKind, type Plant, type RemovalReason, type Stage, type TaskKind } from '../db/records';
 import { LAYERS, STAGES } from '../guides/constants';
-import type { BuiltInGuide } from '../guides/schema';
 import Toxicity from '../guides/Toxicity';
 import { toLocalDate } from '../scheduling/dates';
 import Failure from '../supplies/Failure';
 import { useSave } from '../supplies/useSave';
 import LogCare, { type Logged } from './LogCare';
-import { CARE_LABELS, everyText, guideById, KIND_LABELS, retiredGuideById, STAGE_LABELS, words } from './guides';
+import { CARE_LABELS, everyText, KIND_LABELS, retiredGuideById, STAGE_LABELS, words, type GuideView } from './guides';
+import { useGuides } from './useGuides';
 
 const day = (date: string) => format(parseISO(date), 'PP');
 const REASON_LABELS: Record<RemovalReason, string> = {
@@ -36,7 +36,8 @@ function PlantDetail({ plant }: { plant: Plant }) {
   const navigate = useNavigate();
   const areas = useRecords('area');
   const tasks = useRecords('task').filter(t => t.plantId === plant.id && t.status === 'open');
-  const guide = guideById(plant.guideId);
+  const { guideOf } = useGuides();
+  const guide = guideOf(plant.guideId);
   const area = areas.find(a => a.id === plant.areaId);
   const { save, saving, failure } = useSave();
   const [panel, setPanel] = useState<'edit' | 'remove' | 'delete'>();
@@ -302,12 +303,13 @@ function MissingGuide({ id }: { id: string }) {
   );
 }
 
-function stamp(guide: BuiltInGuide, section: 'core' | 'feeding' | 'companions') {
+function stamp(guide: GuideView, section: 'core' | 'feeding' | 'companions') {
+  if (guide.custom) return 'Your own guide';
   const s = guide.reviews[section];
   return s ? `Reviewed by ${s.by} on ${day(s.on)}` : 'Not reviewed yet';
 }
 
-function GuideFacts({ guide, layer }: { guide: BuiltInGuide; layer?: string }) {
+function GuideFacts({ guide, layer }: { guide: GuideView; layer?: string }) {
   const facts: [string, string | undefined][] = [
     ['Lifecycle', words(guide.lifecycle)],
     ['Layer', layer && words(layer)],
@@ -356,7 +358,7 @@ function GuideFacts({ guide, layer }: { guide: BuiltInGuide; layer?: string }) {
   );
 }
 
-function EditPanel({ plant, guide, onDone }: { plant: Plant; guide?: BuiltInGuide; onDone: () => void }) {
+function EditPanel({ plant, guide, onDone }: { plant: Plant; guide?: GuideView; onDone: () => void }) {
   const store = useGardenStore();
   const areas = useRecords('area');
   const [name, setName] = useState(plant.name);
