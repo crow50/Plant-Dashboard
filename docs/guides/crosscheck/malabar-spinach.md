@@ -14,7 +14,6 @@ its own guide later.
 | Texture & flowering: succulent/viscous; short days & dryness trigger flowering/bitterness | Charlotte | none | Same |
 | Toxicity — people | none-found | none | `none-found` |
 | Toxicity — pets | none-found (not listed by ASPCA) | none | `none-found` |
+| 9b edge (review 2026-12-24) | UF/IFAS HS1371 (1.0, FL): perennial in zone 10; can grow in warm seasons in zones as low as 7; Charlotte (0.8, FL): grown as an annual up north | none | Kept 9b to 11b; annual in 9b |
 
-Shaky points: **Zone 9b edge** — HS1371 notes *Basella alba* is perennial only in Zone 10+, so in
-Zone 9b it is treated as a warm-season annual; no exact numeric `minTempF` is given; longevity
-spinach (*Gynura procumbens*) deferred to its own guide.
+Shaky points (after review 2026-12-24): the 9b edge is settled as warm-season annual use (HS1371). Still open: numeric minTempF (none in the sources), spacing 12 in (estimate, no source), and longevity spinach (Gynura) stays for its own guide.
