@@ -1,0 +1,93 @@
+# Pineapple (Ananas comosus), tuned to Florida 9b.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Pineapple
+lifecycle: perennial
+lifecycleNote: >-
+  Slow-growing, monocarpic perennial bromeliad. A single rosette takes 18 to 32 months to fruit,
+  then declines while producing pups/ratoons for the next cycle.
+layer: ground-cover
+uses: [fruit, ornamental]
+description: >-
+  A drought-tolerant perennial bromeliad (Ananas comosus) reaching 3 to 6 feet high and wide in
+  open beds, or kept smaller in containers. Includes spiny and spineless forms as well as
+  'Florida Special', noted for slightly better cold tolerance down to the mid-30s°F.
+careNotes: >-
+  Propagate from a fruit crown, pup, or ratoon planted 3 to 4 inches deep in well-drained soil or
+  a container, spaced 36 to 60 inches apart in partial shade or bright sun. Water about once a
+  week on sandy soil during dry spells. Fertilize young plants every 2 months during dry periods.
+  Keep one strong ratoon pup after fruiting to continue the patch.
+advisory: >-
+  Temperatures below 28°F kill pineapple plants, and temperatures below 60°F or above 90°F slow
+  growth. UF/IFAS lists pineapple as Zone 10a to 11b, so Zone 9b plantings need frost cloth or
+  containers moved under cover during freezes. Wear gloves around spiny leaf margins and sap.
+
+sun: partial-shade
+spacing: 48 # inches (UF/IFAS FP039: 36 to 60 in)
+zones: { min: 10a, max: 11b }
+minTempF: 28
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: offset
+    months: { from: 3, to: 5 }
+
+tasks:
+  water: { everyDays: 7 }
+  feed: { everyDays: 60 }
+  harvest: { everyDays: 30, window: { from: 6, to: 9 } }
+  inspect: { everyDays: 30 }
+
+feederClass: light
+feedingPlan:
+  vegetative:
+    emphasis: balanced
+    note: Fertilize young plants lightly every 2 months during dry growing periods.
+
+harvest:
+  parts:
+    - part: fruit
+      when: 18 to 32 months after planting (matures 14 to 18 months to 70–80 leaves before fruiting).
+      how: Twist or cut the ripe, fragrant fruit cleanly from the stalk while wearing gloves.
+      afterHarvest: ends-plant
+      amountUnit: each
+  regrowthAdvice: Keep one strong ratoon pup on the mother plant to produce the next fruit.
+
+risks:
+  - issueId: root-rot
+    note: Poor drainage or overwatering quickly causes crown and root rot.
+  - issueId: nematodes
+  - issueId: scale-insects
+  - issueId: mealybugs
+
+toxicity:
+  people:
+    status: reported
+    note: >-
+      UF/IFAS FP039 notes low toxic severity to some individuals: sap, fruit, and leaves contain
+      bromelain, ethyl acrylate, and calcium oxalate crystals that can cause contact dermatitis.
+      Wear gloves when handling and confirm the plant's identity.
+  pets:
+    status: reported
+    animals: [dogs, cats, horses]
+    note: >-
+      UF/IFAS FP039 notes irritant compounds (bromelain, ethyl acrylate, and calcium oxalate
+      crystals) in sap, fruit, and leaves, and sharp saw-toothed leaf edges can injure curious
+      pets. ASPCA does not list Ananas comosus; confirm the plant's identity and keep spiny crowns
+      out of reach.
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Pineapple
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/pineapple/
+    accessed: 2026-12-24
+    note: size 3–6 ft, propagation, watering, feeding every 2 mo, <28°F lethal, <60°F/>90°F slows growth, 18–32 mo fruit, pests
+  - name: "UF/IFAS Ask IFAS FP039, Ananas comosus: Pineapple"
+    url: https://ask.ifas.ufl.edu/publication/FP039
+    accessed: 2026-12-24
+    note: zones 10a–11b, partial shade, 36–60 in spacing, drought tolerance, 'Florida Special', contact dermatitis toxicity
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-24
