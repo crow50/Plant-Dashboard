@@ -24,7 +24,7 @@ advisory: >-
 
 sun: full-sun
 soilPh: { min: 6.0, max: 6.8 }
-spacing: 48 # inches (4 ft; UF/IFAS GS gives 4 ft apart with 6–9 ft rows; Hillsborough gives 3 ft mounds)
+spacing: 48 # inches (4 ft; UF/IFAS GS gives 4 ft apart; Hillsborough gives 3 ft mounds; disputed, equal UF weight)
 zones: { min: 8a, max: 10b }
 minTempF: 32 # does not tolerate freezing weather (UF/IFAS Polk County)
 plantingWindows:
