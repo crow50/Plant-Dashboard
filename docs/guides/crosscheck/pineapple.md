@@ -13,8 +13,6 @@ Sources: UF/IFAS Gardening Solutions (GS), UF/IFAS Ask IFAS FP039 (*Ananas comos
 | Pests/diseases: root rot, nematodes, scale, mealybugs | GS | none | `root-rot`, `nematodes`, `scale-insects`, `mealybugs` |
 | Toxicity — people | FP039: low toxic severity (contact dermatitis: bromelain, ethyl acrylate, calcium oxalate crystals) | none | `reported` |
 | Toxicity — pets | FP039 irritant compounds + spiny leaves | ASPCA has no *Ananas* entry | `reported` for dogs, cats, horses |
+| Zones 10a to 11b versus 9b (review 2026-12-24) | UF/IFAS FP039 (1.0, FL): USDA 10A to 11B; planting year-round in zones 10 and 11; UF/IFAS GS pineapple (1.0, FL): freezes below 28°F kill plants; protect or use containers | No Florida source puts 9b outdoors | Kept 10a to 11b; the 9a to 9b offset window removed |
 
-Shaky points: **Zone 9b edge** — FP039 lists zones 10a–11b and GS notes temperatures below 28°F
-kill the plant, so Zone 9b plantings need frost cloth or containers moved indoors during freezes;
-ASPCA has no entry for *Ananas comosus*, so the pet flag is derived conservatively from UF/IFAS
-FP039 irritant compounds and sharp saw-toothed leaf margins.
+Shaky points (after review 2026-12-24): zone range settled by FP039. The 9a to 9b window had no source and is now year-round for zones 10 to 11 (FP039). Frost advice for 9b gardens kept from GS. Still open: pet entry rests on UF irritant compounds; the ASPCA page for Ananas comosus was not re-searched.

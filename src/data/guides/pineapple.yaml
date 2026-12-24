@@ -18,8 +18,9 @@ careNotes: >-
   Keep one strong ratoon pup after fruiting to continue the patch.
 advisory: >-
   Temperatures below 28°F kill pineapple plants, and temperatures below 60°F or above 90°F slow
-  growth. UF/IFAS lists pineapple as Zone 10a to 11b, so Zone 9b plantings need frost cloth or
-  containers moved under cover during freezes. Wear gloves around spiny leaf margins and sap.
+  growth. UF/IFAS lists pineapple as Zone 10a to 11b, where it can be planted year-round. Zone 9b
+  is outside that range: grow it in a container moved under cover during freezes. Wear gloves
+  around spiny leaf margins and sap.
 
 sun: partial-shade
 spacing: 48 # inches (UF/IFAS FP039: 36 to 60 in)
@@ -27,9 +28,9 @@ zones: { min: 10a, max: 11b }
 minTempF: 28
 
 plantingWindows:
-  - zones: { min: 9a, max: 9b }
+  - zones: { min: 10a, max: 11b }
     method: offset
-    months: { from: 3, to: 5 }
+    months: { from: 1, to: 12 }
 
 tasks:
   water: { everyDays: 7 }
@@ -83,7 +84,7 @@ sources:
   - name: "UF/IFAS Ask IFAS FP039, Ananas comosus: Pineapple"
     url: https://ask.ifas.ufl.edu/publication/FP039
     accessed: 2026-12-24
-    note: zones 10a–11b, partial shade, 36–60 in spacing, drought tolerance, 'Florida Special', contact dermatitis toxicity
+    note: zones 10a–11b, planting year-round in zones 10–11 (source for the window), partial shade, 36–60 in spacing, drought tolerance, 'Florida Special', contact dermatitis toxicity
 
 reviews:
   core: null
