@@ -26,7 +26,7 @@ sun: full-sun
 soilPh: { min: 6.0, max: 6.5 }
 spacing: 180 # inches (15 ft; UF/IFAS Hernando gives 10–16 ft, Santa Rosa gives 13–20 ft)
 zones: { min: 6a, max: 10b }
-minTempF: 18
+minTempF: 18 # UF/IFAS Gardening Solutions: figs tolerate temperatures down to 18°F
 plantingWindows:
   - zones: { min: 9b, max: 9b }
     method: transplant
@@ -72,7 +72,8 @@ toxicity:
   pets:
     status: reported
     note: >-
-      ASPCA lists fig (Ficus benjamina) as toxic to dogs, cats and horses (ficin and psoralen,
+      ASPCA lists fig (Ficus benjamina, weeping fig, not the edible Ficus carica) as toxic to dogs,
+      cats and horses (ficin and psoralen,
       causing mouth, stomach and skin irritation). Milky sap in Ficus species can irritate pets
       that chew branches or leaves; treat with precaution and confirm which plant you have.
 
