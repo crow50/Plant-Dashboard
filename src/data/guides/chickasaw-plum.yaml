@@ -1,0 +1,84 @@
+# Chickasaw plum (Prunus angustifolia), tuned to Florida 9b.
+# Flatwoods plum (Prunus umbellata) is a similar native plum that will get its own guide later.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Chickasaw plum
+lifecycle: perennial
+lifecycleNote: >-
+  Native deciduous multi-branched shrub or small tree hardy in USDA zones 5 to 9 (Pasco County
+  lists 7 to 10). Blooms in early spring before leaf-out and forms thicket-building root suckers.
+layer: understory
+uses: [fruit, pollinator, ornamental]
+description: >-
+  A fast-growing Florida native plum (Prunus angustifolia) usually 6 to 12 feet tall (up to 20–25
+  feet) with thorny slender branches, clusters of fragrant white spring flowers, and small red to
+  yellow tart plums for fresh eating or jelly. Host plant for the red-spotted purple butterfly.
+  Flatwoods plum (Prunus umbellata) is a separate native plum covered in its own guide.
+careNotes: >-
+  Plant in winter in full sun (tolerates dappled shade) and well-drained acidic soil. Water
+  regularly until established; fairly drought-tolerant afterward. Prune root suckers for a neat
+  single trunk or let them form a wildlife thicket.
+advisory: >-
+  Like other Prunus species, stems, leaves, and seeds contain cyanogenic glycosides (especially
+  when wilting). Keep pruned branches, wilted leaves, and fallen pits away from dogs, cats, and
+  livestock.
+
+sun: full-sun
+spacing: 144 # inches (12 ft)
+zones: { min: 5a, max: 9b }
+
+plantingWindows:
+  - zones: { min: 8a, max: 9b }
+    method: transplant
+    months: { from: 12, to: 2 }
+
+tasks:
+  water: { everyDays: 10, pausedStages: [dormant] }
+  feed: { everyDays: 365, window: { from: 2, to: 3 } }
+  harvest: { everyDays: 7, window: { from: 5, to: 7 } }
+  inspect: { everyDays: 30 }
+
+feederClass: light
+feedingPlan:
+  vegetative:
+    emphasis: balanced
+    note: Hardy native adapted to low-input acidic soils; light spring feed only if needed.
+
+harvest:
+  parts:
+    - part: plums
+      when: Early to mid-summer when fruit turns red to yellow.
+      how: Pick gently while avoiding thorny twigs; discard pits before sharing or processing.
+      afterHarvest: continues
+      amountUnit: lb
+
+toxicity:
+  people:
+    status: none-found
+  pets:
+    status: reported
+    animals: [dogs, cats, horses]
+    note: >-
+      ASPCA lists Prunus species (plums, cherries, peaches) as toxic to dogs, cats, and horses due
+      to cyanogenic glycosides in stems, leaves, and seeds—especially when wilting. Confirm the
+      plant's identity and keep wilted clippings and fallen pits away from pets.
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Chickasaw Plum
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/trees-and-shrubs/trees/chickasaw-plum/
+    accessed: 2026-12-24
+    note: zones 5–9, 6–12 ft (up to 25 ft), thorny suckers, acidic soil, flatwoods plum comparison
+  - name: "UF/IFAS Extension Pasco County, Exploring Florida's Natives: Chickasaw Plum (2024)"
+    url: https://blogs.ifas.ufl.edu/pascoco/2024/07/09/chickasaw-plum/
+    accessed: 2026-12-24
+    note: zones 7–10, 12–20 ft height, winter planting, red-spotted purple butterfly host
+  - name: ASPCA Animal Poison Control, Plum
+    url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/plum
+    accessed: 2026-12-24
+    note: Prunus cyanogenic glycosides in stems, leaves, and seeds (dogs, cats, horses)
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-24
