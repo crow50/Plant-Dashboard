@@ -264,11 +264,19 @@ export interface Rain {
   logEntries: LogEntry[];
 }
 
-/** Rain waters every Plant in an unsheltered Area that has an open water Task. Today's date, no amount. */
-export function planCountRain({ plants, areas, tasks, logEntries }: Rain, today: string, ctx: PlanContext): Change[] {
+/**
+ * Rain waters every Plant in an unsheltered Area that has an open water Task, due or not. The entries
+ * are dated the day it fell (`date`, today unless it fell yesterday), with no amount.
+ */
+export function planCountRain(
+  { plants, areas, tasks, logEntries }: Rain,
+  today: string,
+  ctx: PlanContext,
+  date: string = today,
+): Change[] {
   const rained = plants.filter(plant => {
     const area = areas.find(a => a.id === plant.areaId && !a.deletedAt);
     return area && !area.sheltered && openTask(tasks, plant.id, 'water');
   });
-  return planAreaLog({ plants: rained, kind: 'water', date: today, source: 'rain' }, { tasks, logEntries }, today, ctx);
+  return planAreaLog({ plants: rained, kind: 'water', date, source: 'rain' }, { tasks, logEntries }, today, ctx);
 }

@@ -9,6 +9,7 @@ import { toLocalDate } from '../scheduling/dates';
 import { snoozeOptions } from '../scheduling/plan';
 import Failure from '../supplies/Failure';
 import { useSave } from '../supplies/useSave';
+import WeatherBanners from '../weather/WeatherBanners';
 import { dueByArea, type DueRow } from './walk';
 
 /** The device's date, refreshed when the app comes back to the foreground. */
@@ -117,8 +118,20 @@ function Walk({ today }: { today: string }) {
       <p className="text-sm text-garden-200" aria-live="polite">
         {total === 0 ? 'Nothing due today.' : `${total - remaining} of ${total} handled`}
       </p>
-      {/* Reserved: weather banners (rain, frost) go here when they are built. */}
-      <div data-slot="weather" />
+      <WeatherBanners
+        today={today}
+        onCounted={({ entryIds, restore }) =>
+          setToast({
+            message: entryIds.length
+              ? `Counted rain as watering for ${entryIds.length} Plant${entryIds.length === 1 ? '' : 's'}.`
+              : 'No Plants needed watering from rain.',
+            onUndo: async () => {
+              await store.undoLog(entryIds);
+              restore();
+            },
+          })
+        }
+      />
 
       {total > 0 && remaining === 0 && (
         <p className="card-sm p-3 text-white">All done for today. Nice walk.</p>

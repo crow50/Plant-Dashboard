@@ -3,6 +3,7 @@ import { LAYERS, STAGES } from '../guides/constants';
 import {
   planAddPlantTasks,
   planAreaLog,
+  planCountRain,
   planLogCare,
   planReplan,
   planSkip,
@@ -415,4 +416,30 @@ export function planUndoLogs(
     ...entryIds.flatMap(id => planUndoLog(tasks, logEntries, id, ctx)),
     ...giveBack(supplies, entries, ctx),
   ];
+}
+
+/** "Count rain as watering" for the day it fell: every Plant still growing in an unsheltered Area with an open water Task. */
+export function planCountRainFor(
+  plants: Plant[],
+  areas: Area[],
+  tasks: Task[],
+  logEntries: LogEntry[],
+  date: string,
+  guideTasksOf: (guideId: string) => GuideTasks,
+  today: string,
+  ctx: PlanContext,
+): Change[] {
+  if (date > today) throw new Error('Rain cannot be counted for a day that has not come');
+  const growing = alive(plants).filter(p => !p.removedOn);
+  return planCountRain(
+    {
+      plants: growing.map(p => scheduling(p, guideTasksOf(p.guideId))),
+      areas: alive(areas),
+      tasks,
+      logEntries,
+    },
+    today,
+    ctx,
+    date,
+  );
 }

@@ -34,6 +34,17 @@ export default function SettingsTab() {
 
       <BackupSection />
 
+      <div className="card space-y-1 p-4">
+        <h2 className="font-semibold text-white">Weather</h2>
+        <p className="text-sm text-garden-200">
+          Rain comes from{' '}
+          <a href="https://open-meteo.com/" className="underline" target="_blank" rel="noopener noreferrer">
+            Open-Meteo.com
+          </a>
+          , asked for by your Garden's location (rounded to about 1 km). Nothing else leaves the app.
+        </p>
+      </div>
+
       {isProtected !== null && (
         <div className="card space-y-1 p-4">
           <h2 className="font-semibold text-white">
