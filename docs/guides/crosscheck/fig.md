@@ -15,7 +15,7 @@ Sources: UF/IFAS Gardening Solutions `Figs` (GS), UF/IFAS Extension Hernando Cou
 | Toxicity — people | GS/user note: milky sap irritates skin | none | `reported` (milky sap skin irritation) |
 | Toxicity — pets | ASPCA lists *F. benjamina* (dogs, cats, horses; ficin/psoralen; GI & dermal irritation) | ASPCA page is for *F. benjamina*, not *F. carica* specifically | `reported` under precaution rule |
 | Tolerance 18°F (review 2026-12-24) | UF/IFAS GS figs (1.0, FL): 'tolerate temperatures down to 18 degrees'; freeze-killed trees regrow as bushes | none | Confirmed; minTempF 18 now cited |
-| Fig rust (review 2026-12-24) | UF/IFAS Santa Rosa fig sheet (0.8, FL): fig rust (Cerotelium fici) is the most common disease of fig in the southeastern US | none | Confirmed; no issues.yaml entry yet (open) |
+| Fig rust (review 2026-12-24) | UF/IFAS Santa Rosa fig sheet (1.0, FL): fig rust (Cerotelium fici) is the most common disease of fig in the southeastern US | none | Confirmed; no issues.yaml entry yet (open) |
 | Pets: species (review 2026-12-24) | ASPCA fig page is Ficus benjamina (0.7, national) | species differs from F. carica | Kept as a genus-level precaution; flagged |
 
 Shaky points (after review 2026-12-24): 18°F confirmed by GS; fig rust confirmed by the Santa Rosa sheet (issue entry still missing). ASPCA entry is Ficus benjamina, kept by genus and flagged. Still open: soil pH 6.0 to 6.5 (UF says only 'slightly acid'), 'LSU Purple' (not in the UF pages read).

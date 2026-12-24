@@ -18,7 +18,7 @@ Sources: UF/IFAS Gardening Solutions `Blackberries` (GS), UF/IFAS Ask IFAS `HS13
 | Risks: gray mold, anthracnose, powdery mildew, bird damage, SWD | Clemson (Botrytis, anthracnose, powdery mildew, orange rust, rosette), StLucie (anthracnose, leaf spot, crown gall, rosette, orange rust) | none | Existing `issues.yaml` IDs used; orange rust/rosette/leaf spot/crown gall noted in care notes |
 | Toxicity — people | No MedlinePlus monograph found for blackberry | none | `none-found` (app renders fixed wording + identity reminder) |
 | Toxicity — pets | No ASPCA entry found for blackberry | none | `none-found` (thorns can still cause physical injury) |
-| Soil pH (review 2026-12-24) | Clemson HGIC (0.8 x region 0.7 = 0.56): 6.0 to 6.5; TAMU (0.8 x 0.7 = 0.56): 4.5 to 7.5; HS1352 gives none | Ranges overlap; weights tie | Kept 6.0 to 6.5, the overlap of both |
-| Chill and subtropical Florida (review 2026-12-24) | Ask IFAS HS1352 (1.0, FL): insufficient chill hours in subtropical Florida; St. Lucie (0.8, FL): 300 to 900 chill hours, zones 8 and 9 | none | Kept; 9b warning in advisory |
+| Soil pH (review 2026-12-24) | Clemson HGIC (0.8 x region 0.4 = 0.32; SC is not a neighbour of FL): 6.0 to 6.5; TAMU (0.8 x 0.4 = 0.32): 4.5 to 7.5; HS1352 gives none | Ranges overlap; weights tie | Kept 6.0 to 6.5, the overlap of both |
+| Chill and subtropical Florida (review 2026-12-24) | Ask IFAS HS1352 (1.0, FL): insufficient chill hours in subtropical Florida; St. Lucie (1.0, FL): 300 to 900 chill hours, zones 8 and 9 | none | Kept; 9b warning in advisory |
 
 Shaky points (after review 2026-12-24): HS1352 was read directly (the earlier redirect loop was a fetch problem; a cookie jar solved it). Soil pH settled to the 6.0 to 6.5 overlap. Still open: numeric minTempF and feeding rate (no UF figure found), and the 9b chill risk is cultivar-dependent (no number).

@@ -13,7 +13,7 @@ Sources: UF/IFAS Ask IFAS `CH116`/`HS195` (CH116), UF/IFAS Extension Santa Rosa 
 | `minTempF` & planting window (9b) | User notes low 20s°F once established | No numeric temp in read UF excerpts | Omitted (flagged below) |
 | Toxicity — people | none found in read sources | none | `none-found` |
 | Toxicity — pets | ASPCA lists *Citrus sinensis* (dogs, cats, horses; essential oils, psoralens) | No separate *C. unshiu* page | `reported` under precaution rule |
-| Zones and spacing (review 2026-12-24) | UF/IFAS Santa Rosa sheet (0.8, FL): zones 8 through 10; spacing 15 to 20 ft | none | Kept 8a to 10b and 15 ft |
+| Zones and spacing (review 2026-12-24) | UF/IFAS Santa Rosa sheet (1.0, FL): zones 8 through 10; spacing 15 to 20 ft | none | Kept 8a to 10b and 15 ft |
 | Pets: ASPCA orange (review 2026-12-24) | ASPCA orange (0.7): Citrus sinensis toxic to dogs, cats, horses (essential oils, psoralens) | species differs from C. unshiu | Kept reported; applied by genus; flagged |
 
 Shaky points (after review 2026-12-24): zones and spacing confirmed. Pet entry applies the ASPCA citrus entry to satsuma by genus and is flagged. Still open for the owner: the scope conflict with #71's 'no citrus' note (a decision, not a source question); citrus greening (HLB) and rootstock selection; numeric minTempF (not in the sources).

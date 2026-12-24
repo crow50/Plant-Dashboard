@@ -28,7 +28,7 @@ UF Bay and UF Jackson are used only to confirm; they aren't listed in the guide.
 | Risks | mint rust, anthracnose, spider mites, aphids | UF Nassau: spider mites, aphids, rust, anthracnose, verticillium. USU: aphids, rust, anthracnose, verticillium. NCSU: rust, leaf spot. UF Bay: few insects. **Verticillium is left out (northern sources only).** |
 | Pets | toxic to dogs, cats and horses (advisory) | ASPCA: toxic to dogs, cats and horses (essential oils); vomiting and diarrhoea with large amounts. NCSU: low severity, same animals. Both agree. **No people warning beyond kitchen use was checked.** |
 | Pets (review 2026-12-24) | ASPCA mint (0.7): Mentha spp. toxic to dogs, cats, horses (essential oils) | none | Confirmed |
-| pH 6 to 7 (review 2026-12-24) | UF/IFAS Nassau (0.8, FL): 6.5; NC State (0.8 x 0.4 = 0.32): 6 to 8 | Nassau outweighs | Kept 6.0 to 7.0 |
+| pH 6 to 7 (review 2026-12-24) | UF/IFAS Nassau (1.0, FL): 6.5; NC State (0.8 x 0.4 = 0.32): 6 to 8 | Nassau outweighs | Kept 6.0 to 7.0 |
 | Water every 3 days (review 2026-12-24) | USU (0.8 x 0.4): 1 to 2 in a week; no source gives a number of days | conversion | Kept; flagged estimate |
 
 Shaky points: no source gives a watering interval in days (every 3 days converted from Utah State's 1 to 2 inches a week); pH above 7 is disputed (NC State up to 8.0, Penn State 6.5), kept 6.0 to 7.0; Florida sources lean to shade, others say sun or part shade, kept part shade; the spring feed rests on one far-region source (Utah); 9b is the warm edge of NC State's zone range; no Florida planting months, so no planting window.
