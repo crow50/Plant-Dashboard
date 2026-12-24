@@ -1,0 +1,67 @@
+# Mexican sunflower (Tithonia diversifolia), tuned to Florida 9b.
+# IMPORTANT: UF/IFAS Assessment rates T. diversifolia as HIGH INVASION RISK across North, Central,
+# and South Florida — NOT recommended by UF/IFAS.
+# Non-edible support/biomass species only.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Mexican sunflower
+lifecycle: perennial
+lifecycleNote: >-
+  Fast-growing subtropical shrub/subshrub evaluated by UF/IFAS Assessment (2026) as HIGH INVASION
+  RISK across North, Central, and South Florida. Non-edible biomass and pollinator support plant.
+layer: shrub
+uses: [biomass, pollinator]
+description: >-
+  Tree marigold / shrub sunflower (Tithonia diversifolia), a non-edible support and chop-and-drop
+  biomass guild species. Do not confuse with the annual butterfly flower Tithonia rotundifolia
+  (e.g., 'Torch'), which is grown seasonally from seed as a pollinator annual.
+careNotes: >-
+  UF/IFAS predicts Tithonia diversifolia to be invasive and does not recommend planting it in
+  North, Central, or South Florida. Where grown under approved management, cut back before seed
+  set and keep away from natural areas. Consider native or non-invasive annual Tithonia
+  rotundifolia ('Torch') instead for pollinator nectar.
+advisory: >-
+  Non-edible support plant. UF/IFAS Assessment (2026) lists Tithonia diversifolia as HIGH INVASION
+  RISK statewide and does not recommend planting it.
+
+sun: full-sun
+spacing: 60 # inches
+zones: { min: 9a, max: 11b }
+
+tasks:
+  water: { everyDays: 7 }
+  harvest: { everyDays: 30, window: { from: 4, to: 10 } }
+  inspect: { everyDays: 30 }
+
+feederClass: light
+feedingPlan:
+  vegetative:
+    emphasis: balanced
+    note: Minimal inputs; designed as a biomass accumulator.
+
+harvest:
+  parts:
+    - part: green stems and leaves (mulch)
+      when: Throughout warm season before seed heads mature.
+      how: Cut back vigorously for chop-and-drop mulch around fruit-tree rings.
+      afterHarvest: regrows
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Assessment of Non-native Plants, Tithonia diversifolia (2026)
+    url: https://assessment.ifas.ufl.edu/assessments/tithonia-diversifolia/
+    accessed: 2026-12-24
+    note: High Invasion Risk in North, Central, and South FL; predicted invasive; not recommended by UF/IFAS
+  - name: UF/IFAS Extension Charlotte County, Tithonia — a sippy cup for butterflies (2024)
+    url: https://blogs.ifas.ufl.edu/charlotteco/2024/06/13/tithonia-a-sippy-cup-for-butterflies/
+    accessed: 2026-12-24
+    note: annual Tithonia ('Torch') alternative for full-sun Florida pollinator gardens
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-24
