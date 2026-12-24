@@ -1,0 +1,107 @@
+# Greek oregano (Origanum vulgare subsp. hirtum), tuned to Florida 9b.
+# Cuban oregano (Coleus amboinicus, syn. Plectranthus amboinicus) is a different species and will
+# get its own guide later.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Greek oregano
+lifecycle: perennial
+lifecycleNote: >-
+  Herbaceous perennial herb in USDA zones 5 to 9 (some UF/IFAS sheets list 5 to 10); thrives in
+  cool and dry Florida weather and appreciates afternoon shade during peak summer heat.
+layer: herbaceous
+uses: [herb, pollinator]
+description: >-
+  The classic Mediterranean culinary oregano (Origanum vulgare subsp. hirtum), valued for bold,
+  savory leaves used with poultry, pork, and roasted dishes. Forms a spreading mound up to 24
+  inches tall and 18 inches wide with small flowers that attract bees and honeybees. Cuban oregano
+  (Coleus amboinicus, also called Spanish thyme) is a separate heat-loving species covered in its
+  own guide.
+careNotes: >-
+  Start from seed, cuttings, or division in fall or early spring in Florida. Give it full sun
+  (6 to 8 hours), with light afternoon shade helpful in peak summer heat, and plant in
+  well-drained soil spaced 12 to 24 inches apart. Avoid soggy soil. Temperatures in the low 40s°F
+  can stress it, so protect from frost during cold snaps.
+advisory: >-
+  Do not confuse Greek oregano with Cuban oregano (Coleus amboinicus), which is a different plant
+  that also carries essential oils that irritate dogs, cats, and horses. Protect Greek oregano from
+  frost when temperatures drop into the low 40s°F or below.
+
+sun: full-sun
+spacing: 18 # inches (UF/IFAS Santa Rosa County: 12 to 24 in)
+zones: { min: 5a, max: 9b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 9, to: 11 }
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 2, to: 4 }
+
+tasks:
+  water: { everyDays: 7 }
+  feed: { everyDays: 90, window: { from: 3, to: 10 } }
+  harvest: { everyDays: 14 }
+  inspect: { everyDays: 30 }
+
+feederClass: light
+feedingPlan:
+  vegetative:
+    emphasis: balanced
+    note: >-
+      Keep feeding light; rich, high-nitrogen soil reduces oil concentration and flavor in culinary
+      oregano.
+
+harvest:
+  parts:
+    - part: leaves and stems
+      when: Once established; peak flavor occurs just as flower buds begin to form.
+      how: Snip stems cleanly above a set of leaves and dry stems in a cool, airy place for storage.
+      afterHarvest: regrows
+      amountUnit: oz
+  regrowthAdvice: Regular trimming encourages bushier growth and delays woody stems.
+
+risks:
+  - issueId: aphids
+  - issueId: spider-mites
+  - issueId: root-rot
+    note: Can develop if soil stays waterlogged.
+
+toxicity:
+  people: { status: none-found }
+  pets:
+    status: reported
+    animals: [dogs, cats, horses]
+    note: >-
+      ASPCA lists Greek oregano (Origanum vulgare subsp. hirtum) as toxic to dogs, cats, and
+      horses due to gastrointestinal irritants, causing mild vomiting and diarrhea. Confirm the
+      plant's identity before handling or placing it where pets chew; Cuban oregano (Coleus
+      amboinicus) is a separate species that causes vomiting, diarrhea, depression, and anorexia.
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Oregano
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/oregano/
+    accessed: 2026-12-24
+    note: perennial habit, full sun, well-drained soil, propagation, harvesting just as flower buds form
+  - name: "UF/IFAS Extension Pasco County, Spice Up Your Life: A Beginners Guide to Growing Oregano (2024)"
+    url: https://blogs.ifas.ufl.edu/pascoco/2024/04/02/spice-up-your-life-a-beginners-guide-to-growing-oregano/
+    accessed: 2026-12-24
+    note: Greek oregano subsp. hirtum, zones 5–9, sun/afternoon shade, planting windows, low 40s°F sensitivity, pests
+  - name: UF/IFAS Extension Santa Rosa County, Oregano (2022)
+    url: https://sfyl.ifas.ufl.edu/media/sfylifasufledu/santa-rosa/docs/pdfs/demo-garden-2/Oregano.pdf
+    accessed: 2026-12-24
+    note: zones 5–10, 24 in tall, 18 in spread, 12–24 in spacing, pH range, pollinators
+  - name: ASPCA Animal Poison Control, Oregano
+    url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/oregano
+    accessed: 2026-12-24
+    note: Origanum vulgare hirtum toxicity to dogs, cats, and horses (mild vomiting and diarrhea)
+  - name: ASPCA Animal Poison Control, Spanish Thyme (Cuban oregano)
+    url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/spanish-thyme
+    accessed: 2026-12-24
+    note: Coleus amboinicus toxicity distinction for look-alike/variant
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-24
