@@ -16,6 +16,10 @@ Single-context: `CONTEXT.md` and `docs/adr/` at the repo root. See `docs/agents/
 
 `npm run phone` walks the app on the shared Android test phone over wireless adb. Ask the other sessions before using it. See `docs/phone-testing.md`.
 
+### Review screenshots
+
+`npm run screenshots` writes a fixed set of phone and desktop pictures to `screenshots/latest/`, for a UI review. See `docs/screenshots.md`.
+
 ## Provenance
 
 Our provenance standard is **W3C PROV-DM**. Use its vocabulary (entity, activity, agent, `used`, `wasGeneratedBy`, `wasAssociatedWith`, `wasDerivedFrom`, `wasAttributedTo`) wherever you describe or record who did what to what, including internal tracking such as handoffs, PR descriptions and issue notes. For your own work: the session is an activity, commits and files are entities, you are a software agent acting on behalf of the human.
