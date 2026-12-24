@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import type { Area, Change } from './records';
+import type { Area, Change, Plant } from './records';
 import { planCreateArea, planCreateGarden, planPurge, planUpdateArea, planUpdateGarden } from './planners';
 
 const ctx = { now: '2026-03-04T15:30:00.000Z', newId: () => 'new-id' };
@@ -90,12 +90,12 @@ describe('purging tombstones', () => {
   it('drops tombstones more than 90 days old from any store', () => {
     const changes = planPurge(
       {
-        plant: [
+        plant: ([
           record('live'),
           record('just-over', '2026-03-02T23:59:59.999Z'),
           record('exactly-90', '2026-03-03T00:00:00.000Z'),
           record('recent', '2026-05-30T00:00:00.000Z'),
-        ],
+        ] as unknown[]) as Plant[],
         logEntry: [{ ...record('entry', '2026-02-01T00:00:00.000Z'), date: '2026-01-15', kind: 'water' as const }],
       },
       { now, lastSyncAt: null },

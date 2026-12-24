@@ -1,0 +1,223 @@
+// Plant commands as pure planners (issue #72): records in, changes out, `today` an argument.
+import { LAYERS, STAGES } from '../guides/constants';
+import { planAddPlantTasks, planReplan, type SchedulingPlant } from '../scheduling/plan';
+import type { PlanContext } from './planners';
+import {
+  REMOVAL_REASONS,
+  type Area,
+  type Change,
+  type Layer,
+  type LogEntry,
+  type Plant,
+  type RemovalReason,
+  type Recurrence,
+  type Stage,
+  type Task,
+  type TaskKind,
+} from './records';
+
+/** The Tasks a guide gives a new Plant, by kind. */
+export type GuideTasks = Partial<Record<TaskKind, Recurrence>>;
+
+export interface NewPlant {
+  guideId: string;
+  areaId: string;
+  name: string;
+  stage: Stage;
+  layer?: Layer;
+}
+
+const alive = <R extends { deletedAt?: string }>(records: R[]) => records.filter(r => !r.deletedAt);
+
+function livePlant(plants: Plant[], id: string): Plant {
+  const plant = plants.find(p => p.id === id && !p.deletedAt);
+  if (!plant) throw new Error('That Plant does not exist');
+  return plant;
+}
+
+function checkFields(areas: Area[], { areaId, name, stage, layer }: Omit<NewPlant, 'guideId'>) {
+  if (!name.trim()) throw new Error('A Plant needs a name');
+  if (!alive(areas).some(a => a.id === areaId)) throw new Error('That Area does not exist');
+  if (!STAGES.includes(stage)) throw new Error('That is not a Stage');
+  if (layer !== undefined && !LAYERS.includes(layer)) throw new Error('That is not a Layer');
+}
+
+const scheduling = (plant: Plant, recurrence: GuideTasks): SchedulingPlant => ({
+  id: plant.id,
+  areaId: plant.areaId,
+  stage: plant.stage,
+  recurrence,
+});
+
+/** The Plant, and the Tasks its guide starts it with: water today, the rest one interval out. */
+export function planAddPlant(
+  areas: Area[],
+  input: NewPlant,
+  guideTasks: GuideTasks,
+  today: string,
+  ctx: PlanContext,
+): Change[] {
+  checkFields(areas, input);
+  if (!input.guideId) throw new Error('A Plant needs a Plant Guide');
+  const plant: Plant = {
+    id: ctx.newId(),
+    createdAt: ctx.now,
+    updatedAt: ctx.now,
+    guideId: input.guideId,
+    areaId: input.areaId,
+    name: input.name.trim(),
+    stage: input.stage,
+    ...(input.layer && { layer: input.layer }),
+    addedOn: today,
+  };
+  return [
+    { store: 'plant', put: plant },
+    ...planAddPlantTasks({ plant: scheduling(plant, guideTasks) }, today, ctx),
+  ];
+}
+
+export interface PlantDetails {
+  name: string;
+  areaId: string;
+  /** Undefined takes the guide's Layer. */
+  layer?: Layer;
+}
+
+/** Name, Area and Layer. A Stage change is `planSetStage`, which also dates the Tasks again. */
+export function planUpdatePlant(
+  plants: Plant[],
+  areas: Area[],
+  id: string,
+  details: PlantDetails,
+  ctx: PlanContext,
+): Change[] {
+  const { layer: _old, ...plant } = livePlant(plants, id);
+  checkFields(areas, { ...details, stage: plant.stage });
+  return [
+    {
+      store: 'plant',
+      put: {
+        ...plant,
+        name: details.name.trim(),
+        areaId: details.areaId,
+        ...(details.layer && { layer: details.layer }),
+        updatedAt: ctx.now,
+      },
+    },
+  ];
+}
+
+/** The latest date care was done, per kind, from the Plant's Log Entries. */
+export function lastDoneOf(plantId: string, logEntries: LogEntry[]): Partial<Record<TaskKind, string>> {
+  const latest: Partial<Record<TaskKind, string>> = {};
+  for (const entry of alive(logEntries)) {
+    if (entry.plantId !== plantId) continue;
+    const kind = entry.kind as TaskKind;
+    if (!(kind in { water: 1, feed: 1, amend: 1, harvest: 1, inspect: 1 })) continue;
+    if (!latest[kind] || entry.date > latest[kind]!) latest[kind] = entry.date;
+  }
+  return latest;
+}
+
+/** A new Stage: the Plant changes, and each open Task is dated again for it. */
+export function planSetStage(
+  plants: Plant[],
+  tasks: Task[],
+  logEntries: LogEntry[],
+  id: string,
+  stage: Stage,
+  guideTasks: GuideTasks,
+  today: string,
+  ctx: PlanContext,
+): Change[] {
+  const plant = livePlant(plants, id);
+  if (!STAGES.includes(stage)) throw new Error('That is not a Stage');
+  if (plant.removedOn) throw new Error('A removed Plant has no Stage to change');
+  if (plant.stage === stage) return [];
+  const next: Plant = { ...plant, stage, updatedAt: ctx.now };
+  return [
+    { store: 'plant', put: next },
+    ...planReplan(
+      { plant: scheduling(next, guideTasks), tasks, lastDone: lastDoneOf(id, logEntries), addedOn: plant.addedOn },
+      today,
+      ctx,
+    ),
+  ];
+}
+
+export interface Removal {
+  date: string;
+  reason: RemovalReason;
+}
+
+/** Leaving the Garden: the Plant and its history stay, its open Tasks are cancelled. */
+export function planRemovePlant(
+  plants: Plant[],
+  tasks: Task[],
+  id: string,
+  { date, reason }: Removal,
+  today: string,
+  ctx: PlanContext,
+): Change[] {
+  const plant = livePlant(plants, id);
+  if (plant.removedOn) throw new Error('That Plant is already removed');
+  if (!REMOVAL_REASONS.includes(reason)) throw new Error('That is not a reason');
+  if (date > today) throw new Error('A Plant cannot be removed on a date in the future');
+  return [
+    { store: 'plant', put: { ...plant, removedOn: date, removalReason: reason, updatedAt: ctx.now } },
+    ...cancelOpen(tasks, id, ctx),
+  ];
+}
+
+/** Puts a removed Plant back. Its Tasks start again from today. */
+export function planRestorePlant(
+  plants: Plant[],
+  tasks: Task[],
+  logEntries: LogEntry[],
+  id: string,
+  guideTasks: GuideTasks,
+  today: string,
+  ctx: PlanContext,
+): Change[] {
+  const { removedOn, removalReason, ...plant } = livePlant(plants, id);
+  if (!removedOn) throw new Error('That Plant is not removed');
+  const next: Plant = { ...plant, updatedAt: ctx.now };
+  return [
+    { store: 'plant', put: next },
+    ...planReplan(
+      { plant: scheduling(next, guideTasks), tasks, lastDone: lastDoneOf(id, logEntries), addedOn: today },
+      today,
+      ctx,
+    ),
+  ];
+}
+
+const cancelOpen = (tasks: Task[], plantId: string, ctx: PlanContext): Change[] =>
+  alive(tasks)
+    .filter(t => t.plantId === plantId && t.status === 'open')
+    .map(t => ({ store: 'task', put: { ...t, status: 'cancelled', updatedAt: ctx.now } }));
+
+/** For a mistake: the Plant, its Tasks and its Log Entries all go (as tombstones, so a sync carries it). */
+export function planDeletePlant(
+  plants: Plant[],
+  tasks: Task[],
+  logEntries: LogEntry[],
+  id: string,
+  ctx: PlanContext,
+): Change[] {
+  const plant = livePlant(plants, id);
+  const gone = <R extends { deletedAt?: string; updatedAt: string }>(record: R): R => ({
+    ...record,
+    deletedAt: ctx.now,
+    updatedAt: ctx.now,
+  });
+  return [
+    { store: 'plant', put: gone(plant) },
+    ...alive(tasks)
+      .filter(t => t.plantId === id)
+      .map((t): Change => ({ store: 'task', put: gone(t) })),
+    ...alive(logEntries)
+      .filter(e => e.plantId === id)
+      .map((e): Change => ({ store: 'logEntry', put: gone(e) })),
+  ];
+}
