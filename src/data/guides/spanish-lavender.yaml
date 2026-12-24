@@ -30,7 +30,7 @@ advisory: >-
 sun: full-sun
 soilPh: { min: 6.5, max: 7.5 }
 spacing: 24 # inches (NC State gives 12 in to 3 ft planting space diameter)
-zones: { min: 8a, max: 9b }
+zones: { min: 8a, max: 11b } # Pasco (UF/IFAS) says 8 to 11; NC State says 8 to 9 (lower region weight)
 
 tasks:
   # Deep, infrequent watering; allow soil to dry thoroughly between waterings.
