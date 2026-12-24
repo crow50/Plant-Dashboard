@@ -19,9 +19,7 @@ careNotes: >-
 advisory: >-
   Mint spreads rampantly and is very hard to get rid of once it is loose in a bed, so keep it
   contained. Mint rust is worse when the leaves stay wet overnight, so water at the base and
-  early in the day. Too much fertiliser or water encourages rust and weakens the flavour. Mint is
-  listed as toxic to dogs, cats and horses: eating a lot of it can cause vomiting and diarrhoea.
-  Make sure the plant you have is spearmint before eating it, and keep pets from eating much of it.
+  early in the day. Too much fertiliser or water encourages rust and weakens the flavour.
 
 sun: partial-shade
 soilPh: { min: 6.0, max: 7.0 }
@@ -63,6 +61,15 @@ risks:
   - issueId: anthracnose
   - issueId: spider-mites
   - issueId: aphids
+
+toxicity:
+  people: { status: none-found }
+  pets:
+    status: reported
+    animals: [dogs, cats, horses]
+    note: >-
+      Mint is listed as toxic to dogs, cats and horses: eating a lot of it can cause vomiting and
+      diarrhoea. Make sure the plant you have is spearmint, and keep pets from eating much of it.
 
 sources:
   - name: UF/IFAS Gardening Solutions, Mint
