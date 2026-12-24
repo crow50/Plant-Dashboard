@@ -5,6 +5,7 @@ import { guideById } from '../plants/guides';
 import { addDays } from '../scheduling/dates';
 import Failure from '../supplies/Failure';
 import { useSave } from '../supplies/useSave';
+import ColdBanner from './ColdBanner';
 import { showsAsOf } from './forecast';
 import { likelyTomorrow, loadHandled, markHandled, rainOffers, unmarkHandled } from './rain';
 import { useForecast } from './useForecast';
@@ -33,6 +34,7 @@ export default function WeatherBanners({
 
   return (
     <div className="space-y-2" data-slot="weather">
+      <ColdBanner forecast={forecast} today={today} />
       {offers.map(day => (
         <section key={day.date} className="card-sm space-y-2 p-3 text-sm text-garden-100" aria-label={`Rain ${dayName(day.date)}`}>
           <p>
