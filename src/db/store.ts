@@ -4,6 +4,12 @@ import { format } from 'date-fns';
 import { openDB, type IDBPDatabase, type IDBPTransaction } from 'idb';
 import { planImport, type ImportMode } from './merge';
 import {
+  planCreateSoilTest,
+  planDeleteSoilTest,
+  planUpdateSoilTest,
+  type NewSoilTest,
+} from './soilPlanners';
+import {
   planArchiveCustomGuide,
   planCreateCustomGuide,
   planDeleteCustomGuide,
@@ -70,6 +76,7 @@ import {
   type LogEntry,
   type Plant,
   type Records,
+  type SoilTest,
   type Stage,
   type StoreName,
   type StoredRecord,
@@ -381,6 +388,23 @@ export async function openGardenStore({
 
     async deleteSupply(id: string) {
       await execute(['supply'], ({ supply }, ctx) => planDeleteSupply(supply, id, ctx));
+    },
+
+    async createSoilTest(input: NewSoilTest) {
+      const [change] = await execute(['soilTest', 'area'], ({ area }, ctx) =>
+        planCreateSoilTest(area, input, toLocalDate(now()), ctx),
+      );
+      return (change as { put: SoilTest }).put;
+    },
+
+    async updateSoilTest(id: string, input: NewSoilTest) {
+      await execute(['soilTest', 'area'], ({ soilTest, area }, ctx) =>
+        planUpdateSoilTest(soilTest, area, id, input, toLocalDate(now()), ctx),
+      );
+    },
+
+    async deleteSoilTest(id: string) {
+      await execute(['soilTest'], ({ soilTest }, ctx) => planDeleteSoilTest(soilTest, id, ctx));
     },
 
     async createCustomGuide(content: GuideContent, copiedFrom?: CustomPlantGuide['copiedFrom']) {

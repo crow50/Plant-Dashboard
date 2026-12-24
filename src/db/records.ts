@@ -155,7 +155,29 @@ export interface Supply extends StoredRecord {
   purchaseDate?: string;
   expiryDate?: string;
 }
-export type SoilTest = StoredRecord;
+
+export const SOIL_METHODS = ['kit', 'lab'] as const;
+export type SoilMethod = (typeof SOIL_METHODS)[number];
+
+/** A dated reading of an Area's soil (issue #81). At least one reading; nothing is advised from it. */
+export interface SoilTest extends StoredRecord {
+  areaId: string;
+  /** Local calendar date the soil was tested, YYYY-MM-DD. */
+  date: string;
+  /** 0 to 14. */
+  ph?: number;
+  /** Nutrient levels in parts per million, as the kit or lab reports them. */
+  nitrogenPpm?: number;
+  phosphorusPpm?: number;
+  potassiumPpm?: number;
+  /** Percent, 0 to 100. */
+  organicMatter?: number;
+  texture?: string;
+  method: SoilMethod;
+  /** The lab's name, when it was a lab. */
+  lab?: string;
+  note?: string;
+}
 
 export interface LogEntry extends StoredRecord {
   /** Local calendar date, YYYY-MM-DD. */
