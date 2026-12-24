@@ -76,11 +76,15 @@ sources:
   - name: UF/IFAS Ask IFAS MG374/Cir1159, Florida Peach and Nectarine Varieties
     url: https://ask.ifas.ufl.edu/publication/MG374
     accessed: 2026-12-24
-    note: "'TropicBeauty' and 'Flordaprince' ripening comparison in Gainesville, FL"
+    note: "'TropicBeauty' and 'Flordaprince' ripening comparison in Gainesville, FL; low-chill cultivars need 100–250 chill units (1 unit = 1 h at 32–45°F); grown from the Panhandle to Immokalee"
+  - name: UF/IFAS Gardening Solutions, Peaches
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/peaches/
+    accessed: 2026-12-24
+    note: chill hours of 100 to 1000+ by variety, Florida recommendation of about 300 h, trees planted in spring fruit the next spring, chill counted from January 1
   - name: ASPCA Animal Poison Control, Peach
     url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/peach
     accessed: 2026-12-24
-    note: Prunus persica dog toxicity listing reference
+    note: Prunus persica toxic to dogs, cats and horses; cyanogenic glycosides in stems, leaves and seeds, worst when wilting (read 2026-12-24)
 
 reviews:
   core: null

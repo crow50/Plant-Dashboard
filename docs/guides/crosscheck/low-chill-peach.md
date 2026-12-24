@@ -11,5 +11,8 @@ Sources: UF/IFAS Stone Fruit Breeding Program (UF-SB), UF/IFAS Ask IFAS `MG374` 
 | Soil pH, spacing, planting window, `minTempF` | none numeric in read excerpts | none | Flagged below (standard stone-fruit placeholders not fabricated) |
 | Toxicity — people | Known *Prunus* seed/leaf cyanogenic compound risk | No MedlinePlus monograph checked | `reported` |
 | Toxicity — pets | ASPCA lists *Prunus persica* on dogs toxic plant list | Dedicated page clinical signs not extracted in full | `reported` under precaution rule |
+| Pets: ASPCA peach (review 2026-12-24) | ASPCA peach (0.7): Prunus persica toxic to dogs, cats, horses; cyanogenic glycosides in stems, leaves and seeds, worst when wilting | none | Confirmed; cat and horse signs checked |
+| Chill units (review 2026-12-24) | UF/IFAS MG374 (1.0, FL): low-chill cultivars need 100 to 250 chill units; UF/IFAS GS peach (1.0, FL): Florida recommendation about 300 hours | none | Sources added; no chill number in guide text |
+| Zones 8a to 9b (review 2026-12-24) | No UF zone number in MG374, GS peach or the UF stone-fruit page | none | Open |
 
-Shaky points: read UF excerpts lacked explicit numeric `minTempF` (open bloom vs dormant), Zone 9b planting window months, spacing, and soil pH; full ASPCA `Peach` clinical signs (cats/horses) should be verified directly when EJ reviews.
+Shaky points (after review 2026-12-24): pet toxicity and signs confirmed from ASPCA; chill units now sourced (MG374 and GS). Still open: zone range, planting months, spacing and pH (no UF value in the pages read).
