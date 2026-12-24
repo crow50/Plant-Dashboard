@@ -30,7 +30,7 @@ test('add a Plant from a guide to an Area, then manage it', async ({ page }) => 
 
   await page.getByRole('button', { name: 'Remove', exact: true }).click();
   await page.getByRole('button', { name: 'Remove Bluey' }).click();
-  await expect(page.getByText(/^Removed /)).toBeVisible();
+  await expect(page.getByText(/^Removed [A-Z][a-z]{2} \d/)).toBeVisible();
   await expect(page.getByText('Coming up')).toHaveCount(0);
 
   await page.getByRole('link', { name: /Back bed/ }).click();

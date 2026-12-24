@@ -1,6 +1,13 @@
 // Plant commands as pure planners (issue #72): records in, changes out, `today` an argument.
 import { LAYERS, STAGES } from '../guides/constants';
-import { planAddPlantTasks, planReplan, type SchedulingPlant } from '../scheduling/plan';
+import {
+  planAddPlantTasks,
+  planAreaLog,
+  planLogCare,
+  planReplan,
+  type Care,
+  type SchedulingPlant,
+} from '../scheduling/plan';
 import type { PlanContext } from './planners';
 import {
   REMOVAL_REASONS,
@@ -220,4 +227,76 @@ export function planDeletePlant(
       .filter(e => e.plantId === id)
       .map((e): Change => ({ store: 'logEntry', put: gone(e) })),
   ];
+}
+
+/** Care for one Plant: the entry, and the Tasks it closes and starts (issue #74). */
+export function planCareForPlant(
+  plants: Plant[],
+  tasks: Task[],
+  logEntries: LogEntry[],
+  plantId: string,
+  care: CareInput,
+  guideTasks: GuideTasks,
+  today: string,
+  ctx: PlanContext,
+): Change[] {
+  const plant = livePlant(plants, plantId);
+  if (plant.removedOn) throw new Error('That Plant has been removed');
+  return planLogCare(
+    { ...care, plant: scheduling(plant, guideTasks) },
+    { tasks, logEntries },
+    today,
+    ctx,
+  );
+}
+
+export type CareInput = Omit<Care, 'plant'>;
+
+/** The same care for every Plant still growing in an Area: one entry each, no Area-level entry. */
+export function planCareForArea(
+  plants: Plant[],
+  tasks: Task[],
+  logEntries: LogEntry[],
+  areaId: string,
+  care: CareInput,
+  guideTasksOf: (guideId: string) => GuideTasks,
+  today: string,
+  ctx: PlanContext,
+): Change[] {
+  const here = alive(plants).filter(p => p.areaId === areaId && !p.removedOn);
+  if (here.length === 0) throw new Error('There are no Plants in that Area');
+  return planAreaLog(
+    { ...care, plants: here.map(p => scheduling(p, guideTasksOf(p.guideId))) },
+    { tasks, logEntries },
+    today,
+    ctx,
+  );
+}
+
+/**
+ * Takes a Log Entry back: the entry goes, the Task it closed opens again and the Task it started
+ * goes. Refused when that follow-up Task has itself been dealt with, since undoing would lose it.
+ */
+export function planUndoLog(tasks: Task[], logEntries: LogEntry[], entryId: string, ctx: PlanContext): Change[] {
+  const entry = alive(logEntries).find(e => e.id === entryId);
+  if (!entry) throw new Error('That entry does not exist');
+  const changes: Change[] = [{ store: 'logEntry', put: { ...entry, deletedAt: ctx.now, updatedAt: ctx.now } }];
+  const closed = alive(tasks).find(t => t.logEntryId === entryId);
+  if (closed) {
+    const { logEntryId: _link, ...reopened } = closed;
+    changes.push({ store: 'task', put: { ...reopened, status: 'open', updatedAt: ctx.now } });
+  }
+  // What the entry started: made at the same instant, for the same Plant and kind.
+  const started = alive(tasks).filter(
+    t =>
+      t.plantId === entry.plantId &&
+      t.kind === entry.kind &&
+      t.id !== closed?.id &&
+      t.createdAt === entry.createdAt,
+  );
+  for (const task of started) {
+    if (task.status !== 'open') throw new Error('Later care depends on this entry, so it cannot be undone');
+    changes.push({ store: 'task', put: { ...task, deletedAt: ctx.now, updatedAt: ctx.now } });
+  }
+  return changes;
 }

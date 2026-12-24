@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest';
 import {
   lastDoneOf,
   planAddPlant,
+  planCareForArea,
+  planCareForPlant,
+  planUndoLog,
   planDeletePlant,
   planRemovePlant,
   planRestorePlant,
@@ -100,5 +103,82 @@ describe('lastDoneOf', () => {
   it('takes the latest date per care kind and ignores notes and deleted entries', () => {
     const e = (id: string, kind: LogEntry['kind'], date: string, deletedAt?: string): LogEntry => ({ id, ...stamp, date, kind, plantId: 'p1', ...(deletedAt && { deletedAt }) });
     expect(lastDoneOf('p1', [e('1', 'water', '2026-03-01'), e('2', 'water', '2026-03-05'), e('3', 'note', '2026-03-09'), e('4', 'feed', '2026-03-08', 'x')])).toEqual({ water: '2026-03-05' });
+  });
+});
+
+const apply = <R extends { id: string }>(records: R[], changes: Change[], store: string): R[] => {
+  const out = new Map(records.map(r => [r.id, r]));
+  for (const c of changes) if (c.store === store && 'put' in c) out.set(c.put.id, c.put as unknown as R);
+  return [...out.values()];
+};
+
+describe('planCareForPlant', () => {
+  it('closes the open Task and starts the next from the real date', () => {
+    const changes = planCareForPlant([plant()], [task({ dueDate: '2026-03-08' })], [], 'p1', { kind: 'water', date: '2026-03-09' }, guideTasks, today, ctx());
+    expect(puts(changes, 'logEntry')[0]).toMatchObject({ kind: 'water', date: '2026-03-09', plantId: 'p1', taskId: 't1' });
+    const tasks = puts(changes, 'task');
+    expect(tasks.find(t => t.id === 't1')).toMatchObject({ status: 'done' });
+    expect(tasks.find(t => t.id !== 't1')).toMatchObject({ status: 'open', dueDate: '2026-03-12' });
+  });
+
+  it('logs care with no open Task, and refuses the future and a removed Plant', () => {
+    const changes = planCareForPlant([plant()], [], [], 'p1', { kind: 'water', date: today }, guideTasks, today, ctx());
+    expect(puts(changes, 'logEntry')).toHaveLength(1);
+    expect(puts(changes, 'task')).toHaveLength(1);
+    expect(() => planCareForPlant([plant()], [], [], 'p1', { kind: 'water', date: '2026-03-11' }, guideTasks, today, ctx())).toThrow('future');
+    expect(() => planCareForPlant([plant({ removedOn: today })], [], [], 'p1', { kind: 'water', date: today }, guideTasks, today, ctx())).toThrow('removed');
+  });
+
+  it('a harvest keeps its part and amount, and no other kind does', () => {
+    const harvest = planCareForPlant([plant()], [], [], 'p1', { kind: 'harvest', date: today, part: 'fruit', amount: 2, unit: 'lb' }, guideTasks, today, ctx());
+    expect(puts(harvest, 'logEntry')[0]).toMatchObject({ part: 'fruit', amount: 2, unit: 'lb' });
+    const water = planCareForPlant([plant()], [], [], 'p1', { kind: 'water', date: today, part: 'fruit', amount: 2 }, guideTasks, today, ctx());
+    expect(puts(water, 'logEntry')[0]).not.toHaveProperty('part');
+    expect(() => planCareForPlant([plant()], [], [], 'p1', { kind: 'harvest', date: today, amount: 0 }, guideTasks, today, ctx())).toThrow('amount');
+  });
+});
+
+describe('planCareForArea', () => {
+  it('writes one entry per Plant still growing in the Area', () => {
+    const plants = [plant(), plant({ id: 'p2' }), plant({ id: 'p3', removedOn: today }), plant({ id: 'p4', areaId: 'other' })];
+    const changes = planCareForArea(plants, [], [], 'a1', { kind: 'water', date: today }, () => guideTasks, today, ctx());
+    expect(puts(changes, 'logEntry').map(e => e.plantId).sort()).toEqual(['p1', 'p2']);
+    expect(() => planCareForArea([], [], [], 'a1', { kind: 'water', date: today }, () => guideTasks, today, ctx())).toThrow('no Plants');
+  });
+});
+
+describe('planUndoLog', () => {
+  it('puts the state back: entry gone, Task open again, follow-up Task gone', () => {
+    const before = [task({ dueDate: '2026-03-08' })];
+    const done = planCareForPlant([plant()], before, [], 'p1', { kind: 'water', date: today }, guideTasks, today, ctx());
+    const tasks = apply(before, done, 'task');
+    const entries = apply([] as LogEntry[], done, 'logEntry');
+    const undo = planUndoLog(tasks, entries, entries[0].id, ctx());
+    const after = apply(tasks, undo, 'task').filter(t => !t.deletedAt);
+    expect(after).toHaveLength(1);
+    expect(after[0]).toMatchObject({ id: 't1', status: 'open', dueDate: '2026-03-08' });
+    expect(after[0]).not.toHaveProperty('logEntryId');
+    expect(puts(undo, 'logEntry')[0]).toHaveProperty('deletedAt');
+  });
+
+  it('is refused once the follow-up Task has been completed', () => {
+    const first = planCareForPlant([plant()], [task()], [], 'p1', { kind: 'water', date: '2026-03-08' }, guideTasks, today, ctx());
+    let tasks = apply([task()], first, 'task');
+    let entries = apply([] as LogEntry[], first, 'logEntry');
+    const later = planCareForPlant([plant()], tasks, entries, 'p1', { kind: 'water', date: today }, guideTasks, today, { now: '2026-03-10T10:00:00.000Z', newId: () => `x-${++n}` });
+    tasks = apply(tasks, later, 'task');
+    entries = apply(entries, later, 'logEntry');
+    const firstEntry = entries.find(e => e.date === '2026-03-08')!;
+    expect(() => planUndoLog(tasks, entries, firstEntry.id, ctx())).toThrow('Later care');
+  });
+
+  it('a backdated entry that changed no Task undoes by itself', () => {
+    const first = planCareForPlant([plant()], [], [], 'p1', { kind: 'water', date: today }, guideTasks, today, ctx());
+    const tasks = apply([] as Task[], first, 'task');
+    const entries = apply([] as LogEntry[], first, 'logEntry');
+    const old = planCareForPlant([plant()], tasks, entries, 'p1', { kind: 'water', date: '2026-03-01' }, guideTasks, today, { now: '2026-03-10T11:00:00.000Z', newId: () => `y-${++n}` });
+    const entries2 = apply(entries, old, 'logEntry');
+    const oldEntry = entries2.find(e => e.date === '2026-03-01')!;
+    expect(planUndoLog(tasks, entries2, oldEntry.id, ctx())).toHaveLength(1);
   });
 });

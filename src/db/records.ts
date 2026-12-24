@@ -159,6 +159,10 @@ export interface LogEntry extends StoredRecord {
   /** Set when "Count rain as watering" wrote it. */
   source?: 'rain';
   note?: string;
+  /** On a harvest: which part of the Plant (a guide's `harvest.parts[].part`) and how much of it. */
+  part?: string;
+  amount?: number;
+  unit?: Unit;
 }
 
 export interface Records {

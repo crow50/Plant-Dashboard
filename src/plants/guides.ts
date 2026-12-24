@@ -1,6 +1,6 @@
 // What the screens know about Plant Guides: lookup, search and plain words for their fields.
 import { plantGuides, retiredGuides } from 'virtual:plant-guides';
-import type { Garden, Stage, TaskKind } from '../db/records';
+import type { Garden, LogKind, Stage, TaskKind } from '../db/records';
 import type { BuiltInGuide } from '../guides/schema';
 
 export const guideById = (id: string): BuiltInGuide | undefined => plantGuides.find(g => g.id === id);
@@ -55,3 +55,14 @@ export function everyText(days: number) {
   if (days % 7 === 0 && days < 60) return `every ${days / 7} weeks`;
   return `every ${days} days`;
 }
+
+export const CARE_LABELS: Record<LogKind, string> = {
+  water: 'Watered',
+  feed: 'Fed',
+  amend: 'Amended the soil',
+  harvest: 'Harvested',
+  inspect: 'Inspected',
+  stage: 'Stage change',
+  move: 'Moved',
+  note: 'Note',
+};
