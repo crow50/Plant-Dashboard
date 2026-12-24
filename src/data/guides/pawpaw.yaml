@@ -1,0 +1,80 @@
+# Pawpaw (Asimina triloba), tuned to Florida 9b.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Pawpaw
+lifecycle: perennial
+lifecycleNote: >-
+  Native deciduous understory tree. UF/IFAS lists USDA hardiness zones 5a through 8b (North
+  Florida); Zone 9b sits just south of its stated range, so choose southern-adapted selections
+  like 'Collin's' and cool, shaded, moist sites.
+layer: understory
+uses: [fruit, ornamental]
+description: >-
+  A native deciduous tree (Asimina triloba) typically 15 to 20 feet tall and wide with drooping
+  6 to 12 inch leaves, maroon-purple spring blooms, yellow fall color, and custard-like fruit
+  blending banana and mango flavors. UF/IFAS notes 'Overleese' for large sweet fruit and
+  'Collin's' as a strong choice for the South.
+careNotes: >-
+  Plant in rich, moist, slightly acidic soil in full sun for the densest canopy or partial shade
+  for understory guilds; it even tolerates occasional wet soil. Propagate by seed, layering, or
+  root cuttings. Keep pruning minimal beyond shaping and removing dead or crossing branches.
+advisory: >-
+  Zone 9b is slightly warmer than UF/IFAS's listed zones 5a to 8b. Do not eat the leaves, stems,
+  fruit skin, or seeds; wear gloves if sensitive skin reacts when handling fruit.
+
+sun: partial-shade
+spacing: 180 # inches (15 ft spread)
+zones: { min: 5a, max: 8b }
+
+plantingWindows:
+  - zones: { min: 8a, max: 9b }
+    method: transplant
+    months: { from: 12, to: 2 }
+
+tasks:
+  water: { everyDays: 7, pausedStages: [dormant] }
+  feed: { everyDays: 180, window: { from: 3, to: 6 } }
+  harvest: { everyDays: 7, window: { from: 7, to: 9 } }
+  inspect: { everyDays: 30 }
+
+feederClass: light
+feedingPlan:
+  vegetative:
+    emphasis: balanced
+    note: Keep soil rich with organic matter and mulch; light balanced feeding in spring if needed.
+
+harvest:
+  parts:
+    - part: fruit flesh
+      when: Late summer when fruit softens and turns fragrant.
+      how: Pick gently and scoop out only the ripe pulp, discarding skin and seeds.
+      afterHarvest: continues
+      amountUnit: each
+
+toxicity:
+  people:
+    status: reported
+    note: >-
+      UF/IFAS Gardening Solutions warns that certain parts of Asimina triloba can be mildly toxic
+      to humans: eating the fruit skin or seeds can cause intestinal or stomach pain, handling the
+      fruit can irritate skin, and leaves or stems must not be consumed. Confirm the plant's
+      identity before eating any fruit.
+  pets:
+    status: none-found
+    animals: [dogs, cats]
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Pawpaw
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/trees-and-shrubs/trees/pawpaw/
+    accessed: 2026-12-24
+    note: zones 5a–8b, height 15–20 ft, cultivars 'Mango'/'Overleese'/'Collin's', soil, human caution
+  - name: "UF/IFAS Ask IFAS ST086/ENH245, Asimina triloba: Pawpaw"
+    url: https://ask.ifas.ufl.edu/publication/ST086/pdf
+    accessed: 2026-12-24
+    note: 15–20 ft height/spread, shade tolerance, wet-soil tolerance, few pests or diseases
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-24
