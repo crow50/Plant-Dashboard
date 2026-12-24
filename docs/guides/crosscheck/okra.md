@@ -11,5 +11,6 @@ Sources: UF/IFAS Gardening Solutions (GS), UF/IFAS Extension Nassau County (2017
 | Pests: aphids, spider mites, nematodes, stink bugs, whiteflies, thrips | GS | none | `nematodes`, `aphids`, `spider-mites` |
 | Toxicity — people | GS: fine hairs irritate skin | none | `reported` |
 | Toxicity — pets | none-found | none | `none-found` |
+| Pests (review 2026-12-24) | UF/IFAS GS okra (1.0, FL): aphids, cucumber beetles, melon thrips, southern green stink bug, whiteflies, caterpillars, spider mites | none | Confirmed; no issues.yaml entries yet (open) |
 
-Shaky points: several pests listed by GS (stink bugs, whiteflies, thrips, cucumber beetles) are not in `src/data/issues.yaml`.
+Shaky points (after review 2026-12-24): the listed pests are confirmed by UF/IFAS GS okra. None has an issues.yaml entry yet (open).
