@@ -13,5 +13,8 @@ Sources: UF/IFAS Gardening Solutions `Seminole Pumpkin` (GS), UF/IFAS Extension 
 | Harvest: 3–4 months after planting; stores up to 1 yr | GS, Hills | none | Months 6–11 |
 | Risks: gummy stem blight, caterpillars, nematodes, mealybugs, powdery mildew | GS, Hills, Polk | Gummy stem blight & caterpillars not in `issues.yaml` | Existing IDs + noted in text |
 | Toxicity — people & pets | GS/Hills (edible flesh, green fruit, flowers, seeds); ASPCA *C. maxima* butternut (dogs, cats, horses, no toxicity reported) | ASPCA page is *C. maxima*, not *C. moschata* specifically | `none-found` |
+| Planting window (review 2026-12-24) | UF/IFAS GS (1.0, FL): Feb to Apr in north and central Florida; Hillsborough (0.8, FL): Mar to Jun; Polk (0.8, FL): Mar to Apr optimal | Overlap Mar to Apr | Kept Mar to Jun; Mar to Apr noted as optimal |
+| Spacing (review 2026-12-24) | UF/IFAS GS (1.0, FL): 4 ft; Hillsborough (0.8, FL): 3 ft mounds | weights 1.0 versus 0.8 | Kept 4 ft |
+| Freezing (review 2026-12-24) | UF/IFAS Polk (0.8, FL): freezing weather not tolerated | none | minTempF 32 kept, now sourced |
 
-Shaky points: gummy stem blight and squash caterpillars are not yet in `issues.yaml`; ASPCA reference is *Cucurbita maxima* (butternut) rather than *C. moschata*; minor spacing difference (3 ft vs 4 ft) and planting window end (April vs June).
+Shaky points (after review 2026-12-24): planting window, spacing and freeze tolerance settled. Still open: gummy stem blight and squash caterpillars have no issues.yaml entries; the ASPCA page is for C. maxima, applied to C. moschata by genus and flagged.
