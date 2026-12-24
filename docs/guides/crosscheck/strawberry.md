@@ -12,7 +12,7 @@ Sources: UF/IFAS GCREC (University of Florida Strawberry Cultivars PDF), UF/IFAS
 | Diseases: *Colletotrichum* root rot, anthracnose fruit rot, *Botrytis* gray mold | GCREC PDF | none | `anthracnose`, `gray-mold`, `root-rot` |
 | Toxicity — people | none-found | none | `none-found` |
 | Toxicity — pets | ASPCA lists *Fragaria* spp. (no toxicity reported) | none | `none-found` for dogs, cats, horses |
+| 'Strawberry Festival' planting and spacing (review 2026-12-24) | UF/IFAS GCREC cultivar sheet (1.0, FL, West Central Florida): in-row spacing 15 to 16 in; planting October 10 to 20 | none | Confirmed as cultivar-specific |
+| Pets: Fragaria (review 2026-12-24) | ASPCA strawberry (0.7): no toxicity reported | none | none-found kept |
 
-Shaky points: exact Oct planting window and 15–16 in spacing come from the 'Strawberry Festival'
-benchmark; no numeric `minTempF` is included because Florida frost protection varies between
-foliage and open blossoms; pesticide/slug-pellet residue is the primary pet concern around beds.
+Shaky points (after review 2026-12-24): the October planting and 15 to 16 in spacing are confirmed by the GCREC sheet and are cultivar-specific ('Strawberry Festival'). Still open: numeric minTempF (frost tolerance varies by stage); slug-pellet residue is a care note, not a plant fact.
