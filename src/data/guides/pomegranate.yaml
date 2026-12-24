@@ -1,0 +1,78 @@
+# Pomegranate (Punica granatum), tuned to Florida 9b.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Pomegranate
+lifecycle: perennial
+lifecycleNote: >-
+  Deciduous shrub or small tree hardy across USDA zones 7 to 11. Dooryard trees have persisted
+  decades in North and Central Florida.
+layer: shrub
+uses: [fruit, ornamental]
+description: >-
+  A drought-tolerant deciduous fruit shrub or small tree (Punica granatum) reaching 6 to 12 feet
+  as a bushy shrub (up to 20 feet trained as a tree). UF/IFAS notes Florida-tested cultivars such
+  as 'Girkanets', 'Kazake', 'Wonderful', 'Al-sirin-nar', 'Medovyi Vahsha', 'Christine', and
+  'Salavatski'.
+careNotes: >-
+  Plant in full sun for maximum fruit production in well-drained sandy soil. Once established,
+  pomegranates need very little water, though supplemental irrigation in mid to late summer
+  encourages flowering. Keep pruning light and maintain good airflow to reduce fungal spots.
+advisory: >-
+  Florida's humid summers drive heavy fungal disease pressure (especially anthracnose, leaf
+  blotch, and fruit spot), which can cause severe fruit loss if unmanaged. Clean up fallen fruit
+  promptly and keep peels and loose seeds away from pets.
+
+sun: full-sun
+spacing: 120 # inches (10 ft)
+zones: { min: 7a, max: 11b }
+
+plantingWindows:
+  - zones: { min: 8a, max: 9b }
+    method: transplant
+    months: { from: 12, to: 2 }
+
+tasks:
+  water: { everyDays: 10, pausedStages: [dormant] }
+  feed: { everyDays: 180, window: { from: 2, to: 6 } }
+  harvest: { everyDays: 14, window: { from: 9, to: 11 } }
+  inspect: { everyDays: 21 }
+
+feederClass: light
+feedingPlan:
+  vegetative:
+    emphasis: balanced
+    note: Light spring and early summer feeding supports steady fruiting without excess soft growth.
+
+harvest:
+  parts:
+    - part: fruit
+      when: Late summer through late fall when rind colors deeply and sounds metallic when tapped.
+      how: Clip fruit cleanly from stems with pruners rather than tearing branches.
+      afterHarvest: continues
+      amountUnit: each
+
+risks:
+  - issueId: anthracnose
+    note: Major Florida fungal disease causing leaf spots, twig dieback, and sunken fruit rot in wet summers.
+
+toxicity:
+  people:
+    status: none-found
+  pets:
+    status: none-found
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Pomegranates
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/pomegranates/
+    accessed: 2026-12-24
+    note: zones 7–11, 6–12 ft shrub / 20 ft tree, cultivars, full sun, drought tolerance, leaf blotch/fruit spot
+  - name: "UF/IFAS Ask IFAS PP349, Diseases of Pomegranate (Punica granatum) in Florida"
+    url: https://ask.ifas.ufl.edu/publication/pp349
+    accessed: 2026-12-24
+    note: Colletotrichum anthracnose prevalence in Florida's wet humid summers
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-24
