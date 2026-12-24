@@ -10,5 +10,6 @@ Sources: UF/IFAS Ask IFAS HS303, UF/IFAS Extension Sarasota County (2025).
 | Pollination: plant 2+ distinct varieties / hand-pollinate | Sarasota | none | Same |
 | Toxicity — people | none-found | none | `none-found` |
 | Toxicity — pets | none-found | none | `none-found` |
+| 9b edge (review 2026-12-24) | UF/IFAS HS303 (1.0, FL): grows in climates mostly free of frosts and freezes; UF/IFAS Sarasota (1.0, FL): freezing can kill plants, especially yellow-skinned types | no numeric figure | Kept 10a to 11b; 9b cutting window flagged |
 
-Shaky points: **Zone 9b edge** — HS303 notes pitaya thrives in mostly frost-free climates and no exact numeric `minTempF` is given.
+Shaky points (after review 2026-12-24): the 9b edge is outside the UF frost-free range, with no numeric minTempF in the UF text read. The 9b to 10a cutting window (April to August) is flagged as outside the listed range. Still open: numeric minTempF.
