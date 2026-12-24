@@ -1,4 +1,5 @@
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import PlantList from '../plants/PlantList';
 import { useGardenStore, useRecords } from '../db/react';
 import { isTopLevel, parentChoices } from '../db/nesting';
 import AreaForm from './AreaForm';
@@ -57,8 +58,10 @@ export function EditAreaPage() {
 
 export function AreaPage() {
   const { areas, area } = useAreaInAddress();
+  const allPlants = useRecords('plant');
   if (!area) return <Navigate to="/garden" replace />;
 
+  const plants = allPlants.filter(p => p.areaId === area.id);
   const zone = effectiveZone(area, areas);
   const soil = effectiveSoil(area, areas);
   const parent = areas.find(a => a.id === area.parentAreaId);
@@ -131,7 +134,11 @@ export function AreaPage() {
       )}
       <section className="space-y-2">
         <h2 className="text-lg font-semibold text-white">Plants</h2>
-        <p className="text-sm text-garden-300">No Plants here yet.</p>
+        {plants.length === 0 && <p className="text-sm text-garden-300">No Plants here yet.</p>}
+        <PlantList plants={plants} />
+        <Link to={`/plants/new?area=${area.id}`} className="btn-primary block text-center">
+          Add a Plant
+        </Link>
       </section>
     </div>
   );

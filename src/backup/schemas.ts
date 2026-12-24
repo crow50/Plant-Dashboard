@@ -5,12 +5,13 @@ import {
   AREA_KINDS,
   LOCATION_SOURCES,
   NON_TASK_LOG_KINDS,
+  REMOVAL_REASONS,
   SUPPLY_CATEGORIES,
   TASK_STATUSES,
   type Records,
   type StoreName,
 } from '../db/records';
-import { STAGES, TASK_KINDS } from '../guides/constants';
+import { LAYERS, STAGES, TASK_KINDS } from '../guides/constants';
 import { pausedAndTimed } from '../guides/recurrence';
 import { UNITS } from '../supplies/units';
 
@@ -70,7 +71,16 @@ export const SCHEMAS: { [S in StoreName]: v.GenericSchema<unknown, Records[S]> }
     ),
     dismissedPairs: v.array(v.string()),
   }),
-  plant: record({}),
+  plant: record({
+    guideId: text,
+    areaId: text,
+    name: text,
+    stage,
+    layer: v.optional(v.picklist(LAYERS)),
+    addedOn: calendarDate,
+    removedOn: v.optional(calendarDate),
+    removalReason: v.optional(v.picklist(REMOVAL_REASONS)),
+  }),
   customPlantGuide: record({}),
   task: record({
     plantId: text,

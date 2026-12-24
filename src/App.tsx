@@ -9,6 +9,8 @@ import { useRecords, useStoreStatus } from './db/react';
 import CreateGarden from './pages/CreateGarden';
 import OnboardingPrototype from './pages/onboarding-prototype'; // PROTOTYPE (issue #55), remove with the hook below
 import TodayPrototype from './pages/today-prototype'; // PROTOTYPE (issue #42), remove with the hook below
+import AddPlantPage from './plants/AddPlantPage';
+import PlantPage from './plants/PlantPage';
 import { reloadIntoNewest } from './pwa/update';
 import GardenTab from './tabs/Garden';
 import SettingsTab from './tabs/Settings';
@@ -43,6 +45,8 @@ export default function App() {
             <Route path="/garden/areas/new" element={<NewAreaPage />} />
             <Route path="/garden/areas/:areaId" element={<AreaPage />} />
             <Route path="/garden/areas/:areaId/edit" element={<EditAreaPage />} />
+            <Route path="/plants/new" element={<AddPlantPage />} />
+            <Route path="/plants/:plantId" element={<PlantPage />} />
             <Route path="/shed" element={<Shed />} />
             <Route path="/shed/new" element={<NewSupplyPage />} />
             <Route path="/shed/:supplyId" element={<SupplyPage />} />

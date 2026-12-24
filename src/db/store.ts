@@ -4,6 +4,19 @@ import { format } from 'date-fns';
 import { openDB, type IDBPDatabase, type IDBPTransaction } from 'idb';
 import { planImport, type ImportMode } from './merge';
 import {
+  planAddPlant,
+  planDeletePlant,
+  planRemovePlant,
+  planRestorePlant,
+  planSetStage,
+  planUpdatePlant,
+  type GuideTasks,
+  type NewPlant,
+  type PlantDetails,
+  type Removal,
+} from './plantPlanners';
+import { toLocalDate } from '../scheduling/dates';
+import {
   latestVersion,
   MIGRATIONS,
   UpdateRequiredError,
@@ -36,7 +49,9 @@ import {
   type Change,
   type Garden,
   type LogEntry,
+  type Plant,
   type Records,
+  type Stage,
   type StoreName,
   type StoredRecord,
   type Supply,
@@ -341,6 +356,44 @@ export async function openGardenStore({
 
     async deleteSupply(id: string) {
       await execute(['supply'], ({ supply }, ctx) => planDeleteSupply(supply, id, ctx));
+    },
+
+    /** A Plant from a guide, with the Tasks the guide starts it with. */
+    async addPlant(input: NewPlant, guideTasks: GuideTasks) {
+      const changes = await execute(['plant', 'area', 'task'], ({ area }, ctx) =>
+        planAddPlant(area, input, guideTasks, toLocalDate(now()), ctx),
+      );
+      return (changes.find(c => c.store === 'plant') as { put: Plant }).put;
+    },
+
+    async updatePlant(id: string, details: PlantDetails) {
+      await execute(['plant', 'area'], ({ plant, area }, ctx) =>
+        planUpdatePlant(plant, area, id, details, ctx),
+      );
+    },
+
+    async setPlantStage(id: string, stage: Stage, guideTasks: GuideTasks) {
+      await execute(['plant', 'task', 'logEntry'], ({ plant, task, logEntry }, ctx) =>
+        planSetStage(plant, task, logEntry, id, stage, guideTasks, toLocalDate(now()), ctx),
+      );
+    },
+
+    async removePlant(id: string, removal: Removal) {
+      await execute(['plant', 'task'], ({ plant, task }, ctx) =>
+        planRemovePlant(plant, task, id, removal, toLocalDate(now()), ctx),
+      );
+    },
+
+    async restorePlant(id: string, guideTasks: GuideTasks) {
+      await execute(['plant', 'task', 'logEntry'], ({ plant, task, logEntry }, ctx) =>
+        planRestorePlant(plant, task, logEntry, id, guideTasks, toLocalDate(now()), ctx),
+      );
+    },
+
+    async deletePlant(id: string) {
+      await execute(['plant', 'task', 'logEntry'], ({ plant, task, logEntry }, ctx) =>
+        planDeletePlant(plant, task, logEntry, id, ctx),
+      );
     },
 
     close() {

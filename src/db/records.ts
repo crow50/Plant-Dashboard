@@ -1,5 +1,5 @@
 // The stored shape of a Garden (issue #41). Each slice adds its own fields as it is built.
-import type { STAGES, TASK_KINDS } from '../guides/constants';
+import type { LAYERS, STAGES, TASK_KINDS } from '../guides/constants';
 import type { GuideContent } from '../guides/schema';
 import type { Npk, Unit } from '../supplies/units';
 
@@ -65,10 +65,31 @@ export interface Area extends StoredRecord {
   dismissedPairs: string[];
 }
 
-export type Plant = StoredRecord;
 export type CustomPlantGuide = StoredRecord;
 export type TaskKind = (typeof TASK_KINDS)[number];
 export type Stage = (typeof STAGES)[number];
+export type Layer = (typeof LAYERS)[number];
+
+/** Why a Plant left the Garden (issue #72). Leaving is never a Stage. */
+export const REMOVAL_REASONS = ['died', 'finished', 'moved', 'other'] as const;
+export type RemovalReason = (typeof REMOVAL_REASONS)[number];
+
+/** One thing the owner grows: a tree, or a patch of the same thing (issue #72). Always something they have. */
+export interface Plant extends StoredRecord {
+  /** The Plant Guide it was added from: a built-in guide's id, later a Custom Plant Guide's. */
+  guideId: string;
+  areaId: string;
+  /** What the owner calls it; starts as the guide's name. */
+  name: string;
+  stage: Stage;
+  /** Overrides the guide's Layer. */
+  layer?: Layer;
+  /** Local calendar date, YYYY-MM-DD. */
+  addedOn: string;
+  /** Set when it left the Garden; the Plant and its Log Entries are kept. */
+  removedOn?: string;
+  removalReason?: RemovalReason;
+}
 
 /** How a Task repeats (issue #44). The Plant Guide supplies the default per kind; a Plant can override it. */
 export type Recurrence = NonNullable<NonNullable<GuideContent['tasks']>[TaskKind]>;

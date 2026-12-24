@@ -1,0 +1,327 @@
+import { format, parseISO } from 'date-fns';
+import { useState } from 'react';
+import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
+import { orderAreas } from '../areas/areas';
+import { useGardenStore, useRecords } from '../db/react';
+import { REMOVAL_REASONS, type Plant, type RemovalReason, type Stage } from '../db/records';
+import { LAYERS, STAGES } from '../guides/constants';
+import type { BuiltInGuide } from '../guides/schema';
+import Toxicity from '../guides/Toxicity';
+import { toLocalDate } from '../scheduling/dates';
+import Failure from '../supplies/Failure';
+import { useSave } from '../supplies/useSave';
+import { everyText, guideById, KIND_LABELS, retiredGuideById, STAGE_LABELS, words } from './guides';
+
+const day = (date: string) => format(parseISO(date), 'PP');
+const REASON_LABELS: Record<RemovalReason, string> = {
+  died: 'It died',
+  finished: 'Its season is over',
+  moved: 'I moved it out of the Garden',
+  other: 'Another reason',
+};
+
+export default function PlantPage() {
+  const { plantId } = useParams();
+  const plant = useRecords('plant').find(p => p.id === plantId);
+  if (!plant) return <Navigate to="/garden" replace />;
+  return <PlantDetail key={plant.id} plant={plant} />;
+}
+
+function PlantDetail({ plant }: { plant: Plant }) {
+  const store = useGardenStore();
+  const navigate = useNavigate();
+  const areas = useRecords('area');
+  const tasks = useRecords('task').filter(t => t.plantId === plant.id && t.status === 'open');
+  const guide = guideById(plant.guideId);
+  const area = areas.find(a => a.id === plant.areaId);
+  const { save, saving, failure } = useSave();
+  const [panel, setPanel] = useState<'edit' | 'remove' | 'delete'>();
+  const toggle = (next: typeof panel) => setPanel(current => (current === next ? undefined : next));
+  const layer = plant.layer ?? guide?.layer;
+
+  return (
+    <div className="space-y-4">
+      <Link to={area ? `/garden/areas/${area.id}` : '/garden'} className="text-sm text-garden-300">
+        ← {area?.name ?? 'Garden'}
+      </Link>
+      <section className="card space-y-2 p-6">
+        <h1 className="text-2xl font-semibold text-white">{plant.name}</h1>
+        <p className="text-garden-200">
+          {guide?.name ?? 'Plant Guide no longer available'}
+          {area && ` · in ${area.name}`}
+        </p>
+        {plant.removedOn ? (
+          <p className="text-sm text-amber-200">
+            Removed {day(plant.removedOn)}
+            {plant.removalReason && ` (${REASON_LABELS[plant.removalReason].toLowerCase()})`}.
+          </p>
+        ) : (
+          <div className="flex items-center gap-3">
+            <label htmlFor="stage" className="text-sm text-garden-200">
+              Stage
+            </label>
+            <select
+              id="stage"
+              className="select w-auto"
+              value={plant.stage}
+              disabled={saving || !guide}
+              onChange={e => void save(() => store.setPlantStage(plant.id, e.target.value as Stage, guide?.tasks ?? {}))}
+            >
+              {STAGES.map(s => (
+                <option key={s} value={s}>
+                  {STAGE_LABELS[s]}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
+        <p className="text-sm text-garden-300">Added {day(plant.addedOn)}.</p>
+        <Failure message={failure} />
+      </section>
+
+      {!plant.removedOn && (
+        <section className="space-y-2">
+          <h2 className="text-lg font-semibold text-white">Coming up</h2>
+          {tasks.length === 0 && <p className="text-sm text-garden-300">No Tasks for this Stage.</p>}
+          <ul className="space-y-1 text-sm text-garden-100">
+            {[...tasks]
+              .sort((a, b) => a.dueDate.localeCompare(b.dueDate))
+              .map(t => (
+                <li key={t.id} className="card-sm flex justify-between p-3">
+                  <span>{KIND_LABELS[t.kind]}</span>
+                  <span className="text-garden-300">
+                    {t.dueDate <= toLocalDate(new Date()) ? 'Due today' : `Due ${day(t.dueDate)}`}
+                  </span>
+                </li>
+              ))}
+          </ul>
+        </section>
+      )}
+
+      {guide ? <GuideFacts guide={guide} layer={layer} /> : <MissingGuide id={plant.guideId} />}
+
+      <section className="space-y-2">
+        <h2 className="text-lg font-semibold text-white">Manage</h2>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" className="btn-secondary" onClick={() => toggle('edit')}>
+            Edit
+          </button>
+          {plant.removedOn ? (
+            <button
+              type="button"
+              className="btn-secondary"
+              disabled={saving}
+              onClick={() => void save(() => store.restorePlant(plant.id, guide?.tasks ?? {}))}
+            >
+              Put back in the Garden
+            </button>
+          ) : (
+            <button type="button" className="btn-secondary" onClick={() => toggle('remove')}>
+              Remove
+            </button>
+          )}
+          <button type="button" className="btn-danger" onClick={() => toggle('delete')}>
+            Delete
+          </button>
+        </div>
+        {panel === 'edit' && <EditPanel plant={plant} guide={guide} onDone={() => setPanel(undefined)} />}
+        {panel === 'remove' && <RemovePanel plant={plant} onDone={() => setPanel(undefined)} />}
+        {panel === 'delete' && (
+          <div className="card-sm space-y-2 p-3 text-sm text-garden-100">
+            <p>
+              Delete is for a Plant added by mistake. It erases the Plant, its Tasks and its care history. To
+              keep the history, use Remove.
+            </p>
+            <button
+              type="button"
+              className="btn-danger"
+              disabled={saving}
+              onClick={() =>
+                void save(async () => {
+                  await store.deletePlant(plant.id);
+                  navigate(area ? `/garden/areas/${area.id}` : '/garden', { replace: true });
+                })
+              }
+            >
+              Delete {plant.name}
+            </button>
+          </div>
+        )}
+      </section>
+    </div>
+  );
+}
+
+function MissingGuide({ id }: { id: string }) {
+  const retired = retiredGuideById(id);
+  return (
+    <p className="card-sm p-3 text-sm text-garden-200">
+      This Plant's guide has been retired
+      {retired?.retired.reason && `: ${retired.retired.reason}`}. Its care history is kept.
+    </p>
+  );
+}
+
+function stamp(guide: BuiltInGuide, section: 'core' | 'feeding' | 'companions') {
+  const s = guide.reviews[section];
+  return s ? `Reviewed by ${s.by} on ${day(s.on)}` : 'Not reviewed yet';
+}
+
+function GuideFacts({ guide, layer }: { guide: BuiltInGuide; layer?: string }) {
+  const facts: [string, string | undefined][] = [
+    ['Lifecycle', words(guide.lifecycle)],
+    ['Layer', layer && words(layer)],
+    ['Sun', guide.sun && words(guide.sun)],
+    ['Soil pH', guide.soilPh && `${guide.soilPh.min} to ${guide.soilPh.max}`],
+    ['Spacing', guide.spacing !== undefined ? `${guide.spacing} in` : undefined],
+    ['Days to maturity', guide.daysToMaturity && `${guide.daysToMaturity.min} to ${guide.daysToMaturity.max}`],
+    ['Hardiness Zones', guide.zones && `${guide.zones.min} to ${guide.zones.max}`],
+    ['Lowest temperature', guide.minTempF !== undefined ? `${guide.minTempF}°F` : undefined],
+  ];
+  return (
+    <>
+      <section className="card space-y-2 p-4">
+        <h2 className="text-lg font-semibold text-white">About this plant</h2>
+        <p className="text-xs text-garden-300">Facts: {stamp(guide, 'core')}.</p>
+        {guide.description && <p className="text-sm text-garden-100">{guide.description}</p>}
+        <dl className="grid grid-cols-2 gap-2 text-sm text-garden-200">
+          {facts.map(([term, value]) => (
+            <div key={term} className="contents">
+              <dt>{term}</dt>
+              <dd>{value ?? 'Not set'}</dd>
+            </div>
+          ))}
+        </dl>
+        {guide.careNotes && <p className="text-sm text-garden-100">{guide.careNotes}</p>}
+      </section>
+      {guide.advisory && (
+        <section className="card-sm space-y-1 p-3 text-sm text-garden-100">
+          <h2 className="font-semibold text-white">Good to know</h2>
+          <p>{guide.advisory}</p>
+        </section>
+      )}
+      <Toxicity toxicity={guide.toxicity} />
+      <section className="space-y-1 text-sm text-garden-200">
+        <h2 className="text-lg font-semibold text-white">Care schedule</h2>
+        <ul className="list-disc pl-5">
+          {(Object.entries(guide.tasks) as [keyof typeof KIND_LABELS, { everyDays: number }][]).map(([kind, r]) => (
+            <li key={kind}>
+              {KIND_LABELS[kind]} {everyText(r.everyDays)}
+            </li>
+          ))}
+        </ul>
+        <p className="text-xs text-garden-300">Feeding: {stamp(guide, 'feeding')}. Companions: {stamp(guide, 'companions')}.</p>
+      </section>
+    </>
+  );
+}
+
+function EditPanel({ plant, guide, onDone }: { plant: Plant; guide?: BuiltInGuide; onDone: () => void }) {
+  const store = useGardenStore();
+  const areas = useRecords('area');
+  const [name, setName] = useState(plant.name);
+  const [areaId, setAreaId] = useState(plant.areaId);
+  const [layer, setLayer] = useState(plant.layer ?? '');
+  const { save, saving, failure } = useSave();
+  const choices = orderAreas(areas).flatMap(({ area, children }) => [area, ...children]);
+
+  return (
+    <form
+      className="card-sm space-y-3 p-3"
+      onSubmit={e => {
+        e.preventDefault();
+        void save(async () => {
+          await store.updatePlant(plant.id, {
+            name,
+            areaId,
+            layer: LAYERS.find(l => l === layer),
+          });
+          onDone();
+        });
+      }}
+    >
+      <div>
+        <label htmlFor="edit-name" className="label">
+          Name
+        </label>
+        <input id="edit-name" className="input" value={name} onChange={e => setName(e.target.value)} />
+      </div>
+      <div>
+        <label htmlFor="edit-area" className="label">
+          Area
+        </label>
+        <select id="edit-area" className="select" value={areaId} onChange={e => setAreaId(e.target.value)}>
+          {choices.map(a => (
+            <option key={a.id} value={a.id}>
+              {a.name}
+            </option>
+          ))}
+        </select>
+      </div>
+      <div>
+        <label htmlFor="edit-layer" className="label">
+          Layer
+        </label>
+        <select id="edit-layer" className="select" value={layer} onChange={e => setLayer(e.target.value as typeof layer)}>
+          <option value="">{guide ? `Guide's: ${words(guide.layer)}` : "Guide's"}</option>
+          {LAYERS.map(l => (
+            <option key={l} value={l}>
+              {words(l)}
+            </option>
+          ))}
+        </select>
+      </div>
+      <Failure message={failure} />
+      <button type="submit" className="btn-primary" disabled={saving || !name.trim()}>
+        Save
+      </button>
+    </form>
+  );
+}
+
+function RemovePanel({ plant, onDone }: { plant: Plant; onDone: () => void }) {
+  const store = useGardenStore();
+  const today = toLocalDate(new Date());
+  const [date, setDate] = useState(today);
+  const [reason, setReason] = useState<RemovalReason>('finished');
+  const { save, saving, failure } = useSave();
+
+  return (
+    <form
+      className="card-sm space-y-3 p-3"
+      onSubmit={e => {
+        e.preventDefault();
+        void save(async () => {
+          await store.removePlant(plant.id, { date, reason });
+          onDone();
+        });
+      }}
+    >
+      <p className="text-sm text-garden-100">
+        Removing keeps the Plant and its history, and cancels its Tasks.
+      </p>
+      <div>
+        <label htmlFor="removed-on" className="label">
+          Removed on
+        </label>
+        <input id="removed-on" type="date" className="input" value={date} max={today} onChange={e => setDate(e.target.value)} />
+      </div>
+      <div>
+        <label htmlFor="removed-why" className="label">
+          Why
+        </label>
+        <select id="removed-why" className="select" value={reason} onChange={e => setReason(e.target.value as RemovalReason)}>
+          {REMOVAL_REASONS.map(r => (
+            <option key={r} value={r}>
+              {REASON_LABELS[r]}
+            </option>
+          ))}
+        </select>
+      </div>
+      <Failure message={failure} />
+      <button type="submit" className="btn-primary" disabled={saving || !date}>
+        Remove {plant.name}
+      </button>
+    </form>
+  );
+}
