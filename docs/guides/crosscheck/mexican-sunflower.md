@@ -8,5 +8,6 @@ Sources: UF/IFAS Assessment (2026), UF/IFAS Extension Charlotte County (2024).
 | Non-edible support species | User prompt | none | `uses: [biomass, pollinator]` |
 | Toxicity — people | none-found | none | `none-found` |
 | Toxicity — pets | none-found | none | `none-found` |
+| Species: T. diversifolia versus annual T. rotundifolia (review 2026-12-24) | UF/IFAS Assessment (1.0, FL) for T. diversifolia: predicted invasive, not recommended; UF/IFAS Charlotte blog (1.0, FL): the Florida-friendly annual Mexican sunflower is T. rotundifolia, not a problem species | conflict: the common name covers both | Flagged for EJ: the guide describes the species UF does not recommend |
 
-Shaky points: **Major policy conflict** — *Tithonia diversifolia* is predicted invasive statewide by UF/IFAS Assessment (2026). Confirm species carefully versus annual *T. rotundifolia*.
+Shaky points (after review 2026-12-24): the policy conflict is confirmed. The guide describes Tithonia diversifolia, which UF/IFAS Assessment predicts invasive and not recommended. The Florida-friendly annual Mexican sunflower is T. rotundifolia, a different plant. Whether the guide stays, changes species or is dropped is EJ's decision; not decided here.
