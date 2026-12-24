@@ -1,0 +1,84 @@
+# Malabar spinach (Basella alba), tuned to Florida 9b.
+# Longevity spinach (Gynura procumbens) is a separate heat-tolerant green and will get its own
+# guide later.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Malabar spinach
+lifecycle: annual
+lifecycleNote: >-
+  Extremely frost-vulnerable vine that grows as a perennial in Zone 10 and warmer but behaves as a
+  warm-season annual in Zone 9b and north-central Florida.
+layer: vine
+uses: [vegetable]
+description: >-
+  A heat-loving climbing vine (Basella alba) with thick, glossy dark green leaves that thrive in
+  Florida summer heat when true spinach bolts immediately. Leaves have a mildly succulent,
+  slightly viscous texture well suited to sautés, soups, and stews. The red-stemmed form
+  (B. rubra) is often grown ornamentally. Longevity spinach (Gynura procumbens) is a separate
+  species covered in its own guide.
+careNotes: >-
+  Direct-sow seeds 1/4 inch deep once soil reaches 65 to 75°F (late spring in north-central
+  Florida); soaking seeds helps speed the 2 to 3 week germination. Space rows 12 to 18 inches
+  apart and thin seedlings to 6 inches (transplants 12 inches apart). Give it a trellis or fence
+  to climb for cleaner harvests and better airflow.
+advisory: >-
+  Very sensitive to frost; expect vines to decline when temperatures dip to freezing in Zone 9b.
+  Shorter fall days and drought trigger flowering, which can turn the leaves bitter.
+
+sun: full-sun
+spacing: 12 # inches for transplants (6 in thinned seedlings; 12–18 in rows)
+zones: { min: 9b, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: seed
+    months: { from: 4, to: 6 }
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 5, to: 6 }
+
+tasks:
+  water: { everyDays: 3 }
+  feed: { everyDays: 30, window: { from: 5, to: 9 } }
+  harvest: { everyDays: 7 }
+  inspect: { everyDays: 30 }
+
+feederClass: moderate
+feedingPlan:
+  vegetative:
+    emphasis: balanced
+    note: Keep soil evenly moist and lightly fed during warm-season vining to prevent bitterness.
+
+harvest:
+  parts:
+    - part: leaves and tender shoot tips
+      when: Throughout summer before short days and dryness trigger heavy flowering.
+      how: Pinch or snip young leaves and tender vine tips regularly to keep growth lush.
+      afterHarvest: regrows
+      amountUnit: oz
+  regrowthAdvice: Frequent picking delays flowering and encourages branching side shoots.
+
+risks:
+  - issueId: aphids
+  - issueId: nematodes
+
+toxicity:
+  people: { status: none-found }
+  pets:
+    status: none-found
+
+sources:
+  - name: UF/IFAS Ask IFAS HS1371, Florida Cultivation Guide for Malabar Spinach
+    url: https://ask.ifas.ufl.edu/publication/hs1371
+    accessed: 2026-12-24
+    note: Basella alba vs B. rubra, seed depth, spacing, 65–75°F soil temp, germination, frost sensitivity, Zone 10 perennial vs annual
+  - name: UF/IFAS Extension Charlotte County, Malabar spinach — not that bad after all (2020)
+    url: https://blogs.ifas.ufl.edu/charlotteco/2020/07/29/malabar-spinach-not-that-bad-after-all/
+    accessed: 2026-12-24
+    note: summer vine growth, slightly viscous stew-thickening texture, flowering/bitterness trigger
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-24
