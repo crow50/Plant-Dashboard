@@ -61,7 +61,8 @@ toxicity:
   pets:
     status: reported
     note: >-
-      ASPCA lists citrus species (e.g., Citrus sinensis) as toxic to dogs, cats and horses due
+      ASPCA lists citrus species (e.g., Citrus sinensis, orange; read 2026-12-24, applied by genus to
+      satsuma) as toxic to dogs, cats and horses due
       to essential oils, psoralens and citric acid in stems, leaves, peels and seeds, causing
       vomiting, diarrhea, depression and potential dermatitis. Confirm which plant you have.
 
