@@ -22,10 +22,10 @@ advisory: >-
   major pest or disease problems in Florida.
 
 sun: full-sun
-soilPh: { min: 5.5, max: 6.5 }
+soilPh: { min: 5.5, max: 7.0 }
 spacing: 96 # inches (8 ft for hedge/shrub spacing)
-zones: { min: 8a, max: 11a }
-minTempF: 28 # fruit damaged below 28°F per UF/IFAS Gardening Solutions
+zones: { min: 8a, max: 11b }
+minTempF: 28 # fruit damaged below 28°F (UF/IFAS Gardening Solutions and Ask IFAS HS1424)
 
 tasks:
   water:
@@ -65,7 +65,7 @@ sources:
   - name: UF/IFAS Ask IFAS HS1424, Growing Feijoa Fruit in Florida
     url: https://ask.ifas.ufl.edu/publication/HS1424
     accessed: 2026-12-24
-    note: "'Precocious' pollinator, Sep-Nov harvest, 2-4 yrs to first fruit, 30-40 yr life, cold storage 4-7 weeks, non-invasive"
+    note: "'Precocious' pollinator, Sep-Nov harvest, 2-4 yrs to first fruit, 30-40 yr life, cold storage 4-7 weeks, non-invasive; tree injury likely below 20°F, fruit injury below 28°F, pH 5.5 to 7.0"
   - name: UF/IFAS Assessment of Non-Native Plants, Feijoa sellowiana
     url: https://assessment.ifas.ufl.edu/assessments/feijoa-sellowiana/
     accessed: 2026-12-24
