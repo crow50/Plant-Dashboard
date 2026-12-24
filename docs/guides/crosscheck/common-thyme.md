@@ -18,5 +18,8 @@ Sources: UF/IFAS Gardening Solutions `Thyme` (GS), UF/IFAS Extension Pasco Count
 | Risks: root rot; otherwise no significant problems | Pasco (root rot), NCSU (no significant problems) | none | `root-rot` |
 | Toxicity — people | GS/NCSU culinary use; no MedlinePlus monograph found for *T. vulgaris* | none | `none-found` (app renders fixed wording + identity reminder) |
 | Toxicity — pets | ASPCA lists *Thymus vulgaris* with no toxicity for dogs, cats and horses | Look-alike *Coleus amboinicus* (Spanish thyme) IS listed by ASPCA as toxic to dogs, cats and horses | `none-found` for *T. vulgaris*, with explicit *Coleus amboinicus* look-alike warning in `advisory` |
+| Planting months (review 2026-12-24) | UF/IFAS GS thyme (1.0, FL): seed in 'late fall or early spring' | Month mapping (Oct to Nov, Feb to Mar) is ours | Kept; flagged as our translation |
+| Pets: Spanish thyme look-alike (review 2026-12-24) | ASPCA Spanish thyme (0.7): Coleus amboinicus toxic to dogs, cats, horses | none | Confirmed; advisory kept |
+| Pets: common thyme (review 2026-12-24) | ASPCA thyme (0.7): Thymus vulgaris non-toxic to dogs, cats, horses | none | none-found consistent |
 
-Shaky points: no numbered Ask IFAS EDIS fact sheet for *T. vulgaris*; no numeric `minTempF` threshold; planting window months (Oct–Nov, Feb–Mar) map narrative "late fall" and "early spring" phrasing to Zone 9b calendar months; no MedlinePlus human monograph found for *T. vulgaris*; look-alike confusion with Spanish thyme (*Coleus amboinicus*) is a real pet-safety hazard.
+Shaky points (after review 2026-12-24): look-alike hazard confirmed by ASPCA (Spanish thyme is toxic; common thyme is not). Planting months are our translation of GS's 'late fall or early spring'. Still open: numbered UF EDIS sheet for T. vulgaris, numeric minTempF, and a MedlinePlus monograph (not re-checked).
