@@ -1,17 +1,22 @@
 name: CI
 
+# Pull requests only. Nothing here deploys (Cloudflare's Git integration builds main, docs/deploy.md), so a push to
+# main runs no checks: they ran on the pull request. A change that only touches documentation skips CI.
 on:
   pull_request:
-  push:
-    branches: [main]
+    paths-ignore:
+      - '**/*.md'
+      - 'docs/**'
+      - '.scratch/**'
+      - '.github/renovate.json'
 
 permissions:
   contents: read
 
 concurrency:
-  # A new push to a PR cancels its older run; runs on main are never cancelled.
-  group: ci-${{ github.event.pull_request.number || github.sha }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  # A new commit on a pull request cancels the older run on that pull request.
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 # Job ids are the required check names on main (docs/ci.md). Do not rename one
 # without changing the branch ruleset.
