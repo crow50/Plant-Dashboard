@@ -1,0 +1,94 @@
+# Florida strawberry (Fragaria x ananassa), tuned to Florida 9b.
+# Covers UF/IFAS cultivars bred for Florida fall–spring production such as 'Florida Radiance',
+# 'Sweet Charlie', 'Strawberry Festival', and 'Florida Elyana'.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Florida strawberry
+lifecycle: perennial
+lifecycleNote: >-
+  Botanically a perennial, grown in Florida Zone 9b as a cool-season edible groundcover planted in
+  mid-October and harvested from mid-December through spring.
+layer: ground-cover
+uses: [fruit]
+description: >-
+  Cool-season strawberry (Fragaria x ananassa) bred by UF/IFAS for Florida fall, winter, and
+  spring production. 'Florida Radiance' offers an open habit with long pedicels for early, easy
+  picking; 'Sweet Charlie' is a soft, low-acid sweet U-pick favorite; 'Strawberry Festival' pairs
+  well with 15 to 16 inch spacing; and 'Florida Elyana' adds resistance to Colletotrichum root
+  rot, anthracnose fruit rot, and Botrytis gray mold.
+careNotes: >-
+  Plant bare-root or plug transplants in mid-October (October 10 to 20 is the UF/IFAS benchmark
+  for 'Strawberry Festival') spaced 15 to 16 inches apart with crowns right at soil level. Give
+  full sun and well-drained soil, and water at the soil line rather than over fruit and foliage to
+  reduce fungal fruit rots.
+advisory: >-
+  Summer heat and humidity encourage fungal disease and collapse after spring fruiting; treat
+  Florida plantings as a fall-to-spring cycle. Wash fruit thoroughly and keep beds free of
+  chemical slug pellets or pesticides if pets browse nearby.
+
+sun: full-sun
+spacing: 15 # inches (UF/IFAS GCREC: 15 to 16 in)
+zones: { min: 8a, max: 10b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 10, to: 10 }
+
+tasks:
+  water: { everyDays: 3 }
+  feed: { everyDays: 14, window: { from: 10, to: 4 } }
+  harvest: { everyDays: 3, window: { from: 12, to: 4 } }
+  inspect: { everyDays: 14 }
+
+feederClass: moderate
+feedingPlan:
+  vegetative:
+    emphasis: balanced
+    note: Keep nutrition steady from establishment through flowering and fruiting.
+  fruiting:
+    emphasis: potassium
+    note: Support heavy winter-to-spring fruit production with regular balanced to potassium-forward feeding.
+
+harvest:
+  parts:
+    - part: berries
+      when: Mid-December through spring when fully red and glossy.
+      how: Pick gently by the stem above the calyx, harvesting every 2 to 3 days in peak season.
+      afterHarvest: continues
+      amountUnit: oz
+  regrowthAdvice: Remove spent or moldy berries promptly to limit Botrytis gray mold and anthracnose.
+
+risks:
+  - issueId: anthracnose
+    note: Major Florida strawberry disease; 'Florida Elyana' offers improved resistance.
+  - issueId: gray-mold
+    note: Botrytis fruit rot spreads quickly in cool, wet, or crowded canopies.
+  - issueId: root-rot
+    note: Avoid burying crowns or overwatering poorly drained beds.
+
+toxicity:
+  people: { status: none-found }
+  pets:
+    status: none-found
+    animals: [dogs, cats, horses]
+
+sources:
+  - name: UF/IFAS GCREC, University of Florida Strawberry Cultivars
+    url: https://gcrec.ifas.ufl.edu/static/docs/pdf/UF_Strawberry_Cultivars.pdf
+    accessed: 2026-12-24
+    note: cultivars ('Florida Radiance', 'Strawberry Festival', 'Sweet Charlie', 'Florida Elyana'), Oct 10–20 planting, 15–16 in spacing, disease resistance
+  - name: UF/IFAS GCREC, UF/IFAS Strawberry Varieties (2026)
+    url: https://gcrec.ifas.ufl.edu/ufifas-strawberry-varieties/
+    accessed: 2026-12-24
+    note: Florida Radiance open habit and easy picking
+  - name: ASPCA Animal Poison Control, Strawberry
+    url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/strawberry
+    accessed: 2026-12-24
+    note: Fragaria spp. listing for dogs, cats, and horses (no toxicity reported)
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-24
