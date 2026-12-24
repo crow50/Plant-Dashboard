@@ -58,10 +58,8 @@ is an alias of `typescript@^7`, which provides the `tsc` that `npm run typecheck
 
 ## Lint baseline
 
-`eslint-suppressions.json` lists the violations that already existed in legacy and prototype code.
-A new violation fails `lint`. After fixing a listed violation or deleting a listed file, run
-`npx eslint . --prune-suppressions` and commit the result. `lint` forces this after a fix but not
-after a deletion. Do not add entries to it.
+`eslint-suppressions.json` is empty: the legacy and prototype code that needed it was removed (#85). A new
+violation fails `lint`. Do not add entries to it.
 
 ## Actions
 
