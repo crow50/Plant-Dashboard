@@ -10,5 +10,6 @@ Sources: UF/IFAS Plant Directory (*Eugenia uniflora*), UF/IFAS Ask IFAS FP202.
 | Pests: scale and caterpillars | FP202 | none | `scale-insects` |
 | Toxicity — people | none-found | none | `none-found` |
 | Toxicity — pets | none-found | none | `none-found` |
+| Invasive status and recommendation (review 2026-12-24) | UF/IFAS plant directory (1.0, FL) and UF/IFAS FP202 (1.0, FL): FISC Category 1 invasive; not recommended by UF/IFAS; invasive in south Florida, caution in central and north | conflicts with the guide's use as a fruiting shrub | Confirmed; the guide already says so; flagged for EJ |
 
-Shaky points: **Major policy conflict** — UF/IFAS explicitly discourages planting *Eugenia uniflora* due to invasive thicket formation dispersed by birds and mammals (Caution in Central/North FL, Invasive in South FL).
+Shaky points (after review 2026-12-24): the policy conflict is confirmed. UF/IFAS lists the plant as FISC Category 1 invasive and not recommended. The guide already says so in its header and lifecycle note. Whether it stays in the picker is EJ's decision, not settled here. No issues.yaml entries added.
