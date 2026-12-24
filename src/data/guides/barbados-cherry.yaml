@@ -24,7 +24,7 @@ advisory: >-
 sun: full-sun
 spacing: 120 # inches (10 ft)
 zones: { min: 9a, max: 11b }
-minTempF: 30
+minTempF: 30 # UF/IFAS St. Lucie: not cold-hardy; damaged by temperatures below 30°F
 
 plantingWindows:
   - zones: { min: 9a, max: 9b }
