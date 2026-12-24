@@ -1,0 +1,81 @@
+# Barbados cherry / Acerola (Malpighia emarginata), tuned to Florida 9b.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Barbados cherry
+lifecycle: perennial
+lifecycleNote: >-
+  Evergreen tropical/subtropical fruiting shrub or small tree suited to USDA zones 9 to 11.
+  Can suffer leaf and twig damage below 30°F during extended cold snaps.
+layer: shrub
+uses: [fruit, ornamental]
+description: >-
+  Also called acerola (Malpighia emarginata), an evergreen shrub or small tree prized for pink
+  flowers and bright red berries packed with vitamin C (often over 1,000 mg per 100 g fresh
+  fruit). Produces three to five crops per year in Florida. UF/IFAS recommends improved
+  cultivars 'Florida Sweet' and 'B-17'.
+careNotes: >-
+  Plant in full sun and well-drained soil. Water newly planted trees two to three times per week
+  for the first 2 to 3 months; mature trees are moderately drought-tolerant but fruit better with
+  regular water in dry spells. Mulch 2 to 3 inches deep (kept away from the trunk). Wear gloves
+  when pruning or harvesting because fine leaf hairs irritate skin.
+advisory: >-
+  Temperatures below 30°F can damage foliage and young trees; use frost cloth or grow in large
+  containers in Zone 9b if hard freezes are forecast. Fine leaf hairs can irritate bare skin.
+
+sun: full-sun
+spacing: 120 # inches (10 ft)
+zones: { min: 9a, max: 11b }
+minTempF: 30
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 3, to: 5 }
+
+tasks:
+  water: { everyDays: 5 }
+  feed: { everyDays: 60, window: { from: 3, to: 10 } }
+  harvest: { everyDays: 5, window: { from: 4, to: 11 } }
+  inspect: { everyDays: 30 }
+
+feederClass: moderate
+feedingPlan:
+  vegetative:
+    emphasis: balanced
+    note: Use balanced fertilizer; consider foliar iron, zinc, or boron on alkaline soils.
+
+harvest:
+  parts:
+    - part: berries
+      when: When bright red and slightly soft across 3 to 5 annual flushes.
+      how: Pick gently while wearing gloves; refrigerate or freeze soon after picking as fruit bruises quickly.
+      afterHarvest: continues
+      amountUnit: oz
+
+risks:
+  - issueId: aphids
+  - issueId: scale-insects
+  - issueId: nematodes
+  - issueId: bird-damage
+    note: Netting may be needed to protect ripening berries.
+
+toxicity:
+  people:
+    status: reported
+    note: >-
+      UF/IFAS Extension St. Lucie County notes the leaves are covered in fine hairs that can
+      irritate the skin; wear gloves when pruning or harvesting, and confirm the plant's identity.
+  pets:
+    status: none-found
+
+sources:
+  - name: UF/IFAS Extension St. Lucie County, Growing Barbados Cherry in Florida (2025)
+    url: https://blogs.ifas.ufl.edu/stlucieco/2025/08/20/growing-barbados-cherry-in-florida/
+    accessed: 2026-12-24
+    note: zones 9–11, <30°F cold sensitivity, 'Florida Sweet'/'B-17', irrigation, vitamin C, pests, skin-irritating leaf hairs
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-24
