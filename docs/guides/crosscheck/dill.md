@@ -10,5 +10,6 @@ Sources: UF/IFAS Extension Nassau County (2017), UF/IFAS Extension Pasco County 
 | Direct sow: 1/4 in deep, 12 in apart; Nov–Dec best | Nassau | none | Seed Oct–Dec |
 | Harvest: outer stems <= 1/3; seeds ~65 days | Nassau, Pasco | none | Same |
 | Toxicity — people & pets | ASPCA: essential oils cause dermatitis with prolonged contact | none | `reported` |
+| Pets (review 2026-12-24) | ASPCA dill (0.7): no toxicity reported for dogs, cats, horses | none | Changed pets to none-found; oil caution moved to the people note |
 
-Shaky points: fennel deferred to its own guide; bolts rapidly once warm weather arrives.
+Shaky points (after review 2026-12-24): ASPCA reports no toxicity for dill, so the dog, cat and horse 'reported' entry is removed. The essential-oil dermatitis caution stays under people. Still open: fennel stays for its own guide; the bolting claim was not re-checked.

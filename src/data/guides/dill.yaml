@@ -67,13 +67,9 @@ toxicity:
     status: reported
     note: >-
       Prolonged contact with dill foliage or essential oils may cause skin dermatitis in sensitive
-      individuals. Confirm the plant's identity before handling or consuming.
-  pets:
-    status: reported
-    animals: [dogs, cats, horses]
-    note: >-
-      ASPCA lists dill essential oils as capable of causing dermatitis with prolonged contact.
-      Confirm the plant's identity and avoid concentrated oils around pets.
+      individuals. ASPCA reports no toxicity for dill in dogs, cats and horses (read 2026-12-24); keep
+      concentrated oils away from pets anyway. Confirm the plant's identity before handling or consuming.
+  pets: { status: none-found }
 
 sources:
   - name: "UF/IFAS Extension Nassau County, Fact sheet: Dill (2017)"
