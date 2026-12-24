@@ -13,5 +13,7 @@ Sources: UF/IFAS Ask IFAS `MG050` (MG050), UF/IFAS Extension Sumter County (Sumt
 | Risks: fire blight, root/crown rot, birds, aphids | Sumter, NCSU | Fire blight not yet in `issues.yaml` | Existing IDs + fire blight noted in text |
 | Toxicity — people | Sumter (seeds inedible), NCSU (low-severity poison tag) | none | `reported` |
 | Toxicity — pets | NCSU (low-severity poison tag) | No separate ASPCA entry found | `reported` under precaution rule |
+| Bloom and fruit kill temperature (review 2026-12-24) | UF/IFAS Ask IFAS MG050 (1.0, FL): flowers and fruit killed below 27°F; tree survives 8 to 10°F | NC State (0.8 x 0.4 = 0.32): 28°F | Kept 27°F (UF outweighs); NC State dissent noted |
+| Fire blight (review 2026-12-24) | NC State (0.32): fire blight is troublesome on this tree | none | Open: no issues.yaml entry |
 
-Shaky points: fire blight is not yet in `issues.yaml`; no explicit Zone 9b planting window months; no separate ASPCA page for loquat (NC State low-severity tag used); 1°F difference on bloom freeze threshold (27°F vs 28°F).
+Shaky points (after review 2026-12-24): 27 versus 28°F settled to 27°F by MG050 (UF, weight 1.0 versus NC State's 0.32). Still open: fire blight issue entry; no ASPCA page (the low-severity NC State tag is used).
