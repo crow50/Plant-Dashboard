@@ -18,5 +18,8 @@ oregano (*Coleus amboinicus*) is a separate species and will get its own guide l
 | Toxicity — pets | ASPCA: *Origanum vulgare hirtum* toxic to dogs, cats, horses (mild vomiting/diarrhea) | Prompt noted pet flag only for Cuban oregano | `reported` for dogs, cats, horses; Cuban oregano (*Coleus amboinicus*) also flagged |
 | Upper zone 9 or 10 (review 2026-12-24) | UF/IFAS Santa Rosa demo sheet (1.0, FL): 5 through 10; UF/IFAS Pasco blog (1.0, FL): Italian oregano 5 to 9 | Equal weight | Disputed: kept 5a to 9b and flagged for EJ |
 | Pets: Greek oregano (review 2026-12-24) | ASPCA oregano (0.7): Origanum vulgare hirtum toxic to dogs, cats, horses | none | Confirmed; advisory kept |
+| Zones 5 to 9 versus 5 to 10 (review 2026-12-25) | UF/IFAS Santa Rosa (1.0, FL): 5 to 10; UF/IFAS Pasco (1.0, FL): 5 to 9 | equal weight; EJ chose the narrower range | Intersection: 5a to 9b, unchanged |
 
 Shaky points (after review 2026-12-24): the zone conflict is a tie between two UF/IFAS county sources, so it is disputed and flagged for EJ rather than decided. ASPCA confirms Greek oregano itself is toxic to pets. Still open: lethal minTempF (no figure in the sources read) and thrips (no issues.yaml entry).
+
+Shaky points (after review 2026-12-25): EJ chose the narrower of two tied UF/IFAS sources. The intersection is 5 to 9, which matches the guide's 5a to 9b, so the range is unchanged. Still open: lethal minTempF (none in the sources read); thrips (no issues.yaml entry).
