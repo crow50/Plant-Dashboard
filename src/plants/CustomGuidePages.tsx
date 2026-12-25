@@ -1,11 +1,13 @@
 import { useState } from 'react';
-import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useGardenStore, useRecords } from '../db/react';
 import Failure from '../supplies/Failure';
 import { useSave } from '../supplies/useSave';
 import CustomGuideForm from './CustomGuideForm';
 import type { GuideContent } from '../guides/schema';
 import { copyContent, guideById } from './guides';
+import { NotFoundRedirect } from '../components/NotFoundNotice';
+import { quietNotFound } from '../components/notFound';
 
 export function NewCustomGuidePage() {
   const store = useGardenStore();
@@ -50,7 +52,7 @@ export function NewCustomGuidePage() {
 export function CustomGuidePage() {
   const { guideId } = useParams();
   const guide = useRecords('customPlantGuide').find(g => g.id === guideId);
-  if (!guide) return <Navigate to="/garden" replace />;
+  if (!guide) return <NotFoundRedirect to="/garden" what="Plant Guide" />;
   return <CustomGuideDetail key={guide.id} guide={guide} />;
 }
 
@@ -122,6 +124,7 @@ function CustomGuideDetail({ guide }: { guide: ReturnType<typeof useRecords<'cus
             disabled={saving}
             onClick={() =>
               void save(async () => {
+                quietNotFound();
                 await store.deleteCustomGuide(guide.id);
                 navigate('/garden', { replace: true });
               })

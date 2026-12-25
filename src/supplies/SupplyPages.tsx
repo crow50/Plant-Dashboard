@@ -1,6 +1,6 @@
 import { format, parseISO } from 'date-fns';
 import { useState } from 'react';
-import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useGardenStore, useRecords } from '../db/react';
 import type { Supply } from '../db/records';
 import Failure from './Failure';
@@ -11,6 +11,8 @@ import StockBadge from './StockBadge';
 import SupplyForm from './SupplyForm';
 import { formatNpk } from './units';
 import { useSave } from './useSave';
+import { NotFoundRedirect } from '../components/NotFoundNotice';
+import { quietNotFound } from '../components/notFound';
 
 /** The Supply named in the address, missing when the id matches none. */
 function useSupplyInAddress() {
@@ -40,7 +42,7 @@ export function EditSupplyPage() {
   const store = useGardenStore();
   const navigate = useNavigate();
   const supply = useSupplyInAddress();
-  if (!supply) return <Navigate to="/shed" replace />;
+  if (!supply) return <NotFoundRedirect to="/shed" what="Supply" />;
 
   return (
     <SupplyForm
@@ -66,7 +68,7 @@ const day = (date: string) => format(parseISO(date), 'PP');
 
 export function SupplyPage() {
   const supply = useSupplyInAddress();
-  if (!supply) return <Navigate to="/shed" replace />;
+  if (!supply) return <NotFoundRedirect to="/shed" what="Supply" />;
   // Keyed so an open panel never carries over to another Supply.
   return <SupplyDetail key={supply.id} supply={supply} />;
 }
@@ -163,7 +165,12 @@ function DeletePanel({ supply }: { supply: Supply }) {
         className="btn-danger w-full"
         disabled={saving}
         // The page leaves for the Shed by itself once the Supply is gone.
-        onClick={() => void save(() => store.deleteSupply(supply.id))}
+        onClick={() =>
+          void save(() => {
+            quietNotFound();
+            return store.deleteSupply(supply.id);
+          })
+        }
       >
         Yes, delete {supply.name}
       </button>

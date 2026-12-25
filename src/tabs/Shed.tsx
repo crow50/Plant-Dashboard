@@ -1,5 +1,6 @@
 // The Shed tab: every Supply by category, with what has run out or is low.
 import { Link } from 'react-router-dom';
+import NotFoundNotice from '../components/NotFoundNotice';
 import { useRecords } from '../db/react';
 import { SUPPLY_CATEGORIES } from '../db/records';
 import { stockOf } from '../supplies/labels';
@@ -18,6 +19,7 @@ export default function Shed() {
 
   return (
     <div className="space-y-4">
+      <NotFoundNotice />
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-semibold text-white">Shed</h1>
         <Link to="/shed/new" className="btn-primary">

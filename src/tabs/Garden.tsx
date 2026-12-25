@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { effectiveZone, kindLabel, orderAreas } from '../areas/areas';
 import GardenForm from '../components/GardenForm';
+import NotFoundNotice from '../components/NotFoundNotice';
 import { useGardenStore, useRecords } from '../db/react';
 import type { Area } from '../db/records';
 import type { Garden } from '../db/records';
@@ -34,6 +35,7 @@ export default function GardenTab({ garden }: { garden: Garden }) {
 
   return (
     <div className="space-y-4">
+      <NotFoundNotice />
       <BackupStrip />
       <section className="card flex items-start justify-between gap-4 p-6">
         <div>
