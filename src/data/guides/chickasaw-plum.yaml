@@ -24,7 +24,7 @@ advisory: >-
 
 sun: full-sun
 spacing: 144 # inches (12 ft)
-zones: { min: 5a, max: 9b }
+zones: { min: 7a, max: 9b } # narrower of two UF/IFAS sources: Gardening Solutions 5 to 9, Pasco 7 to 10
 
 plantingWindows:
   - zones: { min: 8a, max: 9b }
