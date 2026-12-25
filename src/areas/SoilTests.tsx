@@ -181,7 +181,7 @@ function SoilTestForm({ area, initial }: { area: Area; initial?: SoilTest }) {
           <input id="soil-lab" className="input" value={lab} onChange={e => setLab(e.target.value)} />
         </div>
       )}
-      {number('soil-ph', 'pH', ph, setPh, '0.1')}
+      {number('soil-ph', 'pH', ph, setPh)}
       <div className="grid grid-cols-3 gap-2">
         {number('soil-n', 'Nitrogen (ppm)', n, setN)}
         {number('soil-p', 'Phosphorus (ppm)', p, setP)}

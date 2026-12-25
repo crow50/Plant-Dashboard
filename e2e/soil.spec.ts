@@ -23,6 +23,15 @@ test('add, edit and delete soil tests, and a child Area shows its parent\'s', as
   await expect(latest).toContainText('5.8');
   await expect(latest).toContainText('12 ppm');
 
+  // Labs report pH to two decimals; the field must take them, not ask for the nearest tenth.
+  await page.getByRole('link', { name: 'Add a soil test' }).click();
+  await page.getByLabel('pH', { exact: true }).fill('6.35');
+  await page.getByRole('button', { name: 'Save soil test' }).click();
+  await expect(latest).toContainText('6.35');
+  await page.getByRole('link', { name: 'Edit or delete this test' }).click();
+  await page.getByRole('button', { name: 'Delete', exact: true }).click();
+  await page.getByRole('button', { name: /Yes, delete the test/ }).click();
+
   // A newer lab test becomes the latest; the older one moves to history.
   await page.getByRole('link', { name: 'Add a soil test' }).click();
   await page.getByLabel('Lab', { exact: true }).check();

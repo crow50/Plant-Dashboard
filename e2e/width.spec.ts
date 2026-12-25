@@ -88,3 +88,29 @@ test('the update and storage screens are no wider than the viewport', async ({ p
   await broken.goto('/');
   await expectNoWiderThanViewport(broken, 'Storage unavailable');
 });
+
+// A long word with no spaces (a pasted address, a Latin name) wraps instead of widening the page.
+test('long unbroken text does not make a screen wider than the viewport', async ({ page }) => {
+  const long = 'https://example.com/' + 'a'.repeat(80);
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Skip for now' }).click();
+  await page.getByRole('link', { name: 'Garden', exact: true }).click();
+  await page.getByRole('link', { name: 'Add Area', exact: true }).click();
+  await page.getByLabel('Name').fill(long);
+  await page.getByRole('button', { name: 'Add Area' }).click();
+  await expectNoWiderThanViewport(page, long);
+
+  await page.getByRole('link', { name: 'Add a soil test' }).click();
+  await page.getByLabel('pH', { exact: true }).fill('6.4');
+  await page.getByRole('radio', { name: 'Lab', exact: true }).check();
+  await page.getByLabel('Lab name (optional)').fill(long);
+  await page.getByRole('button', { name: 'Save soil test' }).click();
+  await expectNoWiderThanViewport(page, long);
+
+  await page.getByRole('link', { name: 'Shed', exact: true }).click();
+  await page.getByRole('link', { name: 'Add Supply' }).click();
+  await page.getByLabel('Name').fill(long);
+  await page.getByLabel('Quantity').fill('1');
+  await page.getByRole('button', { name: 'Add to Shed' }).click();
+  await expectNoWiderThanViewport(page, long);
+});
