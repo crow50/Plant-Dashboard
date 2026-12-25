@@ -1,0 +1,103 @@
+# Spanish lavender (Lavandula stoechas), tuned to Florida 9b. Not English lavender
+# (Lavandula angustifolia), French/fringed lavender (Lavandula dentata), or native Florida sea
+# lavender (Heliotropium gnaphalodes), which are different species with separate guides later.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Spanish lavender
+lifecycle: perennial
+lifecycleNote: A woody evergreen shrub in mild winters; heat and wet summer soil shorten its life in Florida.
+layer: shrub
+uses: [herb, pollinator, ornamental]
+description: >-
+  A compact, rounded Mediterranean shrub with silvery-green aromatic foliage and dark purple
+  flower heads topped by light purple bracts shaped like small pineapples. UF/IFAS Pasco County
+  Extension identifies Spanish lavender as the best lavender species for Central Florida, where
+  English lavender struggles with summer heat and humidity. It is distinct from the endangered
+  native coastal sea lavender (Heliotropium gnaphalodes).
+careNotes: >-
+  Give it full sun (at least 6 to 8 hours daily), though light afternoon shade helps prevent
+  stress in peak Central Florida summer heat. Plant in gritty, sandy or well-drained soil, using
+  raised beds or containers with added grit if soil stays damp. Keep organic mulch away from the
+  stems; gravel or crushed rock around the base reduces crown rot. Allow soil to dry thoroughly
+  between deep, infrequent waterings. Space for good airflow to reduce leaf spot and mildew.
+  Shear lightly after summer bloom to keep it compact; never cut back to the ground or into bare
+  old wood, which can kill it.
+advisory: >-
+  Root rot from wet or poorly drained soil is the main killer in Florida's humid climate, so err
+  on the dry side and avoid piling mulch against the stems. No damaging temperature threshold is
+  cited in the listed sources, so this guide sets no cold alert; protect crowns with mulch or
+  burlap during harsh freezes.
+
+sun: full-sun
+soilPh: { min: 6.5, max: 7.5 }
+spacing: 24 # inches (NC State gives 12 in to 3 ft planting space diameter)
+zones: { min: 8a, max: 11b } # Pasco (UF/IFAS) says 8 to 11; NC State says 8 to 9 (lower region weight)
+
+tasks:
+  # Deep, infrequent watering; allow soil to dry thoroughly between waterings.
+  water: { everyDays: 10 }
+  # Low fertility needs; one light feed only if growth is slow, never pile nitrogen.
+  feed: { everyDays: 365, window: { from: 2, to: 3 } }
+  harvest: { everyDays: 21, window: { from: 6, to: 8 } }
+  # Check for aphids, spider mites, whiteflies, thrips, leaf spot and root rot.
+  inspect: { everyDays: 30 }
+
+feederClass: light
+feedingPlan:
+  vegetative:
+    emphasis: balanced
+    note: >-
+      Thrives in dry, low-fertility soil and needs little or no fertilizer. Keep any optional
+      light spring feed off the foliage and stems.
+
+harvest:
+  parts:
+    - part: flowers
+      when: June to August, just before buds open fully for drying or culinary use.
+      how: Snip flower spikes with sharp shears, leaving green foliage intact below the cut.
+      afterHarvest: regrows
+      amountUnit: oz
+  regrowthAdvice: Shear lightly after summer bloom to keep growth bushy and prevent woody sprawl.
+
+risks:
+  - issueId: root-rot
+    note: The main problem in Florida's humid climate; comes from wet or poorly drained soil.
+  - issueId: powdery-mildew
+    note: Worse when plants are crowded or airflow is poor.
+  - issueId: aphids
+  - issueId: spider-mites
+    note: NC State also flags whiteflies and thrips as occasional pests on Spanish lavender.
+
+toxicity:
+  people: { status: none-found }
+  pets:
+    status: reported
+    note: >-
+      ASPCA lists common lavender (Lavandula angustifolia) as toxic to dogs, cats and horses due
+      to linalool and linalyl acetate, causing nausea, vomiting (not in horses) and loss of
+      appetite. Spanish lavender (Lavandula stoechas) is not listed separately by ASPCA; treat
+      with the same precaution and confirm which plant you have.
+
+sources:
+  - name: "UF/IFAS Extension Pasco County, Spice Up Your Life: A Beginners Guide to Growing Lavender"
+    url: https://blogs.ifas.ufl.edu/pascoco/2024/05/07/spice-up-your-life-a-beginners-guide-to-growing-lavender/
+    accessed: 2026-12-24
+    note: best species for Central FL, zones 8-11, pH 6.5-7.5, sun/afternoon shade, watering, bloom window, root rot, aphids
+  - name: "UF/IFAS Extension Nassau County, Fact sheet: Lavender"
+    url: https://blogs.ifas.ufl.edu/nassauco/2017/06/05/fact-sheet-lavender/
+    accessed: 2026-12-24
+    note: dry sandy/gravelly soils, little or no fertilizer, gravel mulch vs organic mulch, humidity root rot
+  - name: NC State Extension Gardener Plant Toolbox, Lavandula stoechas
+    url: https://plants.ces.ncsu.edu/plants/lavandula-stoechas/
+    accessed: 2026-12-24
+    note: zones 8a-9b, soil pH/drainage, 12 in-3 ft spacing, light pruning, pests (aphids, spider mites, whiteflies, thrips)
+  - name: ASPCA Animal Poison Control, Lavender
+    url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/lavender
+    accessed: 2026-12-24
+    note: dogs, cats and horses; linalool and linalyl acetate; nausea, vomiting (not horses), inappetence (listed for L. angustifolia)
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-24

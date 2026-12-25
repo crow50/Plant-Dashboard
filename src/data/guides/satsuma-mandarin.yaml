@@ -1,0 +1,100 @@
+# Satsuma mandarin (Citrus unshiu — 'Owari', 'Brown Select', 'Kimbrough', 'Silverhill'), tuned
+# to Florida 9b. NOTE: Issue #71 originally excluded citrus ("no citrus"); EJ should confirm
+# whether to include this guide under #71 or track it separately.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Satsuma mandarin
+lifecycle: perennial
+lifecycleNote: Evergreen cold-hardy citrus tree; spreading, drooping habit reaching 10 to 12 feet.
+layer: understory
+uses: [fruit]
+description: >-
+  A small, spreading evergreen mandarin citrus producing easy-peel, nearly seedless orange
+  fruit in autumn. 'Owari' is the primary cultivar grown in Florida (October to November),
+  with 'Brown Select', 'Early St. Ann', 'Silverhill' and 'Kimbrough' also available. Among the
+  most cold-hardy edible citrus types for north-central Florida.
+careNotes: >-
+  Plant in full sun in slightly acidic, well-drained sandy or loamy soil, spaced 15 to 20 feet
+  apart. Satsumas have a low-growing, drooping canopy; prune lower limbs so fruit stays off the
+  ground. They have low salt tolerance and good drought tolerance once established.
+advisory: >-
+  The earlier 'no citrus' note on issue #71 was to avoid citrus greening; the owner decided to keep
+  this guide with the greening note below. Citrus greening (HLB) has no cure: UF/IFAS says mandarins
+  and mandarin hybrids are among the most severely affected hosts, the Asian citrus psyllid spreads
+  the bacterium, and symptoms are most visible September to March. Scout trees and send suspect
+  photos to your county Extension office. Citrus
+  stems, leaves, peels and seeds contain citric acid and essential oils that can irritate dogs,
+  cats and horses if eaten in quantity (small bits of flesh typically cause minor upset at
+  most). No single numeric damaging temperature is cited in the read UF excerpts, so this guide
+  sets no cold alert.
+
+sun: full-sun
+soilPh: { min: 6.0, max: 6.5 }
+spacing: 180 # inches (15 ft; UF/IFAS Santa Rosa gives 15–20 ft)
+zones: { min: 8a, max: 10b }
+
+tasks:
+  water:
+    everyDays: 7
+    byStage: { seedling: 3, vegetative: 7, flowering: 6, fruiting: 5, dormant: 14 }
+  feed: { everyDays: 90, window: { from: 2, to: 10 } }
+  harvest: { everyDays: 7, window: { from: 10, to: 11 } }
+  inspect: { everyDays: 21 }
+
+feederClass: moderate
+feedingPlan:
+  vegetative:
+    emphasis: balanced
+    note: Apply citrus-appropriate balanced nutrition during the growing season; avoid late-fall nitrogen that delays hardening before freezes.
+
+harvest:
+  parts:
+    - part: fruit
+      when: October to November for 'Owari' (late Sept to Oct for 'Early St. Ann'), when rind loosens and flavor sweetens.
+      how: Clip fruit with shears rather than pulling, to avoid tearing the loose rind.
+      afterHarvest: continues
+      amountUnit: lb
+
+risks:
+  - issueId: scale-insects
+  - issueId: aphids
+  - issueId: root-rot
+    note: Poorly drained soil stresses citrus roots.
+
+toxicity:
+  people: { status: none-found }
+  pets:
+    status: reported
+    note: >-
+      ASPCA lists citrus species (e.g., Citrus sinensis, orange; read 2026-12-24, applied by genus to
+      satsuma) as toxic to dogs, cats and horses due
+      to essential oils, psoralens and citric acid in stems, leaves, peels and seeds, causing
+      vomiting, diarrhea, depression and potential dermatitis. Confirm which plant you have.
+
+sources:
+  - name: UF/IFAS Ask IFAS CH116/HS195, The Satsuma Mandarin
+    url: https://ask.ifas.ufl.edu/publication/CH116
+    accessed: 2026-12-24
+    note: "'Owari' primary FL cultivar, Oct-Nov harvest, 0-6 seeds, 'Silverhill'/'Kimbrough'/'Brown Select'/'Early St. Ann'"
+  - name: UF/IFAS Extension Santa Rosa County, Satsuma Mandarin
+    url: https://sfyl.ifas.ufl.edu/media/sfylifasufledu/santa-rosa/docs/pdfs/demo-garden-3/Satsuma-Mandarin.pdf
+    accessed: 2026-12-24
+    note: zones 8-10, 10-12 ft size, 15-20 ft spacing, full sun, slightly acid sandy/loam soil, low salt tolerance, pruning drooping limbs
+  - name: ASPCA Animal Poison Control, Orange (Citrus spp. reference)
+    url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/orange
+    accessed: 2026-12-24
+    note: citrus stems/leaves/peels/seeds toxic to dogs, cats and horses (essential oils, psoralens)
+  - name: UF/IFAS Ask IFAS CG086, Huanglongbing (HLB; Citrus Greening)
+    url: https://ask.ifas.ufl.edu/publication/CG086
+    accessed: 2026-12-24
+    note: no cure; mandarins and mandarin hybrids severe hosts; Asian citrus psyllid vector; symptoms and misidentification
+  - name: UF/IFAS Gardening Solutions, Citrus Greening FAQ
+    url: https://gardeningsolutions.ifas.ufl.edu/care/pests-and-diseases/diseases/citrus-greening-faq/
+    accessed: 2026-12-24
+    note: no treatment for HLB; psyllid spread; symptoms most visible September to March; Extension can ask for images
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-24

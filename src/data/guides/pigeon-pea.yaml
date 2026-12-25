@@ -1,0 +1,73 @@
+# Pigeon pea (Cajanus cajan), tuned to Florida 9b.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Pigeon pea
+lifecycle: perennial
+lifecycleNote: >-
+  Short-lived woody perennial legume shrub in warmer Florida areas (annual where killed by hard
+  freezes). Many varieties are short-day and flower mainly in fall.
+layer: shrub
+uses: [vegetable, nitrogen-fixer, biomass]
+description: >-
+  A hardy subtropical legume shrub (Cajanus cajan), known as gandules in Latin and Caribbean
+  cuisine. Fixes nitrogen in sandy Florida soil, yields edible pea pods in late fall, and serves
+  as a vigorous chop-and-drop biomass shrub around fruit trees.
+careNotes: >-
+  Direct-sow seed from March through June in full sun and well-drained sandy soil after frost
+  danger passes. Prune foliage lightly for chop-and-drop mulch during peak summer growth, easing
+  back before fall flowering if you want a full pod harvest.
+advisory: >-
+  Hard freezes can kill top growth in Zone 9b; mulch the root zone or save seed from fall pods
+  for replanting next spring.
+
+sun: full-sun
+spacing: 36 # inches
+zones: { min: 9a, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: seed
+    months: { from: 3, to: 6 }
+
+tasks:
+  water: { everyDays: 7 }
+  harvest: { everyDays: 14, window: { from: 10, to: 12 } }
+  inspect: { everyDays: 30 }
+
+feederClass: light
+feedingPlan:
+  vegetative:
+    emphasis: low-nitrogen
+    note: Fixes its own nitrogen through root bacteria; avoid heavy nitrogen fertilizers.
+
+harvest:
+  parts:
+    - part: pods and peas
+      when: October through December (short-day varieties flower in fall).
+      how: Pick plump green pods for fresh shelling or allow to dry on the shrub for storage.
+      afterHarvest: continues
+      amountUnit: lb
+    - part: leafy prunings (mulch)
+      when: Summer before fall flowering.
+      how: Cut green stems back for chop-and-drop mulch around fruit-tree guilds.
+      afterHarvest: regrows
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Southern Peas (Pigeon Peas section)
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/southern-peas/
+    accessed: 2026-12-24
+    note: Cajanus cajan, Mar–Jun seed planting, Oct–Dec fall harvest, culinary use
+  - name: "UF/IFAS Ask IFAS HS727/CV125, Chapter 11: Legume Production"
+    url: https://ask.ifas.ufl.edu/publication/CV125
+    accessed: 2026-12-24
+    note: short-lived semi-perennial shrub, short-day fall flowering vs day-neutral types
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-24

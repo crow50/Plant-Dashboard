@@ -1,0 +1,93 @@
+# Dill (Anethum graveolens), tuned to Florida 9b.
+# Fennel (Foeniculum vulgare) is a separate cool-season herb and will get its own guide later.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Dill
+lifecycle: annual
+lifecycleNote: >-
+  Cool-season annual culinary herb and butterfly host plant that bolts rapidly once Florida
+  weather warms up.
+layer: herbaceous
+uses: [herb, pollinator]
+description: >-
+  An erect, feathery herb (Anethum graveolens) reaching 2 to 4 feet tall with yellow flower
+  umbels. Host plant for black swallowtail butterfly caterpillars. UF/IFAS recommends Florida
+  cultivars such as 'Mammoth', 'Fernleaf', 'Bouquet', 'Dukat', and 'Superdukat'. Fennel
+  (Foeniculum vulgare) is a separate species covered in its own guide.
+careNotes: >-
+  Direct-sow seed 1/4 inch deep spaced 12 inches apart (dill does not transplant well); November
+  through December is the prime Florida planting window. Grow in full sun (6–8 hours) and
+  well-drained soil (pH 5.5 to 6.7), watering about once a week if there is no rain. Takes about
+  65 days to mature seed.
+advisory: >-
+  Prolonged skin contact with dill foliage or essential oils can cause dermatitis in sensitive
+  people and pets. Allow a few plants to flower and re-seed to support black swallowtail
+  caterpillars.
+
+sun: full-sun
+soilPh: { min: 5.5, max: 6.7 }
+spacing: 12 # inches
+daysToMaturity: { min: 60, max: 70 }
+zones: { min: 8a, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: seed
+    months: { from: 10, to: 12 }
+
+tasks:
+  water: { everyDays: 7 }
+  harvest: { everyDays: 7, window: { from: 1, to: 4 } }
+  inspect: { everyDays: 14 }
+
+feederClass: light
+feedingPlan:
+  vegetative:
+    emphasis: balanced
+    note: Light balanced feeding in compost-amended soil.
+
+harvest:
+  parts:
+    - part: leaves (dill weed)
+      when: Once established; peak flavor right as flower buds begin to form.
+      how: Snip outermost stems, taking no more than one-third of the plant at a time; freeze fresh for best flavor.
+      afterHarvest: regrows
+      amountUnit: oz
+    - part: seeds
+      when: About 65 days when flowerheads turn brown.
+      how: Cut seedheads and dry indoors, then shake into airtight jars.
+      afterHarvest: ends-plant
+      amountUnit: oz
+
+risks:
+  - issueId: powdery-mildew
+    note: Common in humid conditions; space for airflow.
+
+toxicity:
+  people:
+    status: reported
+    note: >-
+      Prolonged contact with dill foliage or essential oils may cause skin dermatitis in sensitive
+      individuals. ASPCA reports no toxicity for dill in dogs, cats and horses (read 2026-12-24); keep
+      concentrated oils away from pets anyway. Confirm the plant's identity before handling or consuming.
+  pets: { status: none-found }
+
+sources:
+  - name: "UF/IFAS Extension Nassau County, Fact sheet: Dill (2017)"
+    url: https://blogs.ifas.ufl.edu/nassauco/2017/05/28/fact-sheet-dill/
+    accessed: 2026-12-24
+    note: 4 ft height, direct-sow 1/4 in deep at 12 in, Nov–Dec window, 65 days, butterfly host
+  - name: "UF/IFAS Extension Pasco County, Spice Up Your Life: Growing Dill (2024)"
+    url: https://blogs.ifas.ufl.edu/pascoco/2024/04/09/spice-up-your-life-a-beginners-guide-to-growing-dill/
+    accessed: 2026-12-24
+    note: zones 8–11, 5 cultivars, pH 5.5–6.7, harvest <= 1/3 plant, powdery mildew, black swallowtail
+  - name: ASPCA Animal Poison Control, Dill
+    url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/dill
+    accessed: 2026-12-24
+    note: essential oil dermatitis with prolonged contact
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-24

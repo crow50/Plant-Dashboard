@@ -1,0 +1,92 @@
+# Seminole pumpkin (Cucurbita moschata — heirloom Florida landrace), tuned to Florida 9b.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Seminole pumpkin
+lifecycle: annual
+lifecycleNote: Heat-loving heirloom vining squash; produces continuously from summer until first frost.
+layer: vine
+uses: [vegetable, pollinator]
+description: >-
+  An heirloom Florida landrace squash (Cucurbita moschata, same species as butternut squash)
+  traditionally grown by the Calusa, Creek and Miccosukee peoples. Vigorous vines grow 25 feet
+  or more, resist heat and humidity better than standard squashes, and yield sweet, stringless
+  orange pumpkins that store up to a year in a cool, dry place. Young green fruits and yellow
+  blossoms are also edible.
+careNotes: >-
+  Direct-seed 1 inch deep (or transplant at first true leaf) in full sun and loose,
+  well-drained soil (pH 6.0 to 6.8). Space hills 3 to 4 feet apart with room to ramble or
+  climb a sturdy trellis or fence. Water at the base in the early morning and keep mulch away
+  from the main stem to prevent gummy stem blight. Taper off fertilizer during the final 4 to
+  6 weeks before harvest so fruit cures on the vine.
+advisory: >-
+  Does not tolerate freezing weather. Watch new leaves for caterpillars (hand-pick or use Bt)
+  and avoid overhead irrigation. Open-pollinated vines may cross with other nearby C. moschata
+  squash if saving seeds.
+
+sun: full-sun
+soilPh: { min: 6.0, max: 6.8 }
+spacing: 48 # inches (4 ft: the wider of UF/IFAS Gardening Solutions 4 ft and Hillsborough 3 ft mounds)
+zones: { min: 8a, max: 10b }
+minTempF: 32 # does not tolerate freezing weather (UF/IFAS Polk County)
+plantingWindows:
+  - zones: { min: 9b, max: 9b }
+    method: seed
+    months: { from: 3, to: 6 }
+  - zones: { min: 9b, max: 9b }
+    method: transplant
+    months: { from: 3, to: 6 }
+
+tasks:
+  water:
+    everyDays: 4
+    byStage: { seedling: 2, vegetative: 4, flowering: 3, fruiting: 4, dormant: 14 }
+  feed: { everyDays: 30, window: { from: 3, to: 8 } }
+  harvest: { everyDays: 14, window: { from: 6, to: 11 } }
+  inspect: { everyDays: 7 }
+
+feederClass: moderate
+feedingPlan:
+  vegetative:
+    emphasis: balanced
+    note: Slow down on all fertilizer during the final 4 to 6 weeks before harvest so fruit cures on the vine.
+
+harvest:
+  parts:
+    - part: fruit
+      when: 3 to 4 months after planting, when rind turns a dull sandy orange and hardens; continues until first frost.
+      how: Cut with a short stem attached and store in a cool, dry, well-ventilated spot (keeps up to a year).
+      afterHarvest: continues
+      amountUnit: lb
+
+risks:
+  - issueId: nematodes
+  - issueId: mealybugs
+  - issueId: powdery-mildew
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Seminole Pumpkin
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/seminole-pumpkin/
+    accessed: 2026-12-24
+    note: C. moschata heirloom, 25+ ft vines, 4 ft spacing, 3-4 months to harvest, 1 yr storage, edible flowers/green fruit, gummy stem blight, caterpillars
+  - name: UF/IFAS Extension Hillsborough County, Growing Seminole Pumpkin in Florida
+    url: https://blogs.ifas.ufl.edu/hillsboroughco/2025/04/27/growing-seminole-pumpkin-in-florida/
+    accessed: 2026-12-24
+    note: zones 8-10, pH 6.0-6.8, Mar-Jun Central FL planting window, 3 ft mounds, taper fertilizer before harvest
+  - name: "UF/IFAS Extension Polk County, Something to Talk About: Seminole Pumpkins!"
+    url: https://blogs.ifas.ufl.edu/polkco/2022/10/25/something-to-talk-about-seminole-pumpkins/
+    accessed: 2026-12-24
+    note: Mar-Apr optimal post-frost planting, freezing intolerance, open-pollinated crossing, nematodes/mealybugs
+  - name: ASPCA Animal Poison Control, Butternut Squash (Cucurbita reference)
+    url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/butternut-squash
+    accessed: 2026-12-24
+    note: Cucurbita maxima cv butternut dogs, cats and horses coverage (no toxicity reported)
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-24

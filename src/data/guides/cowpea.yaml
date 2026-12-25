@@ -1,0 +1,71 @@
+# Cowpea / Southern pea (Vigna unguiculata), tuned to Florida 9b.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Cowpea
+lifecycle: annual
+lifecycleNote: >-
+  Warm-season annual trailing, climbing, or bush legume well adapted to Florida's summer heat.
+layer: ground-cover
+uses: [vegetable, nitrogen-fixer, biomass]
+description: >-
+  Southern pea or cowpea (Vigna unguiculata), including crowder, cream, black-eyed, and cover
+  crop types like 'Iron Clay'. Fixes nitrogen through symbiotic root bacteria, produces edible
+  pods, and rebuilds sandy Florida beds between main crops.
+careNotes: >-
+  Direct-sow seeds in full sun after all danger of frost has passed. Cowpeas survive drought well,
+  though mulch helps retain soil moisture. Pick pods frequently to encourage continuous flowering
+  and pod set.
+advisory: >-
+  Avoid over-fertilizing with nitrogen, which pushes vine growth over pod production.
+
+sun: full-sun
+spacing: 12 # inches
+zones: { min: 8a, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: seed
+    months: { from: 3, to: 8 }
+
+tasks:
+  water: { everyDays: 7 }
+  harvest: { everyDays: 5, window: { from: 5, to: 10 } }
+  inspect: { everyDays: 30 }
+
+feederClass: light
+feedingPlan:
+  vegetative:
+    emphasis: low-nitrogen
+    note: Nitrogen-fixing legume; requires minimal fertilizer.
+
+harvest:
+  parts:
+    - part: pods and peas
+      when: Once pods fill out smoothly through summer and early fall.
+      how: Pick frequently to stimulate continued flowering; dry mature pods for storage peas.
+      afterHarvest: continues
+      amountUnit: lb
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Southern Peas
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/southern-peas/
+    accessed: 2026-12-24
+    note: crowder/cream/black-eyed types, plant after frost, drought tolerance, mulch, frequent harvest
+  - name: UF/IFAS Citrus Research & Education Center, Cowpea ('Iron Clay')
+    url: https://citrusresearch.ifas.ufl.edu/production-systems/soil-health/cover-crop-varieties/cowpea/
+    accessed: 2026-12-24
+    note: summer cover crop adaptation, symbiotic nitrogen fixation
+  - name: UF/IFAS Everglades REC, Cowpea (Vigna unguiculata)
+    url: https://erec.ifas.ufl.edu/weed-id/cowpea/
+    accessed: 2026-12-24
+    note: botanical description, annual trailing/vining habit, 20 in–10 ft stems
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-24

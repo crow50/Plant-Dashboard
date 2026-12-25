@@ -1,0 +1,79 @@
+# Pineapple guava / Feijoa (Acca sellowiana, formerly Feijoa sellowiana), tuned to Florida 9b.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Pineapple guava
+lifecycle: perennial
+lifecycleNote: Evergreen slow-growing shrub or small tree; estimated production life 30 to 40 years.
+layer: shrub
+uses: [fruit, pollinator, ornamental]
+description: >-
+  An evergreen hedge shrub with dark green leaves and silvery undersides, spring flowers with
+  edible thick white-to-pink petals that taste faintly of marshmallow, and egg-shaped autumn
+  fruits flavored like minty pineapple or guava. Not invasive in Florida per the UF/IFAS
+  Assessment. Cross-pollination with a second cultivar (such as 'Precocious') improves fruit
+  set and size.
+careNotes: >-
+  Plant in full sun or partial shade in slightly acidic, well-drained soil. Needs minimal
+  pruning and little irrigation beyond normal rainfall once established, though extended
+  droughts cause fruit and leaf drop. First fruit typically appears 2 to 4 years after
+  planting, reaching full fruiting around years 8 to 10.
+advisory: >-
+  UF/IFAS notes fruit can be damaged below 28°F (this guide sets minTempF to 28 for cold
+  alerts), while extreme heat above 100°F can trigger premature fruit drop. The shrub has no
+  major pest or disease problems in Florida.
+
+sun: full-sun
+soilPh: { min: 5.5, max: 7.0 }
+spacing: 96 # inches (8 ft for hedge/shrub spacing)
+zones: { min: 8a, max: 11b }
+minTempF: 28 # fruit damaged below 28°F (UF/IFAS Gardening Solutions and Ask IFAS HS1424)
+
+tasks:
+  water:
+    everyDays: 10
+    byStage: { seedling: 4, vegetative: 10, flowering: 7, fruiting: 7, dormant: 14 }
+  feed: { everyDays: 120, window: { from: 3, to: 8 } }
+  harvest: { everyDays: 5, window: { from: 9, to: 11 } }
+  inspect: { everyDays: 30 }
+
+feederClass: light
+feedingPlan:
+  vegetative:
+    emphasis: balanced
+    note: Low-maintenance shrub; light balanced feed during active growth is generally sufficient.
+
+harvest:
+  parts:
+    - part: fruit
+      when: September to November, when egg-sized fruit gives slightly or drops cleanly into a hand or tarp.
+      how: Halve and scoop pulp fresh, or make jelly. Stores 4 to 7 weeks refrigerated.
+      afterHarvest: continues
+      amountUnit: lb
+
+risks:
+  - issueId: bird-damage
+  - issueId: root-rot
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Pineapple Guava
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/pineapple-guava/
+    accessed: 2026-12-24
+    note: zones 8-11, full sun/part shade, slightly acid soil, Apr-May flowers, fruit damaged below 28°F, heat drop >100°F, no major pests
+  - name: UF/IFAS Ask IFAS HS1424, Growing Feijoa Fruit in Florida
+    url: https://ask.ifas.ufl.edu/publication/HS1424
+    accessed: 2026-12-24
+    note: "'Precocious' pollinator, Sep-Nov harvest, 2-4 yrs to first fruit, 30-40 yr life, cold storage 4-7 weeks, non-invasive; tree injury likely below 20°F, fruit injury below 28°F, pH 5.5 to 7.0"
+  - name: UF/IFAS Assessment of Non-Native Plants, Feijoa sellowiana
+    url: https://assessment.ifas.ufl.edu/assessments/feijoa-sellowiana/
+    accessed: 2026-12-24
+    note: confirmed not a problem species in North, Central and South Florida (reassessed 2025)
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-24

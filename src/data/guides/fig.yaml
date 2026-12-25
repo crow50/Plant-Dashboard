@@ -1,0 +1,103 @@
+# Common fig (Ficus carica), cold-hardy closed-eye southern cultivars such as 'Celeste',
+# 'Brown Turkey' and 'LSU Purple', tuned to Florida 9b.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Fig
+lifecycle: perennial
+lifecycleNote: A deciduous fruit tree in north and central Florida that regrows in bush form if frozen back.
+layer: understory
+uses: [fruit]
+description: >-
+  A low-maintenance deciduous fruit tree with large, deeply lobed leaves and sweet summer crops
+  for fresh eating, grilling or preserves. In Florida, grow self-fruitful common fig cultivars
+  adapted to the Southeast such as 'Celeste', 'Brown Turkey' or 'Ischia'; Caprifigs, Smyrna and
+  San Pedro types need a pollinating wasp not present in Florida.
+careNotes: >-
+  Plant during the dormant season (December to February) in full sun and well-drained soil,
+  spaced 10 to 20 feet apart. Keep mulch over the root zone to hold moisture and deter
+  root-knot nematodes. Figs do not tolerate standing water, yet need steady water while
+  fruiting. Prune only to manage size or remove dead wood, since fruit forms on the previous
+  year's terminals. White latex paint on exposed trunks can prevent sun scald.
+advisory: >-
+  Common figs handle temperatures down to about 18°F, though hard freezes can kill top growth
+  back to the roots (it typically regrows as a bush). Milky sap in stems and unripe fruit can
+  irritate skin and mouths; wear gloves when pruning and discourage pets from chewing branches.
+
+sun: full-sun
+soilPh: { min: 6.0, max: 6.5 }
+spacing: 180 # inches (15 ft; UF/IFAS Hernando gives 10–16 ft, Santa Rosa gives 13–20 ft)
+zones: { min: 6a, max: 10b }
+minTempF: 18 # UF/IFAS Gardening Solutions: figs tolerate temperatures down to 18°F
+plantingWindows:
+  - zones: { min: 9b, max: 9b }
+    method: transplant
+    months: { from: 12, to: 2 }
+
+tasks:
+  # Steady moisture during fruiting; drought-tolerant once established.
+  water:
+    everyDays: 5
+    byStage: { seedling: 3, vegetative: 6, flowering: 5, fruiting: 3, dormant: 14 }
+  feed: { everyDays: 90, window: { from: 3, to: 9 } }
+  harvest: { everyDays: 3, window: { from: 6, to: 8 } }
+  inspect: { everyDays: 14 }
+
+feederClass: light
+feedingPlan:
+  vegetative:
+    emphasis: balanced
+    note: Light seasonal feed during active growth only; avoid forcing excessive late-season shoots.
+
+harvest:
+  parts:
+    - part: fruit
+      when: Early to mid-summer when fruit is fully soft and colored; figs do not ripen after picking.
+      how: Pick gently by hand, wearing gloves if milky sap irritates your skin.
+      afterHarvest: continues
+      amountUnit: lb
+  regrowthAdvice: Avoid heavy winter pruning, which removes the terminal wood that carries next summer's crop.
+
+risks:
+  - issueId: nematodes
+    note: Root-knot nematodes are a major threat in Florida; thick organic mulch helps suppress them.
+  - issueId: bird-damage
+  - issueId: root-rot
+    note: Caused by excessively wet or poorly drained soil.
+
+toxicity:
+  people:
+    status: reported
+    note: >-
+      Milky sap from cut stems, leaves and unripe fruit can irritate skin. Confirm you have
+      edible common fig (Ficus carica) before handling or eating fruit.
+  pets:
+    status: reported
+    note: >-
+      ASPCA lists fig (Ficus benjamina, weeping fig, not the edible Ficus carica) as toxic to dogs,
+      cats and horses (ficin and psoralen,
+      causing mouth, stomach and skin irritation). Milky sap in Ficus species can irritate pets
+      that chew branches or leaves; treat with precaution and confirm which plant you have.
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Figs
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/figs/
+    accessed: 2026-12-24
+    note: common fig types, 'Celeste'/'Brown Turkey'/'Ischia', full sun, watering, mulch for nematodes, fig rust, 18°F tolerance
+  - name: "UF/IFAS Extension Hernando County, Growing Groceries: Fabulous Figs Made Easy"
+    url: https://blogs.ifas.ufl.edu/hernandoco/2024/12/20/growing-groceries-fabulous-figs-made-easy/
+    accessed: 2026-12-24
+    note: Dec-Feb dormant planting window, 10-16 ft spacing, pruning, Celeste harvest notes
+  - name: UF/IFAS Extension Santa Rosa County, Fig (Ficus carica 'Brown Turkey')
+    url: https://sfyl.ifas.ufl.edu/media/sfylifasufledu/santa-rosa/docs/pdfs/demo-garden/Fig.pdf
+    accessed: 2026-12-24
+    note: zones 6-10, 13-20 ft spacing, slightly acid soil, fig rust, sun scald
+  - name: ASPCA Animal Poison Control, Fig
+    url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/fig
+    accessed: 2026-12-24
+    note: Ficus benjamina listed toxic to dogs, cats and horses (ficin, psoralen; GI and dermal irritation)
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-24

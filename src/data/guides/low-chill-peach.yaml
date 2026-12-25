@@ -1,0 +1,94 @@
+# Low-chill peach (Prunus persica — UF/IFAS cultivars 'Flordaprince', 'TropicBeauty',
+# 'UFBeauty', 'UFSun', 'UFBest'), tuned to Florida 9b.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Low-chill peach
+lifecycle: perennial
+lifecycleNote: Deciduous stone fruit tree grafted onto nematode-resistant rootstock such as 'Flordaguard'.
+layer: understory
+uses: [fruit]
+description: >-
+  A classic orchard peach bred by UF/IFAS for mild Florida winters (roughly 100 to 200 chill
+  hours). 'Flordaprince' and 'TropicBeauty' (about 150 chill hours, melting flesh) ripen in
+  early season, ahead of peak summer fungal pressure. 'UFSun', 'UFBest' and 'UFBeauty' offer
+  non-melting flesh options. For best survival on Florida sand, buy trees grafted on
+  'Flordaguard' rootstock.
+careNotes: >-
+  Plant in full sun and well-drained soil. Water regularly during fruit development and dry
+  spells. Thin fruit aggressively to improve size and protect branches from breaking. Prune
+  to an open center so sunlight and air reach the inner canopy.
+advisory: >-
+  Keep dropped pits, stems and wilted leaves away from pets and livestock: Prunus species
+  contain cyanogenic compounds that release cyanide when chewed or wilted. No single numeric
+  damaging temperature is cited in the read UF excerpts, so this guide sets no cold alert.
+
+sun: full-sun
+soilPh: { min: 6.0, max: 6.5 }
+spacing: 180 # inches (15 ft)
+zones: { min: 8a, max: 9b }
+chillHours: 150
+
+tasks:
+  water:
+    everyDays: 6
+    byStage: { seedling: 3, vegetative: 6, flowering: 5, fruiting: 4, dormant: 14 }
+  feed: { everyDays: 90, window: { from: 2, to: 8 } }
+  harvest: { everyDays: 4, window: { from: 4, to: 5 } }
+  inspect: { everyDays: 14 }
+
+feederClass: moderate
+feedingPlan:
+  vegetative:
+    emphasis: balanced
+    note: Apply balanced stone-fruit fertilizer in split spring and summer doses; keep away from trunk.
+
+harvest:
+  parts:
+    - part: fruit
+      when: Late April to May ('TropicBeauty' ripens about 7 to 10 days after 'Flordaprince'), when background color shifts from green to yellow.
+      how: Twist gently off the branch so you do not bruise ripe melting flesh.
+      afterHarvest: continues
+      amountUnit: lb
+
+risks:
+  - issueId: nematodes
+    note: Choose trees grafted onto 'Flordaguard' rootstock, resistant to Florida root-knot nematodes.
+  - issueId: bird-damage
+  - issueId: root-rot
+
+toxicity:
+  people:
+    status: reported
+    note: >-
+      Peach pits/seeds and leaves contain cyanogenic compounds that can be hazardous if chewed
+      or crushed in quantity. Eat only ripe flesh and confirm the plant's identity.
+  pets:
+    status: reported
+    note: >-
+      ASPCA lists peach (Prunus persica) on its toxic plant list for dogs. Stems, leaves and
+      pits contain cyanogenic compounds; pick up windfalls and keep wilted pruning debris away
+      from pets. Confirm which plant you have.
+
+sources:
+  - name: UF/IFAS Plant Breeding Program, Stone Fruit
+    url: https://programs.ifas.ufl.edu/plant-breeding/stone-fruit/
+    accessed: 2026-12-24
+    note: "'Flordaprince', 'TropicBeauty' (150 chill hrs), 'UFBeauty' (200 hrs), 'UFSun'/'UFBest' (100 hrs), 'Flordaguard' rootstock"
+  - name: UF/IFAS Ask IFAS MG374/Cir1159, Florida Peach and Nectarine Varieties
+    url: https://ask.ifas.ufl.edu/publication/MG374
+    accessed: 2026-12-24
+    note: "'TropicBeauty' and 'Flordaprince' ripening comparison in Gainesville, FL; low-chill cultivars need 100–250 chill units (1 unit = 1 h at 32–45°F); grown from the Panhandle to Immokalee"
+  - name: UF/IFAS Gardening Solutions, Peaches
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/peaches/
+    accessed: 2026-12-24
+    note: chill hours of 100 to 1000+ by variety, Florida recommendation of about 300 h, trees planted in spring fruit the next spring, chill counted from January 1
+  - name: ASPCA Animal Poison Control, Peach
+    url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/peach
+    accessed: 2026-12-24
+    note: Prunus persica toxic to dogs, cats and horses; cyanogenic glycosides in stems, leaves and seeds, worst when wilting (read 2026-12-24)
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-24

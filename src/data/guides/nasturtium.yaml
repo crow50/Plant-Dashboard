@@ -1,0 +1,74 @@
+# Nasturtium (Tropaeolum majus), tuned to Florida 9b.
+# Calendula (Calendula officinalis) is a separate edible flower and will get its own guide later.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Nasturtium
+lifecycle: annual
+lifecycleNote: >-
+  Cool-season edible flower annual in Florida that acts as a trap crop and pollinator magnet
+  underneath fruit trees.
+layer: ground-cover
+uses: [herb, pollinator, ornamental]
+description: >-
+  Garden nasturtium (Tropaeolum majus), grown for peppery edible leaves, bright flowers, and seed
+  pods. Attractant for pollinators and useful companion trap crop around figs and orchard edges.
+  Calendula / pot marigold (Calendula officinalis) is covered in its own guide.
+careNotes: >-
+  Plant in full sun to partial shade in well-drained average soil during Florida's cooler
+  months. Avoid excessive nitrogen, which encourages lush leaves with fewer blooms.
+advisory: >-
+  Declines rapidly once peak Florida summer heat arrives.
+
+sun: full-sun
+spacing: 12 # inches
+zones: { min: 4a, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: seed
+    months: { from: 10, to: 2 }
+
+tasks:
+  water: { everyDays: 5 }
+  harvest: { everyDays: 7, window: { from: 12, to: 4 } }
+  inspect: { everyDays: 30 }
+
+feederClass: light
+feedingPlan:
+  vegetative:
+    emphasis: low-nitrogen
+    note: Keep soil lean; heavy fertilizer reduces bloom count.
+
+harvest:
+  parts:
+    - part: flowers and leaves
+      when: Cool season while plants are actively blooming.
+      how: Pick fresh flowers and tender leaves cleanly for salads and garnishes.
+      afterHarvest: continues
+      amountUnit: oz
+
+toxicity:
+  people: { status: none-found }
+  pets:
+    status: none-found
+    animals: [dogs, cats, horses]
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Edible Flowers
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/edible-flowers/
+    accessed: 2026-12-24
+    note: Tropaeolum majus peppery edible flowers and leaves
+  - name: "UF/IFAS Ask IFAS EP618, Edible Ornamental Landscaping Guide for North-Central Florida"
+    url: https://ask.ifas.ufl.edu/publication/EP618
+    accessed: 2026-12-24
+    note: leaves/flowers/seed pods, partial–full sun, zones 4–11, pollinator attraction
+  - name: ASPCA Animal Poison Control, Nasturtium
+    url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/nasturtium
+    accessed: 2026-12-24
+    note: Tropaeolum majus listing for dogs, cats, and horses (no toxicity reported)
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-24

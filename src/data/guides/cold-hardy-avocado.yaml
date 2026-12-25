@@ -1,0 +1,94 @@
+# Cold-hardy avocado (Persea americana — Mexican/Guatemalan hybrids such as 'Brogdon'),
+# tuned to Florida 9b. NOTE: UF/IFAS MG213 warns 'Lula' is very susceptible to avocado scab and
+# is NOT recommended for the home landscape, though it is used as a rootstock.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Cold-hardy avocado
+lifecycle: perennial
+lifecycleNote: Evergreen fruit tree (30 to 65 feet unpruned); limbs break easily in strong winds or heavy crop loads.
+layer: canopy
+uses: [fruit]
+description: >-
+  An evergreen fruiting tree producing buttery green-to-purple berries (3 to 15 percent oil in
+  Florida varieties). Cold-hardier Mexican/Guatemalan hybrids such as 'Brogdon' handle light
+  freezes better than West Indian types and thrive on well-drained sandy Florida soil. Avoid
+  'Lula' as a fruiting home-landscape tree: UF/IFAS MG213 notes it is very susceptible to
+  avocado scab.
+careNotes: >-
+  Plant grafted trees in full sun and very well-drained sandy soil; never let roots stand in
+  water. Space widely and prune to manage height for easy freeze coverage in Zone 9b. Fruit
+  generally does not ripen on the tree; pick at mature size and date, then ripen on the
+  counter. Watch carefully for laurel wilt disease and avoid wounding limbs.
+advisory: >-
+  Persin in avocado skin, pit, leaves and bark is toxic to horses, birds, rabbits and
+  ruminants (ASPCA lists avocado as toxic to horses with respiratory distress, heart failure and
+  edema), and veterinary sources advise keeping windfalls and leaves away from dogs too.
+  Plant outside horse pastures and dog runs, or pick up windfalls promptly. No single numeric
+  UF damaging temperature is cited in MG213; cover young trees in freezes below mid-20s°F.
+
+sun: full-sun
+spacing: 300 # inches (25 ft; unpruned mature trees reach 30–65 ft)
+zones: { min: 9a, max: 11a }
+minTempF: 25 # conservative cold alert; UF/IFAS MG213 says Brogdon may withstand the low 20s
+
+tasks:
+  water:
+    everyDays: 6
+    byStage: { seedling: 3, vegetative: 7, flowering: 6, fruiting: 4, dormant: 14 }
+  feed: { everyDays: 90, window: { from: 3, to: 10 } }
+  harvest: { everyDays: 7, window: { from: 7, to: 10 } }
+  inspect: { everyDays: 14 }
+
+feederClass: moderate
+feedingPlan:
+  vegetative:
+    emphasis: balanced
+    note: Apply balanced citrus/avocado fertilizer during the warm growing season; avoid late-fall nitrogen.
+
+harvest:
+  parts:
+    - part: fruit
+      when: Varies by cultivar (late summer into fall in Florida); avocados ripen off the tree after picking.
+      how: Clip stem close to fruit with clean shears rather than pulling.
+      afterHarvest: continues
+      amountUnit: lb
+
+risks:
+  - issueId: root-rot
+    note: Very sensitive to wet, poorly drained soil.
+  - issueId: anthracnose
+  - issueId: scale-insects
+
+toxicity:
+  people: { status: none-found }
+  pets:
+    status: reported
+    note: >-
+      ASPCA lists avocado (Persea americana) as toxic to horses (persin causing respiratory
+      distress, heart failure and edema), and notes severe cardiovascular danger in birds,
+      rabbits and ruminants. Keep windfalls, pits, skins and leaves away from dogs as well
+      and confirm which plant you have.
+
+sources:
+  - name: UF/IFAS Ask IFAS MG213/CIR1034, Avocado Growing in the Florida Home Landscape
+    url: https://ask.ifas.ufl.edu/publication/mg213
+    accessed: 2026-12-24
+    note: tree size 30-65 ft, weak limbs, 3-15% oil, grafting, 'Lula' very susceptible to scab (not recommended for home landscape); Brogdon may withstand the low 20s, cold-tolerant group 24 to 28°F
+  - name: UF/IFAS Extension St. Lucie County, Growing Avocado in Florida
+    url: https://blogs.ifas.ufl.edu/stlucieco/2021/08/03/growing-avocado-in-florida/
+    accessed: 2026-12-24
+    note: grafting Nov-Feb, well-drained soil, laurel wilt symptoms, scab-resistant varieties
+  - name: ASPCA Animal Poison Control, Avocado
+    url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/avocado
+    accessed: 2026-12-24
+    note: Persea americana toxic to horses (persin; respiratory distress, heart failure, edema)
+  - name: ASPCA, People Foods to Avoid Feeding Your Pets
+    url: https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets
+    accessed: 2026-12-24
+    note: persin hazards for birds, rabbits, donkeys, horses and ruminants
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-24

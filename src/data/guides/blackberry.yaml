@@ -1,0 +1,108 @@
+# Low-chill southern blackberry (Rubus spp., University of Arkansas erect/primocane cultivars
+# such as 'Prime-Ark Freedom', 'Ouachita', 'Osage', 'Natchez', 'Caddo', 'Prime-Ark 45'), tuned to
+# Florida 9b. Trailing dewberries and wild native Florida blackberries get separate guides later.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Blackberry
+lifecycle: perennial
+lifecycleNote: Perennial crown with biennial canes (primocanes grow year 1, floricanes fruit year 2); primocane-fruiting cultivars like 'Prime-Ark Freedom' can fruit on first-year canes.
+layer: shrub
+uses: [fruit, pollinator]
+description: >-
+  A deciduous bramble producing clusters of glossy black aggregate berries in late spring and
+  early summer. For Central Florida (Zone 9b), choose low-chill southern cultivars developed by
+  the University of Arkansas, such as thornless primocane-fruiting 'Prime-Ark Freedom', or
+  floricane-fruiting 'Ouachita', 'Osage', 'Natchez' and 'Caddo'. Wild native Florida blackberries
+  are smaller and vary widely in flavor.
+careNotes: >-
+  Plant from February to April in full sun and rich, well-drained soil (use raised beds if soil
+  drains poorly). Keep roots moist while planting, spread them out, cut shoots back to about
+  6 inches, and mulch to conserve moisture and suppress weeds. Drip irrigation works well and
+  keeps foliage dry. Understand your cultivar's canes: cut out spent floricanes after harvest
+  and remove infected canes promptly to curb disease.
+advisory: >-
+  Do not over-fertilize: excess fertilizer can burn leaves or kill plants. Berries turn from
+  red to black before they are fully ripe, so taste-test before picking the whole crop, and
+  refrigerate immediately after harvest. Insufficient winter chilling in warm Zone 9b pockets
+  can cause poor bud break on higher-chill cultivars. No single damaging temperature is cited
+  for Florida in the listed sources, so this guide sets no cold alert.
+
+sun: full-sun
+soilPh: { min: 6.0, max: 6.5 }
+spacing: 36 # inches (Clemson gives 2 to 4 ft for erect varieties; 6 to 8 ft for trailing)
+zones: { min: 7a, max: 9b }
+plantingWindows:
+  - zones: { min: 9b, max: 9b }
+    method: transplant
+    months: { from: 2, to: 4 }
+
+tasks:
+  # About 1 inch of water per week when rainfall falls short, more critical during fruiting.
+  water:
+    everyDays: 4
+    byStage: { seedling: 3, vegetative: 5, flowering: 4, fruiting: 3, dormant: 10 }
+  # Early spring when growth starts and again right after harvest; light hand to avoid burn.
+  feed: { everyDays: 90, window: { from: 3, to: 7 } }
+  harvest: { everyDays: 4, window: { from: 5, to: 6 } }
+  # Check canes and fruit for anthracnose, gray mold, orange rust, rosette, aphids and fruit flies.
+  inspect: { everyDays: 14 }
+
+feederClass: light
+feedingPlan:
+  vegetative:
+    emphasis: balanced
+    note: >-
+      Apply light fertilizer in early spring when growth starts (in a 12-inch circle in year 1)
+      and again just after harvest. Excess fertilizer burns leaves and can kill plants.
+
+harvest:
+  parts:
+    - part: fruit
+      when: May to June in Florida ('Prime-Ark Freedom' can begin late April). Wait past first black color until fully sweet and duller.
+      how: Pick gently by hand into shallow containers and refrigerate at once; berries are very perishable.
+      afterHarvest: continues
+      amountUnit: lb
+  regrowthAdvice: >-
+    After harvest, prune out spent two-year-old floricanes at ground level to improve airflow and
+    direct energy into new primocanes.
+
+risks:
+  - issueId: gray-mold
+    note: Botrytis is the most common fruit rot; avoid overhead watering and pick ripe fruit promptly.
+  - issueId: anthracnose
+    note: Listed by both UF/IFAS St. Lucie and Clemson HGIC; remove infected canes.
+  - issueId: powdery-mildew
+  - issueId: bird-damage
+  - issueId: spotted-wing-drosophila
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Blackberries
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/blackberries/
+    accessed: 2026-12-24
+    note: Feb-Apr planting window, May-Jun harvest, cut shoots to 6 in, full sun, well-drained soil, low fertilizer warning, color vs ripeness
+  - name: UF/IFAS Ask IFAS HS1352, Choosing the Right Blackberry Cultivar in Subtropical Florida
+    url: https://ask.ifas.ufl.edu/publication/hs1352
+    accessed: 2026-12-24
+    note: low-chill Arkansas cultivars ('Prime-Ark Freedom', 'Ouachita', 'Osage', 'Natchez', 'Caddo', 'Prime-Ark 45'), harvest windows, vigor notes
+  - name: UF/IFAS Extension St. Lucie County, Growing Blackberry in South Florida
+    url: https://blogs.ifas.ufl.edu/stlucieco/2022/05/27/growing-blackberry-in-south-florida/
+    accessed: 2026-12-24
+    note: chill hours requirement, diseases (anthracnose, leaf spot, crown gall, rosette, orange rust)
+  - name: Clemson HGIC, Blackberry
+    url: https://hgic.clemson.edu/factsheet/blackberry/
+    accessed: 2026-12-24
+    note: pH 6.0-6.5, spacing (2-4 ft erect, 6-8 ft trailing), ~1 in/week water, spring/post-harvest fertilizing, biennial cane pruning, Botrytis/anthracnose
+  - name: Texas A&M AgriLife Extension, Blackberries (2015)
+    url: https://aggie-horticulture.tamu.edu/fruit-nut/wp-content/uploads/sites/6/2015/04/blackberries_2015.pdf
+    accessed: 2026-12-24
+    note: zones 7-9, pH 4.5-7.5, raised beds for drainage, biennial cane cycle, yield 5-10 lb/plant
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-24

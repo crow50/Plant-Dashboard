@@ -1,0 +1,71 @@
+# Dragonfruit / Pitaya (Selenicereus spp.), tuned to Florida 9b.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Dragonfruit
+lifecycle: perennial
+lifecycleNote: >-
+  Subtropical climbing/vining perennial cactus. Freezing temperatures damage or kill vines, so
+  Zone 9b plantings need warm microclimates and freeze protection.
+layer: vine
+uses: [fruit, ornamental]
+description: >-
+  Vining perennial cactus (Selenicereus spp., formerly Hylocereus) producing refreshing summer-to-fall
+  fruit (June through November in Florida), often fruiting within 2 years from cuttings. Mature
+  plants become large and heavy and need sturdy support.
+careNotes: >-
+  Plant cuttings in well-drained soil (use a 2 to 3 ft mound where flooding occurs) enriched with
+  compost, in full sun with about 30% shade during establishment. Train onto a sturdy 4 to 6 inch
+  treated post with a metal grid top set 10 to 15 feet from buildings and utilities. Plant at
+  least two genetically distinct varieties and hand-pollinate if fruit set is light.
+advisory: >-
+  Freezes damage or kill dragonfruit—especially yellow-skinned varieties. Place on the warmest
+  well-drained site on the property and protect during Zone 9b freezes.
+
+sun: full-sun
+spacing: 120 # inches (10–15 ft from structures)
+zones: { min: 10a, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9b, max: 10a }
+    method: cutting
+    months: { from: 4, to: 8 }
+
+tasks:
+  water: { everyDays: 7 }
+  feed: { everyDays: 60, window: { from: 4, to: 9 } }
+  harvest: { everyDays: 7, window: { from: 6, to: 11 } }
+  inspect: { everyDays: 30 }
+
+feederClass: moderate
+feedingPlan:
+  vegetative:
+    emphasis: balanced
+    note: Incorporate compost/well-decomposed manure and correct micronutrient deficiencies in high-pH soil.
+
+harvest:
+  parts:
+    - part: fruit
+      when: June through November, about one month after pollination.
+      how: Twist or clip ripe fruit cleanly from the stem; serve chilled.
+      afterHarvest: continues
+      amountUnit: each
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Ask IFAS HS303, Pitaya (Dragonfruit) Growing in the Florida Home Landscape
+    url: https://ask.ifas.ufl.edu/publication/hs303
+    accessed: 2026-12-24
+    note: full sun, well-drained mounds, post/rebar trellis 10–15 ft from structures, compost, <100°F
+  - name: UF/IFAS Extension Sarasota County, August Dragonfruit (2025)
+    url: https://blogs.ifas.ufl.edu/sarasotaco/2025/08/11/suncoast-grown-and-gathered-august-dragonfruit/
+    accessed: 2026-12-24
+    note: fruiting in 2 yrs, Jun–Nov harvest, hand-pollination/2 varieties, 30% establishment shade, freeze sensitivity
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-24

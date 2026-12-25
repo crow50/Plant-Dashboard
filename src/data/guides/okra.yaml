@@ -1,0 +1,85 @@
+# Okra (Abelmoschus esculentus), tuned to Florida 9b.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Okra
+lifecycle: annual
+lifecycleNote: >-
+  Heat-loving warm-season annual that behaves like a 3 to 6 foot woody shrub across Florida's
+  long March-to-November growing season.
+layer: shrub
+uses: [vegetable, ornamental]
+description: >-
+  A classic Southern staple (Abelmoschus esculentus) in the hibiscus family (Malvaceae).
+  UF/IFAS recommends Florida cultivars 'Annie Oakley II', 'Cajun Delight', 'Emerald', 'Clemson
+  Spineless', and 'North and South'. Ready to harvest 50 to 70 days after planting.
+careNotes: >-
+  Plant in full sun and well-drained sandy soil (pH 5.8 to 6.8) once soil exceeds 65°F. Soak
+  seeds in water for 6 hours before planting to speed germination. Use drip or soaker irrigation
+  and balanced slow-release fertilizer. Pick pods early and often (daily at peak season) while
+  2 to 3 inches long so they stay tender.
+advisory: >-
+  Fine hairs on stems, leaves, and pods can irritate bare skin—wear long sleeves and rubber
+  gloves when harvesting. Rotate beds or use cover crops (sunn hemp, velvetbean) to suppress
+  root-knot nematodes.
+
+sun: full-sun
+soilPh: { min: 5.8, max: 6.8 }
+spacing: 18 # inches
+daysToMaturity: { min: 50, max: 70 }
+zones: { min: 8a, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: seed
+    months: { from: 3, to: 8 }
+
+tasks:
+  water: { everyDays: 3 }
+  feed: { everyDays: 45, window: { from: 4, to: 9 } }
+  harvest: { everyDays: 2, window: { from: 5, to: 11 } }
+  inspect: { everyDays: 14 }
+
+feederClass: moderate
+feedingPlan:
+  vegetative:
+    emphasis: balanced
+    note: Use a balanced slow-release fertilizer in home garden beds.
+
+harvest:
+  parts:
+    - part: pods
+      when: 50 to 70 days after planting, when pods reach 2 to 3 inches long (5–6 in gets tough).
+      how: Snip cleanly with shears while wearing gloves and long sleeves.
+      afterHarvest: continues
+      amountUnit: lb
+
+risks:
+  - issueId: nematodes
+    note: Susceptible to root-knot nematodes; rotate beds or use cover crops.
+  - issueId: aphids
+  - issueId: spider-mites
+
+toxicity:
+  people:
+    status: reported
+    note: >-
+      UF/IFAS Gardening Solutions notes fine hairs on stems, leaves, and pods can irritate the
+      skin; wear long sleeves and gloves during harvest, and confirm the plant's identity.
+  pets:
+    status: none-found
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Okra
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/okra/
+    accessed: 2026-12-24
+    note: 3–6 ft height, cultivars, 6-hr seed soak, 50–70 days, 2–3 in harvest, skin-irritating hairs, pests/nematodes
+  - name: UF/IFAS Extension Nassau County, Growing Okra (2017)
+    url: https://blogs.ifas.ufl.edu/nassauco/2017/07/15/q-interested-growing-okra-late/
+    accessed: 2026-12-24
+    note: pH 5.8–6.8, sandy soil, recommended Florida cultivars, 60–70 days harvest
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-24

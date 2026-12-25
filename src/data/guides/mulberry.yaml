@@ -1,0 +1,94 @@
+# Mulberry (Morus hybrids / red mulberry Morus rubra), tuned to Florida 9b. Not invasive paper
+# mulberry (Broussonetia papyrifera), which is a Category II invasive species in Florida.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Mulberry
+lifecycle: perennial
+lifecycleNote: Fast-growing deciduous tree in Florida; tolerates chop-and-drop pruning for biomass.
+layer: canopy
+uses: [fruit, biomass]
+description: >-
+  A fast-growing, resilient fruit tree bearing sweet, slender blackberry-like fruits popular
+  with kids and wildlife. Red mulberry (Morus rubra) is native to Florida, while black and
+  hybrid types ('Dwarf Everbearing', 'Illinois Everbearing') are widely grown for home gardens.
+  Do not confuse edible mulberries with invasive paper mulberry (Broussonetia papyrifera), a
+  Category II invasive species in Florida.
+careNotes: >-
+  Plant in full sun to light shade in well-drained soil; mulberries handle sandy, infertile
+  soils and are drought-tolerant once established. Space large trees 20 to 30 feet apart away
+  from walkways and patios because fallen berries stain and attract wildlife. Prune to keep
+  picking height manageable and reuse prunings as chop-and-drop mulch. Wear gloves when pruning.
+advisory: >-
+  UF/IFAS warns that mulberry milky sap can cause skin rashes in some people; wear gloves when
+  pruning. Male red mulberry trees release strongly allergenic pollen (female trees release
+  little to none). No single numeric damaging temperature is cited in the listed sources, so
+  this guide sets no cold alert.
+
+sun: full-sun
+spacing: 240 # inches (20 ft; UF/IFAS Santa Rosa gives 20–30 ft apart for M. rubra)
+zones: { min: 4a, max: 9b }
+
+tasks:
+  # Drought-tolerant once established; regular water for young trees.
+  water:
+    everyDays: 7
+    byStage: { seedling: 3, vegetative: 7, flowering: 7, fruiting: 5, dormant: 14 }
+  feed: { everyDays: 120, window: { from: 3, to: 9 } }
+  harvest: { everyDays: 4, window: { from: 3, to: 6 } }
+  inspect: { everyDays: 30 }
+
+feederClass: light
+feedingPlan:
+  vegetative:
+    emphasis: balanced
+    note: Low fertility needs; handles sandy, infertile soils well.
+
+harvest:
+  parts:
+    - part: fruit
+      when: Spring into early summer (everbearing hybrids can produce longer flushes) when berries darken and pull off easily.
+      how: Pick by hand or shake onto a clean tarp; fruit is fragile and perishable.
+      afterHarvest: continues
+      amountUnit: lb
+
+risks:
+  - issueId: bird-damage
+    note: Birds and wildlife eat ripe fruit eagerly.
+  - issueId: aphids
+  - issueId: spider-mites
+  - issueId: powdery-mildew
+  - issueId: root-rot
+
+toxicity:
+  people:
+    status: reported
+    note: >-
+      UF/IFAS Gardening Solutions reports that mulberry milky sap can cause skin rashes in some
+      people when pruning; male trees also release allergenic pollen. Confirm you have true
+      edible Morus and not invasive paper mulberry (Broussonetia papyrifera).
+  pets:
+    status: none-found
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Mulberry
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/mulberry/
+    accessed: 2026-12-24
+    note: Morus spp., sandy soil, drought tolerance, full sun to light shade, milky sap skin rash warning, male-tree pollen extremely allergenic
+  - name: UF/IFAS Extension Orange County, Marvelous Mulberries
+    url: https://blogs.ifas.ufl.edu/orangeco/2023/09/11/marvelous-mulberries/
+    accessed: 2026-12-24
+    note: red/black/white mulberry overview, paper mulberry Category II invasive distinction
+  - name: UF/IFAS Extension Santa Rosa County, Red Mulberry
+    url: https://sfyl.ifas.ufl.edu/media/sfylifasufledu/santa-rosa/docs/pdfs/demo-garden-5/Red-Mulberry-.pdf
+    accessed: 2026-12-24
+    note: zones 4-9, 20-30 ft spacing, pests/diseases (aphids, spider mites, whiteflies, powdery mildew, root rot), pollen note
+  - name: ASPCA Animal Poison Control, Mulberry Tree
+    url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/mulberry-tree
+    accessed: 2026-12-24
+    note: Morus sp. dogs, cats and horses coverage (no toxicity reported)
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-24

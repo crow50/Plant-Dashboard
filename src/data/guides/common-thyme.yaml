@@ -1,0 +1,110 @@
+# Common thyme (Thymus vulgaris), tuned to Florida 9b. Not Spanish thyme / Cuban oregano
+# (Coleus amboinicus), which ASPCA lists as toxic to dogs, cats and horses, and not creeping
+# thyme (Thymus serpyllum) or lemon thyme (Thymus citriodorus), which get separate guides later.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Common thyme
+lifecycle: perennial
+lifecycleNote: A small evergreen woody subshrub that grows best in Central Florida's cooler winter and spring seasons.
+layer: ground-cover
+uses: [herb, pollinator]
+description: >-
+  The classic culinary thyme, a low, spreading evergreen subshrub with tiny aromatic gray-green
+  leaves and small white to pinkish-lavender flower spikes in late spring and summer. It thrives
+  in Central Florida during winter and spring and attracts bees and butterflies. It is distinct
+  from Spanish thyme / Cuban oregano (Coleus amboinicus), which is a different plant with
+  reported pet toxicity.
+careNotes: >-
+  Start from seed or transplant in late fall or early spring, or propagate by stem cuttings,
+  layering or division. Give it full sun (6 to 8 hours daily; light afternoon shade reduces peak
+  Florida summer stress) and very well-drained sandy or rocky soil. Allow soil to dry between
+  waterings. Trim lightly in early spring and summer to keep growth compact, leaving at least
+  5 inches of plant intact and avoiding hard cuts into bare old wood.
+advisory: >-
+  Wet, waterlogged soil causes root rot, so good drainage is essential. Confirm you have true
+  common thyme (Thymus vulgaris) and not Spanish thyme / Cuban oregano (Coleus amboinicus),
+  which ASPCA lists as toxic to dogs, cats and horses. No damaging temperature threshold is cited
+  in the listed sources, so this guide sets no cold alert; in colder pockets of Central Florida
+  it may die back in winter and regrow in spring.
+
+sun: full-sun
+soilPh: { min: 6.0, max: 8.0 }
+spacing: 18 # inches (NC State gives 12 in to 3 ft planting space diameter)
+zones: { min: 5a, max: 9b }
+plantingWindows:
+  - zones: { min: 9b, max: 9b }
+    method: seed
+    months: { from: 10, to: 11 }
+  - zones: { min: 9b, max: 9b }
+    method: seed
+    months: { from: 2, to: 3 }
+  - zones: { min: 9b, max: 9b }
+    method: transplant
+    months: { from: 10, to: 11 }
+  - zones: { min: 9b, max: 9b }
+    method: transplant
+    months: { from: 2, to: 3 }
+
+tasks:
+  # Drought-tolerant once established; allow soil to dry between waterings.
+  water: { everyDays: 10 }
+  # Low-fertility herb; no regular fertilizer schedule needed unless growth is pale or weak.
+  feed: { everyDays: 365, window: { from: 2, to: 3 } }
+  harvest: { everyDays: 14 }
+  # Inspect for root rot in wet spells and general pests on foliage undersides.
+  inspect: { everyDays: 30 }
+
+feederClass: light
+feedingPlan:
+  vegetative:
+    emphasis: balanced
+    note: >-
+      Prefers low-fertility, well-drained soil; amend lightly with compost before planting rather
+      than fertilizing heavily.
+
+harvest:
+  parts:
+    - part: sprigs
+      when: As needed through the growing season; flavor peaks just before or at full bloom.
+      how: Snip the top portion with clean shears, always leaving at least 5 inches of growth intact.
+      afterHarvest: regrows
+      amountUnit: oz
+  regrowthAdvice: >-
+      Remove up to the top one-third when in full bloom for drying, and spread in a well-ventilated
+      room before stripping leaves into an airtight container.
+
+risks:
+  - issueId: root-rot
+    note: Main risk in Florida from waterlogged or poorly drained soil.
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Thyme
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/thyme/
+    accessed: 2026-12-24
+    note: full sun, drought tolerance, well-drained soil, late fall or early spring seeding, drying top one-third at full bloom
+  - name: "UF/IFAS Extension Pasco County, Spice Up Your Life: A Beginners Guide to Growing Thyme"
+    url: https://blogs.ifas.ufl.edu/pascoco/2024/04/23/spice-up-your-life-a-beginners-guide-to-growing-thyme/
+    accessed: 2026-12-24
+    note: Thymus vulgaris, zones 5-9, pH 6.0-8.0, sun/afternoon shade, winter-spring seasonality, leaving 5 in when harvesting, root rot
+  - name: NC State Extension Gardener Plant Toolbox, Thymus vulgaris
+    url: https://plants.ces.ncsu.edu/plants/thymus-vulgaris/
+    accessed: 2026-12-24
+    note: zones 5a-9b, neutral/alkaline pH, 12 in-3 ft spacing, propagation, leaving 5 in when trimming, no significant pest/disease problems
+  - name: ASPCA Animal Poison Control, Thyme
+    url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/thyme
+    accessed: 2026-12-24
+    note: Thymus vulgaris listed non-toxic to dogs, cats and horses (read 2026-12-24)
+  - name: ASPCA Animal Poison Control, Spanish Thyme (look-alike)
+    url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/spanish-thyme
+    accessed: 2026-12-24
+    note: Coleus amboinicus toxic to dogs, cats and horses (vomiting, diarrhea, depression, anorexia)
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-24

@@ -1,0 +1,94 @@
+# American black elderberry (Sambucus nigra subsp. canadensis, formerly S. simpsonii in Florida),
+# tuned to Florida 9b. European elderberry (S. nigra) struggles in Florida heat and humidity.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: American black elderberry
+lifecycle: perennial
+lifecycleNote: Fast-growing native multi-stem shrub (5 to 12 ft) that suckers freely into thickets; deciduous in north/central Florida.
+layer: shrub
+uses: [fruit, tea, pollinator]
+description: >-
+  A native Florida multi-stem shrub (Sambucus nigra subsp. canadensis, formerly S. simpsonii)
+  with flat clusters of white flowers and hanging clusters of dark purple-black berries in
+  summer. Native Florida ecotypes handle hot, humid weather better than European or northern
+  cultivars. Flowers and properly cooked ripe berries are used for syrups, teas and jellies.
+careNotes: >-
+  Plant potted starts or cuttings after frost danger passes (or in late summer) in full sun to
+  partial shade and moist, fertile soil. Space widely (up to 10 ft) to allow for suckering, or
+  remove base suckers regularly to train a single trunk. Prune out dead and old canes during
+  dormancy to reduce borers, cankers and mildew. Never rely on seed for true-to-type plants.
+advisory: >-
+  CRITICAL SAFETY: Unripe green berries, stems, leaves and roots contain cyanogenic glycosides
+  (CNGs) and are toxic to people, pets and livestock. Eat only fully black, cooked berries with
+  stems and seeds strained out. UF/IFAS also warns that elderberry flower clusters resemble
+  deadly water hemlock — confirm plant identity before harvesting.
+
+sun: full-sun
+soilPh: { min: 5.5, max: 7.5 }
+spacing: 96 # inches (8 ft; spreads up to 10 ft)
+zones: { min: 4a, max: 10b }
+
+tasks:
+  water:
+    everyDays: 5
+    byStage: { seedling: 3, vegetative: 5, flowering: 4, fruiting: 4, dormant: 14 }
+  feed: { everyDays: 90, window: { from: 3, to: 8 } }
+  harvest: { everyDays: 7, window: { from: 6, to: 8 } }
+  inspect: { everyDays: 21 }
+
+feederClass: moderate
+feedingPlan:
+  vegetative:
+    emphasis: balanced
+    note: Prefers moist, fertile soil; compost mulch helps maintain moisture and fertility.
+
+harvest:
+  parts:
+    - part: fruit
+      when: Mid to late summer when entire clusters turn dark purple-black; discard all green berries.
+      how: Snip whole cymes with shears; strip ripe berries and cook/strain out seeds before eating.
+      afterHarvest: continues
+      amountUnit: lb
+
+risks:
+  - issueId: powdery-mildew
+    note: Remove old stems and leaves to improve airflow and lower disease pressure.
+
+toxicity:
+  people:
+    status: reported
+    note: >-
+      UF/IFAS warns that raw/unripe green berries, stems and leaves contain cyanogenic
+      glycosides (CNGs); cook ripe black berries and strain out seeds. White flower clusters can
+      resemble deadly water hemlock — confirm plant identity with certainty.
+  pets:
+    status: reported
+    note: >-
+      UF/IFAS Plant Directory warns elderberry is toxic to livestock, and veterinary sources
+      (University of Illinois College of Veterinary Medicine) list Sambucus spp. as toxic due
+      to cyanogenic compounds. Keep pets and livestock away from raw berries, stems and leaves,
+      and confirm which plant you have.
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Elderberry
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/elderberry/
+    accessed: 2026-12-24
+    note: zones 4a-10b, 5-12 ft size, 10 ft spread, moist fertile soil, pruning, CNG toxicity, water hemlock look-alike warning
+  - name: UF/IFAS Plant Directory, Sambucus nigra subsp. canadensis
+    url: https://plant-directory.ifas.ufl.edu/plant-directory/sambucus-nigra-subsp-canadensis/
+    accessed: 2026-12-24
+    note: toxic to livestock, berries toxic when raw / edible when cooked, native damp habitat
+  - name: UF/IFAS Ask IFAS HS1390, Elderberry and Elderflower (Sambucus spp.)
+    url: https://ask.ifas.ufl.edu/publication/HS1390
+    accessed: 2026-12-24
+    note: taxonomy (S. simpsonii grouped into S. nigra subsp. canadensis), leaflet counts
+  - name: University of Illinois College of Veterinary Medicine, Poisonous Plant Garden
+    url: https://vetmed.illinois.edu/poisonplants/wp-content/uploads/sites/186/2024/10/Updated-Community-Booklet.pdf
+    accessed: 2026-12-24
+    note: Sambucus spp. cyanide compound toxicity risk
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-24

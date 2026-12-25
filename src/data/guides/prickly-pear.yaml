@@ -1,0 +1,88 @@
+# Prickly pear (Opuntia humifusa, the native Florida species), tuned to Florida 9b.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Prickly pear
+lifecycle: perennial
+lifecycleNote: >-
+  Drought-proof evergreen succulent cactus native to Florida and well adapted to hot, sandy,
+  dry corners of Zone 9b properties.
+layer: shrub
+uses: [fruit, vegetable, pollinator]
+description: >-
+  Resilient edible native cactus (Opuntia humifusa, the Florida prickly pear) producing tender
+  young pads (nopales) and sweet, dark red-purple fruits
+  (tunas) following yellow blooms. Important for native pollinators and wildlife.
+careNotes: >-
+  Propagate effortlessly from cut pads left to callous for a few days before planting in dry,
+  sandy, well-drained soil in full sun. Once established, requires virtually no irrigation or
+  fertilizer.
+advisory: >-
+  Pads and fruits bear fine barbed bristles (glochids) and spines that lodge painfully in skin
+  and pet fur. Always wear heavy gloves and peel or singe glochids before eating.
+
+sun: full-sun
+spacing: 36 # inches
+zones: { min: 4a, max: 10b } # UF/IFAS Pasco: zones 4 to 10 for O. humifusa
+
+plantingWindows:
+  - zones: { min: 8a, max: 9b }
+    method: cutting
+    months: { from: 3, to: 10 }
+
+tasks:
+  water: { everyDays: 21 }
+  harvest: { everyDays: 30, window: { from: 5, to: 10 } }
+  inspect: { everyDays: 60 }
+
+feederClass: light
+feedingPlan:
+  vegetative:
+    emphasis: balanced
+    note: Very low nutrient needs; thrives on poor sandy Florida soils.
+
+harvest:
+  parts:
+    - part: young pads (nopales)
+      when: Warm season when new pads are tender and light green.
+      how: Cut at the joint wearing thick gloves; peel or trim spines and glochids before eating raw or sautéed.
+      afterHarvest: regrows
+      amountUnit: each
+    - part: fruit (tunas)
+      when: Summer through fall when 2–3 in oval fruits turn dark red-purple.
+      how: Pick with tongs, remove glochids completely, and peel to eat the sweet juicy pulp.
+      afterHarvest: continues
+      amountUnit: each
+
+toxicity:
+  people:
+    status: reported
+    note: >-
+      UF/IFAS notes spines and tiny glochids on pads and fruit must be removed or peeled before
+      consumption to prevent painful skin or mouth irritation. Confirm the plant's identity.
+  pets:
+    status: reported
+    animals: [dogs, cats, horses]
+    note: >-
+      ASPCA lists Opuntia species (Tree Cactus) without chemical toxicity, but fine barbed
+      glochids easily lodge in paws, fur, and mouths, causing physical irritation. Keep pets away
+      from spiny pads and confirm the plant's identity.
+
+sources:
+  - name: "UF/IFAS Extension Pasco County, Exploring Florida's Natives: The Prickly Pear (2025)"
+    url: https://blogs.ifas.ufl.edu/pascoco/2025/06/05/exploring-floridas-natives-the-prickly-pear/
+    accessed: 2026-12-24
+    note: edible pads/tunas, pollinator value, low water/fertilizer
+  - name: UF/IFAS Extension Marion County, Edible succulents in Florida (2024)
+    url: https://blogs.ifas.ufl.edu/marionco/2024/12/10/edible-succulents-in-florida/
+    accessed: 2026-12-24
+    note: calloused pad propagation, tender light-green pads, glochid removal, ripe fruit description
+  - name: ASPCA Animal Poison Control, Tree Cactus (Opuntia species)
+    url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/tree-cactus
+    accessed: 2026-12-24
+    note: Opuntia genus listing (dogs, cats, horses)
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-24

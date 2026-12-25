@@ -1,0 +1,61 @@
+# Perennial peanut (Arachis glabrata), tuned to Florida 9b.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Perennial peanut
+lifecycle: perennial
+lifecycleNote: >-
+  Rhizomatous perennial legume groundcover that spreads cleanly like sod and is not considered
+  invasive in Florida.
+layer: ground-cover
+uses: [nitrogen-fixer, pollinator, ornamental]
+description: >-
+  A low-maintenance nitrogen-fixing groundcover (Arachis glabrata) dotted with bright
+  yellow-gold flowers. Low-growing cultivars such as 'Ecoturf' and 'Arblick' thrive around fruit
+  trees, suppress weeds, tolerate salt spray, and eliminate routine mowing.
+careNotes: >-
+  Plant rhizomes in full sun in sandy to sandy loam soil with pH 5.8 to 7.0 (target 6.0). Control
+  weeds carefully during establishment; once filled in, no mowing is required—only occasional
+  edging where it meets beds.
+advisory: >-
+  Needs at least 30 inches of rain per year (or supplemental irrigation during prolonged dry
+  spells). Watch for peanut stunt virus if foliage shows distortion.
+
+sun: full-sun
+soilPh: { min: 5.8, max: 7.0 }
+spacing: 18 # inches
+zones: { min: 8b, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: division
+    months: { from: 3, to: 6 }
+
+tasks:
+  water: { everyDays: 10 }
+  inspect: { everyDays: 30 }
+
+feederClass: light
+feedingPlan:
+  vegetative:
+    emphasis: low-nitrogen
+    note: Fixes its own nitrogen through root bacteria; no nitrogen fertilizer needed.
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Extension Gulf County, Perennial Peanut (2016)
+    url: https://blogs.ifas.ufl.edu/gulfco/2016/09/16/perennial-peanut-a-great-choice-for-panhandle-pastures-and-landscapes/
+    accessed: 2026-12-24
+    note: nitrogen fixing, not invasive, pH 5.8–7.0, 'Ecoturf'/'Arblick', salt tolerance, weed control, peanut stunt virus
+  - name: "UF/IFAS Extension Nassau County, Fact sheet: Perennial Peanut (2017)"
+    url: https://blogs.ifas.ufl.edu/nassauco/2017/05/27/fact-sheet-perennial-peanut/
+    accessed: 2026-12-24
+    note: Arachis glabrata nutrient-buffer use in Florida landscapes
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-24

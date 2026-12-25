@@ -1,0 +1,86 @@
+# Ginger (Zingiber officinale), tuned to Florida 9b.
+# Turmeric (Curcuma longa) is a separate understory rhizome and will get its own guide later.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Ginger
+lifecycle: perennial
+lifecycleNote: >-
+  Shade-tolerant perennial rhizome that dies back when tops cool in fall/winter and regrows in
+  spring when mulched or protected in containers.
+layer: root
+uses: [spice, herb]
+description: >-
+  Culinary ginger (Zingiber officinale), a 2 to 3 foot tall understory rhizome suited to shaded
+  tree guilds in Florida. Assessed by UF/IFAS as low invasion risk in North, Central, and South
+  Florida. Turmeric (Curcuma longa) is a separate species covered in its own guide.
+careNotes: >-
+  Plant firm, plump seed rhizomes free of dark or mushy spots in February (Central/South Florida)
+  or March (North Florida); ginger does not grow from true seed in Florida gardens. Amend sandy
+  soil generously with organic matter and place in partial shade. Mulch deeply or grow in
+  containers to protect rhizomes during winter freezes.
+advisory: >-
+  Cold snaps can kill top growth; keep rhizomes mulched and avoid soggy winter soil, which causes
+  rhizomes to rot before spring regrowth.
+
+sun: partial-shade
+spacing: 15 # inches (UF/IFAS Gardening Solutions: space pieces about 15 in apart)
+zones: { min: 9a, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: division
+    months: { from: 2, to: 3 }
+
+tasks:
+  water: { everyDays: 4, pausedStages: [dormant] }
+  feed: { everyDays: 30, window: { from: 4, to: 9 } }
+  harvest: { everyDays: 30, window: { from: 9, to: 1 } }
+  inspect: { everyDays: 30 }
+
+feederClass: moderate
+feedingPlan:
+  vegetative:
+    emphasis: balanced
+    note: Amend heavily with compost at planting and keep evenly fed during warm-season growth.
+
+harvest:
+  parts:
+    - part: young rhizomes
+      when: Late summer before flowering, for tender mild ginger.
+      how: Dig carefully along the outer edge of the clump while leaving inner rhizomes intact.
+      afterHarvest: regrows
+      amountUnit: oz
+    - part: mature rhizomes
+      when: Fall or winter after the leafy tops die back.
+      how: Lift and divide the clump; thin out excess rhizomes and replant plump pieces to keep it perennial.
+      afterHarvest: regrows
+      amountUnit: lb
+
+risks:
+  - issueId: root-rot
+    note: Avoid mushy planting stock and poorly drained soil, especially during winter dormancy.
+
+toxicity:
+  people: { status: none-found }
+  pets:
+    status: none-found
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Ginger
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/ginger/
+    accessed: 2026-12-24
+    note: partial shade, 2–3 ft tall, 15 in spacing, Feb/Mar planting, seed rhizomes, organic matter, harvest, freeze mulch
+  - name: UF/IFAS Assessment of Non-native Plants, Zingiber officinale (2026)
+    url: https://assessment.ifas.ufl.edu/assessments/zingiber-officinale/
+    accessed: 2026-12-24
+    note: low invasion risk; not a problem species in North, Central, or South Florida
+  - name: UF/IFAS Extension Marion County, Growing Turmeric & Ginger in Florida, Part 1 (2023)
+    url: https://blogs.ifas.ufl.edu/marionco/2023/09/01/growing-turmeric-ginger-in-florida-part-1-of-2/
+    accessed: 2026-12-24
+    note: selecting firm, plump seed rhizomes free of dark or mushy spots
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-24

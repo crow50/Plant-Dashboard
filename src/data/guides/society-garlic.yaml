@@ -1,0 +1,76 @@
+# Society garlic (Tulbaghia violacea), tuned to Florida 9b.
+# Garlic chives (Allium tuberosum) already has its own guide (patch 20).
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Society garlic
+lifecycle: perennial
+lifecycleNote: >-
+  Clump-forming evergreen herbaceous perennial with lilac-purple six-pointed star flowers spring
+  through fall. Tolerates moderate frosts and light freezes.
+layer: ground-cover
+uses: [herb, ornamental, pollinator]
+description: >-
+  A drought-tolerant border perennial (Tulbaghia violacea) related to onions and garlic. Leaves
+  grow about 1 foot tall with flower stalks to 2 feet. Leaves, rhizomes, and flowers are edible
+  and used like garlic or garlic chives. Resistant to deer browsing.
+careNotes: >-
+  Plant in sandy, well-drained soil in full sun (best flowering; tolerates part shade). Divide
+  clumps while dormant to propagate. Survives extended droughts once established.
+advisory: >-
+  Related to onions and garlic (Allium-family compounds): keep clumps and trimmings away from
+  dogs and cats.
+
+sun: full-sun
+spacing: 18 # inches
+zones: { min: 7b, max: 11b }
+
+plantingWindows:
+  - zones: { min: 8a, max: 9b }
+    method: division
+    months: { from: 11, to: 3 }
+
+tasks:
+  water: { everyDays: 10 }
+  harvest: { everyDays: 14 }
+  inspect: { everyDays: 30 }
+
+feederClass: light
+feedingPlan:
+  vegetative:
+    emphasis: balanced
+    note: Very low-maintenance; thriving in sandy soils without heavy feeding.
+
+harvest:
+  parts:
+    - part: leaves and flowers
+      when: Year-round once clumps are established.
+      how: Snip leaves or flower clusters as needed for mild garlic flavor and garnish.
+      afterHarvest: regrows
+      amountUnit: oz
+
+toxicity:
+  people: { status: none-found }
+  pets:
+    status: reported
+    animals: [dogs, cats]
+    note: >-
+      Society garlic (Tulbaghia violacea) is in the same plant family as onion and garlic and
+      contains Allium-type sulfur compounds that can cause gastrointestinal upset and red blood
+      cell oxidative injury in dogs and cats. Confirm the plant's identity and keep beds away
+      from pets.
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Society Garlic
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/society-garlic/
+    accessed: 2026-12-24
+    note: 1 ft leaves / 2 ft flower stalks, edible leaves/rhizomes/flowers, sandy soil, full sun, drought/frost tolerance
+  - name: UF/IFAS Extension Charlotte County, High society — garlic? (2022)
+    url: https://blogs.ifas.ufl.edu/charlotteco/2022/06/10/high-society-garlic/
+    accessed: 2026-12-24
+    note: spring–fall flowering, 'Pearl' white cultivar, container suitability
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-24

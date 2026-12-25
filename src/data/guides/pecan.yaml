@@ -1,0 +1,86 @@
+# Pecan (Carya illinoinensis — scab-resistant UF picks 'Elliott', 'Sumner', 'Excel'), tuned to
+# Florida 9b. Note: 'Elliott' and 'Sumner' are both protogynous (Type II); pair with a Type I
+# pollinator for best nut set.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Pecan
+lifecycle: perennial
+lifecycleNote: Long-lived large deciduous canopy nut tree suited to north and north-central Florida.
+layer: canopy
+uses: [nut]
+description: >-
+  A classic long-term canopy nut tree for north and north-central Florida. UF/IFAS recommends
+  choosing only cultivars with documented resistance to pecan scab, such as 'Elliott' (strong
+  wood, small bright flavorful nuts, alternate bearing), 'Excel' (large thick-shelled nuts,
+  excellent scab resistance) or 'Sumner' (large nuts, high scab resistance, prone to black
+  pecan aphids).
+careNotes: >-
+  Plant in full sun in deep, well-drained soil with generous spacing for a full canopy. Choose
+  scab-resistant cultivars so you do not need a full-season commercial fungicide program.
+  Note that 'Elliott' and 'Sumner' are protogynous (Type II); pair with a compatible
+  protandrous (Type I) pollinator if planting for reliable crops.
+advisory: >-
+  Pick up fallen nuts and hulls promptly: moldy fallen nuts can cause neurological tremors
+  in dogs, and ASPCA notes pecans contain high fats and oils that can trigger vomiting,
+  diarrhea or pancreatitis in pets. No single numeric damaging temperature threshold is cited
+  in the read UF excerpts, so this guide sets no cold alert.
+
+sun: full-sun
+spacing: 480 # inches (40 ft; large canopy nut tree)
+zones: { min: 5b, max: 9a }
+
+tasks:
+  water:
+    everyDays: 7
+    byStage: { seedling: 4, vegetative: 10, flowering: 7, fruiting: 5, dormant: 21 }
+  feed: { everyDays: 120, window: { from: 3, to: 8 } }
+  harvest: { everyDays: 7, window: { from: 10, to: 11 } }
+  inspect: { everyDays: 30 }
+
+feederClass: moderate
+feedingPlan:
+  vegetative:
+    emphasis: balanced
+    note: Apply balanced nut-tree fertilization with zinc as indicated by soil or leaf tests.
+
+harvest:
+  parts:
+    - part: nut
+      when: Autumn (October to November; 'Sumner' is late-season), when shucks split open cleanly.
+      how: Gather fallen nuts promptly from clean ground beneath the tree and dry thoroughly.
+      afterHarvest: continues
+      amountUnit: lb
+
+risks:
+  - issueId: aphids
+    note: "'Sumner' is notably susceptible to black pecan aphids (UF/IFAS HS106)."
+  - issueId: root-rot
+
+toxicity:
+  people: { status: none-found }
+  pets:
+    status: reported
+    note: >-
+      ASPCA warns that pecans contain high fats and oils that can cause vomiting, diarrhea and
+      pancreatitis in pets, and moldy fallen nuts/hulls pose a tremor risk to dogs. Gather
+      fallen nuts promptly and confirm which tree you have.
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Pecan
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/trees-and-shrubs/trees/pecan/
+    accessed: 2026-12-24
+    note: "'Elliott', 'Excel', 'Lakota', 'Sumner'; recommended for zones 5b to 9a; scab resistance requirement; full sun"
+  - name: UF/IFAS Ask IFAS HS106, Pecan Cultivars for North Florida
+    url: https://ask.ifas.ufl.edu/publication/HS106
+    accessed: 2026-12-24
+    note: "'Elliott'/'Excel'/'Sumner' traits, scab resistance; 'Elliott' among the highest leaf-disease resistance in the 11-year Monticello trial; protogynous flowering; black pecan aphid risk on 'Sumner'"
+  - name: ASPCA, People Foods to Avoid Feeding Your Pets
+    url: https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets
+    accessed: 2026-12-24
+    note: nuts (not the leaves or wood) are high in fats; ASPCA warns of vomiting, diarrhea and pancreatitis risk in pets (read 2026-12-24)
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-24

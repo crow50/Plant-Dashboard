@@ -1,0 +1,100 @@
+# Lemongrass (Cymbopogon citratus), tuned to Florida 9b.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Lemongrass
+lifecycle: perennial
+lifecycleNote: >-
+  Clumping tropical grass grown as a perennial in frost-free areas; UF/IFAS Sarasota County lists
+  hardiness zones 10 to 11, so foliage turns scarlet to dark red and can die back in Zone 9b
+  freezes before resprouting from established clumps.
+layer: herbaceous
+uses: [herb, biomass]
+description: >-
+  A fragrant, clumping culinary grass (Cymbopogon citratus) essential in Vietnamese and Southeast
+  Asian cooking. Forms dense clumps 3 to 6 feet tall and up to 4 feet wide, doubling as an
+  edible border or chop-and-drop mulch grass. Leaves turn scarlet or dark red in fall and winter
+  cool snaps.
+careNotes: >-
+  Propagate by division or by rooting grocery stalks in water for about 2 weeks before planting out
+  after frost danger passes. Grow in full sun to part sun in moist, rich, well-drained loam and
+  avoid waterlogged soil. Harvest individual stalks at ground level once they reach at least 1/2
+  inch thick.
+advisory: >-
+  Zone 9b is colder than the zones 10 to 11 that UF/IFAS Gardening Solutions and Sarasota County
+  list. There it is grown as an annual (plant after the last frost, per UF/IFAS Nassau) or kept in a
+  pot for hard freezes; mulch crowns heavily. Confirm plant identity and keep pets from chewing
+  large amounts of foliage or essential-oil-rich stalks.
+
+sun: full-sun
+spacing: 36 # inches (clumps reach 3 to 4 ft wide)
+zones: { min: 10a, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: division
+    months: { from: 3, to: 5 }
+
+tasks:
+  water: { everyDays: 5 }
+  feed: { everyDays: 30, window: { from: 6, to: 9 } }
+  harvest: { everyDays: 21 }
+  inspect: { everyDays: 30 }
+
+feederClass: heavy
+feedingPlan:
+  vegetative:
+    emphasis: nitrogen
+    note: >-
+      Heavy nitrogen feeder during peak summer growth (June to September): feed weekly with
+      half-strength soluble fertilizer or monthly for in-ground clumps.
+
+harvest:
+  parts:
+    - part: stalks
+      when: Once stalks are at least 1/2 inch thick.
+      how: Cut stalks cleanly at ground level, or pull outer stalks off the clump with a twist.
+      afterHarvest: regrows
+      amountUnit: each
+    - part: leaves (mulch)
+      when: During seasonal trimming or after frost damage.
+      how: Cut back foliage for chop-and-drop mulch around nearby trees and beds.
+      afterHarvest: regrows
+  regrowthAdvice: Leave the base intact and avoid cutting into waterlogged crowns in winter.
+
+risks:
+  - issueId: root-rot
+    note: Avoid waterlogged soil, especially during cool winter dormancy.
+
+toxicity:
+  people: { status: none-found }
+  pets:
+    status: reported
+    animals: [dogs, cats, horses]
+    note: >-
+      ASPCA lists lemongrass (Cymbopogon citratus) as toxic to dogs, cats, and horses. Essential
+      oils and related compounds can cause gastrointestinal upset when chewed or ingested; keep
+      pets from grazing on stalks or concentrated oils, and confirm the plant's identity.
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Lemongrass
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/lemongrass/
+    accessed: 2026-12-24
+    note: sun, hardiness 10 to 11, size up to 6 ft by 4 ft, fall/winter scarlet foliage, ground-level stalk harvest
+  - name: "UF/IFAS Extension Nassau County, Fact sheet: Lemongrass (2017)"
+    url: https://blogs.ifas.ufl.edu/nassauco/2017/05/28/fact-sheet-lemongrass/
+    accessed: 2026-12-24
+    note: division/stalk rooting, soil drainage, post-frost planting, June–Sep nitrogen feeding, 1/2 in harvest size
+  - name: UF/IFAS Extension Sarasota County, Low-Maintenance Landscaping Ornamental Grasses (2023)
+    url: https://blogs.ifas.ufl.edu/sarasotaco/2023/12/21/low-maintenance-landscaping-ornamental-grasses/
+    accessed: 2026-12-24
+    note: 3–4 ft height, zones 10–11, full to part sun, moderate drought tolerance
+  - name: ASPCA Animal Poison Control, Lemon Grass
+    url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/lemon-grass
+    accessed: 2026-12-24
+    note: Cymbopogon citratus toxicity to dogs, cats, and horses
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-24

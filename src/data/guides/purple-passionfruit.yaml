@@ -1,0 +1,90 @@
+# Purple passionfruit (Passiflora edulis — 'Possum Purple'), tuned to Florida 9b. Native
+# maypop (Passiflora incarnata) gets a separate guide later.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Purple passionfruit
+lifecycle: perennial
+lifecycleNote: Vigorous tropical climbing vine (up to 35 ft/year); fruits within a year under warm conditions.
+layer: vine
+uses: [fruit, pollinator, ornamental]
+description: >-
+  A vigorous evergreen trellis vine producing aromatic, egg-shaped purple fruits with tart-sweet
+  pulp for drinks, glazes and fresh eating. 'Possum Purple' (self-compatible) is the most
+  widely grown cultivar in Florida; grafting onto yellow passionfruit rootstock (P. edulis
+  f. flavicarpa) improves root-disease resistance. Native maypop (P. incarnata) is a hardier
+  distinct species.
+careNotes: >-
+  Plant in full sun (or where vines climb quickly into full sun) in well-drained soil (pH 6.0
+  to 7.5; slightly acid is best). Provide a sturdy trellis and 2 to 4 inches of mulch around
+  the base to hold moisture and suppress weeds. Water regularly to prevent leaf wilt and fruit
+  drop. Use clean, disease-free planting material because viruses persist in propagated vines.
+advisory: >-
+  UF/IFAS notes USDA zones 9b and above for P. edulis (HS1467 conservatively lists zones 10–12),
+  so Zone 9b sits at the cold edge and needs freeze protection or a sheltered south/west wall.
+  Eat only fully ripe pulp and seeds; unripe green fruit, leaves and stems contain cyanogenic
+  glycosides.
+
+sun: full-sun
+soilPh: { min: 6.0, max: 7.5 }
+spacing: 120 # inches (10 ft along trellis)
+zones: { min: 10a, max: 12a } # narrower of two UF/IFAS factsheets: HS1406 says 9b and up, HS1467 says 10 to 12
+
+tasks:
+  water:
+    everyDays: 3
+    byStage: { seedling: 2, vegetative: 3, flowering: 2, fruiting: 2, dormant: 7 }
+  feed: { everyDays: 60, window: { from: 3, to: 10 } }
+  harvest: { everyDays: 5, window: { from: 6, to: 9 } }
+  inspect: { everyDays: 14 }
+
+feederClass: moderate
+feedingPlan:
+  vegetative:
+    emphasis: balanced
+    note: Steady nutrition supports rapid vine growth and flowering (up to 35 ft per year).
+
+harvest:
+  parts:
+    - part: fruit
+      when: About 70 to 80 days after pollination, when purple fruit begins to turn fully colored and slightly wrinkled (or drops).
+      how: Gather ripe fruit from the vine or cleanly off the ground; eat pulp and seeds fresh or chill for juice.
+      afterHarvest: continues
+      amountUnit: lb
+
+risks:
+  - issueId: nematodes
+  - issueId: root-rot
+    note: Yellow passionfruit rootstock helps reduce root-system disease.
+
+toxicity:
+  people:
+    status: reported
+    note: >-
+      Ripe pulp and seeds are edible; unripe green fruit, leaves and stems of Passiflora edulis
+      contain cyanogenic glycosides and should not be eaten (precaution: not found in the UF/IFAS sources read 2026-12-24). Confirm plant identity.
+  pets:
+    status: reported
+    note: >-
+      While ripe pulp is food, unripe fruit, leaves and stems of Passiflora edulis contain
+      cyanogenic glycosides (not found in the UF/IFAS sources read 2026-12-24: kept as a precaution); treat vegetative parts with care around pets and confirm
+      which Passiflora species you have.
+
+sources:
+  - name: UF/IFAS Ask IFAS HS1406, The Passion Fruit in Florida
+    url: https://ask.ifas.ufl.edu/publication/HS1406
+    accessed: 2026-12-24
+    note: zones 9b+, 'Possum Purple' self-compatible, yellow rootstock grafting, full sun, well-drained pH 6-7.5, fresh seed/cuttings
+  - name: UF/IFAS Ask IFAS HS1467, The Emerging Passion Fruit Industry in Florida
+    url: https://ask.ifas.ufl.edu/publication/HS1467
+    accessed: 2026-12-24
+    note: zones 10-12 conflict, 35 ft/yr growth, 70-80 days to ripen, pH 6-7.5, 2-4 in mulch, frequent watering
+  - name: UF/IFAS Ask IFAS HS1527, Passion Fruit Postharvest Handling
+    url: https://ask.ifas.ufl.edu/publication/HS1527
+    accessed: 2026-12-24
+    note: taxonomy (P. edulis f. edulis vs flavicarpa vs P. incarnata), climacteric ripening
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-24

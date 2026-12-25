@@ -1,0 +1,106 @@
+# Spearmint (Mentha spicata), the common cooking and tea mint, tuned to Florida 9b. Peppermint,
+# chocolate, apple, orange and other mints would get guides of their own.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Spearmint
+lifecycle: perennial
+lifecycleNote: >-
+  Comes back year after year and spreads fast by runners above and below ground.
+layer: ground-cover
+uses: [herb]
+description: >-
+  The everyday cooking and tea mint, with pointed, bright green, slightly crinkled leaves.
+  'Kentucky Colonel' is a large-leaved selection. Buy a plant or take a cutting or division,
+  because mint grown from seed often doesn't match its parent.
+careNotes: >-
+  Plant in spring. In Florida it does best in light or part shade and copes well with the heat
+  and humidity. Keep the soil evenly moist; it does poorly in dry soil. Grow it in a pot, or in a
+  bottomless pot or barrier sunk 10 to 15 inches into the bed, to keep the runners in. Cut the
+  stems back before it flowers to keep fresh leaves coming. It needs little feeding.
+advisory: >-
+  Mint spreads rampantly and is very hard to get rid of once it is loose in a bed, so keep it
+  contained. Mint rust is worse when the leaves stay wet overnight, so water at the base and
+  early in the day. Too much fertiliser or water encourages rust and weakens the flavour.
+
+sun: partial-shade
+soilPh: { min: 6.0, max: 7.0 }
+spacing: 12 # inches
+zones: { min: 4a, max: 9b }
+
+tasks:
+  # Keep the soil evenly moist, about 1 to 2 inches a week; pots dry out faster.
+  water: { everyDays: 3 }
+  # One slow-release feed in early spring as growth picks up.
+  feed: { everyDays: 365, window: { from: 2, to: 3 } }
+  # Pick or cut back stems; cut the whole plant back before it flowers.
+  harvest: { everyDays: 14 }
+  # Look under the leaves for rust, mites and aphids.
+  inspect: { everyDays: 14 }
+
+feederClass: light
+feedingPlan:
+  vegetative:
+    emphasis: balanced
+    note: >-
+      One slow-release complete fertiliser in early spring as growth picks up, at the label rate
+      or as a soil test advises. More than that brings rust and weakens the flavour.
+
+harvest:
+  parts:
+    - part: leaves
+      when: Once stems are 3 to 4 inches tall, any time; the youngest leaves taste best.
+      how: >-
+        Pick tips as needed, or cut whole stems to about an inch above the soil in the late
+        morning. For drying, cut just as the flowers start to show.
+      afterHarvest: regrows
+      amountUnit: oz
+  regrowthAdvice: Cutting the plant back two or three times a season, before it blooms, keeps it leafy.
+
+risks:
+  - issueId: mint-rust
+    note: Worst when the leaves stay wet; water early and at the base.
+  - issueId: anthracnose
+  - issueId: spider-mites
+  - issueId: aphids
+
+toxicity:
+  people: { status: none-found }
+  pets:
+    status: reported
+    animals: [dogs, cats, horses]
+    note: >-
+      Mint is listed as toxic to dogs, cats and horses: eating a lot of it can cause vomiting and
+      diarrhoea. Make sure the plant you have is spearmint, and keep pets from eating much of it.
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Mint
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/mint
+    accessed: 2026-12-22
+    note: types, part shade in Florida, moist soil, heat and humidity, containers, spacing, harvest
+  - name: UF/IFAS Extension Hillsborough County, Spring herbs
+    url: https://sfyl.ifas.ufl.edu/lawn-and-garden/spring-herbs
+    accessed: 2026-12-22
+    note: spring planting in Florida, sun or shade, damp soil, runners, harvest and drying
+  - name: NC State Extension Gardener Plant Toolbox, Mentha spicata
+    url: https://plants.ces.ncsu.edu/plants/mentha-spicata
+    accessed: 2026-12-22
+    note: zones, size, spacing, sun, soil pH, moist soil, shearing, rust, cultivar, spreading, low toxicity to pets
+  - name: Utah State University Extension, How to Grow Mint in Your Garden (Buckland and Drost, 2020)
+    url: https://extension.usu.edu/yardandgarden/research/mint-in-the-garden.php
+    accessed: 2026-12-22
+    note: seed not true to type, watering, spring feed, barriers, harvest, cutting back, pests and diseases
+  - name: University of Maryland Extension, Mint
+    url: https://extension.umd.edu/resource/mint
+    accessed: 2026-12-22
+    note: spearmint vs peppermint, sun, spacing, containers, frequent harvest
+  - name: ASPCA Animal Poison Control, Toxic and Non-toxic Plants, Mint
+    url: https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/mint
+    accessed: 2026-12-22
+    note: toxic to dogs, cats and horses; vomiting and diarrhoea after large amounts
+  - name: UF/IFAS Extension Nassau County, Fact sheet Spearmint (from Penn State Extension)
+    url: https://blogs.ifas.ufl.edu/nassauco/2017/06/11/fact-sheet-spearmint
+    accessed: 2026-12-22
+    note: soil pH 6.5, moist rich soil, buried pots, frequent cutting, pests and diseases
+
+reviews: { core: null, feeding: null, companions: null }
+revision: 1
+revisedOn: 2026-12-22

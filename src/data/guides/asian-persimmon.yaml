@@ -1,0 +1,90 @@
+# Non-astringent Asian / Japanese persimmon (Diospyros kaki — 'Fuyu', 'Jiro'), tuned to
+# Florida 9b. Astringent cultivars and native American persimmon (D. virginiana) get separate
+# guides later.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Asian persimmon
+lifecycle: perennial
+lifecycleNote: Deciduous fruit tree well suited to north and central Florida; reaches 20 to 30 feet unpruned.
+layer: canopy
+uses: [fruit]
+description: >-
+  A productive deciduous fruit tree with glossy, tomato-shaped orange fruit that is crisp and
+  sweet even while firm. UF/IFAS Ask IFAS MG242 recommends non-astringent cultivars 'Fuyu'
+  (mid-November to early December) and 'Jiro' (mid-October to mid-November) for north and
+  north-central Florida.
+careNotes: >-
+  Plant in full sun and well-drained, neutral to slightly acidic soil. Water regularly during
+  establishment and dry spells, even though established trees handle short droughts. Thin heavy
+  flower or fruit clusters so limbs do not bend or break. Natural early fruit drop happens as
+  the tree regulates its crop load.
+advisory: >-
+  Protect ripening fruit from birds and wildlife. Persimmon seeds are hard and smooth and can
+  cause intestinal irritation or obstruction if swallowed whole by dogs or horses (phytobezoars
+  reported in horses). No single numeric damaging temperature threshold is cited in the listed
+  sources, so this guide sets no cold alert.
+
+sun: full-sun
+soilPh: { min: 6.0, max: 7.0 }
+spacing: 240 # inches (20 ft; UF/IFAS GS reports 15–25 ft canopy spread)
+zones: { min: 7a, max: 9b }
+
+tasks:
+  water:
+    everyDays: 7
+    byStage: { seedling: 3, vegetative: 7, flowering: 7, fruiting: 5, dormant: 14 }
+  feed: { everyDays: 120, window: { from: 3, to: 8 } }
+  harvest: { everyDays: 5, window: { from: 10, to: 12 } }
+  inspect: { everyDays: 21 }
+
+feederClass: light
+feedingPlan:
+  vegetative:
+    emphasis: balanced
+    note: Moderate, balanced feeding during active growth; heavy nitrogen can worsen fruit drop.
+
+harvest:
+  parts:
+    - part: fruit
+      when: Mid-October to early December ('Jiro' mid-Oct to mid-Nov; 'Fuyu' mid-Nov to early Dec), when fruit reaches deep orange color.
+      how: Clip fruit cleanly from the branch with the calyx attached to avoid bruising.
+      afterHarvest: continues
+      amountUnit: lb
+
+risks:
+  - issueId: bird-damage
+    note: UF/IFAS notes harvesting before birds and wildlife is often the biggest challenge.
+
+toxicity:
+  people: { status: none-found }
+  pets:
+    status: reported
+    note: >-
+      Unverified: a veterinary source note (not on the ASPCA people-foods page read 2026-12-24) says
+      persimmon seeds can cause small-intestine inflammation or
+      obstruction if swallowed whole by dogs, and compacted fruit masses (phytobezoars) have
+      been reported in horses. Rake up fallen fruit and confirm which plant you have.
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Japanese Persimmon
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/japanese-persimmon/
+    accessed: 2026-12-24
+    note: size 20-30 ft tall / 15-25 ft spread, full sun, well-drained neutral to slightly acidic soil, drought/watering, bird damage
+  - name: UF/IFAS Ask IFAS MG242, Japanese Persimmon Cultivars in Florida
+    url: https://ask.ifas.ufl.edu/publication/mg242
+    accessed: 2026-12-24
+    note: "'Fuyu' and 'Jiro' recommended for north/north-central FL, harvest windows, Brix, thinning clusters"
+  - name: UF/IFAS Ask IFAS HS1389, Japanese Persimmon Production Areas and Suitability
+    url: https://ask.ifas.ufl.edu/publication/HS1389
+    accessed: 2026-12-24
+    note: 100–200 chill hours below 45°F, central and north Florida suit it better, soil pH 6 to 7, upland sites
+  - name: ASPCA, People Foods to Avoid Feeding Your Pets
+    url: https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets
+    accessed: 2026-12-24
+    note: persimmon not listed on the page read 2026-12-24; the seed hazard is unverified
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-24
