@@ -9,6 +9,8 @@
           --color-garden-300: #9dcc4d;
           --color-garden-400: #7eb82a;
           --color-garden-500: #5e9a14;
+          /* The primary button: white on this is 4.5:1, which garden-500 (3.4:1) is not (issue #178). */
+          --color-garden-550: #4e8410;
           --color-garden-600: #4a7c0f;
           --color-garden-700: #3a600d;
           --color-garden-800: #2d4a0f;
@@ -32,7 +34,7 @@
     @apply bg-garden-800 rounded-lg border border-garden-700 shadow-md;
   }
   .btn-primary {
-    @apply bg-garden-500 hover:bg-garden-400 text-white font-medium px-4 py-2 rounded-lg transition-colors;
+    @apply bg-garden-550 hover:bg-garden-600 text-white font-medium px-4 py-2 rounded-lg transition-colors;
   }
   .btn-secondary {
     @apply bg-garden-700 hover:bg-garden-600 text-garden-100 font-medium px-4 py-2 rounded-lg transition-colors;

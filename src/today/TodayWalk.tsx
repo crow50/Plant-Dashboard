@@ -228,7 +228,6 @@ function Walk({ today }: { today: string }) {
                         type="button"
                         className="card-sm flex min-h-12 w-full items-center justify-between gap-3 p-3 text-left text-white"
                         disabled={saving}
-                        aria-label={`${row.plant.name}: mark ${KIND_LABELS[kind].toLowerCase()} done`}
                         aria-expanded={kind === 'feed' ? opened : undefined}
                         onClick={() => (kind === 'feed' ? setFeeding(opened ? undefined : row.task.id) : void done([row], kind))}
                       >
@@ -238,6 +237,8 @@ function Walk({ today }: { today: string }) {
                         </span>
                         <span className="shrink-0 text-sm text-garden-300">
                           {row.overdue > 0 ? `${row.overdue} day${row.overdue === 1 ? '' : 's'} overdue` : 'Due today'}
+                          {/* After the visible words, so the name still holds them (WCAG 2.5.3, issue #178). */}
+                          <span className="sr-only">: mark {KIND_LABELS[kind].toLowerCase()} done</span>
                         </span>
                       </button>
                       {opened && (

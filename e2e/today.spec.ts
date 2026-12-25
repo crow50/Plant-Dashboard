@@ -28,20 +28,20 @@ test('Areas come nearest first, a tap completes a Plant, and Undo brings it back
   await expect(page.getByRole('heading', { name: 'Herb bed' })).toBeVisible();
   await expect(page.getByText('Area 1 of 2')).toBeVisible();
 
-  await page.getByRole('button', { name: 'Basil pot: mark water done' }).click();
+  await page.getByRole('button', { name: /Basil pot.*mark water done/ }).click();
   await expect(page.getByText('1 of 2 handled')).toBeVisible();
   await expect(page.getByRole('status').filter({ hasText: 'Watered: Basil pot' })).toBeVisible();
   await expect(page.getByText('Nothing left to do in Herb bed.')).toBeVisible();
 
   await page.getByRole('button', { name: 'Undo', exact: true }).click();
   await expect(page.getByText('0 of 2 handled')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Basil pot: mark water done' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Basil pot.*mark water done/ })).toBeVisible();
 
   await page.getByRole('button', { name: /Next Area: Orchard/ }).click();
   await expect(page.getByRole('heading', { name: 'Orchard' })).toBeVisible();
-  await page.getByRole('button', { name: 'Bluey: mark water done' }).click();
+  await page.getByRole('button', { name: /Bluey.*mark water done/ }).click();
   await page.getByRole('button', { name: 'Previous Area' }).click();
-  await page.getByRole('button', { name: 'Basil pot: mark water done' }).click();
+  await page.getByRole('button', { name: /Basil pot.*mark water done/ }).click();
   await expect(page.getByText('All done for today')).toBeVisible();
 });
 
@@ -75,4 +75,10 @@ test('each screen has its own page title', async ({ page }) => {
   await expect(page).toHaveTitle('Shed · Plant Dashboard');
   await page.getByRole('link', { name: 'Settings', exact: true }).click();
   await expect(page).toHaveTitle('Settings · Plant Dashboard');
+});
+
+// Issue #178: a walk row's name holds what it shows (WCAG 2.5.3), so "tap Bluey" works by voice.
+test('a walk row is named by what it shows, then what it does', async ({ page }) => {
+  const row = page.getByRole('button', { name: /Basil pot/ });
+  await expect(row).toHaveAccessibleName(/^Basil pot\s*Due today.*mark water done$/);
 });
