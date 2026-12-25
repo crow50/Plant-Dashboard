@@ -8,7 +8,10 @@ test('links to things that are gone land above them with a line saying so', asyn
   await page.getByRole('link', { name: 'Add Area' }).click();
   await page.getByLabel('Name', { exact: true }).fill('Back bed');
   await page.getByRole('button', { name: 'Add Area' }).click();
+  // The address is the Area's only once its page has drawn; before that it is still /garden/areas/new.
+  await expect(page.getByRole('heading', { name: 'Back bed' })).toBeVisible();
   const areaUrl = page.url();
+  expect(areaUrl).not.toMatch(/\/new$/);
 
   const gone = page.getByText(/isn't here any more/);
   for (const [path, heading, what] of [
