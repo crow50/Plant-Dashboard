@@ -106,6 +106,22 @@ await onPhone(async phone => {
   await expect(page.getByText('Due today')).toBeVisible();
   await shot('8-custom-plant');
   check(true, 'a Plant of your own guide starts with its Tasks');
+
+  // A soil test on an Area (issue #81).
+  await link('Garden').click();
+  await page.getByRole('link', { name: /Herb bed/ }).click();
+  await tap(page.getByRole('link', { name: 'Add a soil test' }));
+  await tap(page.getByLabel('pH', { exact: true }));
+  check(keyboardShown(), 'a touch on pH opens the keyboard');
+  shell('input text 6.2');
+  await hideKeyboard();
+  await fits('the soil test form');
+  await shot('9-soil-test');
+  await tap(button('Save soil test'));
+  const latest = page.getByRole('region', { name: 'Latest soil test' });
+  await expect(latest).toContainText('6.2');
+  await shot('10-area-soil');
+  check(true, 'a soil test shows as the latest on the Area');
 });
 
 console.log('The garden loop passed on the phone.');
