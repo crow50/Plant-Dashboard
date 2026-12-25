@@ -16,5 +16,8 @@ Sources: UF/IFAS Gardening Solutions `Seminole Pumpkin` (GS), UF/IFAS Extension 
 | Planting window (review 2026-12-24) | UF/IFAS GS (1.0, FL): Feb to Apr in north and central Florida; Hillsborough (1.0, FL): Mar to Jun; Polk (1.0, FL): Mar to Apr optimal | Overlap Mar to Apr | Kept Mar to Jun; Mar to Apr noted as optimal |
 | Spacing (review 2026-12-24) | UF/IFAS GS (1.0, FL): 4 ft; Hillsborough (1.0, FL): 3 ft mounds | equal weight: a tie | Disputed: kept 4 ft, flagged for EJ |
 | Freezing (review 2026-12-24) | UF/IFAS Polk (1.0, FL): freezing weather not tolerated | none | minTempF 32 kept, now sourced |
+| Spacing: wider value (review 2026-12-25) | UF/IFAS GS (1.0, FL): 4 ft; Hillsborough (1.0, FL): 3 ft mounds | equal weight; EJ chose the wider spacing | Kept 4 ft (48 in) |
 
 Shaky points (after review 2026-12-24): planting window and freeze tolerance settled. Spacing is disputed: 4 ft (GS) versus 3 ft (Hillsborough), equal UF weight; kept 4 ft and flagged for EJ. Still open: gummy stem blight and squash caterpillars have no issues.yaml entries; the ASPCA page is for C. maxima, applied to C. moschata by genus and flagged.
+
+Shaky points (after review 2026-12-25): EJ chose the wider of two tied UF/IFAS spacing figures, so 4 ft (48 in) stays. Still open: gummy stem blight and squash caterpillars (no issues.yaml entries); the ASPCA page is for C. maxima, applied to C. moschata by genus, flagged.
