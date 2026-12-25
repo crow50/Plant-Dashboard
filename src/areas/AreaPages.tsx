@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import UndoToast, { type Toast } from '../components/UndoToast';
 import LogCare from '../plants/LogCare';
+import { SoilSection } from './SoilTests';
 import PlantList from '../plants/PlantList';
 import { useGardenStore, useRecords } from '../db/react';
 import { isTopLevel, parentChoices } from '../db/nesting';
@@ -125,6 +126,7 @@ export function AreaPage() {
           )}
         </dl>
       </section>
+      <SoilSection area={area} areas={areas} />
       {isTopLevel(area, areas) && (
         <section className="space-y-2">
           <h2 className="text-lg font-semibold text-white">Areas inside</h2>

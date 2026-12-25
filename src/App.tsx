@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { AreaPage, EditAreaPage, NewAreaPage } from './areas/AreaPages';
+import { EditSoilTestPage, NewSoilTestPage } from './areas/SoilTests';
 import ImportNotice from './backup/ImportNotice';
 import { EditSupplyPage, NewSupplyPage, SupplyPage } from './supplies/SupplyPages';
 import FullScreen from './components/FullScreen';
@@ -33,6 +34,8 @@ export default function App() {
             <Route path="/garden/areas/new" element={<NewAreaPage />} />
             <Route path="/garden/areas/:areaId" element={<AreaPage />} />
             <Route path="/garden/areas/:areaId/edit" element={<EditAreaPage />} />
+            <Route path="/garden/areas/:areaId/soil/new" element={<NewSoilTestPage />} />
+            <Route path="/garden/areas/:areaId/soil/:testId" element={<EditSoilTestPage />} />
             <Route path="/plants/new" element={<AddPlantPage />} />
             <Route path="/guides/new" element={<NewCustomGuidePage />} />
             <Route path="/guides/:guideId" element={<CustomGuidePage />} />
