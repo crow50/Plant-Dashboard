@@ -4,6 +4,12 @@ import type { GuideContent } from '../guides/schema';
 import type { PlanContext } from './planners';
 import type { Change, CustomPlantGuide, Plant } from './records';
 
+// Limits that suit a garden: a typo such as 280 for 28 °F, or 99999 days, is refused rather than kept (issue #182).
+const MIN_TEMP_F = -60;
+const MAX_TEMP_F = 130;
+const MAX_EVERY_DAYS = 3650;
+const MAX_SPACING_IN = 1200;
+
 /** The owner's guide must be usable: a name, a lifecycle, and care intervals that are whole days. */
 export function checkGuideContent(content: GuideContent) {
   if (!content.name?.trim()) throw new Error('A guide needs a name');
@@ -13,12 +19,16 @@ export function checkGuideContent(content: GuideContent) {
   if (content.feederClass !== undefined && !FEEDER_CLASSES.includes(content.feederClass)) {
     throw new Error('That is not a Feeder Class');
   }
-  if (content.spacing !== undefined && !(content.spacing > 0)) throw new Error('Spacing is a number above 0');
-  if (content.minTempF !== undefined && !Number.isFinite(content.minTempF)) throw new Error('The lowest temperature is a number');
+  if (content.spacing !== undefined && !(content.spacing > 0 && content.spacing <= MAX_SPACING_IN)) {
+    throw new Error(`Spacing is a number above 0, up to ${MAX_SPACING_IN} inches`);
+  }
+  if (content.minTempF !== undefined && !(content.minTempF >= MIN_TEMP_F && content.minTempF <= MAX_TEMP_F)) {
+    throw new Error(`The lowest temperature is a number from ${MIN_TEMP_F} to ${MAX_TEMP_F} °F`);
+  }
   for (const [kind, recurrence] of Object.entries(content.tasks ?? {})) {
     if (!TASK_KINDS.some(k => k === kind)) throw new Error(`${kind} is not a kind of Task`);
-    if (!Number.isInteger(recurrence.everyDays) || recurrence.everyDays < 1) {
-      throw new Error('Days between Tasks is a whole number from 1');
+    if (!Number.isInteger(recurrence.everyDays) || recurrence.everyDays < 1 || recurrence.everyDays > MAX_EVERY_DAYS) {
+      throw new Error(`Days between Tasks is a whole number from 1 to ${MAX_EVERY_DAYS}`);
     }
   }
 }
