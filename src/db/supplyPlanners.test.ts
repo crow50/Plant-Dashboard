@@ -56,10 +56,18 @@ describe('adding a Supply', () => {
     ).toThrow('name');
   });
 
+  it.each([1_000_001, 1e17])('refuses a quantity of %s, more than a Supply can hold', quantity => {
+    expect(() => planCreateSupply({ name: 'Sack', category: 'fertilizer', unit: 'kg', quantity }, ctx)).toThrow('0 to 1,000,000');
+  });
+  it('takes the most it can hold, and refuses a restock past it', () => {
+    const full = putSupply(planCreateSupply({ name: 'Sack', category: 'fertilizer', unit: 'kg', quantity: 1_000_000 }, ctx));
+    expect(full.quantity).toBe(1_000_000);
+    expect(() => planRestock([full], full.id, { amount: 1, unit: 'kg' }, ctx)).toThrow('0 to 1,000,000');
+  });
   it.each([-1, NaN, Infinity])('refuses a quantity of %s', quantity => {
     expect(() =>
       planCreateSupply({ name: 'Mulch', category: 'soil', unit: 'L', quantity }, ctx),
-    ).toThrow('0 or more');
+    ).toThrow('0 to 1,000,000');
   });
 
   it('keeps no N-P-K on a tool', () => {
@@ -135,7 +143,7 @@ describe('a stocktake', () => {
   });
 
   it('never goes below 0', () => {
-    expect(() => planStocktake([meal], 'meal', -0.5, ctx)).toThrow('0 or more');
+    expect(() => planStocktake([meal], 'meal', -0.5, ctx)).toThrow('0 to 1,000,000');
   });
 });
 

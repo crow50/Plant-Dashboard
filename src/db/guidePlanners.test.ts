@@ -26,6 +26,17 @@ describe('creating', () => {
   });
 });
 
+describe('limits that suit a garden', () => {
+  it('refuses a temperature, an interval or a spacing no garden has', () => {
+    for (const minTempF of [-500, -61, 131, 500]) expect(() => checkGuideContent({ ...content, minTempF })).toThrow('lowest temperature');
+    for (const minTempF of [-60, 28, 130]) expect(() => checkGuideContent({ ...content, minTempF })).not.toThrow();
+    expect(() => checkGuideContent({ ...content, tasks: { water: { everyDays: 99999 } } })).toThrow('1 to 3650');
+    expect(() => checkGuideContent({ ...content, tasks: { water: { everyDays: 3650 } } })).not.toThrow();
+    expect(() => checkGuideContent({ ...content, spacing: 100000 })).toThrow('up to 1200 inches');
+    expect(() => checkGuideContent({ ...content, spacing: 1200 })).not.toThrow();
+  });
+});
+
 describe('editing and archiving', () => {
   it('updates the content and keeps what the guide was copied from', () => {
     const next = put(planUpdateCustomGuide([guide({ copiedFrom: { guideId: 'b', revision: 1 } })], 'g1', { ...content, name: 'Red gooseberry' }, ctx));

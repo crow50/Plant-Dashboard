@@ -62,7 +62,7 @@ export default function CustomGuideForm({
     for (const kind of TASK_KINDS) {
       if (days[kind].trim() === '') continue;
       const everyDays = number(days[kind], `Days between ${KIND_LABELS[kind].toLowerCase()} Tasks`);
-      if (!Number.isInteger(everyDays) || everyDays < 1) throw new Error('Days between Tasks is a whole number from 1');
+      // Whole days and the limits are checked when the guide is saved (src/db/guidePlanners.ts).
       // A seasonal window or Stage rules the form has no box for stay as they were.
       tasks[kind] = { ...initial?.tasks?.[kind], everyDays };
     }

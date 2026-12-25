@@ -165,9 +165,14 @@ export interface Restock {
   boughtOn?: string;
 }
 
+/** The most stock one Supply can hold, in its own unit: far above any shed, well inside what a number keeps exactly (issue #190). */
+export const MAX_STOCK = 1_000_000;
+
 /** An amount of stock, as it will be kept. */
 function stockAmount(amount: number, what: string) {
-  if (!(Number.isFinite(amount) && amount >= 0)) throw new Error(`${what} is a number, 0 or more`);
+  if (!(Number.isFinite(amount) && amount >= 0 && amount <= MAX_STOCK)) {
+    throw new Error(`${what} is a number from 0 to ${MAX_STOCK.toLocaleString('en-US')}`);
+  }
   return round3(amount);
 }
 
@@ -247,7 +252,7 @@ export function planRestock(
   if (quantity === null) throw new Error('Restock with a unit of the same group');
   return putSupply({
     ...supply,
-    quantity,
+    quantity: stockAmount(quantity, 'The stock'),
     ...(boughtOn && { purchaseDate: boughtOn }),
     updatedAt: ctx.now,
   });
