@@ -64,3 +64,26 @@ test('each setup step, and the Garden after it, starts at the top', async ({ pag
   await expect(page.getByRole('heading', { name: 'My Garden' })).toBeVisible();
   expect(await scrolled()).toBe(0);
 });
+
+// Issue #187: the phone's location is acknowledged, and the State picker says why it is there.
+test('a location from the phone is acknowledged and asks for the state', async ({ page, context }) => {
+  await context.grantPermissions(['geolocation']);
+  await context.setGeolocation({ latitude: 28.5383, longitude: -81.3792 });
+  await page.goto('/');
+  await page.getByRole('button', { name: "Use my phone's location" }).click();
+  await expect(page.getByText("Got this phone's location. Choose your state and the zone is guessed from it.")).toBeVisible();
+  await page.getByLabel('State').selectOption('Florida');
+  await expect(page.getByLabel('Hardiness Zone')).toHaveValue('9b');
+  await expect(page.getByText('A rough guess for Florida.')).toBeVisible();
+  await expect(page.getByText("Got this phone's location.")).toHaveCount(0);
+});
+
+// Issue #186: the backup strip's two targets are as tall as a thumb.
+test('the backup strip has 44 px targets', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Skip for now' }).click();
+  await page.getByRole('link', { name: 'Garden', exact: true }).click();
+  for (const target of [page.getByRole('link', { name: 'Back up your Garden' }), page.getByRole('button', { name: 'Not now' })]) {
+    expect((await target.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  }
+});

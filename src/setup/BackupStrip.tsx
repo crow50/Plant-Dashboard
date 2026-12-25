@@ -1,4 +1,4 @@
-// A nudge on a new Garden (issue #55): gone for good once dismissed, or once there is a backup.
+// A nudge on a new Garden (issue #55): gone for good once dismissed, or once there is a backup. Both targets are 44 px high (issue #186).
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { backupState } from '../backup/state';
@@ -12,12 +12,12 @@ export default function BackupStrip() {
 
   return (
     <aside className="card-sm flex items-center justify-between gap-3 p-3 text-sm">
-      <Link to="/settings" className="text-garden-100 underline">
+      <Link to="/settings" className="inline-flex min-h-11 items-center text-garden-100 underline">
         Back up your Garden
       </Link>
       <button
         type="button"
-        className="text-garden-300"
+        className="inline-flex min-h-11 items-center px-2 text-garden-300"
         onClick={() => {
           localStorage.setItem(DISMISSED_KEY, 'yes');
           setDismissed(true);
