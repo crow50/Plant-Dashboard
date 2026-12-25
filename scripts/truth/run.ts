@@ -1,7 +1,7 @@
 // Runs truth finding for one guide (issue #106): `npm run truth -- blueberry`.
 // Reads src/data/claims/<guide>.claims.yaml and truth.config.yaml, writes <guide>.result.json beside them and
 // docs/guides/truth/<guide>.md. Then `npm run truth:prov -- <guide>` writes the PROV-JSON.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { loadInput } from '../../src/guides/truth/files.ts';
 import { discover } from '../../src/guides/truth/discover.ts';
 import { report, roundResult } from '../../src/guides/truth/report.ts';
@@ -9,6 +9,15 @@ import { report, roundResult } from '../../src/guides/truth/report.ts';
 const guide = process.argv[2];
 if (!guide || !/^[a-z0-9-]+$/.test(guide)) {
   console.error('Usage: npm run truth -- <guide slug>');
+  process.exit(1);
+}
+
+const claimsFile = `src/data/claims/${guide}.claims.yaml`;
+if (!existsSync(claimsFile)) {
+  const known = readdirSync('src/data/claims')
+    .filter(name => name.endsWith('.claims.yaml'))
+    .map(name => name.replace('.claims.yaml', ''));
+  console.error(`No claims for "${guide}" (${claimsFile}). Guides with claims: ${known.join(', ') || 'none'}.`);
   process.exit(1);
 }
 
