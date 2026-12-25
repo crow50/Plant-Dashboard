@@ -5,8 +5,10 @@ import {
   type AreaKind,
   type Change,
   type Garden,
+  type Plant,
   type Records,
   type SoilOverrides,
+  type SoilTest,
   type StoreName,
   type StoredRecord,
   type Supply,
@@ -140,6 +142,36 @@ export function planUpdateArea(
       store: 'area',
       put: { id, createdAt, updatedAt: ctx.now, ...areaFields(input), dismissedPairs },
     },
+  ];
+}
+
+/**
+ * For an Area made by mistake, or one no longer wanted (issue #181): it goes, with its soil tests, as
+ * tombstones. An Area that still has Plants (removed ones too, since they keep their history there) or
+ * Areas inside it is refused, so nothing is left pointing at nothing.
+ */
+export function planDeleteArea(
+  areas: Area[],
+  plants: Plant[],
+  soilTests: SoilTest[],
+  id: string,
+  ctx: PlanContext,
+): Change[] {
+  const live = alive(areas);
+  const area = live.find(a => a.id === id);
+  if (!area) throw new Error('That Area does not exist');
+  if (live.some(a => a.parentAreaId === id)) throw new Error('Delete or move the Areas inside it first');
+  if (plants.some(p => !p.deletedAt && p.areaId === id)) {
+    throw new Error('Delete or move its Plants first, including any you removed');
+  }
+  const gone = <R extends { deletedAt?: string; updatedAt: string }>(record: R): R => ({
+    ...record,
+    deletedAt: ctx.now,
+    updatedAt: ctx.now,
+  });
+  return [
+    { store: 'area', put: gone(area) },
+    ...soilTests.filter(t => !t.deletedAt && t.areaId === id).map((t): Change => ({ store: 'soilTest', put: gone(t) })),
   ];
 }
 

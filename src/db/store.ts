@@ -49,6 +49,7 @@ import {
 } from './migrations';
 import {
   planCreateArea,
+  planDeleteArea,
   planCreateGarden,
   planChangeStockUnit,
   planCreateSupply,
@@ -363,6 +364,12 @@ export async function openGardenStore({
 
     async updateArea(id: string, input: NewArea) {
       await execute(['area'], ({ area }, ctx) => planUpdateArea(area, id, input, ctx));
+    },
+
+    async deleteArea(id: string) {
+      await execute(['area', 'plant', 'soilTest'], ({ area, plant, soilTest }, ctx) =>
+        planDeleteArea(area, plant, soilTest, id, ctx),
+      );
     },
 
     async createSupply(input: NewSupply) {

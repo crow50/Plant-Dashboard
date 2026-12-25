@@ -5,6 +5,8 @@ import LogCare from '../plants/LogCare';
 import { SoilSection } from './SoilTests';
 import PlantList from '../plants/PlantList';
 import { useGardenStore, useRecords } from '../db/react';
+import Failure from '../supplies/Failure';
+import { useSave } from '../supplies/useSave';
 import { isTopLevel, parentChoices } from '../db/nesting';
 import AreaForm from './AreaForm';
 import { effectiveSoil, effectiveZone, kindLabel } from './areas';
@@ -66,6 +68,10 @@ export function AreaPage() {
   const allPlants = useRecords('plant');
   const [logging, setLogging] = useState(false);
   const [toast, setToast] = useState<Toast>();
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const { save, saving, failure } = useSave();
+  const navigate = useNavigate();
+  const soilTests = useRecords('soilTest');
   if (!area) return <Navigate to="/garden" replace />;
 
   const plants = allPlants.filter(p => p.areaId === area.id);
@@ -163,6 +169,47 @@ export function AreaPage() {
             </button>
           ))}
         <UndoToast toast={toast} onClose={() => setToast(undefined)} />
+      </section>
+      <section className="space-y-2">
+        <h2 className="text-lg font-semibold text-white">Manage</h2>
+        {plants.length > 0 || children.length > 0 ? (
+          <p className="text-sm text-garden-300">
+            To delete this Area, first delete or move its {plants.length > 0 ? 'Plants (removed ones too)' : 'Areas inside it'}.
+          </p>
+        ) : confirmDelete ? (
+          <div className="card-sm space-y-2 p-3">
+            <p className="text-sm text-garden-100">
+              This deletes {area.name}
+              {soilTests.some(t => t.areaId === area.id)
+                ? ` and its ${soilTests.filter(t => t.areaId === area.id).length === 1 ? 'soil test' : 'soil tests'}`
+                : ''}
+              . It cannot be undone.
+            </p>
+            <div className="flex gap-2">
+              <button
+                type="button"
+                className="btn-danger"
+                disabled={saving}
+                onClick={() =>
+                  void save(async () => {
+                    await store.deleteArea(area.id);
+                    navigate('/garden', { replace: true });
+                  })
+                }
+              >
+                Yes, delete {area.name}
+              </button>
+              <button type="button" className="btn-secondary" onClick={() => setConfirmDelete(false)}>
+                Cancel
+              </button>
+            </div>
+          </div>
+        ) : (
+          <button type="button" className="btn-danger" onClick={() => setConfirmDelete(true)}>
+            Delete this Area
+          </button>
+        )}
+        <Failure message={failure} />
       </section>
     </div>
   );
