@@ -51,7 +51,7 @@ clears that address's storage, closes its tab, removes its port mappings and ret
 screen. Look at the screenshots: the script only checks text and that nothing runs off the side.
 
 `npm run phone:garden` walks the daily loop instead: skip setup, add an Area, add a Plant from a guide, walk
-Today (complete, undo, snooze), log care with a note, then make a guide of your own and add a Plant from it. It takes the lock and cleans up the same way.
+Today (complete, undo, snooze), log care with a note, make a guide of your own and add a Plant from it, then record a soil test on the Area. It takes the lock and cleans up the same way.
 
 If a run says the phone is locked, or cannot find the tab, look at the screen: the screen sleeps after 30 seconds,
 and Samsung's "accidental touch protection" can cover it (swipe up to dismiss). Wake and swipe, then run at once.
