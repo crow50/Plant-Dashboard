@@ -1,13 +1,15 @@
 import { expect, test } from '@playwright/test';
 
-// Issues #179, #180: on a small phone, with the backup banner, a cold alert and a rain offer all showing, the
-// first Plant of the walk is on screen without scrolling, and the rain offer waits below the walk.
+// Issues #179, #180: on a phone (384 x 693, the test phone), with the backup banner, a cold alert and a rain offer all showing, the
+// first Plant of the walk is on screen without scrolling. The rain offer stays above the walk (it is asked
+// before watering); the quiet notes (rain likely, the credit) wait below it.
 const iso = (offset: number) => {
   const d = new Date(Date.now() + offset * 86400000);
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 };
 
-test.use({ viewport: { width: 360, height: 640 } });
+// The test phone's size: a 6.8-inch Samsung shows 384 x 693 CSS pixels.
+test.use({ viewport: { width: 384, height: 693 } });
 
 test('the walk opens on a small screen with every banner showing', async ({ page }) => {
   await page.route('https://api.open-meteo.com/**', route =>
@@ -52,10 +54,15 @@ test('the walk opens on a small screen with every banner showing', async ({ page
   const row = (await page.getByRole('button', { name: /Nana/ }).boundingBox())!;
   expect(row.y + row.height, 'the first Plant is above the bottom bar').toBeLessThanOrEqual(nav.y);
 
-  // The rain offer is under the walk, not above it.
+  // The rain offer is above the walk; the quiet notes are below it.
   const rain = (await page.getByRole('region', { name: /^Rain / }).boundingBox())!;
-  expect(rain.y).toBeGreaterThan(row.y);
-  await expect(page.getByRole('link', { name: 'Weather by Open-Meteo.com' })).toBeVisible();
+  expect(rain.y + rain.height).toBeLessThanOrEqual(row.y);
+  await page.getByRole('link', { name: 'Weather by Open-Meteo.com' }).scrollIntoViewIfNeeded();
+  const credit = (await page.getByRole('link', { name: 'Weather by Open-Meteo.com' }).boundingBox())!;
+  const rainLikely = (await page.getByText('Rain likely tomorrow (70%).').boundingBox())!;
+  const scrolled = await page.evaluate(() => window.scrollY);
+  expect(credit.y + scrolled).toBeGreaterThan(row.y + row.height + scrolled - scrolled);
+  expect(rainLikely.y).toBeLessThan(credit.y);
 });
 
 test('the zone prompt waits below the walk', async ({ page }) => {

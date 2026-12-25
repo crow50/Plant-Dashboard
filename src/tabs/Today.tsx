@@ -9,7 +9,7 @@ export default function Today() {
   const [garden] = useRecords('garden');
 
   return (
-    <section className="space-y-4">
+    <section className="space-y-3">
       <h1 className="text-2xl font-semibold text-white">Today</h1>
       <BackupBanner />
       <TodayWalk />

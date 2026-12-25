@@ -141,7 +141,7 @@ function Walk({ today }: { today: string }) {
 
   return (
     <div
-      className="space-y-4"
+      className="space-y-3"
       onTouchStart={e => setTouch({ x: e.touches[0].clientX, y: e.touches[0].clientY })}
       onTouchEnd={e => {
         if (!touch) return;
@@ -310,7 +310,7 @@ function Walk({ today }: { today: string }) {
         </section>
       )}
       <WeatherBanners
-        part="rain"
+        part="notes"
         today={today}
         onCounted={({ entryIds, restore }) =>
           setToast({
