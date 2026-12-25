@@ -52,7 +52,7 @@ test('a feed row suggests a Supply and amount, and tapping it opens the form pre
   await expect(page.getByText(/Suggested a nitrogen-led feed: Feather meal, 1 oz\./)).toBeVisible();
   await expect(page.getByText(/Check your product label/)).toBeVisible();
 
-  await page.getByRole('button', { name: 'Bluey: mark feed done' }).click();
+  await page.getByRole('button', { name: /Bluey.*mark feed done/ }).click();
   await expect(page.getByLabel('Supply')).toHaveValue(/.+/);
   await expect(page.getByLabel('Amount')).toHaveValue('1');
   await expect(page.getByLabel('Unit', { exact: true })).toHaveValue('oz');
