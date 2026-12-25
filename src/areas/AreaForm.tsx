@@ -227,7 +227,7 @@ export default function AreaForm({
             inputMode="decimal"
             min={0}
             max={14}
-            step="0.1"
+            step="any"
             value={ph}
             onChange={e => setPh(e.target.value)}
           />
