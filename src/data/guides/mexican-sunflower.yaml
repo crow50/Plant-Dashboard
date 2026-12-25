@@ -1,63 +1,54 @@
-# Mexican sunflower (Tithonia diversifolia), tuned to Florida 9b.
-# IMPORTANT: UF/IFAS Assessment rates T. diversifolia as HIGH INVASION RISK across North, Central,
-# and South Florida — NOT recommended by UF/IFAS.
-# Non-edible support/biomass species only.
+# Mexican sunflower (Tithonia rotundifolia), tuned to Florida 9b.
+# Replaces the earlier draft, which described Tithonia diversifolia: UF/IFAS Assessment predicts that
+# species invasive and not recommended. T. rotundifolia is the Florida-Friendly annual.
 # Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
 name: Mexican sunflower
-lifecycle: perennial
+lifecycle: annual
 lifecycleNote: >-
-  Fast-growing subtropical shrub/subshrub evaluated by UF/IFAS Assessment (2026) as HIGH INVASION
-  RISK across North, Central, and South Florida. Non-edible biomass and pollinator support plant.
-layer: shrub
-uses: [biomass, pollinator]
+  Tender annual, not native to Florida, listed by UF/IFAS Florida-Friendly Landscaping for zones 8a
+  to 10b. Not a UF/IFAS problem species, unlike its relative Tithonia diversifolia.
+layer: herbaceous
+uses: [pollinator]
 description: >-
-  Tree marigold / shrub sunflower (Tithonia diversifolia), a non-edible support and chop-and-drop
-  biomass guild species. Do not confuse with the annual butterfly flower Tithonia rotundifolia
-  (e.g., 'Torch'), which is grown seasonally from seed as a pollinator annual.
+  Multi-branched annual with orange-red summer flowers (often sold as 'Red Torch'), 5 to 6 feet tall
+  and 3 to 4 feet wide, that draws butterflies, hummingbirds and other pollinators. Do not confuse it
+  with the perennial Bolivian sunflower (Tithonia diversifolia), which UF/IFAS rates invasive.
 careNotes: >-
-  UF/IFAS predicts Tithonia diversifolia to be invasive and does not recommend planting it in
-  North, Central, or South Florida. Where grown under approved management, cut back before seed
-  set and keep away from natural areas. Consider native or non-invasive annual Tithonia
-  rotundifolia ('Torch') instead for pollinator nectar.
+  Full summer sun is best; it tolerates partial shade and poor sandy soil and is drought tolerant
+  once established. Slugs and snails can attack young foliage. It reseeds in undisturbed beds, so
+  deadhead before seed set if you do not want volunteers.
 advisory: >-
-  Non-edible support plant. UF/IFAS Assessment (2026) lists Tithonia diversifolia as HIGH INVASION
-  RISK statewide and does not recommend planting it.
+  Confirm the species on the label. Tithonia diversifolia is invasive and not recommended by UF/IFAS;
+  this guide covers only the annual T. rotundifolia.
 
 sun: full-sun
-spacing: 60 # inches
-zones: { min: 9a, max: 11b }
+spacing: 36 # inches (UF/IFAS Florida-Friendly Landscaping lists a 3 to 4 ft spread)
+zones: { min: 8a, max: 10b }
 
 tasks:
-  water: { everyDays: 7 }
-  harvest: { everyDays: 30, window: { from: 4, to: 10 } }
   inspect: { everyDays: 30 }
-
-feederClass: light
-feedingPlan:
-  vegetative:
-    emphasis: balanced
-    note: Minimal inputs; designed as a biomass accumulator.
-
-harvest:
-  parts:
-    - part: green stems and leaves (mulch)
-      when: Throughout warm season before seed heads mature.
-      how: Cut back vigorously for chop-and-drop mulch around fruit-tree rings.
-      afterHarvest: regrows
 
 toxicity:
   people: { status: none-found }
   pets: { status: none-found }
 
 sources:
-  - name: UF/IFAS Assessment of Non-native Plants, Tithonia diversifolia (2026)
-    url: https://assessment.ifas.ufl.edu/assessments/tithonia-diversifolia/
+  - name: UF/IFAS Florida-Friendly Butterfly Gardens, Mexican Sunflower (Tithonia rotundifolia) plant details
+    url: https://ffl-apps.ifas.ufl.edu/butterflies/browse/Details/387
     accessed: 2026-12-24
-    note: High Invasion Risk in North, Central, and South FL; predicted invasive; not recommended by UF/IFAS
+    note: hardiness zones 8a to 10b; not native to Florida; annual; full sun (partial shade to full sun); well drained, slightly acid; 5 to 6 ft high, 3 to 4 ft spread; red-orange June to September; nectar for butterflies; slugs and snails attack young foliage
+  - name: UF/IFAS Extension Wakulla County, Spice Up the Butterfly Garden with Mexican Sunflower (2021)
+    url: https://blogs.ifas.ufl.edu/wakullaco/2021/09/29/spice-up-the-butterfly-garden-with-mexican-sunflower/
+    accessed: 2026-12-24
+    note: Red Torch annual, 4 to 6 ft; full summer sun, drought tolerant, poor sandy soil; pollinators and hummingbirds; reseeds in an undisturbed bed
   - name: UF/IFAS Extension Charlotte County, Tithonia — a sippy cup for butterflies (2024)
     url: https://blogs.ifas.ufl.edu/charlotteco/2024/06/13/tithonia-a-sippy-cup-for-butterflies/
     accessed: 2026-12-24
-    note: annual Tithonia ('Torch') alternative for full-sun Florida pollinator gardens
+    note: T. rotundifolia is a Florida-Friendly Landscaping approved annual and not a problem species per the UF/IFAS Assessment; T. diversifolia is the aggressive perennial
+  - name: UF/IFAS Assessment of Non-native Plants, Tithonia diversifolia (2026)
+    url: https://assessment.ifas.ufl.edu/assessments/tithonia-diversifolia/
+    accessed: 2026-12-24
+    note: contrast species only; predicted invasive, not recommended by UF/IFAS; cited to explain why the species changed
 
 reviews:
   core: null
