@@ -264,6 +264,10 @@ export default function LocationFields({ value, onChange }: Props) {
         {value.locationSource === 'manual' &&
           value.lat !== undefined &&
           `Coordinates set: ${writeCoordinates(value.lat, value.lon!)}. `}
+        {value.locationSource === 'device' &&
+          value.lat !== undefined &&
+          !value.hardinessZone &&
+          "Got this phone's location. Choose your state and the zone is guessed from it. "}
         {state && value.hardinessZone && `A rough guess for ${state}. Change it if you know yours.`}
         {value.hardinessZone &&
           value.lat === undefined &&
