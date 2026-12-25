@@ -57,3 +57,22 @@ test('skip and snooze clear a group, and both can be undone', async ({ page }) =
   await page.getByRole('button', { name: 'Undo', exact: true }).click();
   await expect(page.getByText('0 of 2 handled')).toBeVisible();
 });
+
+// Issue #185: Escape closes the Snooze choices.
+test('Escape closes the Snooze choices', async ({ page }) => {
+  await page.getByRole('button', { name: 'Snooze…' }).click();
+  await expect(page.getByRole('group', { name: 'Snooze until' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('group', { name: 'Snooze until' })).toHaveCount(0);
+});
+
+// Issue #184: each screen has its own title.
+test('each screen has its own page title', async ({ page }) => {
+  await expect(page).toHaveTitle('Today · Plant Dashboard');
+  await page.getByRole('link', { name: 'Garden', exact: true }).click();
+  await expect(page).toHaveTitle('Garden · Plant Dashboard');
+  await page.getByRole('link', { name: 'Shed', exact: true }).click();
+  await expect(page).toHaveTitle('Shed · Plant Dashboard');
+  await page.getByRole('link', { name: 'Settings', exact: true }).click();
+  await expect(page).toHaveTitle('Settings · Plant Dashboard');
+});

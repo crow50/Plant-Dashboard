@@ -1,5 +1,7 @@
-import { NavLink } from 'react-router-dom';
+import { useEffect } from 'react';
+import { NavLink, useLocation } from 'react-router-dom';
 import { CalendarCheck, Package, Settings, Sprout } from 'lucide-react';
+import { pageTitle } from './pageTitle';
 
 const TABS = [
   { to: '/', label: 'Today', Icon: CalendarCheck },
@@ -9,6 +11,10 @@ const TABS = [
 ];
 
 export default function Layout({ children }: { children: React.ReactNode }) {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    document.title = pageTitle(pathname);
+  }, [pathname]);
   return (
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-40 border-b border-garden-700 bg-garden-800 px-4 pb-3 pt-[calc(0.75rem+env(safe-area-inset-top))]">

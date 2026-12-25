@@ -67,6 +67,13 @@ function Walk({ today }: { today: string }) {
   const [index, setIndex] = useState(0);
   const [toast, setToast] = useState<Toast>();
   const [snoozing, setSnoozing] = useState<TaskKind>();
+  // Escape closes the Snooze choices, as it does any menu (issue #185).
+  useEffect(() => {
+    if (!snoozing) return;
+    const close = (event: KeyboardEvent) => event.key === 'Escape' && setSnoozing(undefined);
+    document.addEventListener('keydown', close);
+    return () => document.removeEventListener('keydown', close);
+  }, [snoozing]);
   // The feed form open under a Plant's row: tapping a feed row asks first, since it can draw from the Shed.
   const [feeding, setFeeding] = useState<string>();
   const { save, saving, failure } = useSave();
