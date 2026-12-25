@@ -1,6 +1,6 @@
 import { format, parseISO } from 'date-fns';
 import { useState } from 'react';
-import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { orderAreas } from '../areas/areas';
 import UndoToast, { type Toast } from '../components/UndoToast';
 import { useGardenStore, usePlantLog, useRecentLog, useRecords } from '../db/react';
@@ -15,6 +15,8 @@ import { useSave } from '../supplies/useSave';
 import LogCare, { type Logged } from './LogCare';
 import { CARE_LABELS, everyText, KIND_LABELS, retiredGuideById, STAGE_LABELS, words, type GuideView } from './guides';
 import { useGuides } from './useGuides';
+import { NotFoundRedirect } from '../components/NotFoundNotice';
+import { quietNotFound } from '../components/notFound';
 
 const day = (date: string) => format(parseISO(date), 'PP');
 const REASON_LABELS: Record<RemovalReason, string> = {
@@ -27,7 +29,7 @@ const REASON_LABELS: Record<RemovalReason, string> = {
 export default function PlantPage() {
   const { plantId } = useParams();
   const plant = useRecords('plant').find(p => p.id === plantId);
-  if (!plant) return <Navigate to="/garden" replace />;
+  if (!plant) return <NotFoundRedirect to="/garden" what="Plant" />;
   return <PlantDetail key={plant.id} plant={plant} />;
 }
 
@@ -220,6 +222,7 @@ function PlantDetail({ plant }: { plant: Plant }) {
               disabled={saving}
               onClick={() =>
                 void save(async () => {
+                  quietNotFound();
                   await store.deletePlant(plant.id);
                   navigate(area ? `/garden/areas/${area.id}` : '/garden', { replace: true });
                 })

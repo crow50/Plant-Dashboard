@@ -2,13 +2,15 @@
 // Nothing is advised from a test: no reminders, no suggestions.
 import { format, parseISO } from 'date-fns';
 import { useState } from 'react';
-import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { latestTest, testsOf, type NewSoilTest } from '../db/soilPlanners';
 import { useGardenStore, useRecords } from '../db/react';
 import type { Area, SoilMethod, SoilTest } from '../db/records';
 import { toLocalDate } from '../scheduling/dates';
 import Failure from '../supplies/Failure';
 import { useSave } from '../supplies/useSave';
+import { NotFoundRedirect } from '../components/NotFoundNotice';
+import { quietNotFound } from '../components/notFound';
 
 const day = (date: string) => format(parseISO(date), 'PP');
 
@@ -218,6 +220,7 @@ function SoilTestForm({ area, initial }: { area: Area; initial?: SoilTest }) {
           disabled={saving}
           onClick={() =>
             void save(async () => {
+              quietNotFound();
               await store.deleteSoilTest(initial.id);
               navigate(back, { replace: true });
             })
@@ -233,7 +236,7 @@ function SoilTestForm({ area, initial }: { area: Area; initial?: SoilTest }) {
 export function NewSoilTestPage() {
   const { areaId } = useParams();
   const area = useRecords('area').find(a => a.id === areaId);
-  if (!area) return <Navigate to="/garden" replace />;
+  if (!area) return <NotFoundRedirect to="/garden" what="Area" />;
   return <SoilTestForm area={area} />;
 }
 
@@ -241,7 +244,7 @@ export function EditSoilTestPage() {
   const { areaId, testId } = useParams();
   const area = useRecords('area').find(a => a.id === areaId);
   const test = useRecords('soilTest').find(t => t.id === testId && t.areaId === areaId);
-  if (!area) return <Navigate to="/garden" replace />;
-  if (!test) return <Navigate to={`/garden/areas/${area.id}`} replace />;
+  if (!area) return <NotFoundRedirect to="/garden" what="Area" />;
+  if (!test) return <NotFoundRedirect to={`/garden/areas/${area.id}`} what="soil test" />;
   return <SoilTestForm key={test.id} area={area} initial={test} />;
 }

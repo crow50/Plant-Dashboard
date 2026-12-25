@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import UndoToast, { type Toast } from '../components/UndoToast';
 import LogCare from '../plants/LogCare';
 import { SoilSection } from './SoilTests';
@@ -10,6 +10,8 @@ import { useSave } from '../supplies/useSave';
 import { isTopLevel, parentChoices } from '../db/nesting';
 import AreaForm from './AreaForm';
 import { effectiveSoil, effectiveZone, kindLabel } from './areas';
+import NotFoundNotice, { NotFoundRedirect } from '../components/NotFoundNotice';
+import { quietNotFound } from '../components/notFound';
 
 /** Every Area, and the one named in the address (missing when the id matches none). */
 function useAreaInAddress() {
@@ -45,7 +47,7 @@ export function EditAreaPage() {
   const store = useGardenStore();
   const navigate = useNavigate();
   const { areas, area } = useAreaInAddress();
-  if (!area) return <Navigate to="/garden" replace />;
+  if (!area) return <NotFoundRedirect to="/garden" what="Area" />;
 
   return (
     <AreaForm
@@ -72,7 +74,7 @@ export function AreaPage() {
   const { save, saving, failure } = useSave();
   const navigate = useNavigate();
   const soilTests = useRecords('soilTest');
-  if (!area) return <Navigate to="/garden" replace />;
+  if (!area) return <NotFoundRedirect to="/garden" what="Area" />;
 
   const plants = allPlants.filter(p => p.areaId === area.id);
   const zone = effectiveZone(area, areas);
@@ -82,6 +84,7 @@ export function AreaPage() {
 
   return (
     <div className="space-y-4">
+      <NotFoundNotice />
       <Link to="/garden" className="text-sm text-garden-300">
         ← Garden
       </Link>
@@ -192,6 +195,7 @@ export function AreaPage() {
                 disabled={saving}
                 onClick={() =>
                   void save(async () => {
+                    quietNotFound();
                     await store.deleteArea(area.id);
                     navigate('/garden', { replace: true });
                   })
