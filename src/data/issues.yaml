@@ -105,3 +105,122 @@ stem-blight:
   kind: disease
   description: A fungus that browns and kills canes, sometimes the whole bush.
   prevention: Avoid stress from drought or a heavy crop on a young plant; prune out infected wood.
+
+# Added from the crosscheck tables of PR #172 (Plant Guide review, 2026-12-24). Each entry is
+# drawn from the UF/IFAS or NC State page named in brackets. Where no control method was given in
+# the page read, prevention says to ask the county Extension office.
+fire-blight:
+  name: Fire blight
+  kind: disease
+  description: A bacterial disease (Erwinia amylovora) that rain and insects such as bees, ants, flies, aphids and beetles spread between trees [NC State, loquat].
+  prevention: No control method in the page read; ask your county Extension office for current advice.
+pecan-scab:
+  name: Pecan scab
+  kind: disease
+  description: The most common pecan disease in Florida, a fungus that lowers leaf and nut quality; cultivars differ widely in resistance [UF/IFAS HS106; Gardening Solutions pecan].
+  prevention: Plant only cultivars documented as scab resistant, such as 'Elliott' [UF/IFAS HS106; Gardening Solutions pecan].
+laurel-wilt:
+  name: Laurel wilt
+  kind: disease
+  description: A serious avocado disease in Florida; canopies wilt green, and brown dead leaves cling to the tree for up to 12 months [UF/IFAS St. Lucie, avocado].
+  prevention: The page read gives no control; it advises well-drained soil and scouting the tree through the year [UF/IFAS St. Lucie, avocado].
+leaf-spot:
+  name: Leaf spot
+  kind: disease
+  description: Fungal spots on leaves; among the common diseases of elderberry and blackberry [UF/IFAS Gardening Solutions elderberry; UF/IFAS St. Lucie blackberry].
+  prevention: Remove old stems and leaves to reduce infection [UF/IFAS Gardening Solutions elderberry].
+thrips:
+  name: Thrips
+  kind: pest
+  description: Tiny slender insects that feed on leaves and flowers; listed on okra, lavender, chives and muscadine [UF/IFAS Gardening Solutions okra; NC State lavender; UF/IFAS Pasco chives; UF/IFAS Gardening Solutions muscadine].
+  prevention: Monitor leaves and flowers; ask your county Extension office for current control advice.
+whiteflies:
+  name: Whiteflies
+  kind: pest
+  description: Tiny white flying insects that feed on leaves; listed on okra and lavender [UF/IFAS Gardening Solutions okra; NC State lavender].
+  prevention: Scout early and practise integrated pest management [UF/IFAS Gardening Solutions okra].
+stink-bugs:
+  name: Southern green stink bug
+  kind: pest
+  description: A sap-feeding bug listed as a common okra pest [UF/IFAS Gardening Solutions okra].
+  prevention: Scout early and practise integrated pest management [UF/IFAS Gardening Solutions okra].
+cucumber-beetles:
+  name: Cucumber beetles
+  kind: pest
+  description: Beetles that feed on okra; banded cucumber beetles are listed on sweet potato [UF/IFAS Gardening Solutions okra; UF/IFAS Pasco sweet potato].
+  prevention: Scout early and practise integrated pest management [UF/IFAS Gardening Solutions okra].
+caterpillars:
+  name: Caterpillars
+  kind: pest
+  description: Leaf-feeding caterpillars listed on okra and seminole pumpkin [UF/IFAS Gardening Solutions okra and seminole pumpkin].
+  prevention: Scout frequently, paying special attention to the newest leaves [UF/IFAS Gardening Solutions seminole pumpkin].
+flea-beetles:
+  name: Flea beetles
+  kind: pest
+  description: Pale-striped and sweet potato flea beetles are listed as sweet potato pests [UF/IFAS Pasco sweet potato].
+  prevention: Ask your county Extension office for current control advice.
+sweet-potato-weevil:
+  name: Sweet potato weevil
+  kind: pest
+  description: A weevil that can be a serious problem for sweet potato [UF/IFAS Gardening Solutions sweet potatoes].
+  prevention: Start with certified disease-free transplants and rotate planting areas on a two-year cycle [UF/IFAS Gardening Solutions sweet potatoes].
+wireworms:
+  name: Wireworms
+  kind: pest
+  description: Soil pests listed among sweet potato pests [UF/IFAS Pasco sweet potato].
+  prevention: Ask your county Extension office for current control advice.
+black-rot:
+  name: Black rot
+  kind: disease
+  description: A fungal rot listed among the most common muscadine grape diseases [UF/IFAS Gardening Solutions muscadine].
+  prevention: Remove dead wood and mummified fruit [UF/IFAS Gardening Solutions muscadine].
+ripe-rot:
+  name: Ripe rot
+  kind: disease
+  description: A fungal rot listed among the most common muscadine grape diseases [UF/IFAS Gardening Solutions muscadine].
+  prevention: Remove dead wood and mummified fruit [UF/IFAS Gardening Solutions muscadine].
+grape-root-borer:
+  name: Grape root borer
+  kind: pest
+  description: A borer (Vitacea polistiformis) that occasionally affects muscadine grapes [UF/IFAS Gardening Solutions muscadine].
+  prevention: Muscadines have few pest problems; ask your county Extension office for current control advice.
+bacterial-blight:
+  name: Bacterial blight
+  kind: disease
+  description: A bacterial disease listed among red mulberry diseases [UF/IFAS Santa Rosa red mulberry].
+  prevention: Ask your county Extension office for current control advice.
+orange-rust:
+  name: Orange rust
+  kind: disease
+  description: A blackberry disease listed among the common diseases [UF/IFAS St. Lucie blackberry].
+  prevention: Contact your county Extension agent for current pesticides and rates [UF/IFAS St. Lucie blackberry].
+rosette:
+  name: Rosette
+  kind: disease
+  description: A blackberry disease listed among the common diseases [UF/IFAS St. Lucie blackberry].
+  prevention: Contact your county Extension agent for current pesticides and rates [UF/IFAS St. Lucie blackberry].
+fig-rust:
+  name: Fig rust
+  kind: disease
+  description: A fungal disease (Cerotelium fici) that is the most common disease of fig in the southeastern United States [UF/IFAS Santa Rosa fig].
+  prevention: Ask your county Extension office for current control advice.
+leaf-blotch:
+  name: Pomegranate leaf blotch
+  kind: disease
+  description: Small dark reddish-brown to black spots on pomegranate leaves that turn them pale green and make them drop early [UF/IFAS Gardening Solutions pomegranate].
+  prevention: Can be controlled with a fungicide; ask your county Extension office for current products [UF/IFAS Gardening Solutions pomegranate].
+fruit-spot:
+  name: Pomegranate fruit spot
+  kind: disease
+  description: Small dark brown spots on pomegranate fruit that start circular and become angular [UF/IFAS Gardening Solutions pomegranate].
+  prevention: Can be controlled with a fungicide; ask your county Extension office for current products [UF/IFAS Gardening Solutions pomegranate].
+borers:
+  name: Stem borers
+  kind: pest
+  description: Larvae that tunnel into woody stems; elderberry stems attract them [UF/IFAS Gardening Solutions elderberry].
+  prevention: Ask your county Extension office for current control advice.
+citrus-greening:
+  name: Citrus greening (HLB)
+  kind: disease
+  description: A bacterial disease (Candidatus Liberibacter) spread by the Asian citrus psyllid; there is no cure, and infected trees become unproductive [UF/IFAS CG086; Gardening Solutions citrus greening FAQ].
+  prevention: Use certified disease-free planting material and manage the Asian citrus psyllid [UF/IFAS CG086].
