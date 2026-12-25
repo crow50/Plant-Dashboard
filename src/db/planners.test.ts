@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import type { Area, Change, Plant } from './records';
-import { planCreateArea, planCreateGarden, planPurge, planUpdateArea, planUpdateGarden } from './planners';
+import type { Area, Change, Plant, SoilTest } from './records';
+import { planCreateArea, planCreateGarden, planDeleteArea, planPurge, planUpdateArea, planUpdateGarden } from './planners';
 
 const ctx = { now: '2026-03-04T15:30:00.000Z', newId: () => 'new-id' };
 
@@ -310,5 +310,32 @@ describe("the Garden's location", () => {
     );
     expect((change as { put: object }).put).not.toHaveProperty('zipCode');
     expect((change as { put: object }).put).toMatchObject({ lat: 30, locationSource: 'device' });
+  });
+});
+
+describe('deleting an Area (issue #181)', () => {
+  const stamp = { createdAt: '2026-01-01T00:00:00.000Z', updatedAt: '2026-01-01T00:00:00.000Z' };
+  const area = (id: string, over: Partial<Area> = {}): Area => ({ id, ...stamp, name: id, kind: 'bed', sheltered: false, heated: false, dismissedPairs: [], ...over });
+  const plant = (over: Partial<Plant> = {}): Plant => ({ id: 'p1', ...stamp, guideId: 'basil', areaId: 'a', name: 'Basil', stage: 'vegetative', addedOn: '2026-01-01', ...over });
+  const test = (id: string, areaId: string, over: Partial<SoilTest> = {}): SoilTest => ({ id, ...stamp, areaId, date: '2026-01-02', method: 'kit', ph: 6, ...over });
+
+  it('removes an empty Area and its soil tests, as tombstones', () => {
+    const changes = planDeleteArea([area('a'), area('b')], [], [test('t1', 'a'), test('t2', 'b'), test('t3', 'a', { deletedAt: '2026-02-01T00:00:00.000Z' })], 'a', ctx);
+    expect(changes).toEqual([
+      { store: 'area', put: { ...area('a'), deletedAt: ctx.now, updatedAt: ctx.now } },
+      { store: 'soilTest', put: { ...test('t1', 'a'), deletedAt: ctx.now, updatedAt: ctx.now } },
+    ]);
+  });
+
+  it('is refused while a Plant lives there, a removed one included', () => {
+    expect(() => planDeleteArea([area('a')], [plant()], [], 'a', ctx)).toThrow('Plants');
+    expect(() => planDeleteArea([area('a')], [plant({ removedOn: '2026-02-01' })], [], 'a', ctx)).toThrow('Plants');
+    expect(planDeleteArea([area('a')], [plant({ deletedAt: '2026-02-01T00:00:00.000Z' })], [], 'a', ctx)).toHaveLength(1);
+  });
+
+  it('is refused while an Area is inside it, and for an Area that is not there', () => {
+    expect(() => planDeleteArea([area('a'), area('c', { parentAreaId: 'a' })], [], [], 'a', ctx)).toThrow('Areas inside');
+    expect(() => planDeleteArea([area('a', { deletedAt: 'x' })], [], [], 'a', ctx)).toThrow('does not exist');
+    expect(() => planDeleteArea([], [], [], 'a', ctx)).toThrow('does not exist');
   });
 });
