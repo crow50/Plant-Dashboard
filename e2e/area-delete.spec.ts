@@ -49,6 +49,7 @@ test('an empty Area is deleted with its soil tests; one with Plants or Areas ins
   await expect(page.getByRole('heading', { name: 'Areas' })).toBeVisible();
   await expect(page.getByRole('link', { name: /^Mistake/ })).toHaveCount(0);
   await page.reload();
+  // The Area list has drawn (Beds is there) before "Mistake is gone" means anything.
+  await expect(page.getByRole('link', { name: /^Beds/ })).toBeVisible({ timeout: 15_000 });
   await expect(page.getByRole('link', { name: /^Mistake/ })).toHaveCount(0);
-  await expect(page.getByRole('link', { name: /^Beds/ })).toBeVisible();
 });
