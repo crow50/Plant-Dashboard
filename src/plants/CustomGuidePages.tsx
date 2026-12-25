@@ -4,6 +4,7 @@ import { useGardenStore, useRecords } from '../db/react';
 import Failure from '../supplies/Failure';
 import { useSave } from '../supplies/useSave';
 import CustomGuideForm from './CustomGuideForm';
+import type { GuideContent } from '../guides/schema';
 import { copyContent, guideById } from './guides';
 
 export function NewCustomGuidePage() {
@@ -11,23 +12,35 @@ export function NewCustomGuidePage() {
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const copy = params.get('copy') ? copyContent(params.get('copy')!) : undefined;
+  // From the Plant picker: a name typed there, and on to adding the Plant once the guide is saved.
+  const quick = params.get('quick') === '1';
+  const typed = params.get('name')?.trim();
+  const area = params.get('area') ?? '';
 
   return (
     <CustomGuideForm
       title={copy ? `Your copy of ${copy.content.name}` : 'New Plant Guide'}
       submitLabel="Save guide"
-      initial={copy && { ...copy.content, name: `${copy.content.name} (mine)` }}
+      initial={copy ? { ...copy.content, name: `${copy.content.name} (mine)` } : typed ? ({ name: typed } as GuideContent) : undefined}
+      quick={quick && !copy}
       note={
         copy
           ? "This is your own copy. It does not follow later changes to the original, and nobody has reviewed your edits."
-          : 'A guide of your own, for something the built-in guides do not cover. Only you see it.'
+          : quick
+            ? 'Your own plant. Its facts are yours: nobody has reviewed them. Only you see it.'
+            : 'A guide of your own, for something the built-in guides do not cover. Only you see it.'
       }
       onSave={async content => {
         const guide = await store.createCustomGuide(
           content,
           copy && params.get('copy') ? { guideId: params.get('copy')!, revision: copy.revision } : undefined,
         );
-        navigate(`/guides/${guide.id}`, { replace: true });
+        navigate(
+          quick && !copy
+            ? `/plants/new?guide=${guide.id}${area ? `&area=${encodeURIComponent(area)}` : ''}`
+            : `/guides/${guide.id}`,
+          { replace: true },
+        );
       }}
       onCancel={() => navigate(-1)}
     />

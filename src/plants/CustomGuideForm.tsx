@@ -21,6 +21,7 @@ export default function CustomGuideForm({
   submitLabel,
   initial,
   note,
+  quick = false,
   onSave,
   onCancel,
 }: {
@@ -28,10 +29,13 @@ export default function CustomGuideForm({
   submitLabel: string;
   initial?: GuideContent;
   note?: string;
+  /** Name and Lifecycle first; the rest waits behind "More about this plant". */
+  quick?: boolean;
   onSave: (content: GuideContent) => Promise<unknown>;
   onCancel: () => void;
 }) {
   const { save, saving, failure, fail } = useSave();
+  const [more, setMore] = useState(!quick);
   const [name, setName] = useState(initial?.name ?? '');
   const [lifecycle, setLifecycle] = useState<GuideContent['lifecycle'] | ''>(initial?.lifecycle ?? '');
   const [layer, setLayer] = useState(initial?.layer ?? '');
@@ -141,6 +145,12 @@ export default function CustomGuideForm({
           ))}
         </select>
       </div>
+      {!more && (
+        <button type="button" className="btn-secondary w-full" onClick={() => setMore(true)}>
+          More about this plant (optional)
+        </button>
+      )}
+      <div hidden={!more} className="space-y-4">
       <div>
         <label htmlFor="guide-layer" className="label">
           Layer
@@ -269,6 +279,7 @@ export default function CustomGuideForm({
           Before you add it (optional)
         </label>
         <textarea id="guide-advisory" className="input" rows={2} value={advisory} onChange={e => setAdvisory(e.target.value)} />
+      </div>
       </div>
       <Failure message={failure} />
       <div className="flex gap-2">
