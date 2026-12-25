@@ -48,6 +48,7 @@ export default function AddPlantPage() {
 
   if (!guide) {
     const found = search(query);
+    const typed = query.trim();
     return (
       <div className="space-y-4">
         <Link to={areaId ? `/garden/areas/${areaId}` : '/garden'} className="text-sm text-garden-300">
@@ -83,6 +84,12 @@ export default function AddPlantPage() {
                       <span className="badge bg-garden-600 text-garden-100">Yours</span>
                     </>
                   )}
+                  {!g.custom && !g.reviews.core && (
+                    <>
+                      {' '}
+                      <span className="badge bg-garden-700 text-garden-100">Not reviewed</span>
+                    </>
+                  )}
                 </span>
                 <span className="text-sm text-garden-300">
                   {[words(g.layer), ...g.uses.map(words)].join(' · ')}
@@ -93,6 +100,14 @@ export default function AddPlantPage() {
         </ul>
         {found.length === 0 && (
           <p className="text-sm text-garden-300">No Plant Guide matches that. You can make your own for it.</p>
+        )}
+        {typed && !found.some(g => g.name.toLowerCase() === typed.toLowerCase()) && (
+          <Link
+            to={`/guides/new?quick=1&name=${encodeURIComponent(typed)}${areaId ? `&area=${encodeURIComponent(areaId)}` : ''}`}
+            className="btn-primary block text-center"
+          >
+            Add “{typed}” as my own plant
+          </Link>
         )}
         <Link to="/guides/new" className="btn-secondary block text-center">
           Make my own Plant Guide
@@ -123,6 +138,11 @@ export default function AddPlantPage() {
         <Link to={`/guides/new?copy=${guide.id}`} className="text-sm text-garden-300 underline">
           Copy this guide to change it
         </Link>
+      )}
+      {!guide.custom && !guide.reviews.core && (
+        <p role="note" className="card-sm p-3 text-sm text-garden-200">
+          The facts in this guide have not been reviewed yet. Check them against your own plant.
+        </p>
       )}
       {fit === 'outside' && garden && (
         <p role="note" className="card-sm p-3 text-sm text-amber-200">
