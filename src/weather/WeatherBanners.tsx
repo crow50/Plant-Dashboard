@@ -11,12 +11,18 @@ import { likelyTomorrow, loadHandled, markHandled, rainOffers, unmarkHandled } f
 import { useForecast } from './useForecast';
 
 
-/** Above the Area on Today: the rain offer, a quiet line about tomorrow, and the weather credit (issue #79). */
+/**
+ * Weather on Today (issue #79). `alerts` is the cold banner, above the walk because it is a warning;
+ * `rain` is the rain offer, a quiet line about tomorrow and the credit, below it so the walk is what a
+ * small screen opens on (issue #179).
+ */
 export default function WeatherBanners({
   today,
+  part,
   onCounted,
 }: {
   today: string;
+  part: 'alerts' | 'rain';
   /** `restore` offers the day again, for an Undo. */
   onCounted: (counted: { date: string; entryIds: string[]; restore: () => void }) => void;
 }) {
@@ -28,6 +34,7 @@ export default function WeatherBanners({
   const [handled, setHandled] = useState(loadHandled);
   const { save, saving, failure } = useSave();
   if (!forecast) return null;
+  if (part === 'alerts') return <ColdBanner forecast={forecast} today={today} />;
 
   const offers = rainOffers(forecast.days, today, handled);
   const likely = likelyTomorrow(forecast.days, today);
@@ -35,7 +42,6 @@ export default function WeatherBanners({
 
   return (
     <div className="space-y-2" data-slot="weather">
-      <ColdBanner forecast={forecast} today={today} />
       {offers.map(day => (
         <section key={day.date} className="card-sm space-y-2 p-3 text-sm text-garden-100" aria-label={`Rain ${dayName(day.date)}`}>
           <p>

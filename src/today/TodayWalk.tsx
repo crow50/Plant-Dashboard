@@ -155,6 +155,7 @@ function Walk({ today }: { today: string }) {
         {total === 0 ? 'Nothing due today.' : `${total - remaining} of ${total} handled`}
       </p>
       <WeatherBanners
+        part="alerts"
         today={today}
         onCounted={({ entryIds, restore }) =>
           setToast({
@@ -308,6 +309,21 @@ function Walk({ today }: { today: string }) {
           )}
         </section>
       )}
+      <WeatherBanners
+        part="rain"
+        today={today}
+        onCounted={({ entryIds, restore }) =>
+          setToast({
+            message: entryIds.length
+              ? `Counted rain as watering for ${entryIds.length} Plant${entryIds.length === 1 ? '' : 's'}.`
+              : 'No Plants needed watering from rain.',
+            onUndo: async () => {
+              await store.undoLog(entryIds);
+              restore();
+            },
+          })
+        }
+      />
       <Failure message={failure} />
       <UndoToast toast={toast} onClose={() => setToast(undefined)} />
     </div>
