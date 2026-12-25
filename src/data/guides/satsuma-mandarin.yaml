@@ -17,7 +17,11 @@ careNotes: >-
   apart. Satsumas have a low-growing, drooping canopy; prune lower limbs so fruit stays off the
   ground. They have low salt tolerance and good drought tolerance once established.
 advisory: >-
-  Note: Issue #71 originally specified no citrus; confirm scope before stamping. Citrus
+  The earlier 'no citrus' note on issue #71 was to avoid citrus greening; the owner decided to keep
+  this guide with the greening note below. Citrus greening (HLB) has no cure: UF/IFAS says mandarins
+  and mandarin hybrids are among the most severely affected hosts, the Asian citrus psyllid spreads
+  the bacterium, and symptoms are most visible September to March. Scout trees and send suspect
+  photos to your county Extension office. Citrus
   stems, leaves, peels and seeds contain citric acid and essential oils that can irritate dogs,
   cats and horses if eaten in quantity (small bits of flesh typically cause minor upset at
   most). No single numeric damaging temperature is cited in the read UF excerpts, so this guide
@@ -79,6 +83,14 @@ sources:
     url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/orange
     accessed: 2026-12-24
     note: citrus stems/leaves/peels/seeds toxic to dogs, cats and horses (essential oils, psoralens)
+  - name: UF/IFAS Ask IFAS CG086, Huanglongbing (HLB; Citrus Greening)
+    url: https://ask.ifas.ufl.edu/publication/CG086
+    accessed: 2026-12-24
+    note: no cure; mandarins and mandarin hybrids severe hosts; Asian citrus psyllid vector; symptoms and misidentification
+  - name: UF/IFAS Gardening Solutions, Citrus Greening FAQ
+    url: https://gardeningsolutions.ifas.ufl.edu/care/pests-and-diseases/diseases/citrus-greening-faq/
+    accessed: 2026-12-24
+    note: no treatment for HLB; psyllid spread; symptoms most visible September to March; Extension can ask for images
 
 reviews:
   core: null
