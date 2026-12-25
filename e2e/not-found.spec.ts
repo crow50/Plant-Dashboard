@@ -46,3 +46,16 @@ test('deleting something from its own page does not leave the line behind', asyn
   await expect(page.getByRole('heading', { name: 'Shed' })).toBeVisible();
   await expect(page.getByText(/isn't here any more/)).toHaveCount(0);
 });
+
+test('deleting an Area from its own page does not leave the line behind', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Skip for now' }).click();
+  await page.getByRole('link', { name: 'Garden', exact: true }).click();
+  await page.getByRole('link', { name: 'Add Area' }).click();
+  await page.getByLabel('Name', { exact: true }).fill('Mistake');
+  await page.getByRole('button', { name: 'Add Area' }).click();
+  await page.getByRole('button', { name: 'Delete this Area' }).click();
+  await page.getByRole('button', { name: 'Yes, delete Mistake' }).click();
+  await expect(page.getByRole('heading', { name: 'Areas' })).toBeVisible();
+  await expect(page.getByText(/isn't here any more/)).toHaveCount(0);
+});
