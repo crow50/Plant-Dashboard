@@ -1,0 +1,33 @@
+# Settings for the truth finding run (issue #106). The owner can edit every number here; the run reads
+# this file and nothing else for its weights. Decided 2026-12-21: start from these tiers and region weights.
+
+# Prior trust by kind of source. A source's starting weight is its tier times its region fit.
+tiers:
+  region-extension: 1.0   # peer-reviewed, or the state extension service for the guide's region
+  other-extension: 0.8    # another land-grant extension service
+  garden-or-database: 0.7 # botanical garden or national database
+  nursery-or-grower: 0.5
+  other: 0.3
+
+# How well a source's region matches the guide's: same state (and zone) 1.0, a neighbouring state, elsewhere.
+regionFit:
+  same: 1.0
+  neighbouring: 0.7
+  elsewhere: 0.4
+
+# States that count as neighbouring, by the guide's state.
+neighbours:
+  FL: [GA, AL]
+
+thresholds:
+  # A field with less support than this is flagged for the reviewer. It never blocks a stamp.
+  lowSupport: 0.6
+  # Two numbers agree when they differ by no more than this share of the picked value.
+  numberTolerance: 0.05
+
+loop:
+  maxRounds: 20
+  # A source that speaks to few fields stays near its prior: its learned reliability counts n / (n + K).
+  confidenceK: 3
+  # Keeps a source with no error from getting an infinite weight.
+  epsilon: 0.001

@@ -1,0 +1,1143 @@
+{
+  "actedOnBehalfOf": {
+    "_:id1": {
+      "prov:delegate": "plantdash:drafting-agent",
+      "prov:responsible": "plantdash:owner"
+    }
+  },
+  "activity": {
+    "plantdash:extraction-clemson-hgic": {
+      "prov:endTime": "2026-12-18T00:00:00+00:00",
+      "prov:type": "plantdash:Extraction"
+    },
+    "plantdash:extraction-ifas-gs": {
+      "prov:endTime": "2026-12-18T00:00:00+00:00",
+      "prov:type": "plantdash:Extraction"
+    },
+    "plantdash:extraction-ifas-mg359": {
+      "prov:endTime": "2026-12-18T00:00:00+00:00",
+      "prov:type": "plantdash:Extraction"
+    },
+    "plantdash:extraction-msu-spring": {
+      "prov:endTime": "2026-12-18T00:00:00+00:00",
+      "prov:type": "plantdash:Extraction"
+    },
+    "plantdash:extraction-ncsu-freeze": {
+      "prov:endTime": "2026-12-18T00:00:00+00:00",
+      "prov:type": "plantdash:Extraction"
+    },
+    "plantdash:extraction-uga-c946": {
+      "prov:endTime": "2026-12-18T00:00:00+00:00",
+      "prov:type": "plantdash:Extraction"
+    },
+    "plantdash:retrieval-clemson-hgic": {
+      "prov:endTime": "2026-12-18T00:00:00+00:00",
+      "prov:type": "plantdash:Retrieval"
+    },
+    "plantdash:retrieval-ifas-gs": {
+      "prov:endTime": "2026-12-18T00:00:00+00:00",
+      "prov:type": "plantdash:Retrieval"
+    },
+    "plantdash:retrieval-ifas-mg359": {
+      "prov:endTime": "2026-12-18T00:00:00+00:00",
+      "prov:type": "plantdash:Retrieval"
+    },
+    "plantdash:retrieval-msu-spring": {
+      "prov:endTime": "2026-12-18T00:00:00+00:00",
+      "prov:type": "plantdash:Retrieval"
+    },
+    "plantdash:retrieval-ncsu-freeze": {
+      "prov:endTime": "2026-12-18T00:00:00+00:00",
+      "prov:type": "plantdash:Retrieval"
+    },
+    "plantdash:retrieval-uga-c946": {
+      "prov:endTime": "2026-12-18T00:00:00+00:00",
+      "prov:type": "plantdash:Retrieval"
+    },
+    "plantdash:review-core": {
+      "prov:endTime": "2026-12-18T00:00:00+00:00",
+      "prov:type": "plantdash:Review"
+    },
+    "plantdash:review-feeding": {
+      "prov:endTime": "2026-12-18T00:00:00+00:00",
+      "prov:type": "plantdash:Review"
+    },
+    "plantdash:truth-finding-run": {
+      "plantdash:algorithm": "CRH-style weighted median and vote, shrinkage toward priors",
+      "plantdash:converged": true,
+      "plantdash:rounds": {
+        "$": "2",
+        "type": "xsd:int"
+      },
+      "plantdash:settings": "{\"loop\": {\"confidenceK\": 3, \"epsilon\": 0.001, \"maxRounds\": 20}, \"neighbours\": {\"FL\": [\"GA\", \"AL\"]}, \"regionFit\": {\"elsewhere\": 0.4, \"neighbouring\": 0.7, \"same\": 1.0}, \"thresholds\": {\"lowSupport\": 0.6, \"numberTolerance\": 0.05}, \"tiers\": {\"garden-or-database\": 0.7, \"nursery-or-grower\": 0.5, \"other\": 0.3, \"other-extension\": 0.8, \"region-extension\": 1.0}}",
+      "prov:type": "plantdash:TruthFindingRun"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "plantdash:description": "Claude Code session that read the sources and recorded the claims, acting for the owner",
+      "prov:type": "prov:SoftwareAgent"
+    },
+    "plantdash:owner": {
+      "prov:type": "prov:Person"
+    },
+    "plantdash:truth-finding-script": {
+      "plantdash:algorithm": "CRH-style weighted median and vote, shrinkage toward priors",
+      "plantdash:version": "0.1.0",
+      "prov:type": "prov:SoftwareAgent"
+    }
+  },
+  "entity": {
+    "plantdash:claim-clemson-hgic--feed-timing": {
+      "plantdash:evidence": "Clemson feeds at bud break, South Carolina timing (cross-check)",
+      "plantdash:field": "feed.timing",
+      "plantdash:value": "\"at-bud-break\"",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-clemson-hgic--plantingWindows-0-months": {
+      "plantdash:evidence": "Clemson says February to March, South Carolina, bare-root (cross-check)",
+      "plantdash:field": "plantingWindows.0.months",
+      "plantdash:value": "[2, 3]",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-clemson-hgic--soilPh-max": {
+      "plantdash:evidence": "Clemson only says avoid above 6.0 (cross-check)",
+      "plantdash:field": "soilPh.max",
+      "plantdash:note": "A ceiling to avoid, read as the top of the range.",
+      "plantdash:value": "6.0",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-clemson-hgic--spacing": {
+      "plantdash:evidence": "4 to 5 ft (cross-check)",
+      "plantdash:field": "spacing",
+      "plantdash:note": "The midpoint of 4 to 5 ft.",
+      "plantdash:value": "54",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-clemson-hgic--tasks-harvest-everyDays": {
+      "plantdash:evidence": "Pick every 5 to 7 days (cross-check)",
+      "plantdash:field": "tasks.harvest.everyDays",
+      "plantdash:note": "The midpoint of 5 to 7 days.",
+      "plantdash:value": "6",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ifas-gs--feed-timing": {
+      "plantdash:evidence": "Same four months (cross-check)",
+      "plantdash:field": "feed.timing",
+      "plantdash:value": "\"april-june-august-october\"",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ifas-gs--plantingWindows-0-months": {
+      "plantdash:evidence": "Plant December to February (cross-check)",
+      "plantdash:field": "plantingWindows.0.months",
+      "plantdash:value": "[12, 1, 2]",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ifas-gs--soilPh-max": {
+      "plantdash:evidence": "Agrees with 4.0 to 5.5 (cross-check)",
+      "plantdash:field": "soilPh.max",
+      "plantdash:value": "5.5",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ifas-gs--soilPh-min": {
+      "plantdash:evidence": "Agrees with 4.0 to 5.5 (cross-check)",
+      "plantdash:field": "soilPh.min",
+      "plantdash:value": "4.0",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ifas-gs--spacing": {
+      "plantdash:evidence": "GS gives a 6 ft circle per plant (cross-check)",
+      "plantdash:field": "spacing",
+      "plantdash:value": "72",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ifas-mg359--feed-timing": {
+      "plantdash:evidence": "Feed April, June, August, October; none at bud break (cross-check)",
+      "plantdash:field": "feed.timing",
+      "plantdash:value": "\"april-june-august-october\"",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ifas-mg359--maxRate-amount": {
+      "plantdash:evidence": "12-4-8 with magnesium; 1, 2, then 3 oz (cross-check)",
+      "plantdash:field": "maxRate.amount",
+      "plantdash:value": "3",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ifas-mg359--plantingWindows-0-months": {
+      "plantdash:evidence": "Mid-December to mid-February (cross-check)",
+      "plantdash:field": "plantingWindows.0.months",
+      "plantdash:value": "[12, 1, 2]",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ifas-mg359--soilPh-max": {
+      "plantdash:evidence": "Agrees with 4.0 to 5.5 (cross-check)",
+      "plantdash:field": "soilPh.max",
+      "plantdash:value": "5.5",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ifas-mg359--soilPh-min": {
+      "plantdash:evidence": "Agrees with the guide's 4.0 to 5.5 (cross-check)",
+      "plantdash:field": "soilPh.min",
+      "plantdash:value": "4.0",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ifas-mg359--spacing": {
+      "plantdash:evidence": "4 x 4 ft area, 3 ft hedgerow (cross-check)",
+      "plantdash:field": "spacing",
+      "plantdash:value": "48",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-msu-spring--minTempF": {
+      "plantdash:evidence": "Full bloom tolerates 28 F (cross-check)",
+      "plantdash:field": "minTempF",
+      "plantdash:value": "28",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ncsu-freeze--minTempF": {
+      "plantdash:evidence": "Petal fall and green fruit 28 F, open flower 27 F (cross-check)",
+      "plantdash:field": "minTempF",
+      "plantdash:value": "28",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-uga-c946--feed-timing": {
+      "plantdash:evidence": "UGA feeds at bud break, Georgia timing (cross-check)",
+      "plantdash:field": "feed.timing",
+      "plantdash:value": "\"at-bud-break\"",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-uga-c946--maxRate-amount": {
+      "plantdash:evidence": "UGA allows up to 6 oz on bushes 6 ft or taller (cross-check)",
+      "plantdash:field": "maxRate.amount",
+      "plantdash:value": "6",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-uga-c946--plantingWindows-0-months": {
+      "plantdash:evidence": "UGA says winter (cross-check)",
+      "plantdash:field": "plantingWindows.0.months",
+      "plantdash:note": "Read as December to February, as the cross-check did.",
+      "plantdash:value": "[12, 1, 2]",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-uga-c946--soilPh-max": {
+      "plantdash:evidence": "UGA says 4.5 to 5.2 is best (cross-check)",
+      "plantdash:field": "soilPh.max",
+      "plantdash:value": "5.2",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-uga-c946--soilPh-min": {
+      "plantdash:evidence": "UGA says 4.5 to 5.2 is best (cross-check)",
+      "plantdash:field": "soilPh.min",
+      "plantdash:value": "4.5",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-uga-c946--spacing": {
+      "plantdash:evidence": "4 ft (cross-check)",
+      "plantdash:field": "spacing",
+      "plantdash:value": "48",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:resolved-feed-timing": {
+      "plantdash:field": "feed.timing",
+      "plantdash:flags": "",
+      "plantdash:spread": {
+        "$": "2",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "0.731231",
+        "type": "xsd:double"
+      },
+      "plantdash:value": "\"april-june-august-october\"",
+      "plantdash:voterWeights": "{\"ifas-mg359\": 1, \"uga-c946\": 0.216032, \"clemson-hgic\": 0.151526}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-maxRate-amount": {
+      "plantdash:field": "maxRate.amount",
+      "plantdash:flags": "",
+      "plantdash:spread": {
+        "$": "3",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "0.822347",
+        "type": "xsd:double"
+      },
+      "plantdash:value": "3",
+      "plantdash:voterWeights": "{\"ifas-mg359\": 1, \"uga-c946\": 0.216032}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-minTempF": {
+      "plantdash:field": "minTempF",
+      "plantdash:flags": "",
+      "plantdash:spread": {
+        "$": "0",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "28",
+      "plantdash:voterWeights": "{\"ncsu-freeze\": 0.32, \"msu-spring\": 0.32}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-plantingWindows-0-months": {
+      "plantdash:field": "plantingWindows.0.months",
+      "plantdash:flags": "",
+      "plantdash:spread": {
+        "$": "2",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "0.8892",
+        "type": "xsd:double"
+      },
+      "plantdash:value": "[1, 2, 12]",
+      "plantdash:voterWeights": "{\"ifas-mg359\": 1, \"uga-c946\": 0.216032, \"clemson-hgic\": 0.151526}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-soilPh-max": {
+      "plantdash:field": "soilPh.max",
+      "plantdash:flags": "",
+      "plantdash:spread": {
+        "$": "0.8",
+        "type": "xsd:double"
+      },
+      "plantdash:support": {
+        "$": "0.731231",
+        "type": "xsd:double"
+      },
+      "plantdash:value": "5.5",
+      "plantdash:voterWeights": "{\"ifas-mg359\": 1, \"uga-c946\": 0.216032, \"clemson-hgic\": 0.151526}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-soilPh-min": {
+      "plantdash:field": "soilPh.min",
+      "plantdash:flags": "",
+      "plantdash:spread": {
+        "$": "0.5",
+        "type": "xsd:double"
+      },
+      "plantdash:support": {
+        "$": "0.822347",
+        "type": "xsd:double"
+      },
+      "plantdash:value": "4",
+      "plantdash:voterWeights": "{\"ifas-mg359\": 1, \"uga-c946\": 0.216032}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-spacing": {
+      "plantdash:field": "spacing",
+      "plantdash:flags": "",
+      "plantdash:spread": {
+        "$": "6",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "0.8892",
+        "type": "xsd:double"
+      },
+      "plantdash:value": "48",
+      "plantdash:voterWeights": "{\"ifas-mg359\": 1, \"uga-c946\": 0.216032, \"clemson-hgic\": 0.151526}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-tasks-harvest-everyDays": {
+      "plantdash:field": "tasks.harvest.everyDays",
+      "plantdash:flags": "single-source",
+      "plantdash:spread": {
+        "$": "0",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "6",
+      "plantdash:voterWeights": "{\"clemson-hgic\": 0.151526}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:source-clemson-hgic": {
+      "plantdash:region": "SC",
+      "plantdash:tier": "other-extension",
+      "prov:label": "Clemson HGIC, Blueberry",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "Clemson Cooperative Extension",
+      "schema:url": "https://hgic.clemson.edu/factsheet/blueberry/"
+    },
+    "plantdash:source-ifas-gs": {
+      "plantdash:region": "FL",
+      "plantdash:tier": "region-extension",
+      "prov:label": "UF/IFAS Gardening Solutions, Blueberries",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "UF/IFAS Extension",
+      "schema:url": "https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/blueberries/"
+    },
+    "plantdash:source-ifas-mg359": {
+      "plantdash:region": "FL",
+      "plantdash:tier": "region-extension",
+      "prov:label": "UF/IFAS, Blueberry Gardener's Guide (CIR1192/MG359)",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "UF/IFAS Extension",
+      "schema:url": "https://ask.ifas.ufl.edu/publication/MG359"
+    },
+    "plantdash:source-msu-spring": {
+      "plantdash:region": "MI",
+      "plantdash:tier": "other-extension",
+      "prov:label": "MSU Extension, Critical Spring Temperatures for Blueberry",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "Michigan State University Extension",
+      "schema:url": "https://www.canr.msu.edu/blueberries/weather/critical-spring-temperatures"
+    },
+    "plantdash:source-ncsu-freeze": {
+      "plantdash:region": "NC",
+      "plantdash:tier": "other-extension",
+      "prov:label": "NC State Extension, Blueberry Freeze Damage and Protection Measures",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "NC State Extension",
+      "schema:url": "https://content.ces.ncsu.edu/blueberry-freeze-damage-and-protection-measures"
+    },
+    "plantdash:source-uga-c946": {
+      "plantdash:region": "GA",
+      "plantdash:tier": "other-extension",
+      "prov:label": "UGA Extension, Home Garden Blueberries (Circular 946)",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "University of Georgia Extension",
+      "schema:url": "https://fieldreport.caes.uga.edu/publications/C946/home-garden-blueberries/"
+    },
+    "plantdash:source-weight-clemson-hgic": {
+      "plantdash:prior": {
+        "$": "0.32",
+        "type": "xsd:double"
+      },
+      "plantdash:reliability": {
+        "$": "0.473518",
+        "type": "xsd:double"
+      },
+      "plantdash:weight": {
+        "$": "0.151526",
+        "type": "xsd:double"
+      },
+      "prov:type": "plantdash:SourceWeight"
+    },
+    "plantdash:source-weight-ifas-gs": {
+      "plantdash:prior": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:reliability": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "prov:type": "plantdash:SourceWeight"
+    },
+    "plantdash:source-weight-ifas-mg359": {
+      "plantdash:prior": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:reliability": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "prov:type": "plantdash:SourceWeight"
+    },
+    "plantdash:source-weight-msu-spring": {
+      "plantdash:prior": {
+        "$": "0.32",
+        "type": "xsd:double"
+      },
+      "plantdash:reliability": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:weight": {
+        "$": "0.32",
+        "type": "xsd:double"
+      },
+      "prov:type": "plantdash:SourceWeight"
+    },
+    "plantdash:source-weight-ncsu-freeze": {
+      "plantdash:prior": {
+        "$": "0.32",
+        "type": "xsd:double"
+      },
+      "plantdash:reliability": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:weight": {
+        "$": "0.32",
+        "type": "xsd:double"
+      },
+      "prov:type": "plantdash:SourceWeight"
+    },
+    "plantdash:source-weight-uga-c946": {
+      "plantdash:prior": {
+        "$": "0.56",
+        "type": "xsd:double"
+      },
+      "plantdash:reliability": {
+        "$": "0.385771",
+        "type": "xsd:double"
+      },
+      "plantdash:weight": {
+        "$": "0.216032",
+        "type": "xsd:double"
+      },
+      "prov:type": "plantdash:SourceWeight"
+    },
+    "plantdash:stamp-core": {
+      "plantdash:by": "crow50",
+      "plantdash:revision": {
+        "$": "2",
+        "type": "xsd:int"
+      },
+      "plantdash:section": "core",
+      "prov:type": "plantdash:ReviewStamp"
+    },
+    "plantdash:stamp-feeding": {
+      "plantdash:by": "crow50",
+      "plantdash:revision": {
+        "$": "2",
+        "type": "xsd:int"
+      },
+      "plantdash:section": "feeding",
+      "prov:type": "plantdash:ReviewStamp"
+    }
+  },
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "schema": "https://schema.org/"
+  },
+  "used": {
+    "_:id11": {
+      "prov:activity": "plantdash:retrieval-clemson-hgic",
+      "prov:entity": "plantdash:source-clemson-hgic",
+      "prov:type": "plantdash:read"
+    },
+    "_:id12": {
+      "prov:activity": "plantdash:extraction-clemson-hgic",
+      "prov:entity": "plantdash:source-clemson-hgic"
+    },
+    "_:id14": {
+      "prov:activity": "plantdash:retrieval-ncsu-freeze",
+      "prov:entity": "plantdash:source-ncsu-freeze",
+      "prov:type": "plantdash:read"
+    },
+    "_:id15": {
+      "prov:activity": "plantdash:extraction-ncsu-freeze",
+      "prov:entity": "plantdash:source-ncsu-freeze"
+    },
+    "_:id17": {
+      "prov:activity": "plantdash:retrieval-msu-spring",
+      "prov:entity": "plantdash:source-msu-spring",
+      "prov:type": "plantdash:read"
+    },
+    "_:id18": {
+      "prov:activity": "plantdash:extraction-msu-spring",
+      "prov:entity": "plantdash:source-msu-spring"
+    },
+    "_:id2": {
+      "prov:activity": "plantdash:retrieval-ifas-mg359",
+      "prov:entity": "plantdash:source-ifas-mg359",
+      "prov:type": "plantdash:read"
+    },
+    "_:id3": {
+      "prov:activity": "plantdash:extraction-ifas-mg359",
+      "prov:entity": "plantdash:source-ifas-mg359"
+    },
+    "_:id5": {
+      "prov:activity": "plantdash:retrieval-ifas-gs",
+      "prov:entity": "plantdash:source-ifas-gs",
+      "prov:type": "plantdash:read"
+    },
+    "_:id6": {
+      "prov:activity": "plantdash:extraction-ifas-gs",
+      "prov:entity": "plantdash:source-ifas-gs"
+    },
+    "_:id70": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ifas-mg359--soilPh-min"
+    },
+    "_:id71": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ifas-gs--soilPh-min"
+    },
+    "_:id72": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-uga-c946--soilPh-min"
+    },
+    "_:id73": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ifas-mg359--soilPh-max"
+    },
+    "_:id74": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ifas-gs--soilPh-max"
+    },
+    "_:id75": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-uga-c946--soilPh-max"
+    },
+    "_:id76": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-clemson-hgic--soilPh-max"
+    },
+    "_:id77": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ifas-mg359--spacing"
+    },
+    "_:id78": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-uga-c946--spacing"
+    },
+    "_:id79": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-clemson-hgic--spacing"
+    },
+    "_:id8": {
+      "prov:activity": "plantdash:retrieval-uga-c946",
+      "prov:entity": "plantdash:source-uga-c946",
+      "prov:type": "plantdash:read"
+    },
+    "_:id80": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ifas-gs--spacing"
+    },
+    "_:id81": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ncsu-freeze--minTempF"
+    },
+    "_:id82": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-msu-spring--minTempF"
+    },
+    "_:id83": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ifas-mg359--maxRate-amount"
+    },
+    "_:id84": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-uga-c946--maxRate-amount"
+    },
+    "_:id85": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-clemson-hgic--tasks-harvest-everyDays"
+    },
+    "_:id86": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ifas-mg359--feed-timing"
+    },
+    "_:id87": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ifas-gs--feed-timing"
+    },
+    "_:id88": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-uga-c946--feed-timing"
+    },
+    "_:id89": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-clemson-hgic--feed-timing"
+    },
+    "_:id9": {
+      "prov:activity": "plantdash:extraction-uga-c946",
+      "prov:entity": "plantdash:source-uga-c946"
+    },
+    "_:id90": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ifas-mg359--plantingWindows-0-months"
+    },
+    "_:id91": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ifas-gs--plantingWindows-0-months"
+    },
+    "_:id92": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-uga-c946--plantingWindows-0-months"
+    },
+    "_:id93": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-clemson-hgic--plantingWindows-0-months"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id10": {
+      "prov:activity": "plantdash:extraction-uga-c946",
+      "prov:agent": "plantdash:drafting-agent"
+    },
+    "_:id13": {
+      "prov:activity": "plantdash:extraction-clemson-hgic",
+      "prov:agent": "plantdash:drafting-agent"
+    },
+    "_:id141": {
+      "prov:activity": "plantdash:review-core",
+      "prov:agent": "plantdash:owner"
+    },
+    "_:id144": {
+      "prov:activity": "plantdash:review-feeding",
+      "prov:agent": "plantdash:owner"
+    },
+    "_:id16": {
+      "prov:activity": "plantdash:extraction-ncsu-freeze",
+      "prov:agent": "plantdash:drafting-agent"
+    },
+    "_:id19": {
+      "prov:activity": "plantdash:extraction-msu-spring",
+      "prov:agent": "plantdash:drafting-agent"
+    },
+    "_:id4": {
+      "prov:activity": "plantdash:extraction-ifas-mg359",
+      "prov:agent": "plantdash:drafting-agent"
+    },
+    "_:id69": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:agent": "plantdash:truth-finding-script"
+    },
+    "_:id7": {
+      "prov:activity": "plantdash:extraction-ifas-gs",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasAttributedTo": {
+    "_:id100": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-soilPh-max"
+    },
+    "_:id106": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-spacing"
+    },
+    "_:id112": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-minTempF"
+    },
+    "_:id116": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-maxRate-amount"
+    },
+    "_:id120": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-tasks-harvest-everyDays"
+    },
+    "_:id123": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-feed-timing"
+    },
+    "_:id129": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-plantingWindows-0-months"
+    },
+    "_:id142": {
+      "prov:agent": "plantdash:owner",
+      "prov:entity": "plantdash:stamp-core"
+    },
+    "_:id145": {
+      "prov:agent": "plantdash:owner",
+      "prov:entity": "plantdash:stamp-feeding"
+    },
+    "_:id95": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-soilPh-min"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id101": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-soilPh-max",
+      "prov:usedEntity": "plantdash:claim-ifas-mg359--soilPh-max"
+    },
+    "_:id102": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-soilPh-max",
+      "prov:usedEntity": "plantdash:claim-uga-c946--soilPh-max"
+    },
+    "_:id103": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-soilPh-max",
+      "prov:usedEntity": "plantdash:claim-clemson-hgic--soilPh-max"
+    },
+    "_:id104": {
+      "plantdash:note": "counted with ifas-mg359",
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-soilPh-max",
+      "prov:usedEntity": "plantdash:claim-ifas-gs--soilPh-max"
+    },
+    "_:id107": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-spacing",
+      "prov:usedEntity": "plantdash:claim-ifas-mg359--spacing"
+    },
+    "_:id108": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-spacing",
+      "prov:usedEntity": "plantdash:claim-uga-c946--spacing"
+    },
+    "_:id109": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-spacing",
+      "prov:usedEntity": "plantdash:claim-clemson-hgic--spacing"
+    },
+    "_:id110": {
+      "plantdash:note": "counted with ifas-mg359",
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-spacing",
+      "prov:usedEntity": "plantdash:claim-ifas-gs--spacing"
+    },
+    "_:id113": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-minTempF",
+      "prov:usedEntity": "plantdash:claim-ncsu-freeze--minTempF"
+    },
+    "_:id114": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-minTempF",
+      "prov:usedEntity": "plantdash:claim-msu-spring--minTempF"
+    },
+    "_:id117": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-maxRate-amount",
+      "prov:usedEntity": "plantdash:claim-ifas-mg359--maxRate-amount"
+    },
+    "_:id118": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-maxRate-amount",
+      "prov:usedEntity": "plantdash:claim-uga-c946--maxRate-amount"
+    },
+    "_:id121": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-tasks-harvest-everyDays",
+      "prov:usedEntity": "plantdash:claim-clemson-hgic--tasks-harvest-everyDays"
+    },
+    "_:id124": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-feed-timing",
+      "prov:usedEntity": "plantdash:claim-ifas-mg359--feed-timing"
+    },
+    "_:id125": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-feed-timing",
+      "prov:usedEntity": "plantdash:claim-uga-c946--feed-timing"
+    },
+    "_:id126": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-feed-timing",
+      "prov:usedEntity": "plantdash:claim-clemson-hgic--feed-timing"
+    },
+    "_:id127": {
+      "plantdash:note": "counted with ifas-mg359",
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-feed-timing",
+      "prov:usedEntity": "plantdash:claim-ifas-gs--feed-timing"
+    },
+    "_:id130": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-plantingWindows-0-months",
+      "prov:usedEntity": "plantdash:claim-ifas-mg359--plantingWindows-0-months"
+    },
+    "_:id131": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-plantingWindows-0-months",
+      "prov:usedEntity": "plantdash:claim-uga-c946--plantingWindows-0-months"
+    },
+    "_:id132": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-plantingWindows-0-months",
+      "prov:usedEntity": "plantdash:claim-clemson-hgic--plantingWindows-0-months"
+    },
+    "_:id133": {
+      "plantdash:note": "counted with ifas-mg359",
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-plantingWindows-0-months",
+      "prov:usedEntity": "plantdash:claim-ifas-gs--plantingWindows-0-months"
+    },
+    "_:id20": {
+      "plantdash:declaredBy": "hand",
+      "prov:generatedEntity": "plantdash:source-ifas-gs",
+      "prov:type": "prov:Revision",
+      "prov:usedEntity": "plantdash:source-ifas-mg359"
+    },
+    "_:id21": {
+      "prov:generatedEntity": "plantdash:claim-ifas-mg359--soilPh-min",
+      "prov:usedEntity": "plantdash:source-ifas-mg359"
+    },
+    "_:id23": {
+      "prov:generatedEntity": "plantdash:claim-ifas-gs--soilPh-min",
+      "prov:usedEntity": "plantdash:source-ifas-gs"
+    },
+    "_:id25": {
+      "prov:generatedEntity": "plantdash:claim-uga-c946--soilPh-min",
+      "prov:usedEntity": "plantdash:source-uga-c946"
+    },
+    "_:id27": {
+      "prov:generatedEntity": "plantdash:claim-ifas-mg359--soilPh-max",
+      "prov:usedEntity": "plantdash:source-ifas-mg359"
+    },
+    "_:id29": {
+      "prov:generatedEntity": "plantdash:claim-ifas-gs--soilPh-max",
+      "prov:usedEntity": "plantdash:source-ifas-gs"
+    },
+    "_:id31": {
+      "prov:generatedEntity": "plantdash:claim-uga-c946--soilPh-max",
+      "prov:usedEntity": "plantdash:source-uga-c946"
+    },
+    "_:id33": {
+      "prov:generatedEntity": "plantdash:claim-clemson-hgic--soilPh-max",
+      "prov:usedEntity": "plantdash:source-clemson-hgic"
+    },
+    "_:id35": {
+      "prov:generatedEntity": "plantdash:claim-ifas-mg359--spacing",
+      "prov:usedEntity": "plantdash:source-ifas-mg359"
+    },
+    "_:id37": {
+      "prov:generatedEntity": "plantdash:claim-uga-c946--spacing",
+      "prov:usedEntity": "plantdash:source-uga-c946"
+    },
+    "_:id39": {
+      "prov:generatedEntity": "plantdash:claim-clemson-hgic--spacing",
+      "prov:usedEntity": "plantdash:source-clemson-hgic"
+    },
+    "_:id41": {
+      "prov:generatedEntity": "plantdash:claim-ifas-gs--spacing",
+      "prov:usedEntity": "plantdash:source-ifas-gs"
+    },
+    "_:id43": {
+      "prov:generatedEntity": "plantdash:claim-ncsu-freeze--minTempF",
+      "prov:usedEntity": "plantdash:source-ncsu-freeze"
+    },
+    "_:id45": {
+      "prov:generatedEntity": "plantdash:claim-msu-spring--minTempF",
+      "prov:usedEntity": "plantdash:source-msu-spring"
+    },
+    "_:id47": {
+      "prov:generatedEntity": "plantdash:claim-ifas-mg359--maxRate-amount",
+      "prov:usedEntity": "plantdash:source-ifas-mg359"
+    },
+    "_:id49": {
+      "prov:generatedEntity": "plantdash:claim-uga-c946--maxRate-amount",
+      "prov:usedEntity": "plantdash:source-uga-c946"
+    },
+    "_:id51": {
+      "prov:generatedEntity": "plantdash:claim-clemson-hgic--tasks-harvest-everyDays",
+      "prov:usedEntity": "plantdash:source-clemson-hgic"
+    },
+    "_:id53": {
+      "prov:generatedEntity": "plantdash:claim-ifas-mg359--feed-timing",
+      "prov:usedEntity": "plantdash:source-ifas-mg359"
+    },
+    "_:id55": {
+      "prov:generatedEntity": "plantdash:claim-ifas-gs--feed-timing",
+      "prov:usedEntity": "plantdash:source-ifas-gs"
+    },
+    "_:id57": {
+      "prov:generatedEntity": "plantdash:claim-uga-c946--feed-timing",
+      "prov:usedEntity": "plantdash:source-uga-c946"
+    },
+    "_:id59": {
+      "prov:generatedEntity": "plantdash:claim-clemson-hgic--feed-timing",
+      "prov:usedEntity": "plantdash:source-clemson-hgic"
+    },
+    "_:id61": {
+      "prov:generatedEntity": "plantdash:claim-ifas-mg359--plantingWindows-0-months",
+      "prov:usedEntity": "plantdash:source-ifas-mg359"
+    },
+    "_:id63": {
+      "prov:generatedEntity": "plantdash:claim-ifas-gs--plantingWindows-0-months",
+      "prov:usedEntity": "plantdash:source-ifas-gs"
+    },
+    "_:id65": {
+      "prov:generatedEntity": "plantdash:claim-uga-c946--plantingWindows-0-months",
+      "prov:usedEntity": "plantdash:source-uga-c946"
+    },
+    "_:id67": {
+      "prov:generatedEntity": "plantdash:claim-clemson-hgic--plantingWindows-0-months",
+      "prov:usedEntity": "plantdash:source-clemson-hgic"
+    },
+    "_:id96": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-soilPh-min",
+      "prov:usedEntity": "plantdash:claim-ifas-mg359--soilPh-min"
+    },
+    "_:id97": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-soilPh-min",
+      "prov:usedEntity": "plantdash:claim-uga-c946--soilPh-min"
+    },
+    "_:id98": {
+      "plantdash:note": "counted with ifas-mg359",
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-soilPh-min",
+      "prov:usedEntity": "plantdash:claim-ifas-gs--soilPh-min"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id105": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-spacing"
+    },
+    "_:id111": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-minTempF"
+    },
+    "_:id115": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-maxRate-amount"
+    },
+    "_:id119": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-tasks-harvest-everyDays"
+    },
+    "_:id122": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-feed-timing"
+    },
+    "_:id128": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-plantingWindows-0-months"
+    },
+    "_:id134": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:source-weight-ifas-mg359"
+    },
+    "_:id135": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:source-weight-ifas-gs"
+    },
+    "_:id136": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:source-weight-uga-c946"
+    },
+    "_:id137": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:source-weight-clemson-hgic"
+    },
+    "_:id138": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:source-weight-ncsu-freeze"
+    },
+    "_:id139": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:source-weight-msu-spring"
+    },
+    "_:id140": {
+      "prov:activity": "plantdash:review-core",
+      "prov:entity": "plantdash:stamp-core"
+    },
+    "_:id143": {
+      "prov:activity": "plantdash:review-feeding",
+      "prov:entity": "plantdash:stamp-feeding"
+    },
+    "_:id22": {
+      "prov:activity": "plantdash:extraction-ifas-mg359",
+      "prov:entity": "plantdash:claim-ifas-mg359--soilPh-min"
+    },
+    "_:id24": {
+      "prov:activity": "plantdash:extraction-ifas-gs",
+      "prov:entity": "plantdash:claim-ifas-gs--soilPh-min"
+    },
+    "_:id26": {
+      "prov:activity": "plantdash:extraction-uga-c946",
+      "prov:entity": "plantdash:claim-uga-c946--soilPh-min"
+    },
+    "_:id28": {
+      "prov:activity": "plantdash:extraction-ifas-mg359",
+      "prov:entity": "plantdash:claim-ifas-mg359--soilPh-max"
+    },
+    "_:id30": {
+      "prov:activity": "plantdash:extraction-ifas-gs",
+      "prov:entity": "plantdash:claim-ifas-gs--soilPh-max"
+    },
+    "_:id32": {
+      "prov:activity": "plantdash:extraction-uga-c946",
+      "prov:entity": "plantdash:claim-uga-c946--soilPh-max"
+    },
+    "_:id34": {
+      "prov:activity": "plantdash:extraction-clemson-hgic",
+      "prov:entity": "plantdash:claim-clemson-hgic--soilPh-max"
+    },
+    "_:id36": {
+      "prov:activity": "plantdash:extraction-ifas-mg359",
+      "prov:entity": "plantdash:claim-ifas-mg359--spacing"
+    },
+    "_:id38": {
+      "prov:activity": "plantdash:extraction-uga-c946",
+      "prov:entity": "plantdash:claim-uga-c946--spacing"
+    },
+    "_:id40": {
+      "prov:activity": "plantdash:extraction-clemson-hgic",
+      "prov:entity": "plantdash:claim-clemson-hgic--spacing"
+    },
+    "_:id42": {
+      "prov:activity": "plantdash:extraction-ifas-gs",
+      "prov:entity": "plantdash:claim-ifas-gs--spacing"
+    },
+    "_:id44": {
+      "prov:activity": "plantdash:extraction-ncsu-freeze",
+      "prov:entity": "plantdash:claim-ncsu-freeze--minTempF"
+    },
+    "_:id46": {
+      "prov:activity": "plantdash:extraction-msu-spring",
+      "prov:entity": "plantdash:claim-msu-spring--minTempF"
+    },
+    "_:id48": {
+      "prov:activity": "plantdash:extraction-ifas-mg359",
+      "prov:entity": "plantdash:claim-ifas-mg359--maxRate-amount"
+    },
+    "_:id50": {
+      "prov:activity": "plantdash:extraction-uga-c946",
+      "prov:entity": "plantdash:claim-uga-c946--maxRate-amount"
+    },
+    "_:id52": {
+      "prov:activity": "plantdash:extraction-clemson-hgic",
+      "prov:entity": "plantdash:claim-clemson-hgic--tasks-harvest-everyDays"
+    },
+    "_:id54": {
+      "prov:activity": "plantdash:extraction-ifas-mg359",
+      "prov:entity": "plantdash:claim-ifas-mg359--feed-timing"
+    },
+    "_:id56": {
+      "prov:activity": "plantdash:extraction-ifas-gs",
+      "prov:entity": "plantdash:claim-ifas-gs--feed-timing"
+    },
+    "_:id58": {
+      "prov:activity": "plantdash:extraction-uga-c946",
+      "prov:entity": "plantdash:claim-uga-c946--feed-timing"
+    },
+    "_:id60": {
+      "prov:activity": "plantdash:extraction-clemson-hgic",
+      "prov:entity": "plantdash:claim-clemson-hgic--feed-timing"
+    },
+    "_:id62": {
+      "prov:activity": "plantdash:extraction-ifas-mg359",
+      "prov:entity": "plantdash:claim-ifas-mg359--plantingWindows-0-months"
+    },
+    "_:id64": {
+      "prov:activity": "plantdash:extraction-ifas-gs",
+      "prov:entity": "plantdash:claim-ifas-gs--plantingWindows-0-months"
+    },
+    "_:id66": {
+      "prov:activity": "plantdash:extraction-uga-c946",
+      "prov:entity": "plantdash:claim-uga-c946--plantingWindows-0-months"
+    },
+    "_:id68": {
+      "prov:activity": "plantdash:extraction-clemson-hgic",
+      "prov:entity": "plantdash:claim-clemson-hgic--plantingWindows-0-months"
+    },
+    "_:id94": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-soilPh-min"
+    },
+    "_:id99": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-soilPh-max"
+    }
+  }
+}
