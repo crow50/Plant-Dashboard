@@ -65,3 +65,33 @@ Never delete or rename a file. Replace its whole content with a tombstone:
 ```yaml
 retired: { on: 2027-01-05, reason: Merged into another guide, replacedBy: <slug> }
 ```
+
+## Truth finding report
+
+Where sources disagree about a number, a month or a plain choice, `npm run truth -- <slug>` works out which
+value the weighted sources favour and how far to trust each source (issue #106). It helps the reviewer and
+never sets a stamp. A flagged field does not block one.
+
+Inputs, all in `src/data/claims/`:
+
+- `<slug>.claims.yaml`: the sources (tier, region, the date read), the fields they speak to, and each claim with
+  the `evidence` written down. `quote` stays empty until someone copies the sentence from the page. A value
+  converted from a phrase, such as the midpoint of "5 to 7 days", says so in `note`. A source that restates another is declared
+  by hand with `derivedFrom`; where both speak they count as one vote.
+- `truth.config.yaml`: the tier weights, region weights, thresholds and loop settings. Edit these, not the code.
+
+Outputs, made by the script and checked in (a test fails when they are out of date):
+
+- `docs/guides/truth/<slug>.md`: the report. Read **Flagged fields** first, then the table of every field.
+- `src/data/claims/<slug>.result.json`: the same result as data.
+- `src/data/claims/<slug>.prov.json`: the W3C PROV-DM record (PROV-JSON), written by `npm run truth:prov -- <slug>`
+  with the Python `prov` library (`pip install -r scripts/truth/requirements.txt`). Every source, retrieval,
+  claim, resolved value and review stamp is in it, with `wasDerivedFrom` from each claim to its source and from
+  each resolved value to the claims it used.
+
+Reading the report: **Pick** is the weighted median (numbers) or heaviest vote (choices, month sets).
+**Support** is the share of the weight that agrees with it. **Flags** are low support (under 60 percent), one
+source, no source, a tie, or a guide value other than the pick. After a run, a source that keeps landing away from
+the picks shows a reliability below 1; one that speaks to few fields stays near its prior.
+
+To add a guide: write its claims file from the cross-check table, then run both commands and commit the outputs.

@@ -1,0 +1,335 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "ifas-mg359",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 6
+    },
+    {
+      "id": "ifas-gs",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 0
+    },
+    {
+      "id": "uga-c946",
+      "tier": 0.8,
+      "regionFit": 0.7,
+      "prior": 0.56,
+      "reliability": 0.385771,
+      "weight": 0.216032,
+      "counted": 6
+    },
+    {
+      "id": "clemson-hgic",
+      "tier": 0.8,
+      "regionFit": 0.4,
+      "prior": 0.32,
+      "reliability": 0.473518,
+      "weight": 0.151526,
+      "counted": 4
+    },
+    {
+      "id": "ncsu-freeze",
+      "tier": 0.8,
+      "regionFit": 0.4,
+      "prior": 0.32,
+      "reliability": 1,
+      "weight": 0.32,
+      "counted": 1
+    },
+    {
+      "id": "msu-spring",
+      "tier": 0.8,
+      "regionFit": 0.4,
+      "prior": 0.32,
+      "reliability": 1,
+      "weight": 0.32,
+      "counted": 1
+    }
+  ],
+  "objects": [
+    {
+      "id": "soilPh.min",
+      "kind": "number",
+      "unit": "pH",
+      "guideValue": 4,
+      "merged": [
+        {
+          "source": "ifas-gs",
+          "into": "ifas-mg359"
+        }
+      ],
+      "pick": 4,
+      "support": 0.822347,
+      "spread": 0.5,
+      "voters": [
+        {
+          "source": "ifas-mg359",
+          "value": 4,
+          "weight": 1,
+          "agrees": true
+        },
+        {
+          "source": "uga-c946",
+          "value": 4.5,
+          "weight": 0.216032,
+          "agrees": false
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "soilPh.max",
+      "kind": "number",
+      "unit": "pH",
+      "guideValue": 5.5,
+      "merged": [
+        {
+          "source": "ifas-gs",
+          "into": "ifas-mg359"
+        }
+      ],
+      "pick": 5.5,
+      "support": 0.731231,
+      "spread": 0.8,
+      "voters": [
+        {
+          "source": "ifas-mg359",
+          "value": 5.5,
+          "weight": 1,
+          "agrees": true
+        },
+        {
+          "source": "uga-c946",
+          "value": 5.2,
+          "weight": 0.216032,
+          "agrees": false
+        },
+        {
+          "source": "clemson-hgic",
+          "value": 6,
+          "weight": 0.151526,
+          "agrees": false
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "spacing",
+      "kind": "number",
+      "unit": "inches",
+      "guideValue": 48,
+      "merged": [
+        {
+          "source": "ifas-gs",
+          "into": "ifas-mg359"
+        }
+      ],
+      "pick": 48,
+      "support": 0.8892,
+      "spread": 6,
+      "voters": [
+        {
+          "source": "ifas-mg359",
+          "value": 48,
+          "weight": 1,
+          "agrees": true
+        },
+        {
+          "source": "uga-c946",
+          "value": 48,
+          "weight": 0.216032,
+          "agrees": true
+        },
+        {
+          "source": "clemson-hgic",
+          "value": 54,
+          "weight": 0.151526,
+          "agrees": false
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "minTempF",
+      "kind": "number",
+      "unit": "°F",
+      "guideValue": 28,
+      "merged": [],
+      "pick": 28,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ncsu-freeze",
+          "value": 28,
+          "weight": 0.32,
+          "agrees": true
+        },
+        {
+          "source": "msu-spring",
+          "value": 28,
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "tasks.water.byStage.dormant",
+      "kind": "number",
+      "unit": "days between waterings",
+      "guideValue": 7,
+      "merged": [],
+      "voters": [],
+      "flags": [
+        "no-source"
+      ]
+    },
+    {
+      "id": "maxRate.amount",
+      "kind": "number",
+      "unit": "oz per plant",
+      "guideValue": 3,
+      "merged": [],
+      "pick": 3,
+      "support": 0.822347,
+      "spread": 3,
+      "voters": [
+        {
+          "source": "ifas-mg359",
+          "value": 3,
+          "weight": 1,
+          "agrees": true
+        },
+        {
+          "source": "uga-c946",
+          "value": 6,
+          "weight": 0.216032,
+          "agrees": false
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "tasks.harvest.everyDays",
+      "kind": "number",
+      "unit": "days",
+      "guideValue": 6,
+      "merged": [],
+      "pick": 6,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "clemson-hgic",
+          "value": 6,
+          "weight": 0.151526,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "feed.timing",
+      "kind": "category",
+      "guideValue": "april-june-august-october",
+      "merged": [
+        {
+          "source": "ifas-gs",
+          "into": "ifas-mg359"
+        }
+      ],
+      "pick": "april-june-august-october",
+      "support": 0.731231,
+      "spread": 2,
+      "voters": [
+        {
+          "source": "ifas-mg359",
+          "value": "april-june-august-october",
+          "weight": 1,
+          "agrees": true
+        },
+        {
+          "source": "uga-c946",
+          "value": "at-bud-break",
+          "weight": 0.216032,
+          "agrees": false
+        },
+        {
+          "source": "clemson-hgic",
+          "value": "at-bud-break",
+          "weight": 0.151526,
+          "agrees": false
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "plantingWindows.0.months",
+      "kind": "months",
+      "guideValue": [
+        1,
+        2,
+        12
+      ],
+      "merged": [
+        {
+          "source": "ifas-gs",
+          "into": "ifas-mg359"
+        }
+      ],
+      "pick": [
+        1,
+        2,
+        12
+      ],
+      "support": 0.8892,
+      "spread": 2,
+      "voters": [
+        {
+          "source": "ifas-mg359",
+          "value": [
+            1,
+            2,
+            12
+          ],
+          "weight": 1,
+          "agrees": true
+        },
+        {
+          "source": "uga-c946",
+          "value": [
+            1,
+            2,
+            12
+          ],
+          "weight": 0.216032,
+          "agrees": true
+        },
+        {
+          "source": "clemson-hgic",
+          "value": [
+            2,
+            3
+          ],
+          "weight": 0.151526,
+          "agrees": false
+        }
+      ],
+      "flags": []
+    }
+  ]
+}

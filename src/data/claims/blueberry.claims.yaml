@@ -1,0 +1,138 @@
+# Claims behind the blueberry guide (issue #106), recorded from the 2026-12-18 cross-check
+# (docs/guides/crosscheck/blueberry.md). A claim is what one source says about one field of the guide.
+#
+# `evidence` is what the cross-check wrote down about the claim. `quote` stays empty until someone re-reads the
+# page and copies the sentence: nothing here is a quotation that was not copied.
+# A value converted from a phrase is marked in `note` ("2 to 3 times a week" is not a number of days).
+guide: blueberry
+region: { state: FL, zone: 9b }
+
+sources:
+  - id: ifas-mg359
+    name: UF/IFAS, Blueberry Gardener's Guide (CIR1192/MG359)
+    url: https://ask.ifas.ufl.edu/publication/MG359
+    publisher: UF/IFAS Extension
+    tier: region-extension
+    region: { state: FL }
+    accessed: 2026-12-18
+  - id: ifas-gs
+    name: UF/IFAS Gardening Solutions, Blueberries
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/blueberries/
+    publisher: UF/IFAS Extension
+    tier: region-extension
+    region: { state: FL }
+    accessed: 2026-12-18
+    # Declared by hand (issue #106, "Derivation"): this page restates MG359, so where both speak to a field
+    # they count as one vote. Remove this line if that is not true.
+    derivedFrom: ifas-mg359
+  - id: uga-c946
+    name: UGA Extension, Home Garden Blueberries (Circular 946)
+    url: https://fieldreport.caes.uga.edu/publications/C946/home-garden-blueberries/
+    publisher: University of Georgia Extension
+    tier: other-extension
+    region: { state: GA }
+    accessed: 2026-12-18
+  - id: clemson-hgic
+    name: Clemson HGIC, Blueberry
+    url: https://hgic.clemson.edu/factsheet/blueberry/
+    publisher: Clemson Cooperative Extension
+    tier: other-extension
+    region: { state: SC }
+    accessed: 2026-12-18
+  - id: ncsu-freeze
+    name: NC State Extension, Blueberry Freeze Damage and Protection Measures
+    url: https://content.ces.ncsu.edu/blueberry-freeze-damage-and-protection-measures
+    publisher: NC State Extension
+    tier: other-extension
+    region: { state: NC }
+    accessed: 2026-12-18
+  - id: msu-spring
+    name: MSU Extension, Critical Spring Temperatures for Blueberry
+    url: https://www.canr.msu.edu/blueberries/weather/critical-spring-temperatures
+    publisher: Michigan State University Extension
+    tier: other-extension
+    region: { state: MI }
+    accessed: 2026-12-18
+
+# The fields of the guide that a source can speak to with a number, a month set or a plain choice.
+# `path` reads the guide's own value from src/data/guides/blueberry.yaml; `guideValue` is written here when the
+# guide holds it in another shape.
+objects:
+  - { id: soilPh.min, kind: number, unit: pH, path: soilPh.min }
+  - { id: soilPh.max, kind: number, unit: pH, path: soilPh.max }
+  - { id: spacing, kind: number, unit: inches, path: spacing }
+  - { id: minTempF, kind: number, unit: °F, path: minTempF }
+  - id: tasks.water.byStage.dormant
+    kind: number
+    unit: days between waterings
+    path: tasks.water.byStage.dormant
+    note: No source gives a number; the cross-check found only "water little in winter but never let it dry out".
+  - id: maxRate.amount
+    kind: number
+    unit: oz per plant
+    path: maxRate.amount
+  - id: tasks.harvest.everyDays
+    kind: number
+    unit: days
+    path: tasks.harvest.everyDays
+  - id: feed.timing
+    kind: category
+    guideValue: april-june-august-october
+    note: The guide holds this as every 60 days inside April to October.
+  - id: plantingWindows.0.months
+    kind: months
+    path: plantingWindows.0.months
+
+claims:
+  - { source: ifas-mg359, object: soilPh.min, value: 4.0, evidence: "Agrees with the guide's 4.0 to 5.5 (cross-check)" }
+  - { source: ifas-gs, object: soilPh.min, value: 4.0, evidence: "Agrees with 4.0 to 5.5 (cross-check)" }
+  - { source: uga-c946, object: soilPh.min, value: 4.5, evidence: "UGA says 4.5 to 5.2 is best (cross-check)" }
+  - { source: ifas-mg359, object: soilPh.max, value: 5.5, evidence: "Agrees with 4.0 to 5.5 (cross-check)" }
+  - { source: ifas-gs, object: soilPh.max, value: 5.5, evidence: "Agrees with 4.0 to 5.5 (cross-check)" }
+  - { source: uga-c946, object: soilPh.max, value: 5.2, evidence: "UGA says 4.5 to 5.2 is best (cross-check)" }
+  - source: clemson-hgic
+    object: soilPh.max
+    value: 6.0
+    evidence: Clemson only says avoid above 6.0 (cross-check)
+    note: A ceiling to avoid, read as the top of the range.
+
+  - { source: ifas-mg359, object: spacing, value: 48, evidence: "4 x 4 ft area, 3 ft hedgerow (cross-check)" }
+  - { source: uga-c946, object: spacing, value: 48, evidence: "4 ft (cross-check)" }
+  - source: clemson-hgic
+    object: spacing
+    value: 54
+    evidence: 4 to 5 ft (cross-check)
+    note: The midpoint of 4 to 5 ft.
+  - { source: ifas-gs, object: spacing, value: 72, evidence: "GS gives a 6 ft circle per plant (cross-check)" }
+
+  - { source: ncsu-freeze, object: minTempF, value: 28, evidence: "Petal fall and green fruit 28 F, open flower 27 F (cross-check)" }
+  - { source: msu-spring, object: minTempF, value: 28, evidence: "Full bloom tolerates 28 F (cross-check)" }
+
+  - { source: ifas-mg359, object: maxRate.amount, value: 3, evidence: "12-4-8 with magnesium; 1, 2, then 3 oz (cross-check)" }
+  - { source: uga-c946, object: maxRate.amount, value: 6, evidence: "UGA allows up to 6 oz on bushes 6 ft or taller (cross-check)" }
+
+  - source: clemson-hgic
+    object: tasks.harvest.everyDays
+    value: 6
+    evidence: Pick every 5 to 7 days (cross-check)
+    note: The midpoint of 5 to 7 days.
+
+  - { source: ifas-mg359, object: feed.timing, value: april-june-august-october, evidence: "Feed April, June, August, October; none at bud break (cross-check)" }
+  - { source: ifas-gs, object: feed.timing, value: april-june-august-october, evidence: "Same four months (cross-check)" }
+  - { source: uga-c946, object: feed.timing, value: at-bud-break, evidence: "UGA feeds at bud break, Georgia timing (cross-check)" }
+  - { source: clemson-hgic, object: feed.timing, value: at-bud-break, evidence: "Clemson feeds at bud break, South Carolina timing (cross-check)" }
+
+  - { source: ifas-mg359, object: plantingWindows.0.months, value: [12, 1, 2], evidence: "Mid-December to mid-February (cross-check)" }
+  - source: ifas-gs
+    object: plantingWindows.0.months
+    value: [12, 1, 2]
+    evidence: Plant December to February (cross-check)
+  - source: uga-c946
+    object: plantingWindows.0.months
+    value: [12, 1, 2]
+    evidence: UGA says winter (cross-check)
+    note: Read as December to February, as the cross-check did.
+  - source: clemson-hgic
+    object: plantingWindows.0.months
+    value: [2, 3]
+    evidence: Clemson says February to March, South Carolina, bare-root (cross-check)

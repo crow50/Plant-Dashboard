@@ -13,7 +13,9 @@
     "e2e": "playwright test",
     "screenshots": "npm run build && playwright test -c playwright.screenshots.config.ts",
     "phone": "node scripts/phone/shed.mjs",
-    "phone:garden": "node scripts/phone/garden.mjs"
+    "phone:garden": "node scripts/phone/garden.mjs",
+    "truth": "node scripts/truth/run.ts",
+    "truth:prov": "python3 scripts/truth/write_prov.py"
   },
   "dependencies": {
     "@sentry/browser": "^11.28.0",
