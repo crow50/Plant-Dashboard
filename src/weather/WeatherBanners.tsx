@@ -11,12 +11,18 @@ import { likelyTomorrow, loadHandled, markHandled, rainOffers, unmarkHandled } f
 import { useForecast } from './useForecast';
 
 
-/** Above the Area on Today: the rain offer, a quiet line about tomorrow, and the weather credit (issue #79). */
+/**
+ * Weather on Today (issue #79). `alerts` is what asks something of the owner, above the walk: the cold
+ * banner and the rain offer. `notes` is the quiet line about tomorrow and the credit, below it so the walk
+ * is what a small screen opens on (issue #179).
+ */
 export default function WeatherBanners({
   today,
+  part,
   onCounted,
 }: {
   today: string;
+  part: 'alerts' | 'notes';
   /** `restore` offers the day again, for an Undo. */
   onCounted: (counted: { date: string; entryIds: string[]; restore: () => void }) => void;
 }) {
@@ -32,6 +38,20 @@ export default function WeatherBanners({
   const offers = rainOffers(forecast.days, today, handled);
   const likely = likelyTomorrow(forecast.days, today);
   const dayName = (date: string) => (date === today ? 'today' : date === addDays(today, -1) ? 'yesterday' : format(parseISO(date), 'EEEE'));
+
+  if (part === 'notes') {
+    return (
+      <div className="space-y-2" data-slot="weather">
+        {likely !== undefined && <p className="text-sm text-garden-200">Rain likely tomorrow ({likely}%).</p>}
+        <p className="text-xs text-garden-300">
+          {showsAsOf(forecast, now) && `Weather as of ${format(parseISO(forecast.fetchedAt), 'p')}. `}
+          <a href="https://open-meteo.com/" className="underline" target="_blank" rel="noopener noreferrer">
+            Weather by Open-Meteo.com
+          </a>
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-2" data-slot="weather">
@@ -62,14 +82,7 @@ export default function WeatherBanners({
           </div>
         </section>
       ))}
-      {likely !== undefined && <p className="text-sm text-garden-200">Rain likely tomorrow ({likely}%).</p>}
       <Failure message={failure} />
-      <p className="text-xs text-garden-300">
-        {showsAsOf(forecast, now) && `Weather as of ${format(parseISO(forecast.fetchedAt), 'p')}. `}
-        <a href="https://open-meteo.com/" className="underline" target="_blank" rel="noopener noreferrer">
-          Weather by Open-Meteo.com
-        </a>
-      </p>
     </div>
   );
 }

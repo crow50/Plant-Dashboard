@@ -57,10 +57,20 @@ export function parseForecast(body: unknown): Day[] {
   });
 }
 
-export async function fetchForecast(lat: number, lon: number, now: Date = new Date()): Promise<Forecast> {
-  const response = await fetch(forecastUrl(lat, lon), { signal: AbortSignal.timeout(TIMEOUT_MS) });
-  if (!response.ok) throw new Error(`Open-Meteo answered ${response.status}`);
-  return { fetchedAt: now.toISOString(), lat, lon, days: parseForecast(await response.json()) };
+// Two parts of Today ask for the same forecast at once; one request answers both (issue #179).
+const inFlight = new Map<string, Promise<Forecast>>();
+
+export function fetchForecast(lat: number, lon: number, now: Date = new Date()): Promise<Forecast> {
+  const key = `${lat},${lon}`;
+  const running = inFlight.get(key);
+  if (running) return running;
+  const request = (async () => {
+    const response = await fetch(forecastUrl(lat, lon), { signal: AbortSignal.timeout(TIMEOUT_MS) });
+    if (!response.ok) throw new Error(`Open-Meteo answered ${response.status}`);
+    return { fetchedAt: now.toISOString(), lat, lon, days: parseForecast(await response.json()) };
+  })().finally(() => inFlight.delete(key));
+  inFlight.set(key, request);
+  return request;
 }
 
 const HOUR = 60 * 60 * 1000;

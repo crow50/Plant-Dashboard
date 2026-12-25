@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRecords } from '../db/react';
 import { checkPersistence, storageProtected } from '../pwa/storage';
-import { afterDismiss, bannerMessage, ONLY_COPY, showBanner, showNeverBackedUp } from './reminder';
+import { afterDismiss, bannerMessage, showBanner, showNeverBackedUp } from './reminder';
 import { backupState, nowIso, updateBackupState } from './state';
 import { useExport } from './useExport';
 
@@ -22,6 +22,9 @@ function useNow() {
   return now;
 }
 
+/** Short on Today, where it sits above the walk; Settings has the whole reason (ONLY_COPY). Issue #180. */
+const NEVER_BACKED_UP = 'Not backed up yet: your Garden is only on this device.';
+
 export default function BackupBanner() {
   const exporting = useExport();
   const state = backupState.useValue();
@@ -38,7 +41,7 @@ export default function BackupBanner() {
   return (
     <div role="status" className="card space-y-2 p-3 text-sm">
       <div className="space-y-3">
-        <p className="text-garden-100">{never ? `Not backed up yet. ${ONLY_COPY}` : bannerMessage(isProtected)}</p>
+        <p className="text-garden-100">{never ? NEVER_BACKED_UP : bannerMessage(isProtected)}</p>
         <div className="flex gap-2">
           <button type="button" className="btn-primary" onClick={exporting.start}>
             Export

@@ -141,7 +141,7 @@ function Walk({ today }: { today: string }) {
 
   return (
     <div
-      className="space-y-4"
+      className="space-y-3"
       onTouchStart={e => setTouch({ x: e.touches[0].clientX, y: e.touches[0].clientY })}
       onTouchEnd={e => {
         if (!touch) return;
@@ -155,6 +155,7 @@ function Walk({ today }: { today: string }) {
         {total === 0 ? 'Nothing due today.' : `${total - remaining} of ${total} handled`}
       </p>
       <WeatherBanners
+        part="alerts"
         today={today}
         onCounted={({ entryIds, restore }) =>
           setToast({
@@ -309,6 +310,21 @@ function Walk({ today }: { today: string }) {
           )}
         </section>
       )}
+      <WeatherBanners
+        part="notes"
+        today={today}
+        onCounted={({ entryIds, restore }) =>
+          setToast({
+            message: entryIds.length
+              ? `Counted rain as watering for ${entryIds.length} Plant${entryIds.length === 1 ? '' : 's'}.`
+              : 'No Plants needed watering from rain.',
+            onUndo: async () => {
+              await store.undoLog(entryIds);
+              restore();
+            },
+          })
+        }
+      />
       <Failure message={failure} />
       <UndoToast toast={toast} onClose={() => setToast(undefined)} />
     </div>
