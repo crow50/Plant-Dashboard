@@ -138,6 +138,12 @@ export async function onPhone(walk) {
     run(['forward', `tcp:${CDP_PORT}`, 'localabstract:chrome_devtools_remote']);
     undo.push(() => run(['forward', '--remove', `tcp:${CDP_PORT}`]));
 
+    // Tabs already open at this address belong to someone else (the owner, another session). If Chrome
+    // is already running, they are noted before ours opens, and are never driven, cleared or closed (#192).
+    const connect = () => chromium.connectOverCDP(`http://127.0.0.1:${CDP_PORT}`);
+    const atOrigin = context => context.pages().filter(tab => tab.url().startsWith(origin));
+    let browser = await connect().catch(() => undefined);
+    const notOurs = new Set(browser ? atOrigin(browser.contexts()[0]) : []);
     shell(`am start -a android.intent.action.VIEW -d '${url}' -p ${CHROME}`);
     undo.push(() => shell('input keyevent KEYCODE_HOME'));
     await sleep(3000);
@@ -145,17 +151,18 @@ export async function onPhone(walk) {
       throw new Error('Chrome is asking to be set up. Its terms are for the owner to accept.');
     }
 
-    const browser = await eventually('Chrome on the phone', () =>
-      chromium.connectOverCDP(`http://127.0.0.1:${CDP_PORT}`),
-    );
+    browser ??= await eventually('Chrome on the phone', connect);
     undo.push(() => browser.close());
     const context = browser.contexts()[0];
-    // Only the tab at our own address is ever touched: the others are not ours to read.
-    const ownTabs = () => context.pages().filter(tab => tab.url().startsWith(origin));
+    // Only a tab we opened is ever touched: the others are not ours to read, drive or close.
+    const ownTabs = () => atOrigin(context).filter(tab => !notOurs.has(tab));
     // The one in front is the one real touches reach.
     const page = await eventually('the tab', async () => {
       for (const tab of ownTabs()) {
         if ((await tab.evaluate(() => document.visibilityState)) === 'visible') return tab;
+      }
+      if (notOurs.size > 0 && ownTabs().length === 0) {
+        throw new Error(`${origin} is already open in another tab and no tab of ours opened. Leaving it alone.`);
       }
     });
     page.setDefaultTimeout(30_000);

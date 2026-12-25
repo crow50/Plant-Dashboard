@@ -65,6 +65,9 @@ and Samsung's "accidental touch protection" can cover it (swipe up to dismiss). 
 
 ## Rules
 
+- A tab already open at the app's address is never driven, cleared or closed: the script notes the tabs that
+  exist before it opens its own, and refuses to run if Chrome reuses one. (Site storage is per address, so a
+  deployed run still clears that address's storage at the end, after checking it holds no Garden.)
 - Keep to the app under test. The phone may have a signed-in account: open no other tabs, apps or
   account screens.
 - Add no accounts, accept no terms and change no settings on the owner's behalf.
