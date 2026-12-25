@@ -26,7 +26,7 @@ advisory: >-
 sun: full-sun
 soilPh: { min: 6.0, max: 7.5 }
 spacing: 120 # inches (10 ft along trellis)
-zones: { min: 9b, max: 12a } # disputed: HS1406 says 9b and up; HS1467 says zones 10 to 12
+zones: { min: 10a, max: 12a } # narrower of two UF/IFAS factsheets: HS1406 says 9b and up, HS1467 says 10 to 12
 
 tasks:
   water:
