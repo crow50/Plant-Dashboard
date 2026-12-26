@@ -55,6 +55,10 @@ sources:
     url: https://blogs.ifas.ufl.edu/flaglerco/2025/08/11/the-heart-of-town-datil-fest/
     accessed: 2026-12-26
     note: Putnam/Flagler/St. Johns regional adaptation
+  - name: "NC State Extension Gardener Plant Toolbox, Capsicum chinense"
+    url: https://plants.ces.ncsu.edu/plants/capsicum-chinense/
+    accessed: 2026-12-26
+    note: "zones 10a to 11b; planting space 12 in to 3 ft; height 1 to 2.5 ft"
   - name: "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"
     url: https://mail.growables.org/informationVeg/documents/CompanionGuideUF.pdf
     accessed: 2026-12-26
@@ -113,5 +117,5 @@ reviews:
   core: null
   feeding: null
   companions: null
-revision: 2
+revision: 3
 revisedOn: 2026-12-26

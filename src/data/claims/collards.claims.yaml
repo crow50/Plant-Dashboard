@@ -1,0 +1,46 @@
+# Claims behind the collards guide (issue #106), recorded 2026-12-26 from the fact-check batch 2.
+# Only values a source was read for are recorded. `quote` stays empty.
+guide: collards
+region: { state: FL, zone: 9b }
+
+sources:
+  - id: ifas-collards
+    name: "UF/IFAS Gardening Solutions, Collards"
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/collards/
+    publisher: UF/IFAS Extension
+    tier: region-extension
+    region: { state: FL }
+    accessed: 2026-12-26
+  - id: ncsu-bo
+    name: "NC State Extension Gardener Plant Toolbox, Brassica oleracea"
+    url: https://plants.ces.ncsu.edu/plants/brassica-oleracea/
+    publisher: NC State Extension
+    tier: other-extension
+    region: { state: NC }
+    accessed: 2026-12-26
+  - id: tamu-hend
+    name: "Henderson County Master Gardeners (Texas A&M AgriLife Extension), Collard greens"
+    url: https://txmg.org/hendersonmg/plant-library/collard-greens/
+    publisher: Texas A&M AgriLife
+    tier: other-extension
+    region: { state: TX }
+    accessed: 2026-12-26
+
+objects:
+  - { id: zones.min, kind: category, path: zones.min }
+  - { id: zones.max, kind: category, path: zones.max }
+  - { id: spacing, kind: number, unit: inches, path: spacing }
+  - { id: soilPh.min, kind: number, unit: pH, path: soilPh.min }
+  - { id: soilPh.max, kind: number, unit: pH, path: soilPh.max }
+  - { id: toxicity.people.status, kind: category, path: toxicity.people.status }
+  - { id: toxicity.pets.status, kind: category, path: toxicity.pets.status }
+
+claims:
+  - { source: ncsu-bo, object: zones.min, value: 6a, evidence: "Listed zones 6a to 9b (the page covers North Carolina)" }
+  - { source: ncsu-bo, object: zones.max, value: 9b, evidence: "Listed zones 6a to 9b" }
+  - { source: ifas-collards, object: spacing, value: 18, evidence: "Space plants 12 to 24 inches apart; midpoint recorded" }
+  - { source: ncsu-bo, object: spacing, value: 24, evidence: "Planting space 12 in to 3 ft; midpoint recorded" }
+  - { source: tamu-hend, object: soilPh.min, value: 6.0, evidence: "pH between 6.0 and 7.5" }
+  - { source: tamu-hend, object: soilPh.max, value: 7.5, evidence: "pH between 6.0 and 7.5" }
+  - { source: ncsu-bo, object: toxicity.people.status, value: none-found, evidence: "No poisonous-to-humans tag" }
+  - { source: ncsu-bo, object: toxicity.pets.status, value: none-found, evidence: "No problem-for-dogs, cats or horses tag" }

@@ -48,6 +48,10 @@ sources:
     url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/spanish-thyme
     accessed: 2026-12-26
     note: Coleus amboinicus toxicity to dogs, cats, horses
+  - name: "NC State Extension Gardener Plant Toolbox, Coleus amboinicus"
+    url: https://plants.ces.ncsu.edu/plants/coleus-amboinicus/
+    accessed: 2026-12-26
+    note: "zones 9a to 11b; height 1 to 3.5 ft, width 1 to 3 ft; no poison tags"
   - name: "Pouet, Deletre and Rhino 2022, repellency of wild oregano (Plectranthus amboinicus) volatiles and essential oils against the silverleaf whitefly (Neotropical Entomology; read in search results)"
     url: https://aminer.org/pub/61a0bb195244ab9dcbc70e89/repellency-of-wild-oregano-plant-volatiles-plectranthus-amboinicus-and-their-essential-oils
     accessed: 2026-12-26
@@ -77,5 +81,5 @@ reviews:
   core: null
   feeding: null
   companions: null
-revision: 2
+revision: 3
 revisedOn: 2026-12-26

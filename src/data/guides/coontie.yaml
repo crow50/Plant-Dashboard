@@ -52,10 +52,14 @@ sources:
     url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/coontie-palm
     accessed: 2026-12-26
     note: severe toxicity to dogs, cats, horses; liver failure/death
+  - name: "NC State Extension Gardener Plant Toolbox, Zamia integrifolia"
+    url: https://plants.ces.ncsu.edu/plants/zamia-integrifolia/
+    accessed: 2026-12-26
+    note: "zones 8a to 11b; poisonous to humans (medium); problem for cats, dogs and horses"
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 2
 revisedOn: 2026-12-26

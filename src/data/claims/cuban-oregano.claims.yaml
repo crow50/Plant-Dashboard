@@ -1,0 +1,34 @@
+# Claims behind the cuban-oregano guide (issue #106), recorded 2026-12-26 from the fact-check batch 2.
+# Only values a source was read for are recorded. `quote` stays empty.
+guide: cuban-oregano
+region: { state: FL, zone: 9b }
+
+sources:
+  - id: aspca-st
+    name: "ASPCA Animal Poison Control, Spanish Thyme"
+    url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/spanish-thyme
+    publisher: ASPCA
+    tier: garden-or-database
+    region: { state: US }
+    accessed: 2026-12-26
+  - id: ncsu-ca
+    name: "NC State Extension Gardener Plant Toolbox, Coleus amboinicus"
+    url: https://plants.ces.ncsu.edu/plants/coleus-amboinicus/
+    publisher: NC State Extension
+    tier: other-extension
+    region: { state: NC }
+    accessed: 2026-12-26
+
+objects:
+  - { id: zones.min, kind: category, path: zones.min }
+  - { id: zones.max, kind: category, path: zones.max }
+  - { id: spacing, kind: number, unit: inches, path: spacing }
+  - { id: toxicity.people.status, kind: category, path: toxicity.people.status }
+  - { id: toxicity.pets.status, kind: category, path: toxicity.pets.status }
+
+claims:
+  - { source: ncsu-ca, object: zones.min, value: 9a, evidence: "Listed zones 9a to 11b" }
+  - { source: ncsu-ca, object: zones.max, value: 11b, evidence: "Listed zones 9a to 11b" }
+  - { source: ncsu-ca, object: spacing, value: 24, evidence: "Width 1 to 3 ft; midpoint recorded" }
+  - { source: aspca-st, object: toxicity.pets.status, value: reported, evidence: "Toxic to dogs, cats and horses; essential oils" }
+  - { source: ncsu-ca, object: toxicity.people.status, value: none-found, evidence: "No poison tag" }

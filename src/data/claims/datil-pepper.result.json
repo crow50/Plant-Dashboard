@@ -1,0 +1,160 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "ncsu-cc",
+      "tier": 0.8,
+      "regionFit": 0.4,
+      "prior": 0.32,
+      "reliability": 1,
+      "weight": 0.32,
+      "counted": 0
+    },
+    {
+      "id": "ifas-datil",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "zones.min",
+      "kind": "category",
+      "guideValue": "8b",
+      "merged": [],
+      "pick": "10a",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu-cc",
+          "value": "10a",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source",
+        "differs-from-guide"
+      ]
+    },
+    {
+      "id": "zones.max",
+      "kind": "category",
+      "guideValue": "11b",
+      "merged": [],
+      "pick": "11b",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu-cc",
+          "value": "11b",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "spacing",
+      "kind": "number",
+      "unit": "inches",
+      "guideValue": 24,
+      "merged": [],
+      "pick": 24,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ncsu-cc",
+          "value": 24,
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "toxicity.pets.status",
+      "kind": "category",
+      "guideValue": "reported",
+      "merged": [],
+      "pick": "reported",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ifas-datil",
+          "value": "reported",
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "ncsu-cc",
+        "name": "NC State Extension Gardener Plant Toolbox, Capsicum chinense",
+        "url": "https://plants.ces.ncsu.edu/plants/capsicum-chinense/",
+        "publisher": "NC State Extension",
+        "tier": "other-extension",
+        "region": {
+          "state": "NC"
+        },
+        "accessed": "2026-12-26"
+      },
+      {
+        "id": "ifas-datil",
+        "name": "UF/IFAS Gardening Solutions, Datil Peppers",
+        "url": "https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/datil-peppers/",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-26"
+      }
+    ],
+    "claims": [
+      {
+        "source": "ncsu-cc",
+        "object": "zones.min",
+        "value": "10a",
+        "evidence": "Listed zones 10a to 11b (perennial range)"
+      },
+      {
+        "source": "ncsu-cc",
+        "object": "zones.max",
+        "value": "11b",
+        "evidence": "Listed zones 10a to 11b"
+      },
+      {
+        "source": "ncsu-cc",
+        "object": "spacing",
+        "value": 24,
+        "evidence": "Planting space 12 in to 3 ft; midpoint recorded"
+      },
+      {
+        "source": "ifas-datil",
+        "object": "toxicity.pets.status",
+        "value": "reported",
+        "evidence": "Keep hot pepper plants away from areas easily reached by children and pets"
+      }
+    ]
+  }
+}
