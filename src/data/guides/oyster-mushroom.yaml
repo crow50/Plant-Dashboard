@@ -46,7 +46,11 @@ harvest:
 
 toxicity:
   people:
-    status: none-found
+    status: reported
+    note: >-
+      Oyster mushroom spores are potent allergens. Indoor growers handling spores have developed
+      occupational anaphylaxis and work-related asthma (case report, Int J Occup Med Environ Health
+      2021). Wear a mask around heavy spore release and watch for breathlessness.
   pets:
     status: none-found
     animals: [dogs, cats]
@@ -64,6 +68,10 @@ sources:
     url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/growing-mushrooms-at-home/
     accessed: 2026-12-24
     note: kit/indoor vs shade house, color strains (tan, cream, grey, pink, yellow)
+  - name: "Branicka O, Rozłucka L, Gawlik R, A case of anaphylactic reaction following oyster mushroom (Pleurotus ostreatus) inhalation, Int J Occup Med Environ Health 2021;34(4):575-9"
+    url: https://ijomeh.eu/A-case-of-anaphylactic-reaction-following-oyster-mushroom-Pleurotus-ostreatus-inhalation,131286,0,2.html
+    accessed: 2026-12-26
+    note: indoor grower; occupational anaphylaxis and work-related asthma; spores are potent allergens (abstract and case report read; not toxicity in the eating sense)
   - name: UF/IFAS Extension Santa Rosa County, Growing Mushrooms Outdoors (2026)
     url: https://blogs.ifas.ufl.edu/santarosaco/2026/09/11/growing-mushrooms-outdoors/
     accessed: 2026-12-24
@@ -73,5 +81,5 @@ reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
-revisedOn: 2026-12-24
+revision: 2
+revisedOn: 2026-12-26

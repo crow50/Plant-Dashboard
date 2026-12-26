@@ -30,6 +30,10 @@ same person under the name they want shown, not a new review.
 - `companions` covers `companions`, `badNeighbours` and `neighbourNote`.
 - `core` covers everything else except `sources`.
 
+To read a guide before stamping it, open the Guides screen in the app (Garden tab, **Browse the built-in guides**). It shows the
+whole guide, its sources and each section's stamp, and links to the file. Stamping is still a change to the file. Feeding
+amounts of an unreviewed section are not shown there either; read those in the file.
+
 ## Toxicity
 
 Every built-in guide records it for people and pets (issue #128). A guide without it gets a build

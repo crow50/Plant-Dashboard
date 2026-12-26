@@ -70,6 +70,12 @@ export default function GardenTab({ garden }: { garden: Garden }) {
         ))}
       </section>
       <section className="space-y-2">
+        <h2 className="text-lg font-semibold text-white">Plant Guides</h2>
+        <Link to="/guides" className="btn-secondary block text-center">
+          Browse the built-in guides
+        </Link>
+      </section>
+      <section className="space-y-2">
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-semibold text-white">My Plant Guides</h2>
           <Link to="/guides/new" className="btn-secondary">
