@@ -1,0 +1,46 @@
+# Cocoplum (Chrysobalanus icaco), tuned to Florida 9b.
+# Category: Shrubs
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Cocoplum
+lifecycle: perennial
+layer: shrub
+uses: [fruit, ornamental]
+description: >-
+  Native evergreen coastal ('Horizontal', under 6 ft) or inland ('Red Tip'/'Green Tip', 15–25 ft) shrub yielding soft, slightly sweet summer fruits for jams and jellies.
+careNotes: >-
+  Plant in full sun to light shade, spaced 36–50 inches for hedges. Trim 2–3 times yearly once established. Remove circling roots when planting.
+advisory: >-
+  UF/IFAS warns cocoplum often does not survive below 32°F; Zone 9b plants require protected microclimates and freeze cover.
+
+sun: full-sun
+spacing: 42 # inches
+zones: { min: 10a, max: 12b }
+minTempF: 32
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 3, to: 5 }
+
+tasks:
+  water: { everyDays: 10 }
+  feed: { everyDays: 180 }
+  harvest: { everyDays: 14 }
+  inspect: { everyDays: 30 }
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Cocoplum
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/trees-and-shrubs/shrubs/cocoplum/
+    accessed: 2026-12-26
+    note: zones 10a–12b (protected 9b), <32°F freeze limit, coastal vs inland ecotypes, spacing
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

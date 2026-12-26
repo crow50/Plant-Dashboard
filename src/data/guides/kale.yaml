@@ -1,0 +1,52 @@
+# Kale (Brassica oleracea (Sabellica/Lacinato)), tuned to Florida 9b.
+# Category: Annual vegetables
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Kale
+lifecycle: biennial
+layer: herbaceous
+uses: [vegetable]
+description: >-
+  Frost-sweetened cool-season brassica producing tender outer leaves across North-Central Florida's fall, winter, and early spring.
+careNotes: >-
+  Plant Sep–Feb in full sun and rich well-drained soil; pick outer leaves regularly to extend harvest.
+advisory: >-
+  High caterpillar and aphid pressure in warm autumn weeks.
+
+sun: full-sun
+soilPh: { min: 6.0, max: 6.8 }
+spacing: 15 # inches
+zones: { min: 6a, max: 10b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: seed
+    months: { from: 9, to: 2 }
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 9, to: 2 }
+
+tasks:
+  water: { everyDays: 4 }
+  feed: { everyDays: 21 }
+  harvest: { everyDays: 7 }
+  inspect: { everyDays: 14 }
+
+risks:
+  - issueId: aphids
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Vegetables
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/
+    accessed: 2026-12-26
+    note: Florida cool-season brassica context
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

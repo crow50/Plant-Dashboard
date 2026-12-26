@@ -1,0 +1,53 @@
+# Low-chill apple ('Anna') (Malus domestica 'Anna'), tuned to Florida 9b.
+# Category: Fruit trees
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: "Low-chill apple ('Anna')"
+lifecycle: perennial
+layer: canopy
+uses: [fruit]
+description: >-
+  Sub-200–300 chill-hour apple widely grown in Central and North-Central Florida. Pairs with 'Dorsett Golden' for reliable cross-pollination.
+careNotes: >-
+  Plant bare-root in winter in full sun with well-drained soil. Thin developing fruit and maintain balanced airflow pruning.
+advisory: >-
+  Apple seeds contain cyanogenic glycosides; avoid letting pets chew dropped cores or branches.
+
+sun: full-sun
+soilPh: { min: 6.0, max: 6.5 }
+spacing: 180 # inches
+zones: { min: 8a, max: 9b }
+
+plantingWindows:
+  - zones: { min: 8a, max: 9b }
+    method: transplant
+    months: { from: 12, to: 2 }
+
+tasks:
+  water: { everyDays: 10 }
+  feed: { everyDays: 180 }
+  harvest: { everyDays: 14 }
+  inspect: { everyDays: 30 }
+
+risks:
+  - issueId: anthracnose
+
+toxicity:
+  people: { status: none-found }
+  pets:
+    status: reported
+    animals: [dogs, cats, horses]
+    note: >-
+      Apple seeds, stems, and wilted leaves contain cyanogenic glycosides. Confirm the plant's identity and keep dropped cores and prunings away from pets.
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Fruit Trees overview
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/
+    accessed: 2026-12-26
+    note: Florida low-chill fruit guidance
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

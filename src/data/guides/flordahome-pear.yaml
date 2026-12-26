@@ -1,0 +1,49 @@
+# Low-chill pear ('Flordahome') (Pyrus communis 'Flordahome'), tuned to Florida 9b.
+# Category: Fruit trees
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: "Low-chill pear ('Flordahome')"
+lifecycle: perennial
+layer: canopy
+uses: [fruit]
+description: >-
+  UF/IFAS low-chill pear cultivar bred for mild North and Central Florida winters with tender, juicy fruit suitable for fresh eating and canning.
+careNotes: >-
+  Plant bare-root in winter in full sun and well-drained soil. Pair with a compatible pollinator cultivar and avoid excess nitrogen, which promotes fire blight.
+advisory: >-
+  Over-fertilizing encourages fire blight; prune infected shoots well below visible dieback.
+
+sun: full-sun
+soilPh: { min: 6.0, max: 6.5 }
+spacing: 180 # inches
+zones: { min: 8a, max: 9b }
+
+plantingWindows:
+  - zones: { min: 8a, max: 9b }
+    method: transplant
+    months: { from: 12, to: 2 }
+
+tasks:
+  water: { everyDays: 10 }
+  feed: { everyDays: 365 }
+  harvest: { everyDays: 14 }
+  inspect: { everyDays: 30 }
+
+risks:
+  - issueId: stem-blight
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Extension Miami-Dade, Fruit Trees
+    url: https://sfyl.ifas.ufl.edu/miami-dade/landscapes--gardening/fruit-trees/
+    accessed: 2026-12-26
+    note: low-chill pear care; over-use of fertilizer increases fire blight risk
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

@@ -1,0 +1,48 @@
+# Sunn hemp (Crotalaria juncea), tuned to Florida 9b.
+# Category: Natives and support
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Sunn hemp
+lifecycle: annual
+layer: shrub
+uses: [nitrogen-fixer, biomass, pollinator]
+description: >-
+  Fast-growing tropical cover crop legume that fixes nitrogen, builds massive chop-and-drop biomass in 60–90 days, and helps suppress root-knot nematodes.
+careNotes: >-
+  Broadcast seed in full sun during warm months; cut down before woody stems set seed and drop as mulch around tree rings or beds.
+advisory: >-
+  Do NOT confuse with invasive showy rattlebox (Crotalaria spectabilis); seeds/foliage of Crotalaria species can be toxic to livestock/pets if grazed heavily.
+
+sun: full-sun
+spacing: 6 # inches
+zones: { min: 8a, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: seed
+    months: { from: 4, to: 8 }
+
+tasks:
+  water: { everyDays: 10 }
+  feed: { everyDays: 365 }
+  inspect: { everyDays: 30 }
+
+toxicity:
+  people: { status: none-found }
+  pets:
+    status: reported
+    animals: [dogs, cats, horses]
+    note: >-
+      Crotalaria species can contain pyrrolizidine alkaloids harmful if grazed in quantity, especially in seeds. Cut before seed set and confirm the plant's identity.
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Okra (cover crop mention)
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/okra/
+    accessed: 2026-12-26
+    note: cites sunn hemp (Crotalaria juncea) for root-knot nematode suppression
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

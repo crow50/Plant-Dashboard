@@ -1,0 +1,45 @@
+# American persimmon (Diospyros virginiana), tuned to Florida 9b.
+# Category: Fruit trees
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: American persimmon
+lifecycle: perennial
+layer: canopy
+uses: [fruit, ornamental]
+description: >-
+  Native, slow-growing deciduous tree up to 50 feet with dark textured bark. Female trees bear 2-inch fruits that turn deliciously sweet once fully soft (astringent when firm).
+careNotes: >-
+  Plant in full sun in well-drained soil. Requires male and female trees (or known self-fertile cultivar) for reliable fruiting.
+advisory: >-
+  Unripe fruit is intensely astringent; wait until completely soft before eating.
+
+sun: full-sun
+spacing: 240 # inches
+zones: { min: 5a, max: 9b }
+
+plantingWindows:
+  - zones: { min: 8a, max: 9b }
+    method: transplant
+    months: { from: 12, to: 2 }
+
+tasks:
+  water: { everyDays: 14 }
+  feed: { everyDays: 365 }
+  harvest: { everyDays: 14 }
+  inspect: { everyDays: 30 }
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Extension Miami-Dade, Fruit Trees
+    url: https://sfyl.ifas.ufl.edu/miami-dade/landscapes--gardening/fruit-trees/
+    accessed: 2026-12-26
+    note: native deciduous, up to 50 ft, full sun, female 2-in sweet fruits
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

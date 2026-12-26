@@ -1,0 +1,53 @@
+# Russian comfrey ('Bocking 14') (Symphytum × uplandicum 'Bocking 14'), tuned to Florida 9b.
+# Category: Herbs
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: "Russian comfrey ('Bocking 14')"
+lifecycle: perennial
+layer: herbaceous
+uses: [biomass, pollinator]
+description: >-
+  Sterile cultivar of Russian comfrey prized as a chop-and-drop dynamic accumulator mulch plant. Non-edible support species only.
+careNotes: >-
+  Plant root cuttings in partial shade to sun in deep moist soil. Cut leaves multiple times per season for mulch or liquid compost tea.
+advisory: >-
+  UF/IFAS Assessment (2024) rates common comfrey (Symphytum officinale) as HIGH INVASION RISK statewide—verify sterile 'Bocking 14' stock only. Contains pyrrolizidine alkaloids (liver toxicity); do NOT eat.
+
+sun: partial-shade
+soilPh: { min: 6.0, max: 7.0 }
+spacing: 30 # inches
+zones: { min: 4a, max: 9b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: division
+    months: { from: 10, to: 3 }
+
+tasks:
+  water: { everyDays: 7 }
+  feed: { everyDays: 180 }
+  harvest: { everyDays: 30 }
+  inspect: { everyDays: 30 }
+
+toxicity:
+  people:
+    status: reported
+    note: >-
+      Contains pyrrolizidine alkaloids associated with liver toxicity if ingested. Non-edible support/mulch species only; confirm the plant's identity.
+  pets:
+    status: reported
+    animals: [dogs, cats, horses]
+    note: >-
+      Contains pyrrolizidine alkaloids associated with liver toxicity in animals. Keep pets from grazing foliage and confirm the plant's identity.
+
+sources:
+  - name: UF/IFAS Assessment, Symphytum officinale (2024)
+    url: https://assessment.ifas.ufl.edu/assessments/symphytum-officinale/
+    accessed: 2026-12-26
+    note: High Invasion Risk statewide for common comfrey; not recommended
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

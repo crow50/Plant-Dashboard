@@ -1,0 +1,49 @@
+# Okinawa spinach (Gynura bicolor), tuned to Florida 9b.
+# Category: Perennial greens
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Okinawa spinach
+lifecycle: perennial
+layer: ground-cover
+uses: [vegetable]
+description: >-
+  Low-growing bicolor green/purple edible groundcover (2–3 ft) thriving in Florida summer heat when true spinach bolts. Sterile; propagated by cuttings.
+careNotes: >-
+  Space 18–24 inches apart in full sun to partial shade with average water. Pinch yellow flowers to focus energy on leaves. Harvest top 4–6 inches frequently.
+advisory: >-
+  Cold temperatures kill top growth; keep backup cuttings indoors through Zone 9b winters.
+
+sun: partial-shade
+spacing: 21 # inches
+zones: { min: 9b, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: cutting
+    months: { from: 3, to: 6 }
+
+tasks:
+  water: { everyDays: 4 }
+  feed: { everyDays: 30 }
+  harvest: { everyDays: 7 }
+  inspect: { everyDays: 30 }
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Tropical Spinaches
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/tropical-spinaches/
+    accessed: 2026-12-26
+    note: 2–3 ft, 18–24 in spacing, cuttings, yellow flowers, freeze sensitivity
+  - name: UF/IFAS Extension Nassau County, Okinawa Spinach (2017)
+    url: https://blogs.ifas.ufl.edu/nassauco/2017/06/05/fact-sheet-okinawa-spinach/
+    accessed: 2026-12-26
+    note: sterile cuttings, slightly mucilaginous cooked older leaves
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

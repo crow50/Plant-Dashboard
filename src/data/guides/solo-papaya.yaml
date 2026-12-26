@@ -1,0 +1,54 @@
+# Solo papaya (Carica papaya (Solo type)), tuned to Florida 9b.
+# Category: Variants
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Solo papaya
+lifecycle: perennial
+layer: understory
+uses: [fruit]
+description: >-
+  Compact single-serving papaya variant (distinct from large-fruited papaya already in repo) producing small pear-shaped sweet fruits.
+careNotes: >-
+  Plant in full sun in sharply well-drained soil or raised mound. Keep water consistent but never soggy; feed lightly and frequently.
+advisory: >-
+  Very frost-sensitive; protect crowns during Zone 9b cold snaps. Unripe green fruit and milky sap contain papain latex.
+
+sun: full-sun
+soilPh: { min: 6.0, max: 6.5 }
+spacing: 96 # inches
+zones: { min: 9b, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 3, to: 5 }
+
+tasks:
+  water: { everyDays: 4 }
+  feed: { everyDays: 30 }
+  harvest: { everyDays: 14 }
+  inspect: { everyDays: 14 }
+
+risks:
+  - issueId: papaya-ringspot-virus
+  - issueId: papaya-fruit-fly
+  - issueId: root-rot
+
+toxicity:
+  people:
+    status: reported
+    note: >-
+      Milky sap and unripe skin contain papain latex that can irritate skin and eyes. Confirm the plant's identity.
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Ask IFAS MG054, Papaya Growing in the Florida Home Landscape
+    url: https://ask.ifas.ufl.edu/publication/MG054
+    accessed: 2026-12-26
+    note: papaya culture, Solo vs large-fruited types
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

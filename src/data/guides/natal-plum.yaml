@@ -1,0 +1,51 @@
+# Natal plum (Carissa macrocarpa), tuned to Florida 9b.
+# Category: Shrubs
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Natal plum
+lifecycle: perennial
+layer: shrub
+uses: [fruit, ornamental]
+description: >-
+  Dense evergreen spiny shrub (2–20 ft) with fragrant white summer blooms and 1–3 inch oval red fruits. High drought and salt tolerance; not invasive in Florida.
+careNotes: >-
+  Plant year-round in Zone 9 in full sun to light shade and well-drained sandy soil. Space 36–60 inches for a privacy hedge; prune after spring bloom.
+advisory: >-
+  Poorly drained soils cause root rot. Armored thorns can injure passersby; milky sap may irritate skin/mouth.
+
+sun: full-sun
+spacing: 48 # inches
+zones: { min: 9b, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 1, to: 12 }
+
+tasks:
+  water: { everyDays: 14 }
+  feed: { everyDays: 180 }
+  harvest: { everyDays: 14 }
+  inspect: { everyDays: 30 }
+
+risks:
+  - issueId: root-rot
+
+toxicity:
+  people:
+    status: reported
+    note: >-
+      Milky sap and unripe parts can irritate skin and mouth; eat only fully ripe red fruit and confirm the plant's identity.
+  pets: { status: none-found }
+
+sources:
+  - name: "UF/IFAS Ask IFAS FP108, Carissa macrocarpa: Natal Plum"
+    url: https://ask.ifas.ufl.edu/publication/FP108
+    accessed: 2026-12-26
+    note: zones 9b–11b, 2–20 ft, 36–60 in spacing, high drought/salt tolerance, not invasive
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

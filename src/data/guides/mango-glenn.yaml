@@ -1,0 +1,55 @@
+# Florida mango ('Glenn') (Mangifera indica 'Glenn'), tuned to Florida 9b.
+# Category: Fruit trees
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: "Florida mango ('Glenn')"
+lifecycle: perennial
+layer: canopy
+uses: [fruit]
+description: >-
+  Classic early-to-mid-season Florida mango cultivar ('Glenn') with fiberless, deep-yellow sweet pulp and good anthracnose resistance. Medium manageable canopy around 15 to 20 feet.
+careNotes: >-
+  Plant in full sun (8+ hrs) in well-drained sandy or loamy soil. Water young trees regularly for 6–12 months; drought-tolerant once established. Light balanced feeding 2–3 times per year; avoid excess nitrogen.
+advisory: >-
+  Zone 9b freezes can damage young trees and blooms; plant in the warmest protected site. Milky sap can cause contact dermatitis in sensitive individuals.
+
+sun: full-sun
+spacing: 240 # inches
+zones: { min: 9b, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 3, to: 5 }
+
+tasks:
+  water: { everyDays: 10 }
+  feed: { everyDays: 120 }
+  harvest: { everyDays: 14 }
+  inspect: { everyDays: 30 }
+
+risks:
+  - issueId: anthracnose
+
+toxicity:
+  people:
+    status: reported
+    note: >-
+      Sap and peel contain urushiol-related irritants that can trigger contact dermatitis in sensitive people. Confirm the plant's identity before handling.
+  pets: { status: none-found }
+
+sources:
+  - name: "UF/IFAS Mango Science, 'Glenn' Phenology"
+    url: https://mango.ifas.ufl.edu/research/phenology/glenn/
+    accessed: 2026-12-26
+    note: fruit quality, monoembryonic, early-midseason phenology
+  - name: UF/IFAS Extension Sarasota County, Summer Mango Mania (2025)
+    url: https://blogs.ifas.ufl.edu/sarasotaco/2025/06/26/suncoast-grown-and-gathered-summer-mango-mania/
+    accessed: 2026-12-26
+    note: 15–20 ft size, May–Jun ripening, full sun, light feeding
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

@@ -1,0 +1,58 @@
+# Heat-set tomato (Solanum lycopersicum (heat-set)), tuned to Florida 9b.
+# Category: Annual vegetables
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Heat-set tomato
+lifecycle: annual
+layer: herbaceous
+uses: [vegetable]
+description: >-
+  Florida-adapted heat-set tomato cultivars (e.g., 'Solar Fire', 'Florida 91', 'Heatmaster') bred to set fruit in higher night temperatures.
+careNotes: >-
+  Transplant into full sun in well-drained soil with staking/cages and consistent drip irrigation. Avoid overhead watering.
+advisory: >-
+  Green plant parts, stems, and unripe leaves contain solanine/tomatine alkaloids toxic to pets.
+
+sun: full-sun
+soilPh: { min: 6.0, max: 6.8 }
+spacing: 30 # inches
+zones: { min: 8a, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 2, to: 3 }
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 8, to: 9 }
+
+tasks:
+  water: { everyDays: 3 }
+  feed: { everyDays: 14 }
+  harvest: { everyDays: 5 }
+  inspect: { everyDays: 14 }
+
+risks:
+  - issueId: nematodes
+  - issueId: aphids
+  - issueId: fusarium-wilt
+
+toxicity:
+  people: { status: none-found }
+  pets:
+    status: reported
+    animals: [dogs, cats, horses]
+    note: >-
+      Green tomato stems, leaves, and unripe fruit contain solanine/tomatine compounds that can cause GI upset and lethargy in pets. Confirm the plant's identity.
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Vegetables
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/
+    accessed: 2026-12-26
+    note: Florida tomato culture context
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

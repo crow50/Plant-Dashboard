@@ -1,0 +1,49 @@
+# Olive ('Arbequina') (Olea europaea 'Arbequina'), tuned to Florida 9b.
+# Category: Fruit trees
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: "Olive ('Arbequina')"
+lifecycle: perennial
+layer: canopy
+uses: [fruit, ornamental]
+description: >-
+  Spanish olive cultivar noted by UF/IFAS as the most productive olive option tested for Florida home trials.
+careNotes: >-
+  Plant in full sun in sharply well-drained sandy soil. Drought-tolerant once established; avoid overwatering.
+advisory: >-
+  Florida humidity and insufficient winter chill can limit commercial-scale fruit set; treat as an ornamental trial crop.
+
+sun: full-sun
+soilPh: { min: 6.0, max: 7.5 }
+spacing: 216 # inches
+zones: { min: 8a, max: 10a }
+
+plantingWindows:
+  - zones: { min: 8a, max: 9b }
+    method: transplant
+    months: { from: 10, to: 3 }
+
+tasks:
+  water: { everyDays: 14 }
+  feed: { everyDays: 180 }
+  harvest: { everyDays: 14 }
+  inspect: { everyDays: 30 }
+
+risks:
+  - issueId: root-rot
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Olives
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/olives/
+    accessed: 2026-12-26
+    note: "'Arbequina' from Spain most commonly tried cultivar in Florida"
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

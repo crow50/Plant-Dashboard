@@ -1,0 +1,57 @@
+# Meyer lemon (Citrus × meyeri), tuned to Florida 9b.
+# Category: Citrus
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Meyer lemon
+lifecycle: perennial
+layer: shrub
+uses: [fruit]
+description: >-
+  Relatively cold-hardy, bushy sweet lemon hybrid ripening large aromatic fruit from November to March. Adapts well to Florida in-ground beds or 15-inch+ containers.
+careNotes: >-
+  Plant in full sun spaced at least 15 feet from structures/trees in well-drained soil. Water thoroughly only when top 1–2 inches dry out. Feed with citrus-formulated fertilizer.
+advisory: >-
+  Check #71 note regarding citrus/HLB pressure in Florida. Citrus oils/peels/seeds can upset dogs and cats.
+
+sun: full-sun
+soilPh: { min: 6.0, max: 7.0 }
+spacing: 180 # inches
+zones: { min: 8b, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 2, to: 4 }
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 9, to: 10 }
+
+tasks:
+  water: { everyDays: 7 }
+  feed: { everyDays: 90 }
+  harvest: { everyDays: 14 }
+  inspect: { everyDays: 14 }
+
+risks:
+  - issueId: scale-insects
+  - issueId: aphids
+
+toxicity:
+  people: { status: none-found }
+  pets:
+    status: reported
+    animals: [dogs, cats, horses]
+    note: >-
+      Citrus essential oils, stems, leaves, peels, and seeds can cause gastrointestinal upset and mild depression in pets. Confirm the plant's identity.
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Citrus
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/citrus/
+    accessed: 2026-12-26
+    note: Meyer lemon cold-hardiness, Nov–Mar harvest, container suitability, 15 ft spacing
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

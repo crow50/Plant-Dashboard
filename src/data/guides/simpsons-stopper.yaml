@@ -1,0 +1,48 @@
+# Simpson's stopper (Myrcianthes fragrans), tuned to Florida 9b.
+# Category: Shrubs
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: "Simpson's stopper"
+lifecycle: perennial
+layer: shrub
+uses: [fruit, pollinator, ornamental]
+description: >-
+  Native evergreen woody shrub with fragrant spicy/citrusy leaves, showy white blooms, and orange-red fall berries loved by birds.
+careNotes: >-
+  Plant nursery-grown stock in well-drained soil in full sun to partial shade. Easy-care native once established.
+advisory: >-
+  Listed as a THREATENED plant species by FDACS—always buy from a reputable nursery, never collect from the wild.
+
+sun: partial-shade
+spacing: 60 # inches
+zones: { min: 9a, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 3, to: 5 }
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 9, to: 11 }
+
+tasks:
+  water: { everyDays: 10 }
+  feed: { everyDays: 365 }
+  harvest: { everyDays: 30 }
+  inspect: { everyDays: 30 }
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: "UF/IFAS Gardening Solutions, Simpson's Stopper"
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/trees-and-shrubs/shrubs/simpsons-stopper/
+    accessed: 2026-12-26
+    note: FDACS threatened status, evergreen, pollinators/birds, buy nursery stock
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

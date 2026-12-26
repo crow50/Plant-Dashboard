@@ -1,0 +1,49 @@
+# Lemon balm (Melissa officinalis), tuned to Florida 9b.
+# Category: Herbs
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Lemon balm
+lifecycle: perennial
+layer: herbaceous
+uses: [herb, tea, pollinator]
+description: >-
+  Clumping lemon-scented mint-family herb grown easily in Florida for fresh or dried teas, drinks, and salads.
+careNotes: >-
+  Plant in partial shade (afternoon shade in summer) in moist, well-drained soil rich in organic matter.
+advisory: >-
+  Can spread vigorously in favorable beds; trim back before seeding.
+
+sun: partial-shade
+soilPh: { min: 6.0, max: 7.0 }
+spacing: 18 # inches
+zones: { min: 4a, max: 9b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 9, to: 11 }
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 2, to: 4 }
+
+tasks:
+  water: { everyDays: 4 }
+  feed: { everyDays: 60 }
+  harvest: { everyDays: 14 }
+  inspect: { everyDays: 30 }
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Extension, Spring Herbs
+    url: https://sfyl.ifas.ufl.edu/lawn-and-garden/spring-herbs/
+    accessed: 2026-12-26
+    note: clumping mint-family herb, drinks/salads, Florida growing
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

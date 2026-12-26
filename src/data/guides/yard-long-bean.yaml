@@ -1,0 +1,50 @@
+# Yard-long bean (Vigna unguiculata subsp. sesquipedalis), tuned to Florida 9b.
+# Category: Vines
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Yard-long bean
+lifecycle: annual
+layer: vine
+uses: [vegetable, nitrogen-fixer]
+description: >-
+  Heat-loving vining cowpea relative producing crisp 15–30 inch pods throughout brutal Florida summers.
+careNotes: >-
+  Direct-sow in spring after frost along a sturdy trellis in full sun. Pick pods frequently while slender and tender before seeds bulge.
+advisory: >-
+  Nitrogen fixer—avoid heavy nitrogen fertilizers.
+
+sun: full-sun
+soilPh: { min: 6.0, max: 6.8 }
+spacing: 12 # inches
+zones: { min: 8a, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: seed
+    months: { from: 3, to: 8 }
+
+tasks:
+  water: { everyDays: 4 }
+  feed: { everyDays: 60 }
+  harvest: { everyDays: 3 }
+  inspect: { everyDays: 21 }
+
+risks:
+  - issueId: aphids
+  - issueId: nematodes
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Ask IFAS HS727/CV125, Legume Production
+    url: https://ask.ifas.ufl.edu/publication/CV125
+    accessed: 2026-12-26
+    note: lists southernpea/yard-long bean (Vigna unguiculata) in FL
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

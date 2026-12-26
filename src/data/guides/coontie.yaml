@@ -1,0 +1,61 @@
+# Coontie (Zamia integrifolia), tuned to Florida 9b.
+# Category: Natives and support
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Coontie
+lifecycle: perennial
+layer: shrub
+uses: [pollinator, ornamental]
+description: >-
+  Slow-growing native evergreen cycad (3 ft × 5 ft) and primary host plant for the rare Atala butterfly. Extreme drought and sun/shade tolerance.
+careNotes: >-
+  Plant in well-drained sandy soil from full sun to heavy shade. Expect seasonal feeding from Atala caterpillars and echo moths.
+advisory: >-
+  SEVERE TOXICITY: Coontie contains cycasin—just 1–2 seeds can be FATAL to dogs, cats, and horses (liver failure/death). Never plant in dog-accessible areas; remove female cones if pets live on site.
+
+sun: partial-shade
+spacing: 48 # inches
+zones: { min: 8b, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 3, to: 5 }
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 9, to: 11 }
+
+tasks:
+  water: { everyDays: 14 }
+  feed: { everyDays: 365 }
+  inspect: { everyDays: 30 }
+
+risks:
+  - issueId: scale-insects
+
+toxicity:
+  people:
+    status: reported
+    note: >-
+      Contains cycasin and neurotoxins; raw plant parts and seeds are severely toxic (historically required complex starch leaching). Confirm the plant's identity and keep away from children.
+  pets:
+    status: reported
+    animals: [dogs, cats, horses]
+    note: >-
+      CRITICAL: UF/IFAS Sarasota County and ASPCA warn coontie (Zamia integrifolia / pumila) contains cycasin—even 1–2 seeds can be fatal to dogs, cats, and horses (liver failure, bloody vomiting, death).
+
+sources:
+  - name: UF/IFAS Extension Sarasota County, Bug Bungalows (2026)
+    url: https://blogs.ifas.ufl.edu/sarasotaco/2026/08/07/visit-our-bug-bungalows/
+    accessed: 2026-12-26
+    note: cycasin; 1–2 seeds potentially fatal to pets
+  - name: ASPCA Animal Poison Control, Coontie Palm
+    url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/coontie-palm
+    accessed: 2026-12-26
+    note: severe toxicity to dogs, cats, horses; liver failure/death
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

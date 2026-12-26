@@ -1,0 +1,64 @@
+# Datil pepper (Capsicum chinense 'Datil'), tuned to Florida 9b.
+# Category: Annual vegetables
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Datil pepper
+lifecycle: annual
+layer: shrub
+uses: [vegetable, spice]
+description: >-
+  Northeast Florida heritage hot pepper (St. Augustine / Putnam / Flagler) prized for sweet, fruity, tangy heat in sauces and chowders.
+careNotes: >-
+  Grow from seed or transplant in well-drained soil or containers. UF/IFAS notes datil peppers prefer 60–70% shade and keep producing through peak summer heat.
+advisory: >-
+  Hot peppers are very irritating to skin, eyes, and stomachs; place away from walkways, children, and pets.
+
+sun: partial-shade
+soilPh: { min: 6.0, max: 6.8 }
+spacing: 24 # inches
+zones: { min: 8b, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 2, to: 4 }
+  - zones: { min: 9a, max: 9b }
+    method: seed
+    months: { from: 1, to: 2 }
+
+tasks:
+  water: { everyDays: 4 }
+  feed: { everyDays: 21 }
+  harvest: { everyDays: 7 }
+  inspect: { everyDays: 14 }
+
+risks:
+  - issueId: aphids
+  - issueId: spider-mites
+
+toxicity:
+  people:
+    status: reported
+    note: >-
+      UF/IFAS warns hot peppers irritate skin and eyes and can cause stomach upset if eaten whole. Wear gloves when handling and confirm the plant's identity.
+  pets:
+    status: reported
+    animals: [dogs, cats, horses]
+    note: >-
+      Hot peppers irritate pets' mouths, eyes, and GI tract. Place pots or beds out of pet reach and confirm the plant's identity.
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Datil Peppers
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/datil-peppers/
+    accessed: 2026-12-26
+    note: NE FL heritage, 60–70% shade, container/raised bed, skin/eye/pet caution
+  - name: UF/IFAS Extension Flagler County, Datil Fest (2025)
+    url: https://blogs.ifas.ufl.edu/flaglerco/2025/08/11/the-heart-of-town-datil-fest/
+    accessed: 2026-12-26
+    note: Putnam/Flagler/St. Johns regional adaptation
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

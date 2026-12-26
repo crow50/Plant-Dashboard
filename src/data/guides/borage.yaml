@@ -1,0 +1,53 @@
+# Borage (Borago officinalis), tuned to Florida 9b.
+# Category: Herbs
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Borage
+lifecycle: annual
+layer: herbaceous
+uses: [herb, pollinator, ornamental]
+description: >-
+  Cool-season spreading herb with bristly leaves and cucumber-flavored star-shaped blue flowers used as garnishes and beloved by bees.
+careNotes: >-
+  Direct-sow in full sun in well-drained soil in fall/cool season. Self-seeds easily.
+advisory: >-
+  Bristly stems/leaves can irritate sensitive skin; contains trace pyrrolizidine alkaloids so use flowers sparingly as garnish.
+
+sun: full-sun
+soilPh: { min: 6.0, max: 7.0 }
+spacing: 18 # inches
+zones: { min: 3a, max: 10b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: seed
+    months: { from: 9, to: 11 }
+
+tasks:
+  water: { everyDays: 5 }
+  feed: { everyDays: 60 }
+  harvest: { everyDays: 7 }
+  inspect: { everyDays: 30 }
+
+toxicity:
+  people:
+    status: reported
+    note: >-
+      Contains trace pyrrolizidine alkaloids; limit to occasional garnish use rather than heavy internal consumption, and wear gloves if bristles irritate skin.
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Extension, Fall Herbs
+    url: https://sfyl.ifas.ufl.edu/lawn-and-garden/fall-herbs/
+    accessed: 2026-12-26
+    note: cucumber flavor, blue star flowers, fresh garnish
+  - name: UF/IFAS Extension Orange County, Harvesting Health (2024)
+    url: https://blogs.ifas.ufl.edu/orangeco/2024/06/12/harvesting-health-medicinal-plants-for-the-central-florida-garden/
+    accessed: 2026-12-26
+    note: full sun, well-drained soil, Central FL herb
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

@@ -1,0 +1,15 @@
+# Spotted beebalm (horsemint) guide (revision 1, draft): sources by claim, 2026-12-26
+
+Category: Natives and support | Species: *Monarda punctata*
+Sources: UF/IFAS Gardening Solutions, Native Pollinators context (https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/)
+
+| Claim | Value Kept | Source / Basis |
+|---|---|---|
+| Layer / lifecycle | `herbaceous` / `perennial` | Repo schema mapping |
+| Sun / zones | `full-sun` / `3a–9b` | Listed sources |
+| Spacing | 18 in | Listed sources / estimate |
+| Toxicity — people | `none-found` | No reported human toxicity found |
+| Toxicity — pets | `none-found` | No reported pet toxicity found |
+| Planting window | `transplant Sep–Nov (9a–9b); transplant Mar–Apr (9a–9b)` | fall establishment |
+
+Shaky points / open checks: Needs dedicated UF/IFAS Monarda punctata sheet link during PR review.

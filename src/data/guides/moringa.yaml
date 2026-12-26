@@ -1,0 +1,52 @@
+# Moringa (Moringa oleifera), tuned to Florida 9b.
+# Category: Fruit trees
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Moringa
+lifecycle: perennial
+layer: understory
+uses: [vegetable, biomass]
+description: >-
+  Fast-growing deciduous tropical tree/shrub with feathery foliage, nutrient-dense edible leaves, young pods (drumsticks), and flowers.
+careNotes: >-
+  Plant in full sun in very well-drained sandy soil. Drought-tolerant once established; coppice heavily to keep leaves within picking reach.
+advisory: >-
+  Zone 9b freezes kill top growth to the ground; usually resprouts from established roots in spring. Avoid soggy winter soil.
+
+sun: full-sun
+soilPh: { min: 6.0, max: 7.0 }
+spacing: 120 # inches
+zones: { min: 9a, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: seed
+    months: { from: 3, to: 5 }
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 3, to: 5 }
+
+tasks:
+  water: { everyDays: 14 }
+  feed: { everyDays: 90 }
+  harvest: { everyDays: 14 }
+  inspect: { everyDays: 30 }
+
+risks:
+  - issueId: root-rot
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Extension Miami-Dade, Fruit Trees
+    url: https://sfyl.ifas.ufl.edu/miami-dade/landscapes--gardening/fruit-trees/
+    accessed: 2026-12-26
+    note: fast feathery tree, wind-tolerant, well-drained soil
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

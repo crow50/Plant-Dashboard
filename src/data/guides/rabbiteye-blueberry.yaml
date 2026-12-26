@@ -1,0 +1,50 @@
+# Rabbiteye blueberry (Vaccinium virgatum), tuned to Florida 9b.
+# Category: Shrubs
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Rabbiteye blueberry
+lifecycle: perennial
+layer: shrub
+uses: [fruit, pollinator]
+description: >-
+  Higher-chill native blueberry (Vaccinium virgatum) well suited to North and North-Central Florida. Requires two distinct cultivars for cross-pollination.
+careNotes: >-
+  Plant in full sun in strongly acidic (pH 4.5–5.5), well-drained organic soil amended with pine bark mulch. Never allow root zone to dry out.
+advisory: >-
+  Distinct from southern highbush blueberry (already in repo); requires more chill hours.
+
+sun: full-sun
+soilPh: { min: 4.5, max: 5.5 }
+spacing: 72 # inches
+zones: { min: 7a, max: 9b }
+
+plantingWindows:
+  - zones: { min: 8a, max: 9b }
+    method: transplant
+    months: { from: 12, to: 2 }
+
+tasks:
+  water: { everyDays: 4 }
+  feed: { everyDays: 60 }
+  harvest: { everyDays: 5 }
+  inspect: { everyDays: 21 }
+
+risks:
+  - issueId: iron-chlorosis
+  - issueId: root-rot
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Blueberry
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/blueberries/
+    accessed: 2026-12-26
+    note: Florida blueberry types and acidic soil needs
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

@@ -1,0 +1,49 @@
+# Holy basil (tulsi) (Ocimum tenuiflorum), tuned to Florida 9b.
+# Category: Herbs
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Holy basil (tulsi)
+lifecycle: perennial
+layer: herbaceous
+uses: [herb, tea, pollinator]
+description: >-
+  Sturdy 3-foot heat-loving herb (green or red-tinted forms) prized for aromatic teas, Thai stir-fry, and continuous pollinator attraction. Reseeds freely in Central Florida.
+careNotes: >-
+  Direct-sow or transplant in full sun in well-drained soil. Water regularly while establishing; tolerates Florida humidity better than sweet basil.
+advisory: >-
+  Reseeds readily; trim spent spikes if you want to limit volunteers.
+
+sun: full-sun
+soilPh: { min: 6.0, max: 7.0 }
+spacing: 24 # inches
+zones: { min: 9b, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: seed
+    months: { from: 3, to: 6 }
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 3, to: 6 }
+
+tasks:
+  water: { everyDays: 4 }
+  feed: { everyDays: 45 }
+  harvest: { everyDays: 10 }
+  inspect: { everyDays: 21 }
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Extension Orange County, Easy Herbs for Central Florida (2020)
+    url: https://blogs.ifas.ufl.edu/orangeco/2020/04/13/easy-herbs-for-central-florida/
+    accessed: 2026-12-26
+    note: 3 ft sturdy bush, loves heat, reseeds freely, green/red forms
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

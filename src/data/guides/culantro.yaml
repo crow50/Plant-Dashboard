@@ -1,0 +1,48 @@
+# Culantro (Eryngium foetidum), tuned to Florida 9b.
+# Category: Herbs
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Culantro
+lifecycle: perennial
+layer: herbaceous
+uses: [herb]
+description: >-
+  Warm-season saw-leaf herb (Puerto Rican coriander / sofrito staple) with stronger cilantro-like aroma that thrives in shade when cilantro bolts.
+careNotes: >-
+  Sow seed in moist, well-drained soil in deep/partial shade (takes ~3 weeks to sprout). Shade slows bolting. Harvest oldest outer leaves as needed; leaves do not store well.
+advisory: >-
+  Serrated leaf margins can prick fingers; whole leaves are tough, so finely chop before serving.
+
+sun: full-shade
+spacing: 8 # inches
+zones: { min: 9b, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: seed
+    months: { from: 2, to: 4 }
+  - zones: { min: 9a, max: 9b }
+    method: seed
+    months: { from: 8, to: 10 }
+
+tasks:
+  water: { everyDays: 4 }
+  feed: { everyDays: 45 }
+  harvest: { everyDays: 14 }
+  inspect: { everyDays: 30 }
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Culantro
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/culantro/
+    accessed: 2026-12-26
+    note: shade preference, 3-wk germination, moist well-drained soil, outer-leaf harvest
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

@@ -1,0 +1,46 @@
+# Mayhaw (Crataegus aestivalis / opaca), tuned to Florida 9b.
+# Category: Fruit trees
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Mayhaw
+lifecycle: perennial
+layer: understory
+uses: [fruit, pollinator]
+description: >-
+  Native deciduous wetland-edge hawthorn tree flowering in late winter and yielding tart apple-scented May fruits prized for jelly.
+careNotes: >-
+  Plant in full sun in acidic, moist to seasonally wet soil. Tolerates brief flooding well; low maintenance once established.
+advisory: >-
+  Watch for cedar-apple rust and fire blight during humid spring weather.
+
+sun: full-sun
+soilPh: { min: 5.5, max: 6.5 }
+spacing: 180 # inches
+zones: { min: 6a, max: 9b }
+
+plantingWindows:
+  - zones: { min: 8a, max: 9b }
+    method: transplant
+    months: { from: 12, to: 2 }
+
+tasks:
+  water: { everyDays: 10 }
+  feed: { everyDays: 365 }
+  harvest: { everyDays: 7 }
+  inspect: { everyDays: 30 }
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Fruit Trees overview
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/
+    accessed: 2026-12-26
+    note: Florida native edible fruit guidance
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26
