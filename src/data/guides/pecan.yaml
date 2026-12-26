@@ -77,10 +77,29 @@ sources:
     url: https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets
     accessed: 2026-12-24
     note: nuts (not the leaves or wood) are high in fats; ASPCA warns of vomiting, diarrhea and pancreatitis risk in pets (read 2026-12-24)
+  - name: "SARE, Pecan orchard floor and pest management with winter legumes (Southern SARE LS91-036 final report)"
+    url: https://projects.sare.org/?p=486533
+    accessed: 2026-12-26
+    tier: high
+    note: "read: crimson clover and hairy vetch in pecan groves; more beneficial insects and fewer pecan aphids than under grass; legumes supplied about 130 to 165 lb nitrogen per acre"
+
+otherNeighbours:
+  - name: "crimson clover"
+    role: good
+    reason: "Georgia and Oklahoma pecan groves (SARE final report): winter legumes between trees, crimson clover with hairy vetch, drew more beneficial insects, cut pecan aphids (6.6 against 10.3 per leaf under grass) and supplied roughly 130 to 165 lb nitrogen per acre. One report read; journal papers not read, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["SARE, Pecan orchard floor and pest management with winter legumes (Southern SARE LS91-036 final report)"]
+  - name: "hairy vetch"
+    role: good
+    reason: "Georgia and Oklahoma pecan groves (SARE final report): winter legumes between trees, hairy vetch with crimson clover, drew more beneficial insects and cut pecan aphids. One report read, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["SARE, Pecan orchard floor and pest management with winter legumes (Southern SARE LS91-036 final report)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
-revisedOn: 2026-12-24
+revision: 2
+revisedOn: 2026-12-26

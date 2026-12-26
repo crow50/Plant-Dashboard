@@ -76,10 +76,44 @@ sources:
     url: https://blogs.ifas.ufl.edu/nassauco/2017/07/15/q-interested-growing-okra-late/
     accessed: 2026-12-24
     note: pH 5.8–6.8, sandy soil, recommended Florida cultivars, 60–70 days harvest
+  - name: "Wang et al. 2005, Influence of cover crops in rotation on improving okra yield and suppressing parasitic nematodes (Proceedings of the Florida State Horticultural Society 118)"
+    url: https://journals.flvc.org/fshs/article/view/85994
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed field and pot trials at Homestead, Florida; abstract read: sunn hemp, velvetbean and cowpea before okra raised okra yield and suppressed root-knot nematode"
+  - name: "UF/IFAS, Cover Crops for Managing Root-Knot Nematodes (IN892 / ENY063)"
+    url: https://edis.ifas.ufl.edu/publication/IN892/pdf
+    accessed: 2026-12-26
+    tier: high
+    note: "read: cowpea, sunn hemp, sorghum-sudangrass, marigold, jointvetch and sesame are the usual summer cover crops; cowpea results depend on cultivar"
+  - name: "SARE project LS17-279 (Dingha et al.), Intercropping cowpea with okra, squash and watermelon (final report; read in search results)"
+    url: https://projects.sare.org/project-reports/ls17-279/
+    accessed: 2026-12-26
+    tier: high
+    note: "USDA-funded; okra +7%, squash +27%, watermelon +54% more fruit than the control"
+
+companions:
+  - guideId: sunn-hemp
+    reason: "Florida field and pot trials at Homestead (Wang et al. 2005): okra following sunn hemp yielded more than okra after sorghum-sudangrass and far more than okra after okra, and sunn hemp suppressed root-knot nematode most, with the effect lasting into the next okra crop. UF/IFAS IN892 also lists sunn hemp as a root-knot cover crop. Grow it before okra and incorporate it, not beside it. Two extension and journal sources."
+    evidence: documented
+    weight: 1
+    sources: ["Wang et al. 2005, Influence of cover crops in rotation on improving okra yield and suppressing parasitic nematodes (Proceedings of the Florida State Horticultural Society 118)", "UF/IFAS, Cover Crops for Managing Root-Knot Nematodes (IN892 / ENY063)"]
+  - guideId: cowpea
+    reason: "Homestead trials (Wang et al. 2005): okra after cowpea out-yielded okra after okra and root-knot nematode fell; SARE project: cowpea intercropped with okra gave 7% more fruit once flowering was matched. Cowpea cultivar matters for nematodes (UF/IFAS IN892). Two high-tier sources."
+    evidence: documented
+    weight: 1
+    sources: ["Wang et al. 2005, Influence of cover crops in rotation on improving okra yield and suppressing parasitic nematodes (Proceedings of the Florida State Horticultural Society 118)", "SARE project LS17-279 (Dingha et al.), Intercropping cowpea with okra, squash and watermelon (final report; read in search results)"]
+otherNeighbours:
+  - name: "velvet bean"
+    role: good
+    reason: "Homestead trials (Wang et al. 2005): okra after velvetbean yielded 33% more than after sorghum-sudangrass and nematodes fell. A rotation cover crop, one trial, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Wang et al. 2005, Influence of cover crops in rotation on improving okra yield and suppressing parasitic nematodes (Proceedings of the Florida State Horticultural Society 118)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
-revisedOn: 2026-12-24
+revision: 2
+revisedOn: 2026-12-26

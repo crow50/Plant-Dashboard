@@ -16,8 +16,20 @@
       "prov:label": "University of Missouri Extension, Growing and Marketing Pawpaw in Missouri (AF1021; introductory page read)",
       "plantdash:tier": "high"
     },
+    "plantdash:src-missouri-extension-pawpaw-af1021-agroforestry-guide": {
+      "prov:label": "Missouri Extension, Pawpaw (AF1021, agroforestry guide)",
+      "plantdash:tier": "high"
+    },
     "plantdash:claim-good-pecan": {
       "prov:label": "good neighbour: pecan",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-aronia": {
+      "prov:label": "good neighbour: aronia",
       "plantdash:evidence": "weak",
       "plantdash:weight": {
         "$": "1",
@@ -45,12 +57,20 @@
     "_:id2": {
       "prov:entity": "plantdash:claim-good-pecan",
       "prov:activity": "plantdash:extract-pawpaw"
+    },
+    "_:id4": {
+      "prov:entity": "plantdash:claim-good-aronia",
+      "prov:activity": "plantdash:extract-pawpaw"
     }
   },
   "wasDerivedFrom": {
     "_:id3": {
       "prov:generatedEntity": "plantdash:claim-good-pecan",
       "prov:usedEntity": "plantdash:src-university-of-missouri-extension-growing-and-marketing-pawpaw-in-missouri-af1021-introductory-page-read"
+    },
+    "_:id5": {
+      "prov:generatedEntity": "plantdash:claim-good-aronia",
+      "prov:usedEntity": "plantdash:src-missouri-extension-pawpaw-af1021-agroforestry-guide"
     }
   }
 }

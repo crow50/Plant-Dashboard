@@ -1,0 +1,76 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-uf-ifas-gardening-solutions-pecan": {
+      "prov:label": "UF/IFAS Gardening Solutions, Pecan",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-ask-ifas-hs106-pecan-cultivars-for-north-florida": {
+      "prov:label": "UF/IFAS Ask IFAS HS106, Pecan Cultivars for North Florida",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-aspca-people-foods-to-avoid-feeding-your-pets": {
+      "prov:label": "ASPCA, People Foods to Avoid Feeding Your Pets",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-sare-pecan-orchard-floor-and-pest-management-with-winter-legumes-southern-sare-ls91-036-final-report": {
+      "prov:label": "SARE, Pecan orchard floor and pest management with winter legumes (Southern SARE LS91-036 final report)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:claim-good-crimson-clover": {
+      "prov:label": "good neighbour: crimson clover",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-hairy-vetch": {
+      "prov:label": "good neighbour: hairy vetch",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    }
+  },
+  "activity": {
+    "plantdash:extract-pecan": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id1": {
+      "prov:activity": "plantdash:extract-pecan",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id2": {
+      "prov:entity": "plantdash:claim-good-crimson-clover",
+      "prov:activity": "plantdash:extract-pecan"
+    },
+    "_:id4": {
+      "prov:entity": "plantdash:claim-good-hairy-vetch",
+      "prov:activity": "plantdash:extract-pecan"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id3": {
+      "prov:generatedEntity": "plantdash:claim-good-crimson-clover",
+      "prov:usedEntity": "plantdash:src-sare-pecan-orchard-floor-and-pest-management-with-winter-legumes-southern-sare-ls91-036-final-report"
+    },
+    "_:id5": {
+      "prov:generatedEntity": "plantdash:claim-good-hairy-vetch",
+      "prov:usedEntity": "plantdash:src-sare-pecan-orchard-floor-and-pest-management-with-winter-legumes-southern-sare-ls91-036-final-report"
+    }
+  }
+}

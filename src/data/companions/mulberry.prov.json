@@ -1,0 +1,84 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-uf-ifas-gardening-solutions-mulberry": {
+      "prov:label": "UF/IFAS Gardening Solutions, Mulberry",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-extension-orange-county-marvelous-mulberries": {
+      "prov:label": "UF/IFAS Extension Orange County, Marvelous Mulberries",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-extension-santa-rosa-county-red-mulberry": {
+      "prov:label": "UF/IFAS Extension Santa Rosa County, Red Mulberry",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-aspca-animal-poison-control-mulberry-tree": {
+      "prov:label": "ASPCA Animal Poison Control, Mulberry Tree",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-belango-1985-intercropping-selected-vegetable-crops-with-mulberry-trees-agris-record-abstract-seen-in-search-results": {
+      "prov:label": "Belango 1985, Intercropping selected vegetable crops with mulberry trees (AGRIS record, abstract seen in search results)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-influence-of-poultry-manure-amendment-and-different-tree-spacings-on-the-growth-and-yield-of-cabbage-intercropped-with-mulberry-northeast-india-seen-in-search-results": {
+      "prov:label": "Influence of poultry manure amendment and different tree spacings on the growth and yield of cabbage intercropped with mulberry (Northeast India; seen in search results)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:claim-good-chinese-cabbage": {
+      "prov:label": "good neighbour: Chinese cabbage",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-cabbage": {
+      "prov:label": "good neighbour: cabbage",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    }
+  },
+  "activity": {
+    "plantdash:extract-mulberry": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id1": {
+      "prov:activity": "plantdash:extract-mulberry",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id2": {
+      "prov:entity": "plantdash:claim-good-chinese-cabbage",
+      "prov:activity": "plantdash:extract-mulberry"
+    },
+    "_:id4": {
+      "prov:entity": "plantdash:claim-good-cabbage",
+      "prov:activity": "plantdash:extract-mulberry"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id3": {
+      "prov:generatedEntity": "plantdash:claim-good-chinese-cabbage",
+      "prov:usedEntity": "plantdash:src-belango-1985-intercropping-selected-vegetable-crops-with-mulberry-trees-agris-record-abstract-seen-in-search-results"
+    },
+    "_:id5": {
+      "prov:generatedEntity": "plantdash:claim-good-cabbage",
+      "prov:usedEntity": "plantdash:src-influence-of-poultry-manure-amendment-and-different-tree-spacings-on-the-growth-and-yield-of-cabbage-intercropped-with-mulberry-northeast-india-seen-in-search-results"
+    }
+  }
+}
