@@ -45,10 +45,46 @@ sources:
     url: https://plants.ces.ncsu.edu/plants/camellia-sinensis/
     accessed: 2026-12-26
     note: cultural overview and acidic partial-shade habitat
+  - name: "Intercropping cover crops for a vital ecosystem service: a review of the biocontrol of insect pests in tea agroecosystems (PMC10304037)"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10304037
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed review; cover crops between tea rows may cut pests through natural enemies; legumes are the most potent cover crops"
+  - name: "Tea intercropping trials in China (green manure raised yield 40 to 50 percent with alfalfa on 40-year-old tea; soybean raised yield and quality; maize shade and pests; camphor roadside trees; seen in search results)"
+    url: https://doi.org/10.3390/plants11141883
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed per the search summaries; full texts not read; Chinese conditions"
+
+otherNeighbours:
+  - name: "soybean"
+    role: good
+    reason: "Chinese tea gardens (seen in search results): intercropping legumes such as soybean raised tea yield and leaf quality. A different climate, not read in full, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Tea intercropping trials in China (green manure raised yield 40 to 50 percent with alfalfa on 40-year-old tea; soybean raised yield and quality; maize shade and pests; camphor roadside trees; seen in search results)"]
+  - name: "alfalfa"
+    role: good
+    reason: "A Chinese green manure trial on old tea plants (seen in search results): alfalfa between tea rows raised yield 40 to 50 percent over clean tillage. Not read, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Tea intercropping trials in China (green manure raised yield 40 to 50 percent with alfalfa on 40-year-old tea; soybean raised yield and quality; maize shade and pests; camphor roadside trees; seen in search results)"]
+  - name: "maize"
+    role: good
+    reason: "A Plants 2022 trial (seen in search results): maize planted between tea rows gave ecological shade and changed insect pest diversity and soil microbes. Result direction not seen, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Tea intercropping trials in China (green manure raised yield 40 to 50 percent with alfalfa on 40-year-old tea; soybean raised yield and quality; maize shade and pests; camphor roadside trees; seen in search results)"]
+  - name: "camphor tree"
+    role: good
+    reason: "Chinese tea orchards shaded by camphor roadside trees (seen in search results) had better tea quality, pest control and soil. Not read, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Tea intercropping trials in China (green manure raised yield 40 to 50 percent with alfalfa on 40-year-old tea; soybean raised yield and quality; maize shade and pests; camphor roadside trees; seen in search results)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 2
 revisedOn: 2026-12-26
