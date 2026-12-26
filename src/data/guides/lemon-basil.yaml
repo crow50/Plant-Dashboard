@@ -43,6 +43,10 @@ sources:
     url: https://blogs.ifas.ufl.edu/orangeco/2020/04/13/easy-herbs-for-central-florida/
     accessed: 2026-12-26
     note: Central FL basil care
+  - name: "ASPCA Animal Poison Control, Basil"
+    url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/basil
+    accessed: 2026-12-26
+    note: "Ocimum basilicum: non-toxic to dogs and cats; the nearest entry for lemon basil"
   - name: "Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)"
     url: https://extension.oregonstate.edu/sites/default/files/documents/12846/companion-herbs-flowers.pdf
     accessed: 2026-12-26
@@ -81,5 +85,5 @@ reviews:
   core: null
   feeding: null
   companions: null
-revision: 2
+revision: 3
 revisedOn: 2026-12-26

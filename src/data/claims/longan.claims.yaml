@@ -1,0 +1,19 @@
+# Claims behind the longan guide (issue #106), recorded 2026-12-26 from the fact-check batch 4.
+# Only values a source was read for are recorded. `quote` stays empty.
+guide: longan
+region: { state: FL, zone: 9b }
+
+sources:
+  - id: ifas-mg049
+    name: "UF/IFAS, Longan Growing in the Florida Home Landscape (MG049)"
+    url: https://edis.ifas.ufl.edu/publication/MG049/pdf
+    publisher: UF/IFAS Extension
+    tier: region-extension
+    region: { state: FL }
+    accessed: 2026-12-26
+
+objects:
+  - { id: spacing, kind: number, unit: inches, path: spacing }
+
+claims:
+  - { source: ifas-mg049, object: spacing, value: 264, evidence: "Plant longan trees 22 to 25 ft or more from other trees and structures; low end recorded" }

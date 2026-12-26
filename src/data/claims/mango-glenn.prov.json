@@ -1,0 +1,265 @@
+{
+  "actedOnBehalfOf": {
+    "_:id1": {
+      "prov:delegate": "plantdash:drafting-agent",
+      "prov:responsible": "plantdash:owner"
+    }
+  },
+  "activity": {
+    "plantdash:extraction-src-uf-ifas-extension-sarasota-county-summer-mango-mania-2025": {
+      "prov:endTime": "2026-12-26T00:00:00+00:00",
+      "prov:type": "plantdash:Extraction"
+    },
+    "plantdash:extraction-src-uf-ifas-gardening-solutions-mango": {
+      "prov:endTime": "2026-12-26T00:00:00+00:00",
+      "prov:type": "plantdash:Extraction"
+    },
+    "plantdash:retrieval-src-uf-ifas-extension-sarasota-county-summer-mango-mania-2025": {
+      "prov:endTime": "2026-12-26T00:00:00+00:00",
+      "prov:type": "plantdash:Retrieval"
+    },
+    "plantdash:retrieval-src-uf-ifas-gardening-solutions-mango": {
+      "prov:endTime": "2026-12-26T00:00:00+00:00",
+      "prov:type": "plantdash:Retrieval"
+    },
+    "plantdash:truth-finding-run": {
+      "plantdash:algorithm": "CRH-style weighted median and vote, shrinkage toward priors",
+      "plantdash:converged": true,
+      "plantdash:rounds": {
+        "$": "2",
+        "type": "xsd:int"
+      },
+      "plantdash:settings": "{\"domains\": [{\"host\": \"ifas.ufl.edu\", \"publisher\": \"UF/IFAS Extension\", \"region\": \"FL\", \"tier\": \"region-extension\"}, {\"host\": \"ces.ncsu.edu\", \"publisher\": \"NC State Extension\", \"region\": \"NC\", \"tier\": \"other-extension\"}, {\"host\": \"clemson.edu\", \"publisher\": \"Clemson HGIC\", \"region\": \"SC\", \"tier\": \"other-extension\"}, {\"host\": \"uga.edu\", \"publisher\": \"UGA Extension\", \"region\": \"GA\", \"tier\": \"other-extension\"}, {\"host\": \"psu.edu\", \"publisher\": \"Penn State Extension\", \"region\": \"PA\", \"tier\": \"other-extension\"}, {\"host\": \"umn.edu\", \"publisher\": \"University of Minnesota Extension\", \"region\": \"MN\", \"tier\": \"other-extension\"}, {\"host\": \"arizona.edu\", \"publisher\": \"University of Arizona Extension\", \"region\": \"AZ\", \"tier\": \"other-extension\"}, {\"host\": \"tamu.edu\", \"publisher\": \"Texas A&M AgriLife\", \"region\": \"TX\", \"tier\": \"other-extension\"}, {\"host\": \"oregonstate.edu\", \"publisher\": \"Oregon State University\", \"region\": \"OR\", \"tier\": \"other-extension\"}, {\"host\": \"msstate.edu\", \"publisher\": \"Mississippi State Extension\", \"region\": \"MS\", \"tier\": \"other-extension\"}, {\"host\": \"ext.vt.edu\", \"publisher\": \"Virginia Cooperative Extension\", \"region\": \"VA\", \"tier\": \"other-extension\"}, {\"host\": \"aspca.org\", \"publisher\": \"ASPCA\", \"region\": \"US\", \"tier\": \"garden-or-database\"}, {\"host\": \"nih.gov\", \"publisher\": \"US National Institutes of Health\", \"region\": \"US\", \"tier\": \"garden-or-database\"}, {\"host\": \"usda.gov\", \"publisher\": \"USDA\", \"region\": \"US\", \"tier\": \"garden-or-database\"}, {\"host\": \"doi.org\", \"publisher\": \"Peer-reviewed\", \"region\": \"INT\", \"tier\": \"region-extension\"}, {\"host\": \"mdpi.com\", \"publisher\": \"Peer-reviewed\", \"region\": \"INT\", \"tier\": \"region-extension\"}], \"guideTiers\": {\"high\": \"other-extension\", \"low\": \"other\", \"middle\": \"nursery-or-grower\"}, \"loop\": {\"confidenceK\": 3, \"epsilon\": 0.001, \"maxRounds\": 20}, \"neighbours\": {\"FL\": [\"GA\", \"AL\"]}, \"regionFit\": {\"elsewhere\": 0.4, \"neighbouring\": 0.7, \"same\": 1.0}, \"thresholds\": {\"lowSupport\": 0.6, \"numberTolerance\": 0.05}, \"tiers\": {\"garden-or-database\": 0.7, \"nursery-or-grower\": 0.5, \"other\": 0.3, \"other-extension\": 0.8, \"region-extension\": 1.0}}",
+      "prov:type": "plantdash:TruthFindingRun"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "plantdash:description": "Claude Code session that read the sources and recorded the claims, acting for the owner",
+      "prov:type": "prov:SoftwareAgent"
+    },
+    "plantdash:owner": {
+      "prov:type": "prov:Person"
+    },
+    "plantdash:truth-finding-script": {
+      "plantdash:algorithm": "CRH-style weighted median and vote, shrinkage toward priors",
+      "plantdash:version": "0.1.0",
+      "prov:type": "prov:SoftwareAgent"
+    }
+  },
+  "entity": {
+    "plantdash:claim-ifas-mango--spacing": {
+      "plantdash:evidence": "Leave 20 to 30 feet between the tree and buildings, power lines or other trees; midpoint recorded",
+      "plantdash:field": "spacing",
+      "plantdash:value": "300",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ifas-mango--zones-min": {
+      "plantdash:evidence": "Grows in USDA Hardiness Zones 10A through 11",
+      "plantdash:field": "zones.min",
+      "plantdash:value": "\"10a\"",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ifas-sarasota--spacing": {
+      "plantdash:evidence": "Standard mangos need about 25 to 30 feet of space; midpoint recorded",
+      "plantdash:field": "spacing",
+      "plantdash:value": "330",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:resolved-spacing": {
+      "plantdash:field": "spacing",
+      "plantdash:flags": "differs-from-guide",
+      "plantdash:spread": {
+        "$": "30",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "315",
+      "plantdash:voterWeights": "{\"ifas-mango\": 1, \"ifas-sarasota\": 1}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-zones-min": {
+      "plantdash:field": "zones.min",
+      "plantdash:flags": "single-source",
+      "plantdash:spread": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "\"10a\"",
+      "plantdash:voterWeights": "{\"ifas-mango\": 1}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:source-weight-ifas-mango": {
+      "plantdash:prior": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:reliability": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "prov:type": "plantdash:SourceWeight"
+    },
+    "plantdash:source-weight-ifas-sarasota": {
+      "plantdash:prior": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:reliability": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "prov:type": "plantdash:SourceWeight"
+    },
+    "plantdash:src-uf-ifas-extension-sarasota-county-summer-mango-mania-2025": {
+      "plantdash:region": "FL",
+      "plantdash:tier": "region-extension",
+      "prov:label": "UF/IFAS Extension Sarasota County, Summer Mango Mania (2025)",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "UF/IFAS Extension",
+      "schema:url": "https://blogs.ifas.ufl.edu/sarasotaco/2025/06/26/suncoast-grown-and-gathered-summer-mango-mania/"
+    },
+    "plantdash:src-uf-ifas-gardening-solutions-mango": {
+      "plantdash:region": "FL",
+      "plantdash:tier": "region-extension",
+      "prov:label": "UF/IFAS Gardening Solutions, Mango",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "UF/IFAS Extension",
+      "schema:url": "https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/mango/"
+    }
+  },
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "schema": "https://schema.org/"
+  },
+  "used": {
+    "_:id15": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ifas-mango--zones-min"
+    },
+    "_:id16": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ifas-mango--spacing"
+    },
+    "_:id17": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ifas-sarasota--spacing"
+    },
+    "_:id2": {
+      "prov:activity": "plantdash:retrieval-src-uf-ifas-gardening-solutions-mango",
+      "prov:entity": "plantdash:src-uf-ifas-gardening-solutions-mango",
+      "prov:type": "plantdash:read"
+    },
+    "_:id3": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-gardening-solutions-mango",
+      "prov:entity": "plantdash:src-uf-ifas-gardening-solutions-mango"
+    },
+    "_:id5": {
+      "prov:activity": "plantdash:retrieval-src-uf-ifas-extension-sarasota-county-summer-mango-mania-2025",
+      "prov:entity": "plantdash:src-uf-ifas-extension-sarasota-county-summer-mango-mania-2025",
+      "prov:type": "plantdash:read"
+    },
+    "_:id6": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-extension-sarasota-county-summer-mango-mania-2025",
+      "prov:entity": "plantdash:src-uf-ifas-extension-sarasota-county-summer-mango-mania-2025"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id14": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:agent": "plantdash:truth-finding-script"
+    },
+    "_:id4": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-gardening-solutions-mango",
+      "prov:agent": "plantdash:drafting-agent"
+    },
+    "_:id7": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-extension-sarasota-county-summer-mango-mania-2025",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasAttributedTo": {
+    "_:id19": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-zones-min"
+    },
+    "_:id22": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-spacing"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id10": {
+      "prov:generatedEntity": "plantdash:claim-ifas-mango--spacing",
+      "prov:usedEntity": "plantdash:src-uf-ifas-gardening-solutions-mango"
+    },
+    "_:id12": {
+      "prov:generatedEntity": "plantdash:claim-ifas-sarasota--spacing",
+      "prov:usedEntity": "plantdash:src-uf-ifas-extension-sarasota-county-summer-mango-mania-2025"
+    },
+    "_:id20": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-zones-min",
+      "prov:usedEntity": "plantdash:claim-ifas-mango--zones-min"
+    },
+    "_:id23": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-spacing",
+      "prov:usedEntity": "plantdash:claim-ifas-mango--spacing"
+    },
+    "_:id24": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-spacing",
+      "prov:usedEntity": "plantdash:claim-ifas-sarasota--spacing"
+    },
+    "_:id8": {
+      "prov:generatedEntity": "plantdash:claim-ifas-mango--zones-min",
+      "prov:usedEntity": "plantdash:src-uf-ifas-gardening-solutions-mango"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id11": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-gardening-solutions-mango",
+      "prov:entity": "plantdash:claim-ifas-mango--spacing"
+    },
+    "_:id13": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-extension-sarasota-county-summer-mango-mania-2025",
+      "prov:entity": "plantdash:claim-ifas-sarasota--spacing"
+    },
+    "_:id18": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-zones-min"
+    },
+    "_:id21": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-spacing"
+    },
+    "_:id25": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:source-weight-ifas-mango"
+    },
+    "_:id26": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:source-weight-ifas-sarasota"
+    },
+    "_:id9": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-gardening-solutions-mango",
+      "prov:entity": "plantdash:claim-ifas-mango--zones-min"
+    }
+  }
+}

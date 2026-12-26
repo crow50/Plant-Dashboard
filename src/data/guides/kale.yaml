@@ -43,6 +43,14 @@ sources:
     url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/
     accessed: 2026-12-26
     note: Florida cool-season brassica context
+  - name: "UF/IFAS Gardening Solutions, Kale"
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/kale/
+    accessed: 2026-12-26
+    note: "6 hours of direct sun; tolerant of light frost; cabbage looper control"
+  - name: "NC State Extension Gardener Plant Toolbox, Brassica oleracea"
+    url: https://plants.ces.ncsu.edu/plants/brassica-oleracea/
+    accessed: 2026-12-26
+    note: "zones 6a to 9b; planting space 12 in to 3 ft; no poison tags"
   - name: "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"
     url: https://mail.growables.org/informationVeg/documents/CompanionGuideUF.pdf
     accessed: 2026-12-26
@@ -216,5 +224,5 @@ reviews:
   core: null
   feeding: null
   companions: null
-revision: 2
+revision: 3
 revisedOn: 2026-12-26

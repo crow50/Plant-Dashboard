@@ -39,6 +39,10 @@ sources:
     url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/tropical-spinaches/
     accessed: 2026-12-26
     note: Florida summer leafy-green growing context
+  - name: "Outbreak of bronchiolitis obliterans associated with consumption of Sauropus androgynus in Taiwan (The Lancet, 1996)"
+    url: https://doi.org/10.1016/s0140-6736(96)00450-3
+    accessed: 2026-12-26
+    note: "title and record read via Crossref; abstract not available"
   - name: "CIFOR-ICRAF and IPB studies of katuk in agroforestry and shade (seen in search results; the poster itself returned 401)"
     url: https://cifor-icraf.org/publications/sea/Publications/files/poster/PO0258-10.pdf
     accessed: 2026-12-26
@@ -71,5 +75,5 @@ reviews:
   core: null
   feeding: null
   companions: null
-revision: 2
+revision: 3
 revisedOn: 2026-12-26

@@ -1,0 +1,380 @@
+{
+  "actedOnBehalfOf": {
+    "_:id1": {
+      "prov:delegate": "plantdash:drafting-agent",
+      "prov:responsible": "plantdash:owner"
+    }
+  },
+  "activity": {
+    "plantdash:extraction-src-nc-state-extension-gardener-plant-toolbox-luffa-aegyptiaca": {
+      "prov:endTime": "2026-12-26T00:00:00+00:00",
+      "prov:type": "plantdash:Extraction"
+    },
+    "plantdash:extraction-src-uf-ifas-angled-luffa-hs1285": {
+      "prov:endTime": "2026-12-26T00:00:00+00:00",
+      "prov:type": "plantdash:Extraction"
+    },
+    "plantdash:retrieval-src-nc-state-extension-gardener-plant-toolbox-luffa-aegyptiaca": {
+      "prov:endTime": "2026-12-26T00:00:00+00:00",
+      "prov:type": "plantdash:Retrieval"
+    },
+    "plantdash:retrieval-src-uf-ifas-angled-luffa-hs1285": {
+      "prov:endTime": "2026-12-26T00:00:00+00:00",
+      "prov:type": "plantdash:Retrieval"
+    },
+    "plantdash:truth-finding-run": {
+      "plantdash:algorithm": "CRH-style weighted median and vote, shrinkage toward priors",
+      "plantdash:converged": true,
+      "plantdash:rounds": {
+        "$": "2",
+        "type": "xsd:int"
+      },
+      "plantdash:settings": "{\"domains\": [{\"host\": \"ifas.ufl.edu\", \"publisher\": \"UF/IFAS Extension\", \"region\": \"FL\", \"tier\": \"region-extension\"}, {\"host\": \"ces.ncsu.edu\", \"publisher\": \"NC State Extension\", \"region\": \"NC\", \"tier\": \"other-extension\"}, {\"host\": \"clemson.edu\", \"publisher\": \"Clemson HGIC\", \"region\": \"SC\", \"tier\": \"other-extension\"}, {\"host\": \"uga.edu\", \"publisher\": \"UGA Extension\", \"region\": \"GA\", \"tier\": \"other-extension\"}, {\"host\": \"psu.edu\", \"publisher\": \"Penn State Extension\", \"region\": \"PA\", \"tier\": \"other-extension\"}, {\"host\": \"umn.edu\", \"publisher\": \"University of Minnesota Extension\", \"region\": \"MN\", \"tier\": \"other-extension\"}, {\"host\": \"arizona.edu\", \"publisher\": \"University of Arizona Extension\", \"region\": \"AZ\", \"tier\": \"other-extension\"}, {\"host\": \"tamu.edu\", \"publisher\": \"Texas A&M AgriLife\", \"region\": \"TX\", \"tier\": \"other-extension\"}, {\"host\": \"oregonstate.edu\", \"publisher\": \"Oregon State University\", \"region\": \"OR\", \"tier\": \"other-extension\"}, {\"host\": \"msstate.edu\", \"publisher\": \"Mississippi State Extension\", \"region\": \"MS\", \"tier\": \"other-extension\"}, {\"host\": \"ext.vt.edu\", \"publisher\": \"Virginia Cooperative Extension\", \"region\": \"VA\", \"tier\": \"other-extension\"}, {\"host\": \"aspca.org\", \"publisher\": \"ASPCA\", \"region\": \"US\", \"tier\": \"garden-or-database\"}, {\"host\": \"nih.gov\", \"publisher\": \"US National Institutes of Health\", \"region\": \"US\", \"tier\": \"garden-or-database\"}, {\"host\": \"usda.gov\", \"publisher\": \"USDA\", \"region\": \"US\", \"tier\": \"garden-or-database\"}, {\"host\": \"doi.org\", \"publisher\": \"Peer-reviewed\", \"region\": \"INT\", \"tier\": \"region-extension\"}, {\"host\": \"mdpi.com\", \"publisher\": \"Peer-reviewed\", \"region\": \"INT\", \"tier\": \"region-extension\"}], \"guideTiers\": {\"high\": \"other-extension\", \"low\": \"other\", \"middle\": \"nursery-or-grower\"}, \"loop\": {\"confidenceK\": 3, \"epsilon\": 0.001, \"maxRounds\": 20}, \"neighbours\": {\"FL\": [\"GA\", \"AL\"]}, \"regionFit\": {\"elsewhere\": 0.4, \"neighbouring\": 0.7, \"same\": 1.0}, \"thresholds\": {\"lowSupport\": 0.6, \"numberTolerance\": 0.05}, \"tiers\": {\"garden-or-database\": 0.7, \"nursery-or-grower\": 0.5, \"other\": 0.3, \"other-extension\": 0.8, \"region-extension\": 1.0}}",
+      "prov:type": "plantdash:TruthFindingRun"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "plantdash:description": "Claude Code session that read the sources and recorded the claims, acting for the owner",
+      "prov:type": "prov:SoftwareAgent"
+    },
+    "plantdash:owner": {
+      "prov:type": "prov:Person"
+    },
+    "plantdash:truth-finding-script": {
+      "plantdash:algorithm": "CRH-style weighted median and vote, shrinkage toward priors",
+      "plantdash:version": "0.1.0",
+      "prov:type": "prov:SoftwareAgent"
+    }
+  },
+  "entity": {
+    "plantdash:claim-ifas-hs1285--soilPh-max": {
+      "plantdash:evidence": "Target soil pH of 6.0 to 6.5",
+      "plantdash:field": "soilPh.max",
+      "plantdash:value": "6.5",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ifas-hs1285--soilPh-min": {
+      "plantdash:evidence": "Target soil pH of 6.0 to 6.5",
+      "plantdash:field": "soilPh.min",
+      "plantdash:value": "6",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ifas-hs1285--spacing": {
+      "plantdash:evidence": "Plants usually 3 feet apart in rows 6 feet apart",
+      "plantdash:field": "spacing",
+      "plantdash:value": "36",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ncsu-la--zones-max": {
+      "plantdash:evidence": "Listed zones 8a to 11b",
+      "plantdash:field": "zones.max",
+      "plantdash:value": "\"11b\"",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ncsu-la--zones-min": {
+      "plantdash:evidence": "Listed zones 8a to 11b",
+      "plantdash:field": "zones.min",
+      "plantdash:value": "\"8a\"",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:resolved-soilPh-max": {
+      "plantdash:field": "soilPh.max",
+      "plantdash:flags": "single-source",
+      "plantdash:spread": {
+        "$": "0",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "6.5",
+      "plantdash:voterWeights": "{\"ifas-hs1285\": 1}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-soilPh-min": {
+      "plantdash:field": "soilPh.min",
+      "plantdash:flags": "single-source",
+      "plantdash:spread": {
+        "$": "0",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "6",
+      "plantdash:voterWeights": "{\"ifas-hs1285\": 1}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-spacing": {
+      "plantdash:field": "spacing",
+      "plantdash:flags": "single-source",
+      "plantdash:spread": {
+        "$": "0",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "36",
+      "plantdash:voterWeights": "{\"ifas-hs1285\": 1}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-zones-max": {
+      "plantdash:field": "zones.max",
+      "plantdash:flags": "single-source",
+      "plantdash:spread": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "\"11b\"",
+      "plantdash:voterWeights": "{\"ncsu-la\": 0.32}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-zones-min": {
+      "plantdash:field": "zones.min",
+      "plantdash:flags": "single-source",
+      "plantdash:spread": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "\"8a\"",
+      "plantdash:voterWeights": "{\"ncsu-la\": 0.32}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:source-weight-ifas-hs1285": {
+      "plantdash:prior": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:reliability": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "prov:type": "plantdash:SourceWeight"
+    },
+    "plantdash:source-weight-ncsu-la": {
+      "plantdash:prior": {
+        "$": "0.32",
+        "type": "xsd:double"
+      },
+      "plantdash:reliability": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:weight": {
+        "$": "0.32",
+        "type": "xsd:double"
+      },
+      "prov:type": "plantdash:SourceWeight"
+    },
+    "plantdash:src-nc-state-extension-gardener-plant-toolbox-luffa-aegyptiaca": {
+      "plantdash:region": "NC",
+      "plantdash:tier": "other-extension",
+      "prov:label": "NC State Extension Gardener Plant Toolbox, Luffa aegyptiaca",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "NC State Extension",
+      "schema:url": "https://plants.ces.ncsu.edu/plants/luffa-aegyptiaca/"
+    },
+    "plantdash:src-uf-ifas-angled-luffa-hs1285": {
+      "plantdash:region": "FL",
+      "plantdash:tier": "region-extension",
+      "prov:label": "UF/IFAS, Angled Luffa (HS1285)",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "UF/IFAS Extension",
+      "schema:url": "https://edis.ifas.ufl.edu/publication/HS1285/pdf"
+    }
+  },
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "schema": "https://schema.org/"
+  },
+  "used": {
+    "_:id19": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ncsu-la--zones-min"
+    },
+    "_:id2": {
+      "prov:activity": "plantdash:retrieval-src-uf-ifas-angled-luffa-hs1285",
+      "prov:entity": "plantdash:src-uf-ifas-angled-luffa-hs1285",
+      "prov:type": "plantdash:read"
+    },
+    "_:id20": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ncsu-la--zones-max"
+    },
+    "_:id21": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ifas-hs1285--spacing"
+    },
+    "_:id22": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ifas-hs1285--soilPh-min"
+    },
+    "_:id23": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ifas-hs1285--soilPh-max"
+    },
+    "_:id3": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-angled-luffa-hs1285",
+      "prov:entity": "plantdash:src-uf-ifas-angled-luffa-hs1285"
+    },
+    "_:id5": {
+      "prov:activity": "plantdash:retrieval-src-nc-state-extension-gardener-plant-toolbox-luffa-aegyptiaca",
+      "prov:entity": "plantdash:src-nc-state-extension-gardener-plant-toolbox-luffa-aegyptiaca",
+      "prov:type": "plantdash:read"
+    },
+    "_:id6": {
+      "prov:activity": "plantdash:extraction-src-nc-state-extension-gardener-plant-toolbox-luffa-aegyptiaca",
+      "prov:entity": "plantdash:src-nc-state-extension-gardener-plant-toolbox-luffa-aegyptiaca"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id18": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:agent": "plantdash:truth-finding-script"
+    },
+    "_:id4": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-angled-luffa-hs1285",
+      "prov:agent": "plantdash:drafting-agent"
+    },
+    "_:id7": {
+      "prov:activity": "plantdash:extraction-src-nc-state-extension-gardener-plant-toolbox-luffa-aegyptiaca",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasAttributedTo": {
+    "_:id25": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-zones-min"
+    },
+    "_:id28": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-zones-max"
+    },
+    "_:id31": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-spacing"
+    },
+    "_:id34": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-soilPh-min"
+    },
+    "_:id37": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-soilPh-max"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id10": {
+      "prov:generatedEntity": "plantdash:claim-ncsu-la--zones-max",
+      "prov:usedEntity": "plantdash:src-nc-state-extension-gardener-plant-toolbox-luffa-aegyptiaca"
+    },
+    "_:id12": {
+      "prov:generatedEntity": "plantdash:claim-ifas-hs1285--spacing",
+      "prov:usedEntity": "plantdash:src-uf-ifas-angled-luffa-hs1285"
+    },
+    "_:id14": {
+      "prov:generatedEntity": "plantdash:claim-ifas-hs1285--soilPh-min",
+      "prov:usedEntity": "plantdash:src-uf-ifas-angled-luffa-hs1285"
+    },
+    "_:id16": {
+      "prov:generatedEntity": "plantdash:claim-ifas-hs1285--soilPh-max",
+      "prov:usedEntity": "plantdash:src-uf-ifas-angled-luffa-hs1285"
+    },
+    "_:id26": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-zones-min",
+      "prov:usedEntity": "plantdash:claim-ncsu-la--zones-min"
+    },
+    "_:id29": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-zones-max",
+      "prov:usedEntity": "plantdash:claim-ncsu-la--zones-max"
+    },
+    "_:id32": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-spacing",
+      "prov:usedEntity": "plantdash:claim-ifas-hs1285--spacing"
+    },
+    "_:id35": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-soilPh-min",
+      "prov:usedEntity": "plantdash:claim-ifas-hs1285--soilPh-min"
+    },
+    "_:id38": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-soilPh-max",
+      "prov:usedEntity": "plantdash:claim-ifas-hs1285--soilPh-max"
+    },
+    "_:id8": {
+      "prov:generatedEntity": "plantdash:claim-ncsu-la--zones-min",
+      "prov:usedEntity": "plantdash:src-nc-state-extension-gardener-plant-toolbox-luffa-aegyptiaca"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id11": {
+      "prov:activity": "plantdash:extraction-src-nc-state-extension-gardener-plant-toolbox-luffa-aegyptiaca",
+      "prov:entity": "plantdash:claim-ncsu-la--zones-max"
+    },
+    "_:id13": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-angled-luffa-hs1285",
+      "prov:entity": "plantdash:claim-ifas-hs1285--spacing"
+    },
+    "_:id15": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-angled-luffa-hs1285",
+      "prov:entity": "plantdash:claim-ifas-hs1285--soilPh-min"
+    },
+    "_:id17": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-angled-luffa-hs1285",
+      "prov:entity": "plantdash:claim-ifas-hs1285--soilPh-max"
+    },
+    "_:id24": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-zones-min"
+    },
+    "_:id27": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-zones-max"
+    },
+    "_:id30": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-spacing"
+    },
+    "_:id33": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-soilPh-min"
+    },
+    "_:id36": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-soilPh-max"
+    },
+    "_:id39": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:source-weight-ifas-hs1285"
+    },
+    "_:id40": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:source-weight-ncsu-la"
+    },
+    "_:id9": {
+      "prov:activity": "plantdash:extraction-src-nc-state-extension-gardener-plant-toolbox-luffa-aegyptiaca",
+      "prov:entity": "plantdash:claim-ncsu-la--zones-min"
+    }
+  }
+}

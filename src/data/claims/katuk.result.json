@@ -1,0 +1,60 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "lancet96",
+      "tier": 1,
+      "regionFit": 0.4,
+      "prior": 0.4,
+      "reliability": 1,
+      "weight": 0.4,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "toxicity.people.status",
+      "kind": "category",
+      "guideValue": "reported",
+      "merged": [],
+      "pick": "reported",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "lancet96",
+          "value": "reported",
+          "weight": 0.4,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "lancet96",
+        "name": "Outbreak of bronchiolitis obliterans associated with consumption of Sauropus androgynus in Taiwan (The Lancet, 1996)",
+        "url": "https://doi.org/10.1016/s0140-6736(96)00450-3",
+        "publisher": "Peer-reviewed",
+        "tier": "region-extension",
+        "region": {
+          "state": "INT"
+        },
+        "accessed": "2026-12-26"
+      }
+    ],
+    "claims": [
+      {
+        "source": "lancet96",
+        "object": "toxicity.people.status",
+        "value": "reported",
+        "evidence": "Title: outbreak of bronchiolitis obliterans associated with consumption of Sauropus androgynus in Taiwan (abstract not available through Crossref)"
+      }
+    ]
+  }
+}
