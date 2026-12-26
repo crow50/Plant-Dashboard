@@ -1,0 +1,20 @@
+# Claims behind the culinary-rosemary guide (issue #106), from docs/guides/crosscheck/culinary-rosemary.md.
+# Only what a source that was read says is recorded.
+guide: culinary-rosemary
+region: { state: FL, zone: 9b }
+sources:
+  gs0: "UF/IFAS Gardening Solutions, Rosemary"
+  tamu1: "Texas A&M AgriLife Extension, Easy Gardening Rosemary (EHT-039)"
+  ncsu2: "NC State Extension Gardener Plant Toolbox, Salvia rosmarinus"
+  aspca4: "ASPCA Animal Poison Control, Toxic and Non-toxic Plants, Rosemary"
+claims:
+  zones.min: { ncsu2: "8a", tamu1: { value: "7a", note: "\"zone 7 and warmer\"" } }
+  zones.max: { ncsu2: "10b" }
+  sun: { gs0: "full-sun", tamu1: "full-sun", ncsu2: "full-sun" }
+  soilPh.min: { tamu1: 6.0 }
+  soilPh.max: { tamu1: 7.0, ncsu2: { value: 6.0, note: "\"acidic, below 6.0\"" } }
+  spacing: { ncsu2: { value: 54, note: "\"3 to 6 ft spacing\", midpoint" } }
+  tasks.water.everyDays: { tamu1: { value: 10, note: "every 1 to 2 weeks" }, gs0: { value: 10, note: "every 1 to 2 weeks" }, ncsu2: { value: 10, note: "every 1 to 2 weeks" } }
+  tasks.feed.everyDays: { tamu1: { value: 365, note: "once in early spring" } }
+  toxicity.people.status: { aspca4: "none-found", ncsu2: "none-found" }
+  toxicity.pets.status: { aspca4: "none-found", ncsu2: "none-found" }

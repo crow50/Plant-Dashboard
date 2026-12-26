@@ -1,0 +1,443 @@
+{
+  "rounds": 3,
+  "converged": true,
+  "sources": [
+    {
+      "id": "ifas0",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 0.580973,
+      "weight": 0.580973,
+      "counted": 3
+    },
+    {
+      "id": "gs1",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 1
+    },
+    {
+      "id": "ctahr2",
+      "tier": 0.3,
+      "regionFit": 0.4,
+      "prior": 0.12,
+      "reliability": 0.594492,
+      "weight": 0.071339,
+      "counted": 3
+    },
+    {
+      "id": "ucanr3",
+      "tier": 0.3,
+      "regionFit": 0.4,
+      "prior": 0.12,
+      "reliability": 0.473101,
+      "weight": 0.056772,
+      "counted": 4
+    },
+    {
+      "id": "pmc4",
+      "tier": 0.7,
+      "regionFit": 0.4,
+      "prior": 0.28,
+      "reliability": 1,
+      "weight": 0.28,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "zones.min",
+      "kind": "category",
+      "guideValue": "10a",
+      "merged": [],
+      "pick": "10a",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "gs1",
+          "value": "10a",
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "zones.max",
+      "kind": "category",
+      "guideValue": "11b",
+      "merged": [],
+      "pick": "11b",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "gs1",
+          "value": "11b",
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "minTempF",
+      "kind": "number",
+      "guideValue": 32,
+      "merged": [],
+      "pick": 32,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ifas0",
+          "value": 32,
+          "weight": 0.580973,
+          "agrees": true
+        },
+        {
+          "source": "ucanr3",
+          "value": 32,
+          "weight": 0.056772,
+          "agrees": true
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "chillHours",
+      "kind": "number",
+      "guideValue": 100,
+      "merged": [],
+      "pick": 150,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ucanr3",
+          "value": 150,
+          "weight": 0.056772,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source",
+        "differs-from-guide"
+      ]
+    },
+    {
+      "id": "soilPh.min",
+      "kind": "number",
+      "guideValue": 5,
+      "merged": [],
+      "pick": 5,
+      "support": 0.919936,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ifas0",
+          "value": 5,
+          "weight": 0.580973,
+          "agrees": true
+        },
+        {
+          "source": "ctahr2",
+          "value": 5,
+          "weight": 0.071339,
+          "agrees": true
+        },
+        {
+          "source": "ucanr3",
+          "value": 6,
+          "weight": 0.056772,
+          "agrees": false
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "soilPh.max",
+      "kind": "number",
+      "guideValue": 6.5,
+      "merged": [],
+      "pick": 5.5,
+      "support": 0.556853,
+      "spread": 2,
+      "voters": [
+        {
+          "source": "ctahr2",
+          "value": 5.5,
+          "weight": 0.071339,
+          "agrees": true
+        },
+        {
+          "source": "ucanr3",
+          "value": 7.5,
+          "weight": 0.056772,
+          "agrees": false
+        }
+      ],
+      "flags": [
+        "low-support",
+        "differs-from-guide"
+      ]
+    },
+    {
+      "id": "spacing",
+      "kind": "number",
+      "guideValue": 300,
+      "merged": [],
+      "pick": 300,
+      "support": 0.618327,
+      "spread": 30,
+      "voters": [
+        {
+          "source": "ifas0",
+          "value": 330,
+          "weight": 0.580973,
+          "agrees": false
+        },
+        {
+          "source": "gs1",
+          "value": 300,
+          "weight": 1,
+          "agrees": true
+        },
+        {
+          "source": "ucanr3",
+          "value": 300,
+          "weight": 0.056772,
+          "agrees": true
+        },
+        {
+          "source": "ctahr2",
+          "value": 324,
+          "weight": 0.071339,
+          "agrees": false
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "tasks.feed.everyDays",
+      "kind": "number",
+      "guideValue": 56,
+      "merged": [],
+      "pick": 56,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ifas0",
+          "value": 56,
+          "weight": 0.580973,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "maxRate.amount",
+      "kind": "number",
+      "guideValue": 3,
+      "merged": [],
+      "pick": 3,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ifas0",
+          "value": 3,
+          "weight": 0.580973,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "toxicity.people.status",
+      "kind": "category",
+      "guideValue": "reported",
+      "merged": [],
+      "pick": "reported",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "pmc4",
+          "value": "reported",
+          "weight": 0.28,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "ifas0",
+        "name": "UF/IFAS, Lychee Growing in the Florida Home Landscape (MG051)",
+        "url": "https://ask.ifas.ufl.edu/publication/MG051",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-18"
+      },
+      {
+        "id": "gs1",
+        "name": "UF/IFAS Gardening Solutions, Lychee",
+        "url": "https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/lychee/",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-18"
+      },
+      {
+        "id": "ctahr2",
+        "name": "University of Hawaii CTAHR, Growing Lychee in Hawaii (F&N-2)",
+        "url": "https://www3.ctahr.hawaii.edu/oc/freepubs/pdf/f_n-2.pdf",
+        "tier": "other",
+        "region": {
+          "state": "INT"
+        },
+        "accessed": "2026-12-18"
+      },
+      {
+        "id": "ucanr3",
+        "name": "UC Cooperative Extension Ventura County, Lychee",
+        "url": "https://ucanr.edu/county/cooperative-extension-ventura-county/lychee",
+        "tier": "other",
+        "region": {
+          "state": "INT"
+        },
+        "accessed": "2026-12-18"
+      },
+      {
+        "id": "pmc4",
+        "name": "Spencer, Palmer and Mazumder, Emerging Infectious Diseases 21(5), 2015: Probable toxic cause for suspected lychee-linked viral encephalitis",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4412228",
+        "publisher": "US National Institutes of Health",
+        "tier": "garden-or-database",
+        "region": {
+          "state": "US"
+        },
+        "accessed": "2026-12-26"
+      }
+    ],
+    "claims": [
+      {
+        "source": "gs1",
+        "object": "zones.min",
+        "value": "10a"
+      },
+      {
+        "source": "gs1",
+        "object": "zones.max",
+        "value": "11b"
+      },
+      {
+        "source": "ifas0",
+        "object": "minTempF",
+        "value": 32,
+        "note": "young trees hurt at 28 to 32 F"
+      },
+      {
+        "source": "ucanr3",
+        "object": "minTempF",
+        "value": 32,
+        "note": "protect while young"
+      },
+      {
+        "source": "ucanr3",
+        "object": "chillHours",
+        "value": 150,
+        "note": "100 to 200 chill hours"
+      },
+      {
+        "source": "ifas0",
+        "object": "soilPh.min",
+        "value": 5,
+        "note": "acid sands"
+      },
+      {
+        "source": "ctahr2",
+        "object": "soilPh.min",
+        "value": 5
+      },
+      {
+        "source": "ucanr3",
+        "object": "soilPh.min",
+        "value": 6
+      },
+      {
+        "source": "ctahr2",
+        "object": "soilPh.max",
+        "value": 5.5
+      },
+      {
+        "source": "ucanr3",
+        "object": "soilPh.max",
+        "value": 7.5
+      },
+      {
+        "source": "ifas0",
+        "object": "spacing",
+        "value": 330,
+        "note": "midpoint of 25 to 30 ft"
+      },
+      {
+        "source": "gs1",
+        "object": "spacing",
+        "value": 300
+      },
+      {
+        "source": "ucanr3",
+        "object": "spacing",
+        "value": 300,
+        "note": "midpoint of 20 to 30 ft"
+      },
+      {
+        "source": "ctahr2",
+        "object": "spacing",
+        "value": 324,
+        "note": "18 to 36 ft by variety, midpoint"
+      },
+      {
+        "source": "ifas0",
+        "object": "tasks.feed.everyDays",
+        "value": 56,
+        "note": "every 8 weeks while young"
+      },
+      {
+        "source": "ifas0",
+        "object": "maxRate.amount",
+        "value": 3
+      },
+      {
+        "source": "pmc4",
+        "object": "toxicity.people.status",
+        "value": "reported"
+      }
+    ]
+  }
+}

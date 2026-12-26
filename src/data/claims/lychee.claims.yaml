@@ -1,0 +1,21 @@
+# Claims behind the lychee guide (issue #106), from docs/guides/crosscheck/lychee.md.
+# Only what a source that was read says is recorded.
+guide: lychee
+region: { state: FL, zone: 9b }
+sources:
+  ifas0: "UF/IFAS, Lychee Growing in the Florida Home Landscape (MG051)"
+  gs1: "UF/IFAS Gardening Solutions, Lychee"
+  ctahr2: "University of Hawaii CTAHR, Growing Lychee in Hawaii (F&N-2)"
+  ucanr3: "UC Cooperative Extension Ventura County, Lychee"
+  pmc4: "Spencer, Palmer and Mazumder, Emerging Infectious Diseases 21(5), 2015: Probable toxic cause for suspected lychee-linked viral encephalitis"
+claims:
+  zones.min: { gs1: "10a" }
+  zones.max: { gs1: "11b" }
+  minTempF: { ifas0: { value: 32, note: "young trees hurt at 28 to 32 F" }, ucanr3: { value: 32, note: "protect while young" } }
+  chillHours: { ucanr3: { value: 150, note: "100 to 200 chill hours" } }
+  soilPh.min: { ifas0: { value: 5.0, note: "acid sands" }, ctahr2: 5.0, ucanr3: 6.0 }
+  soilPh.max: { ctahr2: 5.5, ucanr3: 7.5 }
+  spacing: { ifas0: { value: 330, note: "midpoint of 25 to 30 ft" }, gs1: 300, ucanr3: { value: 300, note: "midpoint of 20 to 30 ft" }, ctahr2: { value: 324, note: "18 to 36 ft by variety, midpoint" } }
+  tasks.feed.everyDays: { ifas0: { value: 56, note: "every 8 weeks while young" } }
+  maxRate.amount: { ifas0: 3 }
+  toxicity.people.status: { pmc4: "reported" }

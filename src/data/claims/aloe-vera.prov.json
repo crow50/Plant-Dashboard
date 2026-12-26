@@ -1,0 +1,681 @@
+{
+  "actedOnBehalfOf": {
+    "_:id1": {
+      "prov:delegate": "plantdash:drafting-agent",
+      "prov:responsible": "plantdash:owner"
+    }
+  },
+  "activity": {
+    "plantdash:extraction-src-aspca-animal-poison-control-toxic-and-non-toxic-plants-barbados-aloe": {
+      "prov:endTime": "2026-12-26T00:00:00+00:00",
+      "prov:type": "plantdash:Extraction"
+    },
+    "plantdash:extraction-src-nc-state-extension-gardener-plant-toolbox-aloe-vera": {
+      "prov:endTime": "2026-12-19T00:00:00+00:00",
+      "prov:type": "plantdash:Extraction"
+    },
+    "plantdash:extraction-src-nih-national-center-for-complementary-and-integrative-health-aloe-vera": {
+      "prov:endTime": "2026-12-19T00:00:00+00:00",
+      "prov:type": "plantdash:Extraction"
+    },
+    "plantdash:extraction-src-university-of-arizona-cooperative-extension-aloe-vera-backyard-gardener-2024": {
+      "prov:endTime": "2026-12-19T00:00:00+00:00",
+      "prov:type": "plantdash:Extraction"
+    },
+    "plantdash:extraction-src-university-of-north-florida-botanical-garden-aloe-vera": {
+      "prov:endTime": "2026-12-19T00:00:00+00:00",
+      "prov:type": "plantdash:Extraction"
+    },
+    "plantdash:retrieval-src-aspca-animal-poison-control-toxic-and-non-toxic-plants-barbados-aloe": {
+      "prov:endTime": "2026-12-26T00:00:00+00:00",
+      "prov:type": "plantdash:Retrieval"
+    },
+    "plantdash:retrieval-src-nc-state-extension-gardener-plant-toolbox-aloe-vera": {
+      "prov:endTime": "2026-12-19T00:00:00+00:00",
+      "prov:type": "plantdash:Retrieval"
+    },
+    "plantdash:retrieval-src-nih-national-center-for-complementary-and-integrative-health-aloe-vera": {
+      "prov:endTime": "2026-12-19T00:00:00+00:00",
+      "prov:type": "plantdash:Retrieval"
+    },
+    "plantdash:retrieval-src-university-of-arizona-cooperative-extension-aloe-vera-backyard-gardener-2024": {
+      "prov:endTime": "2026-12-19T00:00:00+00:00",
+      "prov:type": "plantdash:Retrieval"
+    },
+    "plantdash:retrieval-src-university-of-north-florida-botanical-garden-aloe-vera": {
+      "prov:endTime": "2026-12-19T00:00:00+00:00",
+      "prov:type": "plantdash:Retrieval"
+    },
+    "plantdash:review-feeding": {
+      "prov:endTime": "2026-12-20T00:00:00+00:00",
+      "prov:type": "plantdash:Review"
+    },
+    "plantdash:truth-finding-run": {
+      "plantdash:algorithm": "CRH-style weighted median and vote, shrinkage toward priors",
+      "plantdash:converged": true,
+      "plantdash:rounds": {
+        "$": "2",
+        "type": "xsd:int"
+      },
+      "plantdash:settings": "{\"domains\": [{\"host\": \"ifas.ufl.edu\", \"publisher\": \"UF/IFAS Extension\", \"region\": \"FL\", \"tier\": \"region-extension\"}, {\"host\": \"ces.ncsu.edu\", \"publisher\": \"NC State Extension\", \"region\": \"NC\", \"tier\": \"other-extension\"}, {\"host\": \"clemson.edu\", \"publisher\": \"Clemson HGIC\", \"region\": \"SC\", \"tier\": \"other-extension\"}, {\"host\": \"uga.edu\", \"publisher\": \"UGA Extension\", \"region\": \"GA\", \"tier\": \"other-extension\"}, {\"host\": \"psu.edu\", \"publisher\": \"Penn State Extension\", \"region\": \"PA\", \"tier\": \"other-extension\"}, {\"host\": \"umn.edu\", \"publisher\": \"University of Minnesota Extension\", \"region\": \"MN\", \"tier\": \"other-extension\"}, {\"host\": \"arizona.edu\", \"publisher\": \"University of Arizona Extension\", \"region\": \"AZ\", \"tier\": \"other-extension\"}, {\"host\": \"tamu.edu\", \"publisher\": \"Texas A&M AgriLife\", \"region\": \"TX\", \"tier\": \"other-extension\"}, {\"host\": \"oregonstate.edu\", \"publisher\": \"Oregon State University\", \"region\": \"OR\", \"tier\": \"other-extension\"}, {\"host\": \"msstate.edu\", \"publisher\": \"Mississippi State Extension\", \"region\": \"MS\", \"tier\": \"other-extension\"}, {\"host\": \"ext.vt.edu\", \"publisher\": \"Virginia Cooperative Extension\", \"region\": \"VA\", \"tier\": \"other-extension\"}, {\"host\": \"aspca.org\", \"publisher\": \"ASPCA\", \"region\": \"US\", \"tier\": \"garden-or-database\"}, {\"host\": \"nih.gov\", \"publisher\": \"US National Institutes of Health\", \"region\": \"US\", \"tier\": \"garden-or-database\"}, {\"host\": \"usda.gov\", \"publisher\": \"USDA\", \"region\": \"US\", \"tier\": \"garden-or-database\"}, {\"host\": \"doi.org\", \"publisher\": \"Peer-reviewed\", \"region\": \"INT\", \"tier\": \"region-extension\"}, {\"host\": \"mdpi.com\", \"publisher\": \"Peer-reviewed\", \"region\": \"INT\", \"tier\": \"region-extension\"}], \"guideTiers\": {\"high\": \"other-extension\", \"low\": \"other\", \"middle\": \"nursery-or-grower\"}, \"loop\": {\"confidenceK\": 3, \"epsilon\": 0.001, \"maxRounds\": 20}, \"neighbours\": {\"FL\": [\"GA\", \"AL\"]}, \"regionFit\": {\"elsewhere\": 0.4, \"neighbouring\": 0.7, \"same\": 1.0}, \"thresholds\": {\"lowSupport\": 0.6, \"numberTolerance\": 0.05}, \"tiers\": {\"garden-or-database\": 0.7, \"nursery-or-grower\": 0.5, \"other\": 0.3, \"other-extension\": 0.8, \"region-extension\": 1.0}}",
+      "prov:type": "plantdash:TruthFindingRun"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "plantdash:description": "Claude Code session that read the sources and recorded the claims, acting for the owner",
+      "prov:type": "prov:SoftwareAgent"
+    },
+    "plantdash:owner": {
+      "prov:type": "prov:Person"
+    },
+    "plantdash:truth-finding-script": {
+      "plantdash:algorithm": "CRH-style weighted median and vote, shrinkage toward priors",
+      "plantdash:version": "0.1.0",
+      "prov:type": "prov:SoftwareAgent"
+    }
+  },
+  "entity": {
+    "plantdash:claim-aspca9--toxicity-pets-status": {
+      "plantdash:field": "toxicity.pets.status",
+      "plantdash:value": "\"reported\"",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-nccih5--toxicity-people-status": {
+      "plantdash:field": "toxicity.people.status",
+      "plantdash:value": "\"reported\"",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ncsu0--minTempF": {
+      "plantdash:field": "minTempF",
+      "plantdash:note": "\"frost hurts leaves\"",
+      "plantdash:value": "32",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ncsu0--spacing": {
+      "plantdash:field": "spacing",
+      "plantdash:value": "24",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ncsu0--sun": {
+      "plantdash:field": "sun",
+      "plantdash:value": "\"full-sun\"",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ncsu0--toxicity-pets-status": {
+      "plantdash:field": "toxicity.pets.status",
+      "plantdash:value": "\"reported\"",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ua8--minTempF": {
+      "plantdash:field": "minTempF",
+      "plantdash:note": "no chance of freezing",
+      "plantdash:value": "32",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ua8--tasks-feed-everyDays": {
+      "plantdash:field": "tasks.feed.everyDays",
+      "plantdash:note": "one light spring feed",
+      "plantdash:value": "365",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-unf1--minTempF": {
+      "plantdash:field": "minTempF",
+      "plantdash:note": "\"survives the mid 20s\" in Jacksonville",
+      "plantdash:value": "25",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-unf1--sun": {
+      "plantdash:field": "sun",
+      "plantdash:value": "\"full-sun\"",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:resolved-minTempF": {
+      "plantdash:field": "minTempF",
+      "plantdash:flags": "",
+      "plantdash:spread": {
+        "$": "7",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "0.89885",
+        "type": "xsd:double"
+      },
+      "plantdash:value": "32",
+      "plantdash:voterWeights": "{\"ncsu0\": 0.32, \"ua8\": 0.32, \"unf1\": 0.072021}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-spacing": {
+      "plantdash:field": "spacing",
+      "plantdash:flags": "single-source",
+      "plantdash:spread": {
+        "$": "0",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "24",
+      "plantdash:voterWeights": "{\"ncsu0\": 0.32}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-sun": {
+      "plantdash:field": "sun",
+      "plantdash:flags": "",
+      "plantdash:spread": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "\"full-sun\"",
+      "plantdash:voterWeights": "{\"ncsu0\": 0.32, \"unf1\": 0.072021}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-tasks-feed-everyDays": {
+      "plantdash:field": "tasks.feed.everyDays",
+      "plantdash:flags": "single-source",
+      "plantdash:spread": {
+        "$": "0",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "365",
+      "plantdash:voterWeights": "{\"ua8\": 0.32}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-toxicity-people-status": {
+      "plantdash:field": "toxicity.people.status",
+      "plantdash:flags": "single-source",
+      "plantdash:spread": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "\"reported\"",
+      "plantdash:voterWeights": "{\"nccih5\": 0.28}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-toxicity-pets-status": {
+      "plantdash:field": "toxicity.pets.status",
+      "plantdash:flags": "",
+      "plantdash:spread": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "\"reported\"",
+      "plantdash:voterWeights": "{\"aspca9\": 0.28, \"ncsu0\": 0.32}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:source-weight-aspca9": {
+      "plantdash:prior": {
+        "$": "0.28",
+        "type": "xsd:double"
+      },
+      "plantdash:reliability": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:weight": {
+        "$": "0.28",
+        "type": "xsd:double"
+      },
+      "prov:type": "plantdash:SourceWeight"
+    },
+    "plantdash:source-weight-nccih5": {
+      "plantdash:prior": {
+        "$": "0.28",
+        "type": "xsd:double"
+      },
+      "plantdash:reliability": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:weight": {
+        "$": "0.28",
+        "type": "xsd:double"
+      },
+      "prov:type": "plantdash:SourceWeight"
+    },
+    "plantdash:source-weight-ncsu0": {
+      "plantdash:prior": {
+        "$": "0.32",
+        "type": "xsd:double"
+      },
+      "plantdash:reliability": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:weight": {
+        "$": "0.32",
+        "type": "xsd:double"
+      },
+      "prov:type": "plantdash:SourceWeight"
+    },
+    "plantdash:source-weight-ua8": {
+      "plantdash:prior": {
+        "$": "0.32",
+        "type": "xsd:double"
+      },
+      "plantdash:reliability": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:weight": {
+        "$": "0.32",
+        "type": "xsd:double"
+      },
+      "prov:type": "plantdash:SourceWeight"
+    },
+    "plantdash:source-weight-unf1": {
+      "plantdash:prior": {
+        "$": "0.12",
+        "type": "xsd:double"
+      },
+      "plantdash:reliability": {
+        "$": "0.600173",
+        "type": "xsd:double"
+      },
+      "plantdash:weight": {
+        "$": "0.072021",
+        "type": "xsd:double"
+      },
+      "prov:type": "plantdash:SourceWeight"
+    },
+    "plantdash:src-aspca-animal-poison-control-toxic-and-non-toxic-plants-barbados-aloe": {
+      "plantdash:region": "US",
+      "plantdash:tier": "garden-or-database",
+      "prov:label": "ASPCA Animal Poison Control, Toxic and Non-toxic Plants, Barbados Aloe",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "ASPCA",
+      "schema:url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/barbados-aloe"
+    },
+    "plantdash:src-nc-state-extension-gardener-plant-toolbox-aloe-vera": {
+      "plantdash:region": "NC",
+      "plantdash:tier": "other-extension",
+      "prov:label": "NC State Extension Gardener Plant Toolbox, Aloe vera",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "NC State Extension",
+      "schema:url": "https://plants.ces.ncsu.edu/plants/aloe-vera/"
+    },
+    "plantdash:src-nih-national-center-for-complementary-and-integrative-health-aloe-vera": {
+      "plantdash:region": "US",
+      "plantdash:tier": "garden-or-database",
+      "prov:label": "NIH National Center for Complementary and Integrative Health, Aloe vera",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "US National Institutes of Health",
+      "schema:url": "https://www.nccih.nih.gov/health/aloe-vera"
+    },
+    "plantdash:src-university-of-arizona-cooperative-extension-aloe-vera-backyard-gardener-2024": {
+      "plantdash:region": "AZ",
+      "plantdash:tier": "other-extension",
+      "prov:label": "University of Arizona Cooperative Extension, Aloe Vera (Backyard Gardener, 2024)",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "University of Arizona Extension",
+      "schema:url": "https://extension.arizona.edu/sites/extension.arizona.edu/files/attachment/AloeVera.pdf"
+    },
+    "plantdash:src-university-of-north-florida-botanical-garden-aloe-vera": {
+      "plantdash:region": "INT",
+      "plantdash:tier": "other",
+      "prov:label": "University of North Florida Botanical Garden, Aloe vera",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "",
+      "schema:url": "https://www.unf.edu/botanical-garden/plants/aloe-vera.html"
+    },
+    "plantdash:stamp-feeding": {
+      "plantdash:by": "crow50",
+      "plantdash:revision": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:section": "feeding",
+      "prov:type": "plantdash:ReviewStamp"
+    }
+  },
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "schema": "https://schema.org/"
+  },
+  "used": {
+    "_:id11": {
+      "prov:activity": "plantdash:retrieval-src-university-of-arizona-cooperative-extension-aloe-vera-backyard-gardener-2024",
+      "prov:entity": "plantdash:src-university-of-arizona-cooperative-extension-aloe-vera-backyard-gardener-2024",
+      "prov:type": "plantdash:read"
+    },
+    "_:id12": {
+      "prov:activity": "plantdash:extraction-src-university-of-arizona-cooperative-extension-aloe-vera-backyard-gardener-2024",
+      "prov:entity": "plantdash:src-university-of-arizona-cooperative-extension-aloe-vera-backyard-gardener-2024"
+    },
+    "_:id14": {
+      "prov:activity": "plantdash:retrieval-src-aspca-animal-poison-control-toxic-and-non-toxic-plants-barbados-aloe",
+      "prov:entity": "plantdash:src-aspca-animal-poison-control-toxic-and-non-toxic-plants-barbados-aloe",
+      "prov:type": "plantdash:read"
+    },
+    "_:id15": {
+      "prov:activity": "plantdash:extraction-src-aspca-animal-poison-control-toxic-and-non-toxic-plants-barbados-aloe",
+      "prov:entity": "plantdash:src-aspca-animal-poison-control-toxic-and-non-toxic-plants-barbados-aloe"
+    },
+    "_:id2": {
+      "prov:activity": "plantdash:retrieval-src-nc-state-extension-gardener-plant-toolbox-aloe-vera",
+      "prov:entity": "plantdash:src-nc-state-extension-gardener-plant-toolbox-aloe-vera",
+      "prov:type": "plantdash:read"
+    },
+    "_:id3": {
+      "prov:activity": "plantdash:extraction-src-nc-state-extension-gardener-plant-toolbox-aloe-vera",
+      "prov:entity": "plantdash:src-nc-state-extension-gardener-plant-toolbox-aloe-vera"
+    },
+    "_:id38": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ncsu0--minTempF"
+    },
+    "_:id39": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ua8--minTempF"
+    },
+    "_:id40": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-unf1--minTempF"
+    },
+    "_:id41": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ncsu0--sun"
+    },
+    "_:id42": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-unf1--sun"
+    },
+    "_:id43": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ncsu0--spacing"
+    },
+    "_:id44": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ua8--tasks-feed-everyDays"
+    },
+    "_:id45": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-nccih5--toxicity-people-status"
+    },
+    "_:id46": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-aspca9--toxicity-pets-status"
+    },
+    "_:id47": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ncsu0--toxicity-pets-status"
+    },
+    "_:id5": {
+      "prov:activity": "plantdash:retrieval-src-university-of-north-florida-botanical-garden-aloe-vera",
+      "prov:entity": "plantdash:src-university-of-north-florida-botanical-garden-aloe-vera",
+      "prov:type": "plantdash:read"
+    },
+    "_:id6": {
+      "prov:activity": "plantdash:extraction-src-university-of-north-florida-botanical-garden-aloe-vera",
+      "prov:entity": "plantdash:src-university-of-north-florida-botanical-garden-aloe-vera"
+    },
+    "_:id8": {
+      "prov:activity": "plantdash:retrieval-src-nih-national-center-for-complementary-and-integrative-health-aloe-vera",
+      "prov:entity": "plantdash:src-nih-national-center-for-complementary-and-integrative-health-aloe-vera",
+      "prov:type": "plantdash:read"
+    },
+    "_:id9": {
+      "prov:activity": "plantdash:extraction-src-nih-national-center-for-complementary-and-integrative-health-aloe-vera",
+      "prov:entity": "plantdash:src-nih-national-center-for-complementary-and-integrative-health-aloe-vera"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id10": {
+      "prov:activity": "plantdash:extraction-src-nih-national-center-for-complementary-and-integrative-health-aloe-vera",
+      "prov:agent": "plantdash:drafting-agent"
+    },
+    "_:id13": {
+      "prov:activity": "plantdash:extraction-src-university-of-arizona-cooperative-extension-aloe-vera-backyard-gardener-2024",
+      "prov:agent": "plantdash:drafting-agent"
+    },
+    "_:id16": {
+      "prov:activity": "plantdash:extraction-src-aspca-animal-poison-control-toxic-and-non-toxic-plants-barbados-aloe",
+      "prov:agent": "plantdash:drafting-agent"
+    },
+    "_:id37": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:agent": "plantdash:truth-finding-script"
+    },
+    "_:id4": {
+      "prov:activity": "plantdash:extraction-src-nc-state-extension-gardener-plant-toolbox-aloe-vera",
+      "prov:agent": "plantdash:drafting-agent"
+    },
+    "_:id7": {
+      "prov:activity": "plantdash:extraction-src-university-of-north-florida-botanical-garden-aloe-vera",
+      "prov:agent": "plantdash:drafting-agent"
+    },
+    "_:id76": {
+      "prov:activity": "plantdash:review-feeding",
+      "prov:agent": "plantdash:owner"
+    }
+  },
+  "wasAttributedTo": {
+    "_:id49": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-minTempF"
+    },
+    "_:id54": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-sun"
+    },
+    "_:id58": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-spacing"
+    },
+    "_:id61": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-tasks-feed-everyDays"
+    },
+    "_:id64": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-toxicity-people-status"
+    },
+    "_:id67": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-toxicity-pets-status"
+    },
+    "_:id77": {
+      "prov:agent": "plantdash:owner",
+      "prov:entity": "plantdash:stamp-feeding"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id17": {
+      "prov:generatedEntity": "plantdash:claim-ncsu0--minTempF",
+      "prov:usedEntity": "plantdash:src-nc-state-extension-gardener-plant-toolbox-aloe-vera"
+    },
+    "_:id19": {
+      "prov:generatedEntity": "plantdash:claim-ua8--minTempF",
+      "prov:usedEntity": "plantdash:src-university-of-arizona-cooperative-extension-aloe-vera-backyard-gardener-2024"
+    },
+    "_:id21": {
+      "prov:generatedEntity": "plantdash:claim-unf1--minTempF",
+      "prov:usedEntity": "plantdash:src-university-of-north-florida-botanical-garden-aloe-vera"
+    },
+    "_:id23": {
+      "prov:generatedEntity": "plantdash:claim-ncsu0--sun",
+      "prov:usedEntity": "plantdash:src-nc-state-extension-gardener-plant-toolbox-aloe-vera"
+    },
+    "_:id25": {
+      "prov:generatedEntity": "plantdash:claim-unf1--sun",
+      "prov:usedEntity": "plantdash:src-university-of-north-florida-botanical-garden-aloe-vera"
+    },
+    "_:id27": {
+      "prov:generatedEntity": "plantdash:claim-ncsu0--spacing",
+      "prov:usedEntity": "plantdash:src-nc-state-extension-gardener-plant-toolbox-aloe-vera"
+    },
+    "_:id29": {
+      "prov:generatedEntity": "plantdash:claim-ua8--tasks-feed-everyDays",
+      "prov:usedEntity": "plantdash:src-university-of-arizona-cooperative-extension-aloe-vera-backyard-gardener-2024"
+    },
+    "_:id31": {
+      "prov:generatedEntity": "plantdash:claim-nccih5--toxicity-people-status",
+      "prov:usedEntity": "plantdash:src-nih-national-center-for-complementary-and-integrative-health-aloe-vera"
+    },
+    "_:id33": {
+      "prov:generatedEntity": "plantdash:claim-aspca9--toxicity-pets-status",
+      "prov:usedEntity": "plantdash:src-aspca-animal-poison-control-toxic-and-non-toxic-plants-barbados-aloe"
+    },
+    "_:id35": {
+      "prov:generatedEntity": "plantdash:claim-ncsu0--toxicity-pets-status",
+      "prov:usedEntity": "plantdash:src-nc-state-extension-gardener-plant-toolbox-aloe-vera"
+    },
+    "_:id50": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-minTempF",
+      "prov:usedEntity": "plantdash:claim-ncsu0--minTempF"
+    },
+    "_:id51": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-minTempF",
+      "prov:usedEntity": "plantdash:claim-ua8--minTempF"
+    },
+    "_:id52": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-minTempF",
+      "prov:usedEntity": "plantdash:claim-unf1--minTempF"
+    },
+    "_:id55": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-sun",
+      "prov:usedEntity": "plantdash:claim-ncsu0--sun"
+    },
+    "_:id56": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-sun",
+      "prov:usedEntity": "plantdash:claim-unf1--sun"
+    },
+    "_:id59": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-spacing",
+      "prov:usedEntity": "plantdash:claim-ncsu0--spacing"
+    },
+    "_:id62": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-tasks-feed-everyDays",
+      "prov:usedEntity": "plantdash:claim-ua8--tasks-feed-everyDays"
+    },
+    "_:id65": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-toxicity-people-status",
+      "prov:usedEntity": "plantdash:claim-nccih5--toxicity-people-status"
+    },
+    "_:id68": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-toxicity-pets-status",
+      "prov:usedEntity": "plantdash:claim-aspca9--toxicity-pets-status"
+    },
+    "_:id69": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-toxicity-pets-status",
+      "prov:usedEntity": "plantdash:claim-ncsu0--toxicity-pets-status"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id18": {
+      "prov:activity": "plantdash:extraction-src-nc-state-extension-gardener-plant-toolbox-aloe-vera",
+      "prov:entity": "plantdash:claim-ncsu0--minTempF"
+    },
+    "_:id20": {
+      "prov:activity": "plantdash:extraction-src-university-of-arizona-cooperative-extension-aloe-vera-backyard-gardener-2024",
+      "prov:entity": "plantdash:claim-ua8--minTempF"
+    },
+    "_:id22": {
+      "prov:activity": "plantdash:extraction-src-university-of-north-florida-botanical-garden-aloe-vera",
+      "prov:entity": "plantdash:claim-unf1--minTempF"
+    },
+    "_:id24": {
+      "prov:activity": "plantdash:extraction-src-nc-state-extension-gardener-plant-toolbox-aloe-vera",
+      "prov:entity": "plantdash:claim-ncsu0--sun"
+    },
+    "_:id26": {
+      "prov:activity": "plantdash:extraction-src-university-of-north-florida-botanical-garden-aloe-vera",
+      "prov:entity": "plantdash:claim-unf1--sun"
+    },
+    "_:id28": {
+      "prov:activity": "plantdash:extraction-src-nc-state-extension-gardener-plant-toolbox-aloe-vera",
+      "prov:entity": "plantdash:claim-ncsu0--spacing"
+    },
+    "_:id30": {
+      "prov:activity": "plantdash:extraction-src-university-of-arizona-cooperative-extension-aloe-vera-backyard-gardener-2024",
+      "prov:entity": "plantdash:claim-ua8--tasks-feed-everyDays"
+    },
+    "_:id32": {
+      "prov:activity": "plantdash:extraction-src-nih-national-center-for-complementary-and-integrative-health-aloe-vera",
+      "prov:entity": "plantdash:claim-nccih5--toxicity-people-status"
+    },
+    "_:id34": {
+      "prov:activity": "plantdash:extraction-src-aspca-animal-poison-control-toxic-and-non-toxic-plants-barbados-aloe",
+      "prov:entity": "plantdash:claim-aspca9--toxicity-pets-status"
+    },
+    "_:id36": {
+      "prov:activity": "plantdash:extraction-src-nc-state-extension-gardener-plant-toolbox-aloe-vera",
+      "prov:entity": "plantdash:claim-ncsu0--toxicity-pets-status"
+    },
+    "_:id48": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-minTempF"
+    },
+    "_:id53": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-sun"
+    },
+    "_:id57": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-spacing"
+    },
+    "_:id60": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-tasks-feed-everyDays"
+    },
+    "_:id63": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-toxicity-people-status"
+    },
+    "_:id66": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-toxicity-pets-status"
+    },
+    "_:id70": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:source-weight-ncsu0"
+    },
+    "_:id71": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:source-weight-unf1"
+    },
+    "_:id72": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:source-weight-nccih5"
+    },
+    "_:id73": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:source-weight-ua8"
+    },
+    "_:id74": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:source-weight-aspca9"
+    },
+    "_:id75": {
+      "prov:activity": "plantdash:review-feeding",
+      "prov:entity": "plantdash:stamp-feeding"
+    }
+  }
+}

@@ -30,7 +30,7 @@ export interface ClaimsFile {
   sources: Source[] | Record<string, SourceEntry>;
   objects?: Field[];
   /** Spelled out, or by field then source id. */
-  claims: Claim[] | Record<string, Record<string, Value>>;
+  claims: Claim[] | Record<string, Record<string, Value | { value: Value; note: string }>>;
 }
 
 /** A value in the guide file by dotted path, where a number in the path indexes a list. */
@@ -102,7 +102,13 @@ export function loadInput(slug: string, read: (path: string) => string): { input
   const sources = Array.isArray(claimsFile.sources) ? claimsFile.sources : guideSources(claimsFile.sources ?? {}, guide.sources, config);
   const claims = Array.isArray(claimsFile.claims)
     ? claimsFile.claims
-    : Object.entries(claimsFile.claims ?? {}).flatMap(([object, by]) => Object.entries(by).map(([source, value]): Claim => ({ source, object, value })));
+    : Object.entries(claimsFile.claims ?? {}).flatMap(([object, by]) =>
+        Object.entries(by).map(([source, said]): Claim => {
+          // A figure worked out from a phrase, such as the middle of a range, says so beside it.
+          const noted = typeof said === 'object' && !Array.isArray(said);
+          return { source, object, value: noted ? said.value : said, ...(noted && { note: said.note }) };
+        }),
+      );
 
   const defined = new Map((claimsFile.objects ?? []).map(o => [o.id, o]));
   // A field claimed but not spelled out is named by its path, and its kind read from the claims.
