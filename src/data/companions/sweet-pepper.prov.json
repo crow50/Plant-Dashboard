@@ -12,14 +12,56 @@
       "prov:label": "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)",
       "plantdash:tier": "unset"
     },
-    "plantdash:src-virginia-cooperative-extension-companion-planting-in-gardening-spes-620p-2026-01-08": {
-      "prov:label": "Virginia Cooperative Extension, Companion Planting in Gardening, SPES-620P (2026-01-08)",
-      "plantdash:tier": "unset"
+    "plantdash:src-virginia-cooperative-extension-companion-planting-in-gardening-spes-620p-2026-01-08": [
+      {
+        "prov:label": "Virginia Cooperative Extension, Companion Planting in Gardening, SPES-620P (2026-01-08)",
+        "plantdash:tier": "unset"
+      },
+      {
+        "prov:label": "Virginia Cooperative Extension, Companion Planting in Gardening, SPES-620P (2026-01-08)",
+        "plantdash:tier": "high"
+      }
+    ],
+    "plantdash:src-adeleye-seal-and-liburd-2022-pepper-weevil-suppression-on-jalapeno-pepper-using-non-host-insect-repellent-plants-crop-protection-abstract-seen-in-search-results": {
+      "prov:label": "Adeleye, Seal and Liburd 2022, Pepper weevil suppression on jalapeno pepper using non-host insect repellent plants (Crop Protection; abstract seen in search results)",
+      "plantdash:tier": "high"
     },
     "plantdash:claim-good-sweet-basil": {
       "prov:label": "good neighbour: sweet-basil",
       "plantdash:evidence": "documented",
       "plantdash:weight": ""
+    },
+    "plantdash:claim-good-dill": {
+      "prov:label": "good neighbour: dill",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-marigold": {
+      "prov:label": "good neighbour: marigold",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-cilantro": {
+      "prov:label": "good neighbour: cilantro",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-cabbage": {
+      "prov:label": "good neighbour: cabbage",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
     }
   },
   "activity": {
@@ -42,6 +84,40 @@
     "_:id2": {
       "prov:entity": "plantdash:claim-good-sweet-basil",
       "prov:activity": "plantdash:extract-sweet-pepper"
+    },
+    "_:id3": {
+      "prov:entity": "plantdash:claim-good-dill",
+      "prov:activity": "plantdash:extract-sweet-pepper"
+    },
+    "_:id5": {
+      "prov:entity": "plantdash:claim-good-marigold",
+      "prov:activity": "plantdash:extract-sweet-pepper"
+    },
+    "_:id7": {
+      "prov:entity": "plantdash:claim-good-cilantro",
+      "prov:activity": "plantdash:extract-sweet-pepper"
+    },
+    "_:id9": {
+      "prov:entity": "plantdash:claim-good-cabbage",
+      "prov:activity": "plantdash:extract-sweet-pepper"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id4": {
+      "prov:generatedEntity": "plantdash:claim-good-dill",
+      "prov:usedEntity": "plantdash:src-virginia-cooperative-extension-companion-planting-in-gardening-spes-620p-2026-01-08"
+    },
+    "_:id6": {
+      "prov:generatedEntity": "plantdash:claim-good-marigold",
+      "prov:usedEntity": "plantdash:src-adeleye-seal-and-liburd-2022-pepper-weevil-suppression-on-jalapeno-pepper-using-non-host-insect-repellent-plants-crop-protection-abstract-seen-in-search-results"
+    },
+    "_:id8": {
+      "prov:generatedEntity": "plantdash:claim-good-cilantro",
+      "prov:usedEntity": "plantdash:src-adeleye-seal-and-liburd-2022-pepper-weevil-suppression-on-jalapeno-pepper-using-non-host-insect-repellent-plants-crop-protection-abstract-seen-in-search-results"
+    },
+    "_:id10": {
+      "prov:generatedEntity": "plantdash:claim-good-cabbage",
+      "prov:usedEntity": "plantdash:src-adeleye-seal-and-liburd-2022-pepper-weevil-suppression-on-jalapeno-pepper-using-non-host-insect-repellent-plants-crop-protection-abstract-seen-in-search-results"
     }
   }
 }

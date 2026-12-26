@@ -143,10 +143,87 @@ sources:
     url: https://plants.ces.ncsu.edu/plants/musa-acuminata/
     accessed: 2026-12-26
     note: tagged non-toxic for cats, dogs and horses; fruit edible
+  - name: "Seenivasan, Manoranjitham, Auxilia and Soorianathasundaram 2013, Management of nematodes in banana through bio-rationale approaches (Pest Management in Horticultural Ecosystems 19(1): 38)"
+    url: https://agris.fao.org/search/en/records/65dfe97a0f3e94b9e5dd8237
+    accessed: 2026-12-26
+    tier: high
+    note: "field trial in India; abstract read in the AGRIS record: marigold around the basin cut burrowing and spiral nematodes and raised bunch yield 18 to 25 percent"
+  - name: "Seenivasan 2017, Management of Radopholus similis and Helicotylenchus multicinctus in ratoon banana grown under high density planting systems (International Journal of Fruit Science 17)"
+    url: https://agris.fao.org/search/en/records/65deb66c63b8185d9ca9357a
+    accessed: 2026-12-26
+    tier: high
+    note: "field trial in India; abstract read in the AGRIS record: marigold grown around the basin and incorporated before flowering was among the better nematode treatments"
+  - name: "Blomme et al. 2020, Sensitivity and tolerance of different annual crops to different levels of banana shade and dry season weather (Frontiers in Sustainable Food Systems 4: 545926)"
+    url: https://doi.org/10.3389/fsufs.2020.545926
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed, open access; abstract read via Crossref: field trials in South Kivu, DR Congo"
+  - name: "Achievements of Banana (Musa sp.)-Based Intercropping Systems in Improving Crop Sustainability (Horticulturae 10(9): 956, 2024)"
+    url: https://www.mdpi.com/2311-7524/10/9/956
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed review, open access; read 2026-12-26"
+
+companions:
+  - guideId: sweet-potato
+    reason: "DR Congo field trials: sweet potato grew well under moderate to dense banana. A review adds that banana with sweet potato improved soil microbial populations. A greenhouse study (seen in search results) found sweet potato cut burrowing nematode 62 percent but slowed banana growth. Mixed, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Blomme et al. 2020, Sensitivity and tolerance of different annual crops to different levels of banana shade and dry season weather (Frontiers in Sustainable Food Systems 4: 545926)", "Achievements of Banana (Musa sp.)-Based Intercropping Systems in Improving Crop Sustainability (Horticulturae 10(9): 956, 2024)"]
+  - guideId: ginger
+    reason: "DR Congo field trials: ginger grew well under moderate to dense banana. One trial, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Blomme et al. 2020, Sensitivity and tolerance of different annual crops to different levels of banana shade and dry season weather (Frontiers in Sustainable Food Systems 4: 545926)"]
+  - guideId: eggplant
+    reason: "DR Congo field trials: eggplant did well in sparsely spaced banana with moderate shade. One trial, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Blomme et al. 2020, Sensitivity and tolerance of different annual crops to different levels of banana shade and dry season weather (Frontiers in Sustainable Food Systems 4: 545926)"]
+  - guideId: datil-pepper
+    reason: "DR Congo field trials: chili did well in sparsely spaced banana with moderate shade. Trial crop was chili, not datil specifically. One trial, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Blomme et al. 2020, Sensitivity and tolerance of different annual crops to different levels of banana shade and dry season weather (Frontiers in Sustainable Food Systems 4: 545926)"]
+  - guideId: sunn-hemp
+    reason: "DR Congo trials: Crotalaria did well in sparse banana. A review cites a study in which sunn hemp (Crotalaria juncea) and pigeon pea green manures gave greater banana growth. Not an independent pair of studies on one claim, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Blomme et al. 2020, Sensitivity and tolerance of different annual crops to different levels of banana shade and dry season weather (Frontiers in Sustainable Food Systems 4: 545926)", "Achievements of Banana (Musa sp.)-Based Intercropping Systems in Improving Crop Sustainability (Horticulturae 10(9): 956, 2024)"]
+  - guideId: pigeon-pea
+    reason: "A review cites a study in which pigeon pea (Cajanus cajan) and sunn hemp green manures gave greater banana growth. One cited study, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Achievements of Banana (Musa sp.)-Based Intercropping Systems in Improving Crop Sustainability (Horticulturae 10(9): 956, 2024)"]
+badNeighbours:
+  - guideId: cassava
+    reason: "DR Congo field trials: cassava showed limited tolerance of banana shade. One trial, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Blomme et al. 2020, Sensitivity and tolerance of different annual crops to different levels of banana shade and dry season weather (Frontiers in Sustainable Food Systems 4: 545926)"]
+otherNeighbours:
+  - name: "marigold"
+    role: good
+    reason: "Two Indian field trials (Seenivasan 2013 and 2017): marigold grown around the banana basin cut burrowing and spiral nematodes, and in 2013 raised bunch yield 18 to 25 percent over untreated. Two high-tier sources, same author."
+    evidence: documented
+    weight: 1
+    sources: ["Seenivasan, Manoranjitham, Auxilia and Soorianathasundaram 2013, Management of nematodes in banana through bio-rationale approaches (Pest Management in Horticultural Ecosystems 19(1): 38)", "Seenivasan 2017, Management of Radopholus similis and Helicotylenchus multicinctus in ratoon banana grown under high density planting systems (International Journal of Fruit Science 17)"]
+  - name: "coffee"
+    role: good
+    reason: "A review: coffee-banana intercropping raised returns, with banana shading out weeds. Search results from Burundi found banana cut coffee yield 35 to 84 percent at high banana density. Mixed, and mostly not read, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Achievements of Banana (Musa sp.)-Based Intercropping Systems in Improving Crop Sustainability (Horticulturae 10(9): 956, 2024)"]
+  - name: "yam"
+    role: good
+    reason: "DR Congo field trials: yam grew well under moderate to dense banana. One trial, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Blomme et al. 2020, Sensitivity and tolerance of different annual crops to different levels of banana shade and dry season weather (Frontiers in Sustainable Food Systems 4: 545926)"]
 
 reviews:
   core: null
   feeding: { by: crow50, on: 2026-12-18, revision: 1 }
   companions: null
-revision: 2
+revision: 3
 revisedOn: 2026-12-26

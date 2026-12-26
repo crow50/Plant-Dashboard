@@ -62,6 +62,11 @@ sources:
     accessed: 2026-12-26
     tier: high
     note: "peer-reviewed; the full text could not be fetched; search-result summaries: plantain bunch yield fell 44 and 56 percent at 7,000 and 10,000 cassava per hectare, and was best at 5,000; sole plantain out-yielded intercropped plantain"
+  - name: "Blomme et al. 2020, Sensitivity and tolerance of different annual crops to different levels of banana shade and dry season weather (Frontiers in Sustainable Food Systems 4: 545926)"
+    url: https://doi.org/10.3389/fsufs.2020.545926
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed, open access; abstract read via Crossref: field trials in South Kivu, DR Congo"
 
 companions:
   - guideId: cassava
@@ -69,6 +74,27 @@ companions:
     evidence: weak
     weight: 1
     sources: ["CIRAD Fruits (Ayepe, Osun State, Nigeria) and Journal of Agronomy Research 2019 (Akure), plantain and cassava intercrop (read in search results, not in full)"]
+  - guideId: sweet-potato
+    reason: "DR Congo banana-shade trials: sweet potato grew well under moderate to dense banana (plantain is a banana). One trial, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Blomme et al. 2020, Sensitivity and tolerance of different annual crops to different levels of banana shade and dry season weather (Frontiers in Sustainable Food Systems 4: 545926)"]
+  - guideId: ginger
+    reason: "DR Congo banana-shade trials: ginger grew well under moderate to dense banana. One trial, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Blomme et al. 2020, Sensitivity and tolerance of different annual crops to different levels of banana shade and dry season weather (Frontiers in Sustainable Food Systems 4: 545926)"]
+  - guideId: eggplant
+    reason: "DR Congo banana-shade trials: eggplant did well in sparse banana with moderate shade. One trial, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Blomme et al. 2020, Sensitivity and tolerance of different annual crops to different levels of banana shade and dry season weather (Frontiers in Sustainable Food Systems 4: 545926)"]
+badNeighbours:
+  - guideId: cassava
+    reason: "DR Congo banana-shade trials: cassava showed limited tolerance of banana shade. The Nigerian plantain trials also found cassava lost yield to shade. Weak."
+    evidence: weak
+    weight: 1
+    sources: ["Blomme et al. 2020, Sensitivity and tolerance of different annual crops to different levels of banana shade and dry season weather (Frontiers in Sustainable Food Systems 4: 545926)"]
 otherNeighbours:
   - name: "marigold"
     role: good
@@ -87,5 +113,5 @@ reviews:
   core: null
   feeding: null
   companions: null
-revision: 2
+revision: 3
 revisedOn: 2026-12-26

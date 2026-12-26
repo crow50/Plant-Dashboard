@@ -1,0 +1,194 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-uf-ifas-gardening-solutions-rosemary": {
+      "prov:label": "UF/IFAS Gardening Solutions, Rosemary",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-texas-a-m-agrilife-extension-easy-gardening-rosemary-eht-039": {
+      "prov:label": "Texas A&M AgriLife Extension, Easy Gardening Rosemary (EHT-039)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-nc-state-extension-gardener-plant-toolbox-salvia-rosmarinus": [
+      {
+        "prov:label": "NC State Extension Gardener Plant Toolbox, Salvia rosmarinus",
+        "plantdash:tier": "unset"
+      },
+      {
+        "prov:label": "NC State Extension Gardener Plant Toolbox, Salvia rosmarinus",
+        "plantdash:tier": "unset"
+      }
+    ],
+    "plantdash:src-uf-ifas-extension-escambia-county-florida-rosemary-and-false-rosemary-c-stevenson-2024": {
+      "prov:label": "UF/IFAS Extension Escambia County, Florida rosemary and false rosemary (C. Stevenson, 2024)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-aspca-animal-poison-control-toxic-and-non-toxic-plants-rosemary": {
+      "prov:label": "ASPCA Animal Poison Control, Toxic and Non-toxic Plants, Rosemary",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife": {
+      "prov:label": "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-soil-association-companion-planting-information-sheet": {
+      "prov:label": "Soil Association, Companion planting (information sheet)",
+      "plantdash:tier": "middle"
+    },
+    "plantdash:src-texas-agricultural-extension-service-herb-companion-chart-data-courtesy-as-credited-in-the-uf-ifas-manatee-chart-not-read-at-source": {
+      "prov:label": "Texas Agricultural Extension Service, herb companion chart (data courtesy, as credited in the UF/IFAS Manatee chart; not read at source)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:claim-good-collards": {
+      "prov:label": "good neighbour: collards",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-kale": {
+      "prov:label": "good neighbour: kale",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-garden-sage": {
+      "prov:label": "good neighbour: garden-sage",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-cowpea": {
+      "prov:label": "good neighbour: cowpea",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-yard-long-bean": {
+      "prov:label": "good neighbour: yard-long-bean",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-winged-bean": {
+      "prov:label": "good neighbour: winged-bean",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-carrot": {
+      "prov:label": "good neighbour: carrot",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id1": {
+      "prov:generatedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife",
+      "prov:usedEntity": "plantdash:src-texas-agricultural-extension-service-herb-companion-chart-data-courtesy-as-credited-in-the-uf-ifas-manatee-chart-not-read-at-source"
+    },
+    "_:id4": {
+      "prov:generatedEntity": "plantdash:claim-good-collards",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id5": {
+      "prov:generatedEntity": "plantdash:claim-good-collards",
+      "prov:usedEntity": "plantdash:src-soil-association-companion-planting-information-sheet"
+    },
+    "_:id7": {
+      "prov:generatedEntity": "plantdash:claim-good-kale",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id8": {
+      "prov:generatedEntity": "plantdash:claim-good-kale",
+      "prov:usedEntity": "plantdash:src-soil-association-companion-planting-information-sheet"
+    },
+    "_:id10": {
+      "prov:generatedEntity": "plantdash:claim-good-garden-sage",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id12": {
+      "prov:generatedEntity": "plantdash:claim-good-cowpea",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id14": {
+      "prov:generatedEntity": "plantdash:claim-good-yard-long-bean",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id16": {
+      "prov:generatedEntity": "plantdash:claim-good-winged-bean",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id18": {
+      "prov:generatedEntity": "plantdash:claim-good-carrot",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id19": {
+      "prov:generatedEntity": "plantdash:claim-good-carrot",
+      "prov:usedEntity": "plantdash:src-soil-association-companion-planting-information-sheet"
+    }
+  },
+  "activity": {
+    "plantdash:extract-culinary-rosemary": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id2": {
+      "prov:activity": "plantdash:extract-culinary-rosemary",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id3": {
+      "prov:entity": "plantdash:claim-good-collards",
+      "prov:activity": "plantdash:extract-culinary-rosemary"
+    },
+    "_:id6": {
+      "prov:entity": "plantdash:claim-good-kale",
+      "prov:activity": "plantdash:extract-culinary-rosemary"
+    },
+    "_:id9": {
+      "prov:entity": "plantdash:claim-good-garden-sage",
+      "prov:activity": "plantdash:extract-culinary-rosemary"
+    },
+    "_:id11": {
+      "prov:entity": "plantdash:claim-good-cowpea",
+      "prov:activity": "plantdash:extract-culinary-rosemary"
+    },
+    "_:id13": {
+      "prov:entity": "plantdash:claim-good-yard-long-bean",
+      "prov:activity": "plantdash:extract-culinary-rosemary"
+    },
+    "_:id15": {
+      "prov:entity": "plantdash:claim-good-winged-bean",
+      "prov:activity": "plantdash:extract-culinary-rosemary"
+    },
+    "_:id17": {
+      "prov:entity": "plantdash:claim-good-carrot",
+      "prov:activity": "plantdash:extract-culinary-rosemary"
+    }
+  }
+}

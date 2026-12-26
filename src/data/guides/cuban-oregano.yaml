@@ -48,10 +48,34 @@ sources:
     url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/spanish-thyme
     accessed: 2026-12-26
     note: Coleus amboinicus toxicity to dogs, cats, horses
+  - name: "Pouet, Deletre and Rhino 2022, repellency of wild oregano (Plectranthus amboinicus) volatiles and essential oils against the silverleaf whitefly (Neotropical Entomology; read in search results)"
+    url: https://aminer.org/pub/61a0bb195244ab9dcbc70e89/repellency-of-wild-oregano-plant-volatiles-plectranthus-amboinicus-and-their-essential-oils
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed; a greenhouse cage had 1.5 fewer adult whiteflies on tomato intercropped with wild oregano than on tomato alone after 96 hours"
+  - name: "Hegab et al. 2016, Plectranthus amboinicus intercropped with cucumber against whitefly, thrips and spider mites (Annals of Agricultural Science, Moshtohor; read in search results)"
+    url: https://aasj.bu.edu.eg/upload/2016/588731eac62349.33617405.pdf
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed; one plant between two cucumbers; intercropped cucumber gave the highest fruit yield in greenhouse and field"
+
+companions:
+  - guideId: heat-set-tomato
+    reason: "Peer-reviewed greenhouse cage test: tomato beside Cuban oregano (Plectranthus amboinicus) had about 1.5 fewer adult silverleaf whiteflies than tomato alone after 96 hours. Cage test, one study, not read in full, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Pouet, Deletre and Rhino 2022, repellency of wild oregano (Plectranthus amboinicus) volatiles and essential oils against the silverleaf whitefly (Neotropical Entomology; read in search results)"]
+otherNeighbours:
+  - name: "cucumber"
+    role: good
+    reason: "Egyptian field and greenhouse trial (2016): one Cuban oregano plant between cucumbers cut whitefly, thrips and mite infestation and gave the highest cucumber yield. One study, not read in full, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Hegab et al. 2016, Plectranthus amboinicus intercropped with cucumber against whitefly, thrips and spider mites (Annals of Agricultural Science, Moshtohor; read in search results)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 2
 revisedOn: 2026-12-26

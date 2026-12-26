@@ -93,10 +93,60 @@ sources:
     url: https://plants.ces.ncsu.edu/plants/salvia-rosmarinus/
     accessed: 2026-12-26
     note: tagged non-toxic for cats, dogs and horses; used as a flavoring
+  - name: "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"
+    url: https://mail.growables.org/informationVeg/documents/CompanionGuideUF.pdf
+    accessed: 2026-12-26
+    tier: high
+    derivedFrom: "Texas Agricultural Extension Service, herb companion chart (data courtesy, as credited in the UF/IFAS Manatee chart; not read at source)"
+    note: "county extension charts; the herb chart is credited to the Texas Agricultural Extension Service, so herb rows are a copy and count once with it"
+  - name: "Soil Association, Companion planting (information sheet)"
+    url: https://www.soilassociation.org/media/4340/companion-planting.pdf
+    accessed: 2026-12-26
+    tier: middle
+    note: "organic standards charity; says rosemary repels cabbage flies and aromatic plants are reported to repel carrot root fly, and that sources differ on rosemary and sage with brassicas; read in search results"
+
+companions:
+  - guideId: collards
+    reason: "UF/IFAS Manatee chart: rosemary is a good companion for the cabbage family and repels cabbage moth. Soil Association: rosemary repels cabbage fly, though sources differ. Chart rows are derived from Texas AgriLife; the second source is lower tier, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)", "Soil Association, Companion planting (information sheet)"]
+  - guideId: kale
+    reason: "UF/IFAS Manatee chart: rosemary is a good companion for the cabbage family and repels cabbage moth. Soil Association: rosemary repels cabbage fly, though sources differ. Chart rows are derived from Texas AgriLife; the second source is lower tier, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)", "Soil Association, Companion planting (information sheet)"]
+  - guideId: garden-sage
+    reason: "UF/IFAS Manatee herb chart: rosemary and sage are listed as good companions of each other. Derived from Texas AgriLife; one source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - guideId: cowpea
+    reason: "UF/IFAS Manatee chart: beans are a good companion for rosemary and it repels bean bug. The chart says beans, not cowpea. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - guideId: yard-long-bean
+    reason: "UF/IFAS Manatee chart: beans are a good companion for rosemary and it repels bean bug. The chart says beans, not yard-long bean. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - guideId: winged-bean
+    reason: "UF/IFAS Manatee chart: beans are a good companion for rosemary and it repels bean bug. The chart says beans, not winged bean. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+otherNeighbours:
+  - name: "carrot"
+    role: good
+    reason: "UF/IFAS Manatee chart: rosemary is a good companion for carrots and repels carrot fly. Soil Association: aromatic plants are reported to repel carrot fly. Chart derived from Texas AgriLife; second source lower tier, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)", "Soil Association, Companion planting (information sheet)"]
 
 reviews:
   core: null
   feeding: { by: crow50, on: 2026-12-21, revision: 1 }
   companions: null
-revision: 2
+revision: 3
 revisedOn: 2026-12-26

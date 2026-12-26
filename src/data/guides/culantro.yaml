@@ -39,10 +39,23 @@ sources:
     url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/culantro/
     accessed: 2026-12-26
     note: shade preference, 3-wk germination, moist well-drained soil, outer-leaf harvest
+  - name: "Waman, Bohra, Maheswarappa, Jerard and Sumitha, Culantro (Eryngium foetidum) as an intercrop in arecanut, Andaman Islands (read in search results)"
+    url: https://epubs.icar.org.in/index.php/IJAgS/article/download/107357/49070/347816
+    accessed: 2026-12-26
+    tier: high
+    note: "ICAR trial; culantro added about 2.21 t per hectare and raised net returns; effect on arecanut yield not seen"
+
+otherNeighbours:
+  - name: "areca nut palm"
+    role: good
+    reason: "An Andaman Islands trial grew culantro between arecanut palms: about 2.21 t per hectare extra and higher net returns. Palms give the shade culantro likes. One trial, not read in full, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Waman, Bohra, Maheswarappa, Jerard and Sumitha, Culantro (Eryngium foetidum) as an intercrop in arecanut, Andaman Islands (read in search results)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 2
 revisedOn: 2026-12-26
