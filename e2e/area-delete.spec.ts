@@ -2,9 +2,6 @@ import { expect, test } from '@playwright/test';
 
 // Issue #181: an Area made by mistake, or a starter Area not wanted, can be deleted.
 test('an empty Area is deleted with its soil tests; one with Plants or Areas inside is not', async ({ page }) => {
-  const console_: string[] = [];
-  page.on('console', message => message.type() === 'error' && console_.push(message.text()));
-  page.on('pageerror', error => console_.push(String(error)));
   await page.goto('/');
   await page.getByRole('button', { name: 'Skip for now' }).click();
   const garden = () => page.getByRole('link', { name: 'Garden', exact: true }).click();
@@ -54,9 +51,6 @@ test('an empty Area is deleted with its soil tests; one with Plants or Areas ins
   await expect(page.getByRole('link', { name: /^Mistake/ })).toHaveCount(0);
   await page.reload();
   // The Area list has drawn (Beds is there) before "Mistake is gone" means anything.
-  await expect(page.getByRole('link', { name: /^Beds/ })).toBeVisible({ timeout: 15_000 }).catch(async error => {
-    // Say what the page shows: this has failed on CI and nowhere else.
-    throw new Error(`${error.message}\nAt ${page.url()} the page reads: ${(await page.locator('body').innerText()).replace(/\n+/g, ' / ')}\nErrors: ${console_.join(' | ') || 'none'}`);
-  });
+  await expect(page.getByRole('link', { name: /^Beds/ })).toBeVisible({ timeout: 15_000 });
   await expect(page.getByRole('link', { name: /^Mistake/ })).toHaveCount(0);
 });
