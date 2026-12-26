@@ -81,7 +81,7 @@
     return fetch(path, init).then(function (r) {
       return r.text().then(function (text) {
         log(label + ': HTTP ' + r.status + (r.ok ? '' : ' ' + text.slice(0, 200)));
-        return r.ok ? { text: text, json: (function () { try { return JSON.parse(text); } catch (e) { return null; } })() } : null;
+        return r.ok ? { text: text, json: (function () { try { return JSON.parse(text); } catch { return null; } })() } : null;
       });
     }).catch(function (e) { log(label + ': ' + e.message); return null; });
   }
