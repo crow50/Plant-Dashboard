@@ -1,0 +1,132 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-food-standards-australia-new-zealand-cassava-and-bamboo-shoots-updated-2025-10-02": {
+      "prov:label": "Food Standards Australia New Zealand, Cassava and bamboo shoots (updated 2025-10-02)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-extoxnet-natural-toxicants-cassava-oregon-state-university-of-idaho-1997": {
+      "prov:label": "EXTOXNET, Natural toxicants: cassava (Oregon State / University of Idaho, 1997)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-ask-ifas-in1378-asian-vegetables-nematodes-not-readable-2026-12-26-redirect-loop-kept-only-for-the-manihot-esculenta-identification": {
+      "prov:label": "UF/IFAS Ask IFAS IN1378, Asian Vegetables Nematodes (not readable 2026-12-26, redirect loop; kept only for the Manihot esculenta identification)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-delaquis-de-haan-and-wyckhuys-2018-on-farm-diversity-offsets-environmental-pressures-in-tropical-agro-ecosystems-a-synthetic-review-for-cassava-based-systems-agriculture-ecosystems-and-environment-251-226-235": {
+      "prov:label": "Delaquis, de Haan and Wyckhuys 2018, On-farm diversity offsets environmental pressures in tropical agro-ecosystems: a synthetic review for cassava-based systems (Agriculture, Ecosystems and Environment 251: 226-235)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-fondong-thresh-and-zok-2002-spatial-and-temporal-spread-of-cassava-mosaic-virus-disease-in-cassava-grown-alone-and-when-intercropped-with-maize-and-or-cowpea-journal-of-phytopathology-150-365-374": {
+      "prov:label": "Fondong, Thresh and Zok 2002, Spatial and temporal spread of cassava mosaic virus disease in cassava grown alone and when intercropped with maize and/or cowpea (Journal of Phytopathology 150: 365-374)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-ciat-strength-in-diversity-how-cassava-intercropping-benefits-the-crops-the-farmer-and-the-environment-2017": {
+      "prov:label": "CIAT, Strength in diversity: how cassava intercropping benefits the crops, the farmer, and the environment (2017)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:claim-good-cowpea": {
+      "prov:label": "good neighbour: cowpea",
+      "plantdash:evidence": "documented",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-bad-pigeon-pea": {
+      "prov:label": "bad neighbour: pigeon-pea",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-maize": {
+      "prov:label": "good neighbour: maize",
+      "plantdash:evidence": "documented",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-common-bean": {
+      "prov:label": "good neighbour: common bean",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id1": {
+      "prov:generatedEntity": "plantdash:src-ciat-strength-in-diversity-how-cassava-intercropping-benefits-the-crops-the-farmer-and-the-environment-2017",
+      "prov:usedEntity": "plantdash:src-delaquis-de-haan-and-wyckhuys-2018-on-farm-diversity-offsets-environmental-pressures-in-tropical-agro-ecosystems-a-synthetic-review-for-cassava-based-systems-agriculture-ecosystems-and-environment-251-226-235"
+    },
+    "_:id4": {
+      "prov:generatedEntity": "plantdash:claim-good-cowpea",
+      "prov:usedEntity": "plantdash:src-delaquis-de-haan-and-wyckhuys-2018-on-farm-diversity-offsets-environmental-pressures-in-tropical-agro-ecosystems-a-synthetic-review-for-cassava-based-systems-agriculture-ecosystems-and-environment-251-226-235"
+    },
+    "_:id5": {
+      "prov:generatedEntity": "plantdash:claim-good-cowpea",
+      "prov:usedEntity": "plantdash:src-fondong-thresh-and-zok-2002-spatial-and-temporal-spread-of-cassava-mosaic-virus-disease-in-cassava-grown-alone-and-when-intercropped-with-maize-and-or-cowpea-journal-of-phytopathology-150-365-374"
+    },
+    "_:id7": {
+      "prov:generatedEntity": "plantdash:claim-bad-pigeon-pea",
+      "prov:usedEntity": "plantdash:src-delaquis-de-haan-and-wyckhuys-2018-on-farm-diversity-offsets-environmental-pressures-in-tropical-agro-ecosystems-a-synthetic-review-for-cassava-based-systems-agriculture-ecosystems-and-environment-251-226-235"
+    },
+    "_:id9": {
+      "prov:generatedEntity": "plantdash:claim-good-maize",
+      "prov:usedEntity": "plantdash:src-delaquis-de-haan-and-wyckhuys-2018-on-farm-diversity-offsets-environmental-pressures-in-tropical-agro-ecosystems-a-synthetic-review-for-cassava-based-systems-agriculture-ecosystems-and-environment-251-226-235"
+    },
+    "_:id10": {
+      "prov:generatedEntity": "plantdash:claim-good-maize",
+      "prov:usedEntity": "plantdash:src-fondong-thresh-and-zok-2002-spatial-and-temporal-spread-of-cassava-mosaic-virus-disease-in-cassava-grown-alone-and-when-intercropped-with-maize-and-or-cowpea-journal-of-phytopathology-150-365-374"
+    },
+    "_:id12": {
+      "prov:generatedEntity": "plantdash:claim-good-common-bean",
+      "prov:usedEntity": "plantdash:src-delaquis-de-haan-and-wyckhuys-2018-on-farm-diversity-offsets-environmental-pressures-in-tropical-agro-ecosystems-a-synthetic-review-for-cassava-based-systems-agriculture-ecosystems-and-environment-251-226-235"
+    },
+    "_:id13": {
+      "prov:generatedEntity": "plantdash:claim-good-common-bean",
+      "prov:usedEntity": "plantdash:src-ciat-strength-in-diversity-how-cassava-intercropping-benefits-the-crops-the-farmer-and-the-environment-2017"
+    }
+  },
+  "activity": {
+    "plantdash:extract-cassava": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id2": {
+      "prov:activity": "plantdash:extract-cassava",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id3": {
+      "prov:entity": "plantdash:claim-good-cowpea",
+      "prov:activity": "plantdash:extract-cassava"
+    },
+    "_:id6": {
+      "prov:entity": "plantdash:claim-bad-pigeon-pea",
+      "prov:activity": "plantdash:extract-cassava"
+    },
+    "_:id8": {
+      "prov:entity": "plantdash:claim-good-maize",
+      "prov:activity": "plantdash:extract-cassava"
+    },
+    "_:id11": {
+      "prov:entity": "plantdash:claim-good-common-bean",
+      "prov:activity": "plantdash:extract-cassava"
+    }
+  }
+}

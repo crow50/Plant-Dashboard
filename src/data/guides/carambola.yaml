@@ -50,10 +50,34 @@ sources:
     url: https://health.clevelandclinic.org/starfruit
     accessed: 2026-12-26
     note: if you have kidney problems, don't eat it unless your healthcare provider says it's safe; lists kidney disease, kidney stones and dialysis-requiring kidney failure
+  - name: "Freidenreich et al. 2022, Influence of Leguminous Cover Crops on Soil Chemical and Biological Properties in a No-Till Tropical Fruit Orchard (Land 11(6): 932)"
+    url: https://www.mdpi.com/2073-445X/11/6/932
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed, open access; read: sunn hemp and velvet bean intercropped with young carambola for two 90-day seasons"
+  - name: "UF/IFAS, Questions and Answers for Using Sunn Hemp (AG443; read from the local PDF text, 2026-12-26)"
+    url: https://ask.ifas.ufl.edu/publication/AG443
+    accessed: 2026-12-26
+    tier: high
+    note: "Q10: sunn hemp intercropped in aisles or row middles in carambola systems"
+
+companions:
+  - guideId: sunn-hemp
+    reason: "A peer-reviewed trial (Land 2022) grew sunn hemp between young carambola trees for two seasons: most biomass, soil carbon and nitrogen, and weeds cut by up to 81% against fallow. UF/IFAS AG443 also lists carambola among systems where sunn hemp is used between rows. Two high-tier sources; AG443 shares an author with the trial."
+    evidence: documented
+    weight: 1
+    sources: ["Freidenreich et al. 2022, Influence of Leguminous Cover Crops on Soil Chemical and Biological Properties in a No-Till Tropical Fruit Orchard (Land 11(6): 932)", "UF/IFAS, Questions and Answers for Using Sunn Hemp (AG443; read from the local PDF text, 2026-12-26)"]
+otherNeighbours:
+  - name: "velvet bean"
+    role: good
+    reason: "Same Land 2022 trial: velvet bean intercropped with young carambola made less biomass than sunn hemp but had the larger short-term effect on soil microbes. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Freidenreich et al. 2022, Influence of Leguminous Cover Crops on Soil Chemical and Biological Properties in a No-Till Tropical Fruit Orchard (Land 11(6): 932)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 2
+revision: 3
 revisedOn: 2026-12-26

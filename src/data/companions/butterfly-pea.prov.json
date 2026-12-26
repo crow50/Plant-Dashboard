@@ -1,0 +1,72 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-hospital-authority-toxicology-reference-laboratory-atlas-of-poisonous-plants-in-hong-kong-clitoria-ternatea": {
+      "prov:label": "Hospital Authority Toxicology Reference Laboratory, Atlas of Poisonous Plants in Hong Kong: Clitoria ternatea",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-gardening-solutions-butterfly-pea": {
+      "prov:label": "UF/IFAS Gardening Solutions, Butterfly Pea",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-ncat-attra-butterfly-pea-a-cover-crop-for-hot-and-humid-areas": {
+      "prov:label": "NCAT ATTRA, Butterfly Pea: A Cover Crop for Hot and Humid Areas",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-elfeel-et-al-2013-clitoria-and-leucaena-intercrop-organic-matter-cited-by-ncat-not-read": {
+      "prov:label": "Elfeel et al. 2013, Clitoria and Leucaena intercrop organic matter (cited by NCAT, not read)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-elfeel-et-al-2013-clitoria-and-leucaena-intercrop-cited-by-ncat-not-read": {
+      "prov:label": "Elfeel et al. 2013, Clitoria and Leucaena intercrop (cited by NCAT, not read)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:claim-good-leucaena": {
+      "prov:label": "good neighbour: leucaena",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id1": {
+      "prov:generatedEntity": "plantdash:src-ncat-attra-butterfly-pea-a-cover-crop-for-hot-and-humid-areas",
+      "prov:usedEntity": "plantdash:src-elfeel-et-al-2013-clitoria-and-leucaena-intercrop-cited-by-ncat-not-read"
+    },
+    "_:id4": {
+      "prov:generatedEntity": "plantdash:claim-good-leucaena",
+      "prov:usedEntity": "plantdash:src-ncat-attra-butterfly-pea-a-cover-crop-for-hot-and-humid-areas"
+    },
+    "_:id5": {
+      "prov:generatedEntity": "plantdash:claim-good-leucaena",
+      "prov:usedEntity": "plantdash:src-elfeel-et-al-2013-clitoria-and-leucaena-intercrop-organic-matter-cited-by-ncat-not-read"
+    }
+  },
+  "activity": {
+    "plantdash:extract-butterfly-pea": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id2": {
+      "prov:activity": "plantdash:extract-butterfly-pea",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id3": {
+      "prov:entity": "plantdash:claim-good-leucaena",
+      "prov:activity": "plantdash:extract-butterfly-pea"
+    }
+  }
+}

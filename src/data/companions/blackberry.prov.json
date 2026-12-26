@@ -1,0 +1,760 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-uf-ifas-gardening-solutions-blackberries": {
+      "prov:label": "UF/IFAS Gardening Solutions, Blackberries",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-ask-ifas-hs1352-choosing-the-right-blackberry-cultivar-in-subtropical-florida": {
+      "prov:label": "UF/IFAS Ask IFAS HS1352, Choosing the Right Blackberry Cultivar in Subtropical Florida",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-extension-st-lucie-county-growing-blackberry-in-south-florida": {
+      "prov:label": "UF/IFAS Extension St. Lucie County, Growing Blackberry in South Florida",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-clemson-hgic-blackberry": {
+      "prov:label": "Clemson HGIC, Blackberry",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-texas-a-m-agrilife-extension-blackberries-2015": {
+      "prov:label": "Texas A&M AgriLife Extension, Blackberries (2015)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-penn-state-extension-bramble-disease-verticillium-wilt": {
+      "prov:label": "Penn State Extension, Bramble disease: Verticillium wilt",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-uconn-ipm-root-diseases-of-brambles": {
+      "prov:label": "UConn IPM, Root diseases of brambles",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-university-of-arizona-extension-brambles-pdf": {
+      "prov:label": "University of Arizona Extension, Brambles (PDF)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-epic-gardening-blog-19-companion-plants-to-grow-with-blackberries": {
+      "prov:label": "Epic Gardening (blog), 19 Companion Plants to Grow With Blackberries",
+      "plantdash:tier": "low"
+    },
+    "plantdash:src-epic-gardening-blog-13-plants-to-avoid-planting-near-blackberries": {
+      "prov:label": "Epic Gardening (blog), 13 Plants to Avoid Planting Near Blackberries",
+      "plantdash:tier": "low"
+    },
+    "plantdash:claim-good-anna-apple": {
+      "prov:label": "good neighbour: anna-apple",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-muscadine-grape": {
+      "prov:label": "good neighbour: muscadine-grape",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-spearmint": {
+      "prov:label": "good neighbour: spearmint",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-lemon-balm": {
+      "prov:label": "good neighbour: lemon-balm",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-spotted-beebalm": {
+      "prov:label": "good neighbour: spotted-beebalm",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-borage": {
+      "prov:label": "good neighbour: borage",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-garlic-chives": {
+      "prov:label": "good neighbour: garlic-chives",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-common-thyme": {
+      "prov:label": "good neighbour: common-thyme",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-softneck-garlic": {
+      "prov:label": "good neighbour: softneck-garlic",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-blueberry": {
+      "prov:label": "good neighbour: blueberry",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-strawberry": {
+      "prov:label": "good neighbour: strawberry",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-bad-eggplant": {
+      "prov:label": "bad neighbour: eggplant",
+      "plantdash:evidence": "documented",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-bad-heat-set-tomato": {
+      "prov:label": "bad neighbour: heat-set-tomato",
+      "plantdash:evidence": "documented",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-bad-sweet-pepper": {
+      "prov:label": "bad neighbour: sweet-pepper",
+      "plantdash:evidence": "documented",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-bad-datil-pepper": {
+      "prov:label": "bad neighbour: datil-pepper",
+      "plantdash:evidence": "documented",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-bad-strawberry": {
+      "prov:label": "bad neighbour: strawberry",
+      "plantdash:evidence": "documented",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-bad-low-chill-peach": {
+      "prov:label": "bad neighbour: low-chill-peach",
+      "plantdash:evidence": "documented",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-bad-chickasaw-plum": {
+      "prov:label": "bad neighbour: chickasaw-plum",
+      "plantdash:evidence": "documented",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-bad-gulf-plum": {
+      "prov:label": "bad neighbour: gulf-plum",
+      "plantdash:evidence": "documented",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-bad-seminole-pumpkin": {
+      "prov:label": "bad neighbour: seminole-pumpkin",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-bad-blueberry": {
+      "prov:label": "bad neighbour: blueberry",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-bad-rabbiteye-blueberry": {
+      "prov:label": "bad neighbour: rabbiteye-blueberry",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-bad-cowpea": {
+      "prov:label": "bad neighbour: cowpea",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-bad-muscadine-grape": {
+      "prov:label": "bad neighbour: muscadine-grape",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-bad-greek-oregano": {
+      "prov:label": "bad neighbour: greek-oregano",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-bad-potato": {
+      "prov:label": "bad neighbour: potato",
+      "plantdash:evidence": "documented",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-bad-raspberry": {
+      "prov:label": "bad neighbour: raspberry",
+      "plantdash:evidence": "documented",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-bad-artichoke": {
+      "prov:label": "bad neighbour: artichoke",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-bad-asparagus": {
+      "prov:label": "bad neighbour: asparagus",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-bad-canna-lily": {
+      "prov:label": "bad neighbour: canna lily",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-bad-carrot": {
+      "prov:label": "bad neighbour: carrot",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-bad-fennel": {
+      "prov:label": "bad neighbour: fennel",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-hyssop": {
+      "prov:label": "good neighbour: hyssop",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-tansy": {
+      "prov:label": "good neighbour: tansy",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-hazelnut": {
+      "prov:label": "good neighbour: hazelnut",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-serviceberry": {
+      "prov:label": "good neighbour: serviceberry",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-thimbleberry": {
+      "prov:label": "good neighbour: thimbleberry",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-rose": {
+      "prov:label": "good neighbour: rose",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-sunflower": {
+      "prov:label": "good neighbour: sunflower",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-bush-beans-and-peas": {
+      "prov:label": "good neighbour: bush beans and peas",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    }
+  },
+  "activity": {
+    "plantdash:extract-blackberry": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id1": {
+      "prov:activity": "plantdash:extract-blackberry",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id2": {
+      "prov:entity": "plantdash:claim-good-anna-apple",
+      "prov:activity": "plantdash:extract-blackberry"
+    },
+    "_:id4": {
+      "prov:entity": "plantdash:claim-good-muscadine-grape",
+      "prov:activity": "plantdash:extract-blackberry"
+    },
+    "_:id6": {
+      "prov:entity": "plantdash:claim-good-spearmint",
+      "prov:activity": "plantdash:extract-blackberry"
+    },
+    "_:id8": {
+      "prov:entity": "plantdash:claim-good-lemon-balm",
+      "prov:activity": "plantdash:extract-blackberry"
+    },
+    "_:id10": {
+      "prov:entity": "plantdash:claim-good-spotted-beebalm",
+      "prov:activity": "plantdash:extract-blackberry"
+    },
+    "_:id12": {
+      "prov:entity": "plantdash:claim-good-borage",
+      "prov:activity": "plantdash:extract-blackberry"
+    },
+    "_:id14": {
+      "prov:entity": "plantdash:claim-good-garlic-chives",
+      "prov:activity": "plantdash:extract-blackberry"
+    },
+    "_:id16": {
+      "prov:entity": "plantdash:claim-good-common-thyme",
+      "prov:activity": "plantdash:extract-blackberry"
+    },
+    "_:id18": {
+      "prov:entity": "plantdash:claim-good-softneck-garlic",
+      "prov:activity": "plantdash:extract-blackberry"
+    },
+    "_:id20": {
+      "prov:entity": "plantdash:claim-good-blueberry",
+      "prov:activity": "plantdash:extract-blackberry"
+    },
+    "_:id22": {
+      "prov:entity": "plantdash:claim-good-strawberry",
+      "prov:activity": "plantdash:extract-blackberry"
+    },
+    "_:id24": {
+      "prov:entity": "plantdash:claim-bad-eggplant",
+      "prov:activity": "plantdash:extract-blackberry"
+    },
+    "_:id27": {
+      "prov:entity": "plantdash:claim-bad-heat-set-tomato",
+      "prov:activity": "plantdash:extract-blackberry"
+    },
+    "_:id30": {
+      "prov:entity": "plantdash:claim-bad-sweet-pepper",
+      "prov:activity": "plantdash:extract-blackberry"
+    },
+    "_:id33": {
+      "prov:entity": "plantdash:claim-bad-datil-pepper",
+      "prov:activity": "plantdash:extract-blackberry"
+    },
+    "_:id36": {
+      "prov:entity": "plantdash:claim-bad-strawberry",
+      "prov:activity": "plantdash:extract-blackberry"
+    },
+    "_:id40": {
+      "prov:entity": "plantdash:claim-bad-low-chill-peach",
+      "prov:activity": "plantdash:extract-blackberry"
+    },
+    "_:id43": {
+      "prov:entity": "plantdash:claim-bad-chickasaw-plum",
+      "prov:activity": "plantdash:extract-blackberry"
+    },
+    "_:id46": {
+      "prov:entity": "plantdash:claim-bad-gulf-plum",
+      "prov:activity": "plantdash:extract-blackberry"
+    },
+    "_:id49": {
+      "prov:entity": "plantdash:claim-bad-seminole-pumpkin",
+      "prov:activity": "plantdash:extract-blackberry"
+    },
+    "_:id51": {
+      "prov:entity": "plantdash:claim-bad-blueberry",
+      "prov:activity": "plantdash:extract-blackberry"
+    },
+    "_:id53": {
+      "prov:entity": "plantdash:claim-bad-rabbiteye-blueberry",
+      "prov:activity": "plantdash:extract-blackberry"
+    },
+    "_:id55": {
+      "prov:entity": "plantdash:claim-bad-cowpea",
+      "prov:activity": "plantdash:extract-blackberry"
+    },
+    "_:id57": {
+      "prov:entity": "plantdash:claim-bad-muscadine-grape",
+      "prov:activity": "plantdash:extract-blackberry"
+    },
+    "_:id59": {
+      "prov:entity": "plantdash:claim-bad-greek-oregano",
+      "prov:activity": "plantdash:extract-blackberry"
+    },
+    "_:id61": {
+      "prov:entity": "plantdash:claim-bad-potato",
+      "prov:activity": "plantdash:extract-blackberry"
+    },
+    "_:id65": {
+      "prov:entity": "plantdash:claim-bad-raspberry",
+      "prov:activity": "plantdash:extract-blackberry"
+    },
+    "_:id69": {
+      "prov:entity": "plantdash:claim-bad-artichoke",
+      "prov:activity": "plantdash:extract-blackberry"
+    },
+    "_:id71": {
+      "prov:entity": "plantdash:claim-bad-asparagus",
+      "prov:activity": "plantdash:extract-blackberry"
+    },
+    "_:id73": {
+      "prov:entity": "plantdash:claim-bad-canna-lily",
+      "prov:activity": "plantdash:extract-blackberry"
+    },
+    "_:id75": {
+      "prov:entity": "plantdash:claim-bad-carrot",
+      "prov:activity": "plantdash:extract-blackberry"
+    },
+    "_:id77": {
+      "prov:entity": "plantdash:claim-bad-fennel",
+      "prov:activity": "plantdash:extract-blackberry"
+    },
+    "_:id79": {
+      "prov:entity": "plantdash:claim-good-hyssop",
+      "prov:activity": "plantdash:extract-blackberry"
+    },
+    "_:id81": {
+      "prov:entity": "plantdash:claim-good-tansy",
+      "prov:activity": "plantdash:extract-blackberry"
+    },
+    "_:id83": {
+      "prov:entity": "plantdash:claim-good-hazelnut",
+      "prov:activity": "plantdash:extract-blackberry"
+    },
+    "_:id85": {
+      "prov:entity": "plantdash:claim-good-serviceberry",
+      "prov:activity": "plantdash:extract-blackberry"
+    },
+    "_:id87": {
+      "prov:entity": "plantdash:claim-good-thimbleberry",
+      "prov:activity": "plantdash:extract-blackberry"
+    },
+    "_:id89": {
+      "prov:entity": "plantdash:claim-good-rose",
+      "prov:activity": "plantdash:extract-blackberry"
+    },
+    "_:id91": {
+      "prov:entity": "plantdash:claim-good-sunflower",
+      "prov:activity": "plantdash:extract-blackberry"
+    },
+    "_:id93": {
+      "prov:entity": "plantdash:claim-good-bush-beans-and-peas",
+      "prov:activity": "plantdash:extract-blackberry"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id3": {
+      "prov:generatedEntity": "plantdash:claim-good-anna-apple",
+      "prov:usedEntity": "plantdash:src-epic-gardening-blog-19-companion-plants-to-grow-with-blackberries"
+    },
+    "_:id5": {
+      "prov:generatedEntity": "plantdash:claim-good-muscadine-grape",
+      "prov:usedEntity": "plantdash:src-epic-gardening-blog-19-companion-plants-to-grow-with-blackberries"
+    },
+    "_:id7": {
+      "prov:generatedEntity": "plantdash:claim-good-spearmint",
+      "prov:usedEntity": "plantdash:src-epic-gardening-blog-19-companion-plants-to-grow-with-blackberries"
+    },
+    "_:id9": {
+      "prov:generatedEntity": "plantdash:claim-good-lemon-balm",
+      "prov:usedEntity": "plantdash:src-epic-gardening-blog-19-companion-plants-to-grow-with-blackberries"
+    },
+    "_:id11": {
+      "prov:generatedEntity": "plantdash:claim-good-spotted-beebalm",
+      "prov:usedEntity": "plantdash:src-epic-gardening-blog-19-companion-plants-to-grow-with-blackberries"
+    },
+    "_:id13": {
+      "prov:generatedEntity": "plantdash:claim-good-borage",
+      "prov:usedEntity": "plantdash:src-epic-gardening-blog-19-companion-plants-to-grow-with-blackberries"
+    },
+    "_:id15": {
+      "prov:generatedEntity": "plantdash:claim-good-garlic-chives",
+      "prov:usedEntity": "plantdash:src-epic-gardening-blog-19-companion-plants-to-grow-with-blackberries"
+    },
+    "_:id17": {
+      "prov:generatedEntity": "plantdash:claim-good-common-thyme",
+      "prov:usedEntity": "plantdash:src-epic-gardening-blog-19-companion-plants-to-grow-with-blackberries"
+    },
+    "_:id19": {
+      "prov:generatedEntity": "plantdash:claim-good-softneck-garlic",
+      "prov:usedEntity": "plantdash:src-epic-gardening-blog-19-companion-plants-to-grow-with-blackberries"
+    },
+    "_:id21": {
+      "prov:generatedEntity": "plantdash:claim-good-blueberry",
+      "prov:usedEntity": "plantdash:src-epic-gardening-blog-19-companion-plants-to-grow-with-blackberries"
+    },
+    "_:id23": {
+      "prov:generatedEntity": "plantdash:claim-good-strawberry",
+      "prov:usedEntity": "plantdash:src-epic-gardening-blog-19-companion-plants-to-grow-with-blackberries"
+    },
+    "_:id25": {
+      "prov:generatedEntity": "plantdash:claim-bad-eggplant",
+      "prov:usedEntity": "plantdash:src-penn-state-extension-bramble-disease-verticillium-wilt"
+    },
+    "_:id26": {
+      "prov:generatedEntity": "plantdash:claim-bad-eggplant",
+      "prov:usedEntity": "plantdash:src-uconn-ipm-root-diseases-of-brambles"
+    },
+    "_:id28": {
+      "prov:generatedEntity": "plantdash:claim-bad-heat-set-tomato",
+      "prov:usedEntity": "plantdash:src-penn-state-extension-bramble-disease-verticillium-wilt"
+    },
+    "_:id29": {
+      "prov:generatedEntity": "plantdash:claim-bad-heat-set-tomato",
+      "prov:usedEntity": "plantdash:src-uconn-ipm-root-diseases-of-brambles"
+    },
+    "_:id31": {
+      "prov:generatedEntity": "plantdash:claim-bad-sweet-pepper",
+      "prov:usedEntity": "plantdash:src-penn-state-extension-bramble-disease-verticillium-wilt"
+    },
+    "_:id32": {
+      "prov:generatedEntity": "plantdash:claim-bad-sweet-pepper",
+      "prov:usedEntity": "plantdash:src-uconn-ipm-root-diseases-of-brambles"
+    },
+    "_:id34": {
+      "prov:generatedEntity": "plantdash:claim-bad-datil-pepper",
+      "prov:usedEntity": "plantdash:src-penn-state-extension-bramble-disease-verticillium-wilt"
+    },
+    "_:id35": {
+      "prov:generatedEntity": "plantdash:claim-bad-datil-pepper",
+      "prov:usedEntity": "plantdash:src-uconn-ipm-root-diseases-of-brambles"
+    },
+    "_:id37": {
+      "prov:generatedEntity": "plantdash:claim-bad-strawberry",
+      "prov:usedEntity": "plantdash:src-penn-state-extension-bramble-disease-verticillium-wilt"
+    },
+    "_:id38": {
+      "prov:generatedEntity": "plantdash:claim-bad-strawberry",
+      "prov:usedEntity": "plantdash:src-uconn-ipm-root-diseases-of-brambles"
+    },
+    "_:id39": {
+      "prov:generatedEntity": "plantdash:claim-bad-strawberry",
+      "prov:usedEntity": "plantdash:src-university-of-arizona-extension-brambles-pdf"
+    },
+    "_:id41": {
+      "prov:generatedEntity": "plantdash:claim-bad-low-chill-peach",
+      "prov:usedEntity": "plantdash:src-penn-state-extension-bramble-disease-verticillium-wilt"
+    },
+    "_:id42": {
+      "prov:generatedEntity": "plantdash:claim-bad-low-chill-peach",
+      "prov:usedEntity": "plantdash:src-uconn-ipm-root-diseases-of-brambles"
+    },
+    "_:id44": {
+      "prov:generatedEntity": "plantdash:claim-bad-chickasaw-plum",
+      "prov:usedEntity": "plantdash:src-penn-state-extension-bramble-disease-verticillium-wilt"
+    },
+    "_:id45": {
+      "prov:generatedEntity": "plantdash:claim-bad-chickasaw-plum",
+      "prov:usedEntity": "plantdash:src-uconn-ipm-root-diseases-of-brambles"
+    },
+    "_:id47": {
+      "prov:generatedEntity": "plantdash:claim-bad-gulf-plum",
+      "prov:usedEntity": "plantdash:src-penn-state-extension-bramble-disease-verticillium-wilt"
+    },
+    "_:id48": {
+      "prov:generatedEntity": "plantdash:claim-bad-gulf-plum",
+      "prov:usedEntity": "plantdash:src-uconn-ipm-root-diseases-of-brambles"
+    },
+    "_:id50": {
+      "prov:generatedEntity": "plantdash:claim-bad-seminole-pumpkin",
+      "prov:usedEntity": "plantdash:src-uconn-ipm-root-diseases-of-brambles"
+    },
+    "_:id52": {
+      "prov:generatedEntity": "plantdash:claim-bad-blueberry",
+      "prov:usedEntity": "plantdash:src-uconn-ipm-root-diseases-of-brambles"
+    },
+    "_:id54": {
+      "prov:generatedEntity": "plantdash:claim-bad-rabbiteye-blueberry",
+      "prov:usedEntity": "plantdash:src-uconn-ipm-root-diseases-of-brambles"
+    },
+    "_:id56": {
+      "prov:generatedEntity": "plantdash:claim-bad-cowpea",
+      "prov:usedEntity": "plantdash:src-epic-gardening-blog-13-plants-to-avoid-planting-near-blackberries"
+    },
+    "_:id58": {
+      "prov:generatedEntity": "plantdash:claim-bad-muscadine-grape",
+      "prov:usedEntity": "plantdash:src-epic-gardening-blog-13-plants-to-avoid-planting-near-blackberries"
+    },
+    "_:id60": {
+      "prov:generatedEntity": "plantdash:claim-bad-greek-oregano",
+      "prov:usedEntity": "plantdash:src-epic-gardening-blog-13-plants-to-avoid-planting-near-blackberries"
+    },
+    "_:id62": {
+      "prov:generatedEntity": "plantdash:claim-bad-potato",
+      "prov:usedEntity": "plantdash:src-penn-state-extension-bramble-disease-verticillium-wilt"
+    },
+    "_:id63": {
+      "prov:generatedEntity": "plantdash:claim-bad-potato",
+      "prov:usedEntity": "plantdash:src-university-of-arizona-extension-brambles-pdf"
+    },
+    "_:id64": {
+      "prov:generatedEntity": "plantdash:claim-bad-potato",
+      "prov:usedEntity": "plantdash:src-epic-gardening-blog-13-plants-to-avoid-planting-near-blackberries"
+    },
+    "_:id66": {
+      "prov:generatedEntity": "plantdash:claim-bad-raspberry",
+      "prov:usedEntity": "plantdash:src-penn-state-extension-bramble-disease-verticillium-wilt"
+    },
+    "_:id67": {
+      "prov:generatedEntity": "plantdash:claim-bad-raspberry",
+      "prov:usedEntity": "plantdash:src-university-of-arizona-extension-brambles-pdf"
+    },
+    "_:id68": {
+      "prov:generatedEntity": "plantdash:claim-bad-raspberry",
+      "prov:usedEntity": "plantdash:src-epic-gardening-blog-13-plants-to-avoid-planting-near-blackberries"
+    },
+    "_:id70": {
+      "prov:generatedEntity": "plantdash:claim-bad-artichoke",
+      "prov:usedEntity": "plantdash:src-epic-gardening-blog-13-plants-to-avoid-planting-near-blackberries"
+    },
+    "_:id72": {
+      "prov:generatedEntity": "plantdash:claim-bad-asparagus",
+      "prov:usedEntity": "plantdash:src-epic-gardening-blog-13-plants-to-avoid-planting-near-blackberries"
+    },
+    "_:id74": {
+      "prov:generatedEntity": "plantdash:claim-bad-canna-lily",
+      "prov:usedEntity": "plantdash:src-epic-gardening-blog-13-plants-to-avoid-planting-near-blackberries"
+    },
+    "_:id76": {
+      "prov:generatedEntity": "plantdash:claim-bad-carrot",
+      "prov:usedEntity": "plantdash:src-epic-gardening-blog-13-plants-to-avoid-planting-near-blackberries"
+    },
+    "_:id78": {
+      "prov:generatedEntity": "plantdash:claim-bad-fennel",
+      "prov:usedEntity": "plantdash:src-epic-gardening-blog-13-plants-to-avoid-planting-near-blackberries"
+    },
+    "_:id80": {
+      "prov:generatedEntity": "plantdash:claim-good-hyssop",
+      "prov:usedEntity": "plantdash:src-epic-gardening-blog-19-companion-plants-to-grow-with-blackberries"
+    },
+    "_:id82": {
+      "prov:generatedEntity": "plantdash:claim-good-tansy",
+      "prov:usedEntity": "plantdash:src-epic-gardening-blog-19-companion-plants-to-grow-with-blackberries"
+    },
+    "_:id84": {
+      "prov:generatedEntity": "plantdash:claim-good-hazelnut",
+      "prov:usedEntity": "plantdash:src-epic-gardening-blog-19-companion-plants-to-grow-with-blackberries"
+    },
+    "_:id86": {
+      "prov:generatedEntity": "plantdash:claim-good-serviceberry",
+      "prov:usedEntity": "plantdash:src-epic-gardening-blog-19-companion-plants-to-grow-with-blackberries"
+    },
+    "_:id88": {
+      "prov:generatedEntity": "plantdash:claim-good-thimbleberry",
+      "prov:usedEntity": "plantdash:src-epic-gardening-blog-19-companion-plants-to-grow-with-blackberries"
+    },
+    "_:id90": {
+      "prov:generatedEntity": "plantdash:claim-good-rose",
+      "prov:usedEntity": "plantdash:src-epic-gardening-blog-19-companion-plants-to-grow-with-blackberries"
+    },
+    "_:id92": {
+      "prov:generatedEntity": "plantdash:claim-good-sunflower",
+      "prov:usedEntity": "plantdash:src-epic-gardening-blog-19-companion-plants-to-grow-with-blackberries"
+    },
+    "_:id94": {
+      "prov:generatedEntity": "plantdash:claim-good-bush-beans-and-peas",
+      "prov:usedEntity": "plantdash:src-epic-gardening-blog-19-companion-plants-to-grow-with-blackberries"
+    }
+  }
+}

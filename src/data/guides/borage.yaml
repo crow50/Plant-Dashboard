@@ -44,10 +44,56 @@ sources:
     url: https://blogs.ifas.ufl.edu/orangeco/2024/06/12/harvesting-health-medicinal-plants-for-the-central-florida-garden/
     accessed: 2026-12-26
     note: full sun, well-drained soil, Central FL herb
+  - name: "Griffiths-Lee, Nicholls and Goulson 2020, Companion planting to attract pollinators increases the yield and quality of strawberry fruit in gardens and allotments (Ecological Entomology)"
+    url: https://doi.org/10.1111/een.12880
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed; abstract read via Crossref: borage beside strawberry gave 35% more fruit and 32% more yield by weight"
+  - name: "University of Minnesota Extension, Berries, bees and borage (2018)"
+    url: https://fruit.umn.edu/content/berries-bees-borage
+    accessed: 2026-12-26
+    tier: high
+    note: "preliminary field experiment: strawberry yield and pollinators fall with distance from a borage patch"
+  - name: "Old Farmer's Almanac, Borage"
+    url: https://www.almanac.com/plant/borage
+    accessed: 2026-12-26
+    tier: low
+    note: "companion sentence: tomatoes, cabbage, strawberries and squash (read 2026-12-26, pass 1)"
+
+companions:
+  - guideId: strawberry
+    reason: "A peer-reviewed study (Ecological Entomology 2020) found 35% more fruit and 32% more yield by weight with borage as a companion, through more insect pollination. A Minnesota extension trial is preliminary but points the same way."
+    evidence: documented
+    weight: 1
+    sources: ["Griffiths-Lee, Nicholls and Goulson 2020, Companion planting to attract pollinators increases the yield and quality of strawberry fruit in gardens and allotments (Ecological Entomology)", "University of Minnesota Extension, Berries, bees and borage (2018)"]
+  - guideId: heat-set-tomato
+    reason: "Old Farmer's Almanac lists tomatoes as a companion for borage. Almanac only, no study found, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Old Farmer's Almanac, Borage"]
+otherNeighbours:
+  - name: "cabbage"
+    role: good
+    reason: "Old Farmer's Almanac lists cabbage as a companion for borage. Almanac only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Old Farmer's Almanac, Borage"]
+  - name: "squash"
+    role: good
+    reason: "Old Farmer's Almanac lists squash as a companion for borage. Almanac only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Old Farmer's Almanac, Borage"]
+  - name: "cucumber"
+    role: good
+    reason: "Old Farmer's Almanac suggests planting borage at opposite edges of a cucumber bed. Almanac only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Old Farmer's Almanac, Borage"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 2
 revisedOn: 2026-12-26
