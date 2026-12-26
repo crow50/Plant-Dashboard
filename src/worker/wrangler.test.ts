@@ -13,4 +13,11 @@ describe('the addresses the app is served at', () => {
     expect(settings.workers_dev).toBe(true);
     expect(settings.preview_urls).toBe(true);
   });
+
+  it('runs the Worker for the telemetry route and for anything that looks like a file (issue #188)', () => {
+    const assets = settings.assets as { run_worker_first: string[]; not_found_handling: string };
+    expect(assets.run_worker_first).toEqual(['/telemetry/*', '/*.*']);
+    // The app's own pages still come from the single-page fallback.
+    expect(assets.not_found_handling).toBe('single-page-application');
+  });
 });
