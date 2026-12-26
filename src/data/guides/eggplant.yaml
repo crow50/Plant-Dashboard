@@ -66,6 +66,11 @@ sources:
     accessed: 2026-12-26
     tier: high
     note: "one-page extension list of what each herb or flower enhances and repels; read 2026-12-26"
+  - name: "Calumpang et al. 2013, Impact of intercropping lemon grass on infestation of eggplant fruit and shoot borer in eggplant (University of the Philippines Los Banos; AGRIS record, abstract read)"
+    url: https://agris.fao.org/search/en/records/64738d4a68b4c299a3f883c9
+    accessed: 2026-12-26
+    tier: high
+    note: "field and laboratory trials; eggplant with lemon grass had less shoot borer, leafhopper and aphid damage and a higher marketable yield; no difference for whitefly"
 
 companions:
   - guideId: sweet-pepper
@@ -88,6 +93,11 @@ companions:
     evidence: weak
     weight: 1
     sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)"]
+  - guideId: lemongrass
+    reason: "Philippine field and lab trials (Calumpang 2013): eggplant intercropped with lemon grass had less fruit and shoot borer damage, fewer leafhoppers and aphids, and a higher marketable yield than monoculture or farmers' insecticide practice. No effect on whitefly. One study, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Calumpang et al. 2013, Impact of intercropping lemon grass on infestation of eggplant fruit and shoot borer in eggplant (University of the Philippines Los Banos; AGRIS record, abstract read)"]
 otherNeighbours:
   - name: "bush beans"
     role: good
@@ -160,5 +170,5 @@ reviews:
   core: null
   feeding: null
   companions: null
-revision: 2
+revision: 3
 revisedOn: 2026-12-26

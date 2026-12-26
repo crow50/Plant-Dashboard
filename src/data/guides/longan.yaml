@@ -36,10 +36,22 @@ sources:
     url: https://ask.ifas.ufl.edu/publication/MG373
     accessed: 2026-12-26
     note: up to 40 ft, sunny well-drained wind-protected site, Jun–Jul harvest, unreliable bearing
+  - name: "UF/IFAS TREC (Carrillo lab), Lychee erinose mite (seen in search results)"
+    url: https://trec.ifas.ufl.edu/people/daniel-carrillo/tropical-fruit-entomology-lab/lychee-erinose-mite
+    accessed: 2026-12-26
+    tier: high
+    note: "the mite is highly host-specific; longan planted beside infested lychee never showed symptoms in Brazil or Florida"
+
+companions:
+  - guideId: lychee
+    reason: "UF/IFAS TREC: the lychee erinose mite is host-specific, and longan planted beside infested lychee never showed symptoms in Brazil or Florida. So longan can sit beside lychee without catching the mite; it is not a benefit. One extension page seen in search results, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS TREC (Carrillo lab), Lychee erinose mite (seen in search results)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 2
 revisedOn: 2026-12-26
