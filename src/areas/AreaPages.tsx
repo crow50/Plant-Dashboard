@@ -12,6 +12,7 @@ import AreaForm from './AreaForm';
 import { effectiveSoil, effectiveZone, kindLabel } from './areas';
 import NotFoundNotice, { NotFoundRedirect } from '../components/NotFoundNotice';
 import { quietNotFound } from '../components/notFound';
+import { BackLink } from '../components/BackLink';
 
 /** Every Area, and the one named in the address (missing when the id matches none). */
 function useAreaInAddress() {
@@ -85,9 +86,7 @@ export function AreaPage() {
   return (
     <div className="space-y-4">
       <NotFoundNotice />
-      <Link to="/garden" className="text-sm text-garden-300">
-        ← Garden
-      </Link>
+      <BackLink to="/garden">Garden</BackLink>
       <section className="card space-y-3 p-6">
         <div className="flex items-start justify-between gap-4">
           <div>

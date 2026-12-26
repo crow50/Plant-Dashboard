@@ -72,7 +72,7 @@ test('make a guide, add a Plant from it, copy a built-in guide, archive and dele
   await page.getByRole('link', { name: 'Add a Plant' }).click();
   await page.getByLabel('Search Plant Guides').fill('goose');
   await expect(page.getByRole('button', { name: /Gooseberry/ })).toHaveCount(0);
-  await page.getByRole('link', { name: '← Back' }).click();
+  await page.getByRole('link', { name: 'Back', exact: true }).click();
   await page.getByRole('link', { name: /Gooseberry/ }).first().click();
   await expect(page.getByRole('heading', { name: 'Care schedule' })).toBeVisible();
 });

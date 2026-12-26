@@ -8,6 +8,7 @@ import type { GuideContent } from '../guides/schema';
 import { copyContent, guideById } from './guides';
 import { NotFoundRedirect } from '../components/NotFoundNotice';
 import { quietNotFound } from '../components/notFound';
+import { BackLink } from '../components/BackLink';
 
 export function NewCustomGuidePage() {
   const store = useGardenStore();
@@ -83,9 +84,7 @@ function CustomGuideDetail({ guide }: { guide: ReturnType<typeof useRecords<'cus
   const copiedFrom = guide.copiedFrom && guideById(guide.copiedFrom.guideId);
   return (
     <div className="space-y-4">
-      <Link to="/garden" className="text-sm text-garden-300">
-        ← Garden
-      </Link>
+      <BackLink to="/garden">Garden</BackLink>
       <section className="card space-y-2 p-6">
         <h1 className="text-2xl font-semibold text-white">{guide.content.name}</h1>
         <p className="text-garden-200">

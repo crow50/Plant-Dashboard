@@ -1,6 +1,6 @@
 import { format, parseISO } from 'date-fns';
 import { useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { orderAreas } from '../areas/areas';
 import UndoToast, { type Toast } from '../components/UndoToast';
 import { useGardenStore, usePlantLog, useRecentLog, useRecords } from '../db/react';
@@ -17,6 +17,7 @@ import { CARE_LABELS, everyText, KIND_LABELS, retiredGuideById, STAGE_LABELS, wo
 import { useGuides } from './useGuides';
 import { NotFoundRedirect } from '../components/NotFoundNotice';
 import { quietNotFound } from '../components/notFound';
+import { BackLink } from '../components/BackLink';
 
 const day = (date: string) => format(parseISO(date), 'PP');
 const REASON_LABELS: Record<RemovalReason, string> = {
@@ -68,9 +69,7 @@ function PlantDetail({ plant }: { plant: Plant }) {
 
   return (
     <div className="space-y-4">
-      <Link to={area ? `/garden/areas/${area.id}` : '/garden'} className="text-sm text-garden-300">
-        ← {area?.name ?? 'Garden'}
-      </Link>
+      <BackLink to={area ? `/garden/areas/${area.id}` : '/garden'}>{area?.name ?? 'Garden'}</BackLink>
       <section className="card space-y-2 p-6">
         <h1 className="text-2xl font-semibold text-white">{plant.name}</h1>
         <p className="text-garden-200">

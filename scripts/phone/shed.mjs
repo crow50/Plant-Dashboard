@@ -95,7 +95,7 @@ await onPhone(async phone => {
   await button('Save count').click();
   await expect(stock).toHaveText('0 gal');
   await expect(page.getByText('restock', { exact: true })).toBeVisible();
-  await link('← Shed').click();
+  await page.getByRole('link', { name: 'Back to Shed', exact: true }).click();
   await expect(page.getByText('restock', { exact: true })).toBeVisible();
   await fits('the Shed list');
   await shot('7-list-restock');

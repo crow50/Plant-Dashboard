@@ -11,6 +11,7 @@ import Failure from '../supplies/Failure';
 import { useSave } from '../supplies/useSave';
 import { NotFoundRedirect } from '../components/NotFoundNotice';
 import { quietNotFound } from '../components/notFound';
+import { BackLink } from '../components/BackLink';
 
 const day = (date: string) => format(parseISO(date), 'PP');
 
@@ -157,9 +158,7 @@ function SoilTestForm({ area, initial }: { area: Area; initial?: SoilTest }) {
         });
       }}
     >
-      <Link to={back} className="text-sm text-garden-300">
-        ← {area.name}
-      </Link>
+      <BackLink to={back}>{area.name}</BackLink>
       <h1 className="text-2xl font-semibold text-white">{initial ? 'Edit soil test' : `Soil test for ${area.name}`}</h1>
       <div>
         <label className="label" htmlFor="soil-date">

@@ -13,6 +13,7 @@ import { formatNpk } from './units';
 import { useSave } from './useSave';
 import { NotFoundRedirect } from '../components/NotFoundNotice';
 import { quietNotFound } from '../components/notFound';
+import { BackLink } from '../components/BackLink';
 
 /** The Supply named in the address, missing when the id matches none. */
 function useSupplyInAddress() {
@@ -92,9 +93,7 @@ function SupplyDetail({ supply }: { supply: Supply }) {
 
   return (
     <div className="space-y-4">
-      <Link to="/shed" className="text-sm text-garden-300">
-        ← Shed
-      </Link>
+      <BackLink to="/shed">Shed</BackLink>
       <section className="card space-y-3 p-6">
         <div className="flex items-start justify-between gap-4">
           <div>

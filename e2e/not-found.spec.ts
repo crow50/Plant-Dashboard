@@ -24,11 +24,11 @@ test('links to things that are gone land above them with a line saying so', asyn
     [`${new URL(areaUrl).pathname}/soil/nope`, 'Back bed', 'soil test'],
   ] as const) {
     await page.goto(path);
-    await expect(page.getByRole('heading', { name: heading })).toBeVisible();
+    await expect(page.getByRole('heading', { name: heading, exact: true })).toBeVisible();
     await expect(gone).toHaveText(`That ${what} isn't here any more. It may have been deleted.`);
     // Shown once: a reload of the page it landed on is quiet.
     await page.reload();
-    await expect(page.getByRole('heading', { name: heading })).toBeVisible();
+    await expect(page.getByRole('heading', { name: heading, exact: true })).toBeVisible();
     await expect(gone).toHaveCount(0);
   }
 });
@@ -56,6 +56,6 @@ test('deleting an Area from its own page does not leave the line behind', async 
   await page.getByRole('button', { name: 'Add Area' }).click();
   await page.getByRole('button', { name: 'Delete this Area' }).click();
   await page.getByRole('button', { name: 'Yes, delete Mistake' }).click();
-  await expect(page.getByRole('heading', { name: 'Areas' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Areas', exact: true })).toBeVisible();
   await expect(page.getByText(/isn't here any more/)).toHaveCount(0);
 });
