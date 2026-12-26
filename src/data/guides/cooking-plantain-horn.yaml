@@ -42,10 +42,50 @@ sources:
     url: https://ask.ifas.ufl.edu/publication/MG040
     accessed: 2026-12-26
     note: general Florida banana/plantain culture
+  - name: "Seenivasan, Manoranjitham, Auxilia and Soorianathasundaram 2013, Management of nematodes in banana through bio-rationale approaches (Pest Management in Horticultural Ecosystems 19(1): 38)"
+    url: https://agris.fao.org/search/en/records/65dfe97a0f3e94b9e5dd8237
+    accessed: 2026-12-26
+    tier: high
+    note: "field trial in India; abstract read in the AGRIS record: marigold around the basin cut burrowing and spiral nematodes and raised bunch yield 18 to 25 percent"
+  - name: "Seenivasan 2017, Management of Radopholus similis and Helicotylenchus multicinctus in ratoon banana grown under high density planting systems (International Journal of Fruit Science 17)"
+    url: https://agris.fao.org/search/en/records/65deb66c63b8185d9ca9357a
+    accessed: 2026-12-26
+    tier: high
+    note: "field trial in India; abstract read in the AGRIS record: marigold grown around the basin and incorporated before flowering was among the better nematode treatments"
+  - name: "UF/IFAS, Cover Crop Benefits for South Florida Commercial Vegetable Producers (SL-242 / SS461)"
+    url: https://edis.ifas.ufl.edu/publication/SS461/pdf
+    accessed: 2026-12-26
+    tier: high
+    note: "attempts at intercropping cover crops in a tropical fruit grove were unsuccessful in south Florida; a figure shows Centrosema grown between banana plants in Peru"
+  - name: "CIRAD Fruits (Ayepe, Osun State, Nigeria) and Journal of Agronomy Research 2019 (Akure), plantain and cassava intercrop (read in search results, not in full)"
+    url: https://revues.cirad.fr/index.php/fruits/article/download/35684/35930/39435
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed; the full text could not be fetched; search-result summaries: plantain bunch yield fell 44 and 56 percent at 7,000 and 10,000 cassava per hectare, and was best at 5,000; sole plantain out-yielded intercropped plantain"
+
+companions:
+  - guideId: cassava
+    reason: "Nigerian trials (read in search results): plantain with cassava at 5,000 plants per hectare gave the best return, but plantain bunch yield fell at higher cassava densities and cassava lost yield to shade. Mixed, and not read in full, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["CIRAD Fruits (Ayepe, Osun State, Nigeria) and Journal of Agronomy Research 2019 (Akure), plantain and cassava intercrop (read in search results, not in full)"]
+otherNeighbours:
+  - name: "marigold"
+    role: good
+    reason: "Two Indian field trials (Seenivasan 2013 and 2017): marigold grown around the banana basin cut burrowing and spiral nematodes, and in 2013 raised bunch yield 18 to 25 percent over untreated. Both on banana, not plantain specifically, same genus. Two high-tier sources, same author."
+    evidence: documented
+    weight: 1
+    sources: ["Seenivasan, Manoranjitham, Auxilia and Soorianathasundaram 2013, Management of nematodes in banana through bio-rationale approaches (Pest Management in Horticultural Ecosystems 19(1): 38)", "Seenivasan 2017, Management of Radopholus similis and Helicotylenchus multicinctus in ratoon banana grown under high density planting systems (International Journal of Fruit Science 17)"]
+  - name: "Centrosema"
+    role: good
+    reason: "UF/IFAS SS461 shows Centrosema grown between banana plants in Peru as a cover-crop example, and says intercropped cover crops were unsuccessful in a tropical fruit grove in south Florida. A figure caption, not a trial, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS, Cover Crop Benefits for South Florida Commercial Vegetable Producers (SL-242 / SS461)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 2
 revisedOn: 2026-12-26
