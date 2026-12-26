@@ -40,10 +40,87 @@ sources:
     url: https://sfyl.ifas.ufl.edu/lawn-and-garden/spring-herbs/
     accessed: 2026-12-26
     note: clumping mint-family herb, drinks/salads, Florida growing
+  - name: "Gardening Know How (blog), Companions for lemon balm"
+    url: https://www.gardeningknowhow.com/edible/herbs/lemon-balm/companions-for-lemon-balm.htm
+    accessed: 2026-12-26
+    tier: low
+    note: "blog list; read 2026-12-26"
+  - name: "Penn State Extension, Herbs Make Good Plant Partners and Companions (updated 2026-04-22)"
+    url: https://extension.psu.edu/herbs-make-good-plant-partners-and-companions
+    accessed: 2026-12-26
+    tier: high
+    note: "table of herb and vegetable partners with the pest effect; read 2026-12-26"
+
+companions:
+  - guideId: heat-set-tomato
+    reason: "Gardening Know How (blog) lists tomatoes among companions for lemon balm. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Gardening Know How (blog), Companions for lemon balm"]
+  - guideId: kale
+    reason: "Gardening Know How (blog) lists the cabbage family (kale) among companions for lemon balm. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Gardening Know How (blog), Companions for lemon balm"]
+  - guideId: collards
+    reason: "Gardening Know How (blog) lists the cabbage family (collards) among companions for lemon balm. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Gardening Know How (blog), Companions for lemon balm"]
+  - guideId: anna-apple
+    reason: "Gardening Know How (blog) lists apples among companions for lemon balm. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Gardening Know How (blog), Companions for lemon balm"]
+  - guideId: short-day-onion
+    reason: "Gardening Know How (blog) lists onions among companions for lemon balm. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Gardening Know How (blog), Companions for lemon balm"]
+  - guideId: sweet-basil
+    reason: "Gardening Know How (blog) lists basil among companions for lemon balm. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Gardening Know How (blog), Companions for lemon balm"]
+  - guideId: culinary-rosemary
+    reason: "Gardening Know How (blog) lists rosemary among companions for lemon balm. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Gardening Know How (blog), Companions for lemon balm"]
+  - guideId: garden-sage
+    reason: "Gardening Know How (blog) lists sage among companions for lemon balm. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Gardening Know How (blog), Companions for lemon balm"]
+otherNeighbours:
+  - name: "squash"
+    role: good
+    reason: "Gardening Know How (blog) lists winter and summer squash among companions for lemon balm. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Gardening Know How (blog), Companions for lemon balm"]
+  - name: "melon"
+    role: good
+    reason: "Gardening Know How (blog) lists melons among companions for lemon balm. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Gardening Know How (blog), Companions for lemon balm"]
+  - name: "kiwi"
+    role: good
+    reason: "Gardening Know How (blog) lists kiwi among companions for lemon balm. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Gardening Know How (blog), Companions for lemon balm"]
+  - name: "fennel"
+    role: good
+    reason: "Gardening Know How (blog) lists fennel among companions for lemon balm. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Gardening Know How (blog), Companions for lemon balm"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 2
 revisedOn: 2026-12-26

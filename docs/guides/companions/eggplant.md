@@ -11,3 +11,7 @@ Read: UF/IFAS Manatee chart (eggplant good with bush beans, pole beans, peas, pe
 Found: pepper (both guides), dill, oregano weak; bush beans, pole beans, peas, potato, spinach, cilantro, celery, parsley, tarragon, catnip, marigold by name (weak); fennel bad (weak).
 Not read: a New Jersey study of eggplant strip-intercropped with dill (more predation of potato beetle egg masses), quoted by Cornell Cooperative Extension Ulster in search results.
 Status: kept as weak claims.
+
+## Pass 2 (2026-12-26), batch 7 addition
+
+Lemongrass (good, weak) from Calumpang et al. 2013, University of the Philippines Los Banos, AGRIS abstract read: less shoot borer, leafhopper and aphid damage and a higher marketable yield. See lemongrass.
