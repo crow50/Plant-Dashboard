@@ -1,0 +1,11 @@
+# Claims behind the low-chill-peach guide (issue #106), from docs/guides/crosscheck/low-chill-peach.md.
+# Only what a source that was read says is recorded.
+guide: low-chill-peach
+region: { state: FL, zone: 9b }
+sources:
+  ifas1: "UF/IFAS Ask IFAS MG374/Cir1159, Florida Peach and Nectarine Varieties"
+  gs2: "UF/IFAS Gardening Solutions, Peaches"
+  aspca3: "ASPCA Animal Poison Control, Peach"
+claims:
+  chillHours: { ifas1: { value: 175, note: "100 to 250 chill units, midpoint" }, gs2: { value: 300, note: "about 300 hours" } }
+  toxicity.pets.status: { aspca3: "reported" }

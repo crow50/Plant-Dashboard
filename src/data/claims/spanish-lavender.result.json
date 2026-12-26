@@ -1,0 +1,122 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "blog0",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 2
+    },
+    {
+      "id": "ncsu2",
+      "tier": 0.8,
+      "regionFit": 0.4,
+      "prior": 0.32,
+      "reliability": 0.600058,
+      "weight": 0.192018,
+      "counted": 2
+    }
+  ],
+  "objects": [
+    {
+      "id": "zones.min",
+      "kind": "category",
+      "guideValue": "8a",
+      "merged": [],
+      "pick": "8a",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "blog0",
+          "value": "8a",
+          "weight": 1,
+          "agrees": true
+        },
+        {
+          "source": "ncsu2",
+          "value": "8a",
+          "weight": 0.192018,
+          "agrees": true
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "zones.max",
+      "kind": "category",
+      "guideValue": "11b",
+      "merged": [],
+      "pick": "11b",
+      "support": 0.838913,
+      "spread": 2,
+      "voters": [
+        {
+          "source": "blog0",
+          "value": "11b",
+          "weight": 1,
+          "agrees": true
+        },
+        {
+          "source": "ncsu2",
+          "value": "9b",
+          "weight": 0.192018,
+          "agrees": false
+        }
+      ],
+      "flags": []
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "blog0",
+        "name": "UF/IFAS Extension Pasco County, Spice Up Your Life: A Beginners Guide to Growing Lavender",
+        "url": "https://blogs.ifas.ufl.edu/pascoco/2024/05/07/spice-up-your-life-a-beginners-guide-to-growing-lavender/",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-24"
+      },
+      {
+        "id": "ncsu2",
+        "name": "NC State Extension Gardener Plant Toolbox, Lavandula stoechas",
+        "url": "https://plants.ces.ncsu.edu/plants/lavandula-stoechas/",
+        "publisher": "NC State Extension",
+        "tier": "other-extension",
+        "region": {
+          "state": "NC"
+        },
+        "accessed": "2026-12-24"
+      }
+    ],
+    "claims": [
+      {
+        "source": "blog0",
+        "object": "zones.min",
+        "value": "8a"
+      },
+      {
+        "source": "ncsu2",
+        "object": "zones.min",
+        "value": "8a"
+      },
+      {
+        "source": "blog0",
+        "object": "zones.max",
+        "value": "11b"
+      },
+      {
+        "source": "ncsu2",
+        "object": "zones.max",
+        "value": "9b"
+      }
+    ]
+  }
+}

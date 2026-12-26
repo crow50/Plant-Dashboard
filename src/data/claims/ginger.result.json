@@ -1,0 +1,59 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "gs0",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "spacing",
+      "kind": "number",
+      "guideValue": 15,
+      "merged": [],
+      "pick": 15,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "gs0",
+          "value": 15,
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "gs0",
+        "name": "UF/IFAS Gardening Solutions, Ginger",
+        "url": "https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/ginger/",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-24"
+      }
+    ],
+    "claims": [
+      {
+        "source": "gs0",
+        "object": "spacing",
+        "value": 15
+      }
+    ]
+  }
+}

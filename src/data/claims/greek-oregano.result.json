@@ -1,0 +1,171 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "blog1",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 1
+    },
+    {
+      "id": "ext2",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 1
+    },
+    {
+      "id": "aspca3",
+      "tier": 0.7,
+      "regionFit": 0.4,
+      "prior": 0.28,
+      "reliability": 1,
+      "weight": 0.28,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "zones.min",
+      "kind": "category",
+      "guideValue": "5a",
+      "merged": [],
+      "pick": "5a",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ext2",
+          "value": "5a",
+          "weight": 1,
+          "agrees": true
+        },
+        {
+          "source": "blog1",
+          "value": "5a",
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "zones.max",
+      "kind": "category",
+      "guideValue": "9b",
+      "merged": [],
+      "pick": "10b",
+      "support": 0.5,
+      "spread": 2,
+      "voters": [
+        {
+          "source": "ext2",
+          "value": "10b",
+          "weight": 1,
+          "agrees": true
+        },
+        {
+          "source": "blog1",
+          "value": "9b",
+          "weight": 1,
+          "agrees": false
+        }
+      ],
+      "flags": [
+        "low-support",
+        "differs-from-guide",
+        "tied"
+      ]
+    },
+    {
+      "id": "toxicity.pets.status",
+      "kind": "category",
+      "guideValue": "reported",
+      "merged": [],
+      "pick": "reported",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "aspca3",
+          "value": "reported",
+          "weight": 0.28,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "blog1",
+        "name": "UF/IFAS Extension Pasco County, Spice Up Your Life: A Beginners Guide to Growing Oregano (2024)",
+        "url": "https://blogs.ifas.ufl.edu/pascoco/2024/04/02/spice-up-your-life-a-beginners-guide-to-growing-oregano/",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-24"
+      },
+      {
+        "id": "ext2",
+        "name": "UF/IFAS Extension Santa Rosa County, Oregano (2022)",
+        "url": "https://sfyl.ifas.ufl.edu/media/sfylifasufledu/santa-rosa/docs/pdfs/demo-garden-2/Oregano.pdf",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-24"
+      },
+      {
+        "id": "aspca3",
+        "name": "ASPCA Animal Poison Control, Oregano",
+        "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/oregano",
+        "publisher": "ASPCA",
+        "tier": "garden-or-database",
+        "region": {
+          "state": "US"
+        },
+        "accessed": "2026-12-24"
+      }
+    ],
+    "claims": [
+      {
+        "source": "ext2",
+        "object": "zones.min",
+        "value": "5a"
+      },
+      {
+        "source": "blog1",
+        "object": "zones.min",
+        "value": "5a"
+      },
+      {
+        "source": "ext2",
+        "object": "zones.max",
+        "value": "10b"
+      },
+      {
+        "source": "blog1",
+        "object": "zones.max",
+        "value": "9b"
+      },
+      {
+        "source": "aspca3",
+        "object": "toxicity.pets.status",
+        "value": "reported"
+      }
+    ]
+  }
+}

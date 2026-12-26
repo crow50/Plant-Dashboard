@@ -1,0 +1,8 @@
+# Claims behind the nasturtium guide (issue #106), from docs/guides/crosscheck/nasturtium.md.
+# Only what a source that was read says is recorded.
+guide: nasturtium
+region: { state: FL, zone: 9b }
+sources:
+  aspca2: "ASPCA Animal Poison Control, Nasturtium"
+claims:
+  toxicity.pets.status: { aspca2: "none-found" }

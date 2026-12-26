@@ -1,0 +1,84 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "gs0",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "zones.min",
+      "kind": "category",
+      "guideValue": "7a",
+      "merged": [],
+      "pick": "7a",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "gs0",
+          "value": "7a",
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "zones.max",
+      "kind": "category",
+      "guideValue": "11b",
+      "merged": [],
+      "pick": "11b",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "gs0",
+          "value": "11b",
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "gs0",
+        "name": "UF/IFAS Gardening Solutions, Pomegranates",
+        "url": "https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/pomegranates/",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-24"
+      }
+    ],
+    "claims": [
+      {
+        "source": "gs0",
+        "object": "zones.min",
+        "value": "7a"
+      },
+      {
+        "source": "gs0",
+        "object": "zones.max",
+        "value": "11b"
+      }
+    ]
+  }
+}

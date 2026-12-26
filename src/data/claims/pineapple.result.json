@@ -1,0 +1,130 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "gs0",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 0
+    },
+    {
+      "id": "ifas1",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "zones.min",
+      "kind": "category",
+      "guideValue": "10a",
+      "merged": [],
+      "pick": "10a",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ifas1",
+          "value": "10a",
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "zones.max",
+      "kind": "category",
+      "guideValue": "11b",
+      "merged": [],
+      "pick": "11b",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ifas1",
+          "value": "11b",
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "minTempF",
+      "kind": "number",
+      "guideValue": 28,
+      "merged": [],
+      "pick": 28,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "gs0",
+          "value": 28,
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "gs0",
+        "name": "UF/IFAS Gardening Solutions, Pineapple",
+        "url": "https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/pineapple/",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-24"
+      },
+      {
+        "id": "ifas1",
+        "name": "UF/IFAS Ask IFAS FP039, Ananas comosus: Pineapple",
+        "url": "https://ask.ifas.ufl.edu/publication/FP039",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-24"
+      }
+    ],
+    "claims": [
+      {
+        "source": "ifas1",
+        "object": "zones.min",
+        "value": "10a"
+      },
+      {
+        "source": "ifas1",
+        "object": "zones.max",
+        "value": "11b"
+      },
+      {
+        "source": "gs0",
+        "object": "minTempF",
+        "value": 28,
+        "note": "freezes below 28 F kill plants"
+      }
+    ]
+  }
+}

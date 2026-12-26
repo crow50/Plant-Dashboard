@@ -1,0 +1,194 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "s0",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 1
+    },
+    {
+      "id": "blog1",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 1
+    },
+    {
+      "id": "blog2",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 1
+    }
+  ],
+  "objects": [
+    {
+      "id": "zones.min",
+      "kind": "category",
+      "guideValue": "8a",
+      "merged": [],
+      "pick": "8a",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "s0",
+          "value": "8a",
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "zones.max",
+      "kind": "category",
+      "guideValue": "10b",
+      "merged": [],
+      "pick": "10b",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "s0",
+          "value": "10b",
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "sun",
+      "kind": "category",
+      "guideValue": "full-sun",
+      "merged": [],
+      "pick": "full-sun",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "s0",
+          "value": "full-sun",
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "lifecycle",
+      "kind": "category",
+      "guideValue": "annual",
+      "merged": [],
+      "pick": "annual",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "s0",
+          "value": "annual",
+          "weight": 1,
+          "agrees": true
+        },
+        {
+          "source": "blog1",
+          "value": "annual",
+          "weight": 1,
+          "agrees": true
+        },
+        {
+          "source": "blog2",
+          "value": "annual",
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": []
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "s0",
+        "name": "UF/IFAS Florida-Friendly Butterfly Gardens, Mexican Sunflower (Tithonia rotundifolia) plant details",
+        "url": "https://ffl-apps.ifas.ufl.edu/butterflies/browse/Details/387",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-24"
+      },
+      {
+        "id": "blog1",
+        "name": "UF/IFAS Extension Wakulla County, Spice Up the Butterfly Garden with Mexican Sunflower (2021)",
+        "url": "https://blogs.ifas.ufl.edu/wakullaco/2021/09/29/spice-up-the-butterfly-garden-with-mexican-sunflower/",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-24"
+      },
+      {
+        "id": "blog2",
+        "name": "UF/IFAS Extension Charlotte County, Tithonia — a sippy cup for butterflies (2024)",
+        "url": "https://blogs.ifas.ufl.edu/charlotteco/2024/06/13/tithonia-a-sippy-cup-for-butterflies/",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-24"
+      }
+    ],
+    "claims": [
+      {
+        "source": "s0",
+        "object": "zones.min",
+        "value": "8a"
+      },
+      {
+        "source": "s0",
+        "object": "zones.max",
+        "value": "10b"
+      },
+      {
+        "source": "s0",
+        "object": "sun",
+        "value": "full-sun"
+      },
+      {
+        "source": "s0",
+        "object": "lifecycle",
+        "value": "annual"
+      },
+      {
+        "source": "blog1",
+        "object": "lifecycle",
+        "value": "annual"
+      },
+      {
+        "source": "blog2",
+        "object": "lifecycle",
+        "value": "annual"
+      }
+    ]
+  }
+}

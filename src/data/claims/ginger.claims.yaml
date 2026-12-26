@@ -1,0 +1,8 @@
+# Claims behind the ginger guide (issue #106), from docs/guides/crosscheck/ginger.md.
+# Only what a source that was read says is recorded.
+guide: ginger
+region: { state: FL, zone: 9b }
+sources:
+  gs0: "UF/IFAS Gardening Solutions, Ginger"
+claims:
+  spacing: { gs0: 15 }

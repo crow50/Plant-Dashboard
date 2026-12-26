@@ -1,0 +1,11 @@
+# Claims behind the spearmint guide (issue #106), from docs/guides/crosscheck/spearmint.md.
+# Only what a source that was read says is recorded.
+guide: spearmint
+region: { state: FL, zone: 9b }
+sources:
+  ncsu2: "NC State Extension Gardener Plant Toolbox, Mentha spicata"
+  aspca5: "ASPCA Animal Poison Control, Toxic and Non-toxic Plants, Mint"
+claims:
+  soilPh.min: { ncsu2: 6.0 }
+  soilPh.max: { ncsu2: 8.0 }
+  toxicity.pets.status: { aspca5: "reported" }

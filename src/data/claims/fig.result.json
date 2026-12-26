@@ -1,0 +1,59 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "gs0",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "minTempF",
+      "kind": "number",
+      "guideValue": 18,
+      "merged": [],
+      "pick": 18,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "gs0",
+          "value": 18,
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "gs0",
+        "name": "UF/IFAS Gardening Solutions, Figs",
+        "url": "https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/figs/",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-24"
+      }
+    ],
+    "claims": [
+      {
+        "source": "gs0",
+        "object": "minTempF",
+        "value": 18
+      }
+    ]
+  }
+}

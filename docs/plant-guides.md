@@ -98,6 +98,10 @@ Reading the report: **Pick** is the weighted median (numbers) or heaviest vote (
 source, no source, a tie, or a guide value other than the pick. After a run, a source that keeps landing away from
 the picks shows a reliability below 1; one that speaks to few fields stays near its prior.
 
+Record a claim only where the cross-check shows the page was read and what it says. A drafted table that lists
+sources without reading them is not a claim, and a guide with no claims file shows as not compared yet. A page
+about a different species is not recorded either.
+
 To add a guide: write its claims file from the cross-check table, then run both commands and commit the outputs.
 The short form names the guide's own sources, so nothing is recorded twice:
 

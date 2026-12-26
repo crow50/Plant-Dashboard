@@ -1,0 +1,12 @@
+# Claims behind the greek-oregano guide (issue #106), from docs/guides/crosscheck/greek-oregano.md.
+# Only what a source that was read says is recorded.
+guide: greek-oregano
+region: { state: FL, zone: 9b }
+sources:
+  blog1: "UF/IFAS Extension Pasco County, Spice Up Your Life: A Beginners Guide to Growing Oregano (2024)"
+  ext2: "UF/IFAS Extension Santa Rosa County, Oregano (2022)"
+  aspca3: "ASPCA Animal Poison Control, Oregano"
+claims:
+  zones.min: { ext2: "5a", blog1: "5a" }
+  zones.max: { ext2: "10b", blog1: "9b" }
+  toxicity.pets.status: { aspca3: "reported" }

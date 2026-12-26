@@ -1,0 +1,11 @@
+# Claims behind the strawberry guide (issue #106), from docs/guides/crosscheck/strawberry.md.
+# Only what a source that was read says is recorded.
+guide: strawberry
+region: { state: FL, zone: 9b }
+sources:
+  s0: "UF/IFAS GCREC, University of Florida Strawberry Cultivars"
+  aspca2: "ASPCA Animal Poison Control, Strawberry"
+claims:
+  spacing: { s0: { value: 15.5, note: "in-row 15 to 16 in, 'Strawberry Festival'" } }
+  plantingWindows.0.months: { s0: { value: [10], note: "October 10 to 20, 'Strawberry Festival'" } }
+  toxicity.pets.status: { aspca2: "none-found" }

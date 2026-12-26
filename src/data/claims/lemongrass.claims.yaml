@@ -1,0 +1,12 @@
+# Claims behind the lemongrass guide (issue #106), from docs/guides/crosscheck/lemongrass.md.
+# Only what a source that was read says is recorded.
+guide: lemongrass
+region: { state: FL, zone: 9b }
+sources:
+  gs0: "UF/IFAS Gardening Solutions, Lemongrass"
+  blog2: "UF/IFAS Extension Sarasota County, Low-Maintenance Landscaping Ornamental Grasses (2023)"
+  aspca3: "ASPCA Animal Poison Control, Lemon Grass"
+claims:
+  zones.min: { gs0: "10a", blog2: "10a" }
+  zones.max: { gs0: "11b", blog2: "11b" }
+  toxicity.pets.status: { aspca3: "reported" }

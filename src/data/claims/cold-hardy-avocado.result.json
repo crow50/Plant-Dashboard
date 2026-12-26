@@ -1,0 +1,60 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "ifas0",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "minTempF",
+      "kind": "number",
+      "guideValue": 25,
+      "merged": [],
+      "pick": 26,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ifas0",
+          "value": 26,
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "ifas0",
+        "name": "UF/IFAS Ask IFAS MG213/CIR1034, Avocado Growing in the Florida Home Landscape",
+        "url": "https://ask.ifas.ufl.edu/publication/mg213",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-24"
+      }
+    ],
+    "claims": [
+      {
+        "source": "ifas0",
+        "object": "minTempF",
+        "value": 26,
+        "note": "cold-tolerant group 24 to 28 F, midpoint"
+      }
+    ]
+  }
+}

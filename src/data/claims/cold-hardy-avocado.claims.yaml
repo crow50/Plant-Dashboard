@@ -1,0 +1,8 @@
+# Claims behind the cold-hardy-avocado guide (issue #106), from docs/guides/crosscheck/cold-hardy-avocado.md.
+# Only what a source that was read says is recorded.
+guide: cold-hardy-avocado
+region: { state: FL, zone: 9b }
+sources:
+  ifas0: "UF/IFAS Ask IFAS MG213/CIR1034, Avocado Growing in the Florida Home Landscape"
+claims:
+  minTempF: { ifas0: { value: 26, note: "cold-tolerant group 24 to 28 F, midpoint" } }

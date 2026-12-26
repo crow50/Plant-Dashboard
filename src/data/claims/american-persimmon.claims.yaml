@@ -1,0 +1,8 @@
+# Claims behind the american-persimmon guide (issue #106), from docs/guides/crosscheck/american-persimmon.md.
+# Only what a source that was read says is recorded.
+guide: american-persimmon
+region: { state: FL, zone: 9b }
+sources:
+  ext0: "UF/IFAS Extension Miami-Dade, Fruit Trees"
+claims:
+  sun: { ext0: "full-sun" }
