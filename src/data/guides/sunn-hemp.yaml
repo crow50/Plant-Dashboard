@@ -44,37 +44,48 @@ sources:
     accessed: 2026-12-26
     tier: high
     note: "Q10: sunn hemp intercropped in aisles or row middles in carambola, coffee, citrus, papaya and pineapple systems; figure 3 shows it with carambola"
-  - name: "Vincent et al. 2017, Sunn hemp intercrop and mulch increases papaya growth (Scientia Horticulturae 218: 304-315; cited by AG443, not read)"
+  - name: "Vincent et al. 2017, Sunn hemp intercrop and mulch increases papaya growth and reduces wind speed and virus damage (Scientia Horticulturae 218: 304-315)"
     url: https://doi.org/10.1016/j.scienta.2017.02.042
     accessed: 2026-12-26
     tier: high
-    note: "research on papaya; the AG443 papaya claim restates it, so the two count as one source"
+    note: "Peer-reviewed field trial at Homestead, Florida. The paper is closed access (Elsevier refused the page; no open copy in Unpaywall, CORE or Semantic Scholar), so the full text was not read. Read in full: the authors' 2015 ASHS poster of the same trial, plus the paper's title and a search-result excerpt of its abstract. AG443 restates the study, so the two count as one source."
+  - name: "Vincent, Schaffer and Rowland 2015, Sunn hemp intercrop and mulch reduces wind stress and increases growth and development of papaya (ASHS poster, read in full)"
+    url: https://treephysiologylab.com/wp-content/uploads/2015/08/civ-ashs-aug-20151.pdf
+    accessed: 2026-12-26
+    tier: high
+    derivedFrom: "Vincent et al. 2017, Sunn hemp intercrop and mulch increases papaya growth and reduces wind speed and virus damage (Scientia Horticulturae 218: 304-315)"
+    note: "Interim results of the same trial: wind speed down, weeding time 29 to 30 minutes per plot against 74.5 without sunn hemp, growth better after mowing, but left standing too long the sunn hemp shaded the papaya and cut its growth"
+  - name: "Freidenreich et al. 2022, Influence of Leguminous Cover Crops on Soil Chemical and Biological Properties in a No-Till Tropical Fruit Orchard (Land 11(6): 932)"
+    url: https://www.mdpi.com/2073-445X/11/6/932
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed, open access; read: sunn hemp between young carambola trees for two 90-day seasons"
 
 companions:
   - guideId: carambola
-    reason: "UF/IFAS: sunn hemp has been used as an intercrop in carambola systems, grown in aisles or row middles. One source, so weak."
-    evidence: weak
+    reason: "UF/IFAS AG443: sunn hemp is used as an intercrop in carambola systems, grown in aisles or row middles. A peer-reviewed trial (Land 2022) grew it between young carambola trees for two seasons: most biomass, soil carbon and nitrogen, and weeds cut by up to 81 percent against fallow. Two high-tier sources; AG443 shares an author with the trial."
+    evidence: documented
     weight: 1
-    sources: ["UF/IFAS, Questions and Answers for Using Sunn Hemp (AG443; read from the local PDF text)"]
+    sources: ["UF/IFAS, Questions and Answers for Using Sunn Hemp (AG443; read from the local PDF text)", "Freidenreich et al. 2022, Influence of Leguminous Cover Crops on Soil Chemical and Biological Properties in a No-Till Tropical Fruit Orchard (Land 11(6): 932)"]
   - guideId: pineapple
     reason: "UF/IFAS: sunn hemp has been used as an intercrop in pineapple systems. One source, so weak."
     evidence: weak
     weight: 1
     sources: ["UF/IFAS, Questions and Answers for Using Sunn Hemp (AG443; read from the local PDF text)"]
   - guideId: solo-papaya
-    reason: "UF/IFAS: sunn hemp intercropped with papaya, which AG443 cites to Vincent et al. 2017. The papaya claim restates that study, so it is one source and weak; the study itself is not read."
+    reason: "Field trial at Homestead (Vincent et al. 2017; AG443 restates it, so one source): sunn hemp between papaya rows cut wind speed and weeding time, and papaya grew better after the sunn hemp was mown and used as mulch. The abstract (seen in a search result) also reports less virus damage. Left standing too long it shades the papaya and cuts growth, so mow it on time. Single study, so weak, though the trial is peer-reviewed."
     evidence: weak
     weight: 1
-    sources: ["UF/IFAS, Questions and Answers for Using Sunn Hemp (AG443; read from the local PDF text)", "Vincent et al. 2017, Sunn hemp intercrop and mulch increases papaya growth (Scientia Horticulturae 218: 304-315; cited by AG443, not read)"]
+    sources: ["UF/IFAS, Questions and Answers for Using Sunn Hemp (AG443; read from the local PDF text)", "Vincent et al. 2017, Sunn hemp intercrop and mulch increases papaya growth and reduces wind speed and virus damage (Scientia Horticulturae 218: 304-315)", "Vincent, Schaffer and Rowland 2015, Sunn hemp intercrop and mulch reduces wind stress and increases growth and development of papaya (ASHS poster, read in full)"]
   - guideId: large-fruited-papaya
-    reason: "UF/IFAS: sunn hemp intercropped with papaya, which AG443 cites to Vincent et al. 2017. The papaya claim restates that study, so it is one source and weak; the study itself is not read."
+    reason: "Field trial at Homestead (Vincent et al. 2017; AG443 restates it, so one source): sunn hemp between papaya rows cut wind speed and weeding time, and papaya grew better after the sunn hemp was mown and used as mulch. The abstract (seen in a search result) also reports less virus damage. Left standing too long it shades the papaya and cuts growth, so mow it on time. Single study, so weak, though the trial is peer-reviewed."
     evidence: weak
     weight: 1
-    sources: ["UF/IFAS, Questions and Answers for Using Sunn Hemp (AG443; read from the local PDF text)", "Vincent et al. 2017, Sunn hemp intercrop and mulch increases papaya growth (Scientia Horticulturae 218: 304-315; cited by AG443, not read)"]
+    sources: ["UF/IFAS, Questions and Answers for Using Sunn Hemp (AG443; read from the local PDF text)", "Vincent et al. 2017, Sunn hemp intercrop and mulch increases papaya growth and reduces wind speed and virus damage (Scientia Horticulturae 218: 304-315)", "Vincent, Schaffer and Rowland 2015, Sunn hemp intercrop and mulch reduces wind stress and increases growth and development of papaya (ASHS poster, read in full)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 2
+revision: 3
 revisedOn: 2026-12-26

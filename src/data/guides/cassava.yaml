@@ -55,10 +55,52 @@ sources:
     url: https://ask.ifas.ufl.edu/publication/IN1378
     accessed: 2026-12-26
     note: documents Manihot esculenta in Florida; the toxicity text was not checked
+  - name: "Delaquis, de Haan and Wyckhuys 2018, On-farm diversity offsets environmental pressures in tropical agro-ecosystems: a synthetic review for cassava-based systems (Agriculture, Ecosystems and Environment 251: 226-235)"
+    url: https://cgspace.cgiar.org/server/api/core/bitstreams/becd781f-1237-4bd9-91a9-98a27298cd15/content
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed review of 189 studies and 330 intercrop combinations; read in full"
+  - name: "Fondong, Thresh and Zok 2002, Spatial and temporal spread of cassava mosaic virus disease in cassava grown alone and when intercropped with maize and/or cowpea (Journal of Phytopathology 150: 365-374)"
+    url: https://www.gov.uk/research-for-development-outputs/spatial-and-temporal-spread-of-cassava-mosaic-virus-disease-in-cassava-grown-alone-and-when-intercropped-with-maize-and-or-cowpea
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed, Cameroon; abstract read"
+  - name: "CIAT, Strength in diversity: how cassava intercropping benefits the crops, the farmer, and the environment (2017)"
+    url: https://alliancebioversityciat.org/stories/strength-diversity-how-cassava-intercropping-benefits-crops-farmer-and-environment
+    accessed: 2026-12-26
+    tier: high
+    derivedFrom: "Delaquis, de Haan and Wyckhuys 2018, On-farm diversity offsets environmental pressures in tropical agro-ecosystems: a synthetic review for cassava-based systems (Agriculture, Ecosystems and Environment 251: 226-235)"
+    note: "restates the Delaquis review"
+
+companions:
+  - guideId: cowpea
+    reason: "Review of 330 cassava intercrops: grain legumes had 23 positive effects against 3 negative, and whiteflies fell in most trials. A Cameroon trial found cowpea intercrops cut whitefly adults on cassava by about half and mosaic disease incidence in susceptible varieties. Two high-tier sources."
+    evidence: documented
+    weight: 1
+    sources: ["Delaquis, de Haan and Wyckhuys 2018, On-farm diversity offsets environmental pressures in tropical agro-ecosystems: a synthetic review for cassava-based systems (Agriculture, Ecosystems and Environment 251: 226-235)", "Fondong, Thresh and Zok 2002, Spatial and temporal spread of cassava mosaic virus disease in cassava grown alone and when intercropped with maize and/or cowpea (Journal of Phytopathology 150: 365-374)"]
+badNeighbours:
+  - guideId: pigeon-pea
+    reason: "The review found land equivalent ratio below 1 for cassava with pigeonpea, but all those trials were at a single site in Australia and the authors call it inconclusive. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Delaquis, de Haan and Wyckhuys 2018, On-farm diversity offsets environmental pressures in tropical agro-ecosystems: a synthetic review for cassava-based systems (Agriculture, Ecosystems and Environment 251: 226-235)"]
+otherNeighbours:
+  - name: "maize"
+    role: good
+    reason: "The review: maize intercrops had 25 positive effects against 3 negative on cassava systems, and half the pest results showed no effect. The Cameroon trial found maize intercrops cut whitefly and mosaic disease in susceptible varieties. Two high-tier sources. Maize can lower cassava root yield."
+    evidence: documented
+    weight: 1
+    sources: ["Delaquis, de Haan and Wyckhuys 2018, On-farm diversity offsets environmental pressures in tropical agro-ecosystems: a synthetic review for cassava-based systems (Agriculture, Ecosystems and Environment 251: 226-235)", "Fondong, Thresh and Zok 2002, Spatial and temporal spread of cassava mosaic virus disease in cassava grown alone and when intercropped with maize and/or cowpea (Journal of Phytopathology 150: 365-374)"]
+  - name: "common bean"
+    role: good
+    reason: "The review and CIAT (which restates it) say maize and bean systems performed well. One source counted once, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Delaquis, de Haan and Wyckhuys 2018, On-farm diversity offsets environmental pressures in tropical agro-ecosystems: a synthetic review for cassava-based systems (Agriculture, Ecosystems and Environment 251: 226-235)", "CIAT, Strength in diversity: how cassava intercropping benefits the crops, the farmer, and the environment (2017)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 2
+revision: 3
 revisedOn: 2026-12-26

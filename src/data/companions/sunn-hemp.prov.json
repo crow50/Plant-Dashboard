@@ -12,13 +12,21 @@
       "prov:label": "UF/IFAS, Questions and Answers for Using Sunn Hemp (AG443; read from the local PDF text)",
       "plantdash:tier": "high"
     },
-    "plantdash:src-vincent-et-al-2017-sunn-hemp-intercrop-and-mulch-increases-papaya-growth-scientia-horticulturae-218-304-315-cited-by-ag443-not-read": {
-      "prov:label": "Vincent et al. 2017, Sunn hemp intercrop and mulch increases papaya growth (Scientia Horticulturae 218: 304-315; cited by AG443, not read)",
+    "plantdash:src-vincent-et-al-2017-sunn-hemp-intercrop-and-mulch-increases-papaya-growth-and-reduces-wind-speed-and-virus-damage-scientia-horticulturae-218-304-315": {
+      "prov:label": "Vincent et al. 2017, Sunn hemp intercrop and mulch increases papaya growth and reduces wind speed and virus damage (Scientia Horticulturae 218: 304-315)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-vincent-schaffer-and-rowland-2015-sunn-hemp-intercrop-and-mulch-reduces-wind-stress-and-increases-growth-and-development-of-papaya-ashs-poster-read-in-full": {
+      "prov:label": "Vincent, Schaffer and Rowland 2015, Sunn hemp intercrop and mulch reduces wind stress and increases growth and development of papaya (ASHS poster, read in full)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-freidenreich-et-al-2022-influence-of-leguminous-cover-crops-on-soil-chemical-and-biological-properties-in-a-no-till-tropical-fruit-orchard-land-11-6-932": {
+      "prov:label": "Freidenreich et al. 2022, Influence of Leguminous Cover Crops on Soil Chemical and Biological Properties in a No-Till Tropical Fruit Orchard (Land 11(6): 932)",
       "plantdash:tier": "high"
     },
     "plantdash:claim-good-carambola": {
       "prov:label": "good neighbour: carambola",
-      "plantdash:evidence": "weak",
+      "plantdash:evidence": "documented",
       "plantdash:weight": {
         "$": "1",
         "type": "xsd:int"
@@ -49,6 +57,48 @@
       }
     }
   },
+  "wasDerivedFrom": {
+    "_:id1": {
+      "prov:generatedEntity": "plantdash:src-vincent-schaffer-and-rowland-2015-sunn-hemp-intercrop-and-mulch-reduces-wind-stress-and-increases-growth-and-development-of-papaya-ashs-poster-read-in-full",
+      "prov:usedEntity": "plantdash:src-vincent-et-al-2017-sunn-hemp-intercrop-and-mulch-increases-papaya-growth-and-reduces-wind-speed-and-virus-damage-scientia-horticulturae-218-304-315"
+    },
+    "_:id4": {
+      "prov:generatedEntity": "plantdash:claim-good-carambola",
+      "prov:usedEntity": "plantdash:src-uf-ifas-questions-and-answers-for-using-sunn-hemp-ag443-read-from-the-local-pdf-text"
+    },
+    "_:id5": {
+      "prov:generatedEntity": "plantdash:claim-good-carambola",
+      "prov:usedEntity": "plantdash:src-freidenreich-et-al-2022-influence-of-leguminous-cover-crops-on-soil-chemical-and-biological-properties-in-a-no-till-tropical-fruit-orchard-land-11-6-932"
+    },
+    "_:id7": {
+      "prov:generatedEntity": "plantdash:claim-good-pineapple",
+      "prov:usedEntity": "plantdash:src-uf-ifas-questions-and-answers-for-using-sunn-hemp-ag443-read-from-the-local-pdf-text"
+    },
+    "_:id9": {
+      "prov:generatedEntity": "plantdash:claim-good-solo-papaya",
+      "prov:usedEntity": "plantdash:src-uf-ifas-questions-and-answers-for-using-sunn-hemp-ag443-read-from-the-local-pdf-text"
+    },
+    "_:id10": {
+      "prov:generatedEntity": "plantdash:claim-good-solo-papaya",
+      "prov:usedEntity": "plantdash:src-vincent-et-al-2017-sunn-hemp-intercrop-and-mulch-increases-papaya-growth-and-reduces-wind-speed-and-virus-damage-scientia-horticulturae-218-304-315"
+    },
+    "_:id11": {
+      "prov:generatedEntity": "plantdash:claim-good-solo-papaya",
+      "prov:usedEntity": "plantdash:src-vincent-schaffer-and-rowland-2015-sunn-hemp-intercrop-and-mulch-reduces-wind-stress-and-increases-growth-and-development-of-papaya-ashs-poster-read-in-full"
+    },
+    "_:id13": {
+      "prov:generatedEntity": "plantdash:claim-good-large-fruited-papaya",
+      "prov:usedEntity": "plantdash:src-uf-ifas-questions-and-answers-for-using-sunn-hemp-ag443-read-from-the-local-pdf-text"
+    },
+    "_:id14": {
+      "prov:generatedEntity": "plantdash:claim-good-large-fruited-papaya",
+      "prov:usedEntity": "plantdash:src-vincent-et-al-2017-sunn-hemp-intercrop-and-mulch-increases-papaya-growth-and-reduces-wind-speed-and-virus-damage-scientia-horticulturae-218-304-315"
+    },
+    "_:id15": {
+      "prov:generatedEntity": "plantdash:claim-good-large-fruited-papaya",
+      "prov:usedEntity": "plantdash:src-vincent-schaffer-and-rowland-2015-sunn-hemp-intercrop-and-mulch-reduces-wind-stress-and-increases-growth-and-development-of-papaya-ashs-poster-read-in-full"
+    }
+  },
   "activity": {
     "plantdash:extract-sunn-hemp": {
       "prov:label": "companion data extracted from sources"
@@ -60,53 +110,27 @@
     }
   },
   "wasAssociatedWith": {
-    "_:id1": {
+    "_:id2": {
       "prov:activity": "plantdash:extract-sunn-hemp",
       "prov:agent": "plantdash:drafting-agent"
     }
   },
   "wasGeneratedBy": {
-    "_:id2": {
+    "_:id3": {
       "prov:entity": "plantdash:claim-good-carambola",
       "prov:activity": "plantdash:extract-sunn-hemp"
     },
-    "_:id4": {
+    "_:id6": {
       "prov:entity": "plantdash:claim-good-pineapple",
       "prov:activity": "plantdash:extract-sunn-hemp"
     },
-    "_:id6": {
+    "_:id8": {
       "prov:entity": "plantdash:claim-good-solo-papaya",
       "prov:activity": "plantdash:extract-sunn-hemp"
     },
-    "_:id9": {
+    "_:id12": {
       "prov:entity": "plantdash:claim-good-large-fruited-papaya",
       "prov:activity": "plantdash:extract-sunn-hemp"
-    }
-  },
-  "wasDerivedFrom": {
-    "_:id3": {
-      "prov:generatedEntity": "plantdash:claim-good-carambola",
-      "prov:usedEntity": "plantdash:src-uf-ifas-questions-and-answers-for-using-sunn-hemp-ag443-read-from-the-local-pdf-text"
-    },
-    "_:id5": {
-      "prov:generatedEntity": "plantdash:claim-good-pineapple",
-      "prov:usedEntity": "plantdash:src-uf-ifas-questions-and-answers-for-using-sunn-hemp-ag443-read-from-the-local-pdf-text"
-    },
-    "_:id7": {
-      "prov:generatedEntity": "plantdash:claim-good-solo-papaya",
-      "prov:usedEntity": "plantdash:src-uf-ifas-questions-and-answers-for-using-sunn-hemp-ag443-read-from-the-local-pdf-text"
-    },
-    "_:id8": {
-      "prov:generatedEntity": "plantdash:claim-good-solo-papaya",
-      "prov:usedEntity": "plantdash:src-vincent-et-al-2017-sunn-hemp-intercrop-and-mulch-increases-papaya-growth-scientia-horticulturae-218-304-315-cited-by-ag443-not-read"
-    },
-    "_:id10": {
-      "prov:generatedEntity": "plantdash:claim-good-large-fruited-papaya",
-      "prov:usedEntity": "plantdash:src-uf-ifas-questions-and-answers-for-using-sunn-hemp-ag443-read-from-the-local-pdf-text"
-    },
-    "_:id11": {
-      "prov:generatedEntity": "plantdash:claim-good-large-fruited-papaya",
-      "prov:usedEntity": "plantdash:src-vincent-et-al-2017-sunn-hemp-intercrop-and-mulch-increases-papaya-growth-scientia-horticulturae-218-304-315-cited-by-ag443-not-read"
     }
   }
 }

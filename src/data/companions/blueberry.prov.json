@@ -1,0 +1,104 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-uf-ifas-blueberry-gardener-s-guide-cir1192-mg359": {
+      "prov:label": "UF/IFAS, Blueberry Gardener's Guide (CIR1192/MG359)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-gardening-solutions-blueberries": {
+      "prov:label": "UF/IFAS Gardening Solutions, Blueberries",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-protecting-blueberries-from-freezes-in-florida-hs216": {
+      "prov:label": "UF/IFAS, Protecting Blueberries from Freezes in Florida (HS216)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-clemson-hgic-blueberry": {
+      "prov:label": "Clemson HGIC, Blueberry",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uga-extension-home-garden-blueberries-circular-946": {
+      "prov:label": "UGA Extension, Home Garden Blueberries (Circular 946)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-nc-state-extension-gardener-plant-toolbox-vaccinium-corymbosum": {
+      "prov:label": "NC State Extension Gardener Plant Toolbox, Vaccinium corymbosum",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-usda-nrcs-the-plants-database-vaccinium-corymbosum": {
+      "prov:label": "USDA, NRCS. The PLANTS Database, Vaccinium corymbosum",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-nc-state-extension-blueberry-freeze-damage-and-protection-measures": {
+      "prov:label": "NC State Extension, Blueberry Freeze Damage and Protection Measures",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-msu-extension-critical-spring-temperatures-for-blueberry": {
+      "prov:label": "MSU Extension, Critical Spring Temperatures for Blueberry",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-nutrition-and-fertilization-practices-for-southern-highbush-blueberry-in-florida-hs1356": {
+      "prov:label": "UF/IFAS, Nutrition and Fertilization Practices for Southern Highbush Blueberry in Florida (HS1356)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-konrad-m-special-companions-rhododendrons-and-blueberries-journal-of-the-american-rhododendron-society-55-1": {
+      "prov:label": "Konrad, M. Special Companions: Rhododendrons and Blueberries (Journal of the American Rhododendron Society 55(1))",
+      "plantdash:tier": "middle"
+    },
+    "plantdash:claim-good-pine-tree": {
+      "prov:label": "good neighbour: pine tree",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-rhododendron-and-deciduous-azalea": {
+      "prov:label": "good neighbour: rhododendron and deciduous azalea",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.5",
+        "type": "xsd:double"
+      }
+    }
+  },
+  "activity": {
+    "plantdash:extract-blueberry": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id1": {
+      "prov:activity": "plantdash:extract-blueberry",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id2": {
+      "prov:entity": "plantdash:claim-good-pine-tree",
+      "prov:activity": "plantdash:extract-blueberry"
+    },
+    "_:id4": {
+      "prov:entity": "plantdash:claim-good-rhododendron-and-deciduous-azalea",
+      "prov:activity": "plantdash:extract-blueberry"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id3": {
+      "prov:generatedEntity": "plantdash:claim-good-pine-tree",
+      "prov:usedEntity": "plantdash:src-uf-ifas-gardening-solutions-blueberries"
+    },
+    "_:id5": {
+      "prov:generatedEntity": "plantdash:claim-good-rhododendron-and-deciduous-azalea",
+      "prov:usedEntity": "plantdash:src-konrad-m-special-companions-rhododendrons-and-blueberries-journal-of-the-american-rhododendron-society-55-1"
+    }
+  }
+}
