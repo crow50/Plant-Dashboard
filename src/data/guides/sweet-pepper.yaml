@@ -44,10 +44,23 @@ sources:
     url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/hot-peppers/
     accessed: 2026-12-26
     note: Florida pepper cultivation overview
+  - name: "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"
+    url: https://mail.growables.org/informationVeg/documents/CompanionGuideUF.pdf
+    accessed: 2026-12-26
+    note: basil row lists pepper among good companions; the same chart is the basil guide's source
+  - name: "Virginia Cooperative Extension, Companion Planting in Gardening, SPES-620P (2026-01-08)"
+    url: https://pubs.ext.vt.edu/SPES/spes-620.html
+    accessed: 2026-12-26
+    note: examples of companions include pepper and basil (Fig. 2)
+
+companions:
+  - guideId: sweet-basil
+    reason: "Pepper is a listed good companion for basil in the UF/IFAS Manatee vegetable chart and in Virginia Cooperative Extension SPES-620P."
+    evidence: documented
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 2
 revisedOn: 2026-12-26
