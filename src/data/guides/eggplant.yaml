@@ -45,10 +45,120 @@ sources:
     url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/
     accessed: 2026-12-26
     note: Florida warm-season vegetable context
+  - name: "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"
+    url: https://mail.growables.org/informationVeg/documents/CompanionGuideUF.pdf
+    accessed: 2026-12-26
+    tier: high
+    derivedFrom: "Texas Agricultural Extension Service, herb companion chart (data courtesy, as credited in the UF/IFAS Manatee chart; not read at source)"
+    note: "county extension charts; the herb chart is credited to the Texas Agricultural Extension Service, so herb rows are a copy and count once with it"
+  - name: "Penn State Extension, Herbs Make Good Plant Partners and Companions (updated 2026-04-22)"
+    url: https://extension.psu.edu/herbs-make-good-plant-partners-and-companions
+    accessed: 2026-12-26
+    tier: high
+    note: "table of herb and vegetable partners with the pest effect; read 2026-12-26"
+  - name: "Virginia Cooperative Extension, Companion Planting in Gardening, SPES-620P (2026-01-08)"
+    url: https://pubs.ext.vt.edu/SPES/spes-620.html
+    accessed: 2026-12-26
+    tier: high
+    note: "examples: pepper with basil and zinnia, dill with pepper, kale with zinnia, eggplant with celery; collards as a trap crop; read 2026-12-26"
+  - name: "Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)"
+    url: https://extension.oregonstate.edu/sites/default/files/documents/12846/companion-herbs-flowers.pdf
+    accessed: 2026-12-26
+    tier: high
+    note: "one-page extension list of what each herb or flower enhances and repels; read 2026-12-26"
+
+companions:
+  - guideId: sweet-pepper
+    reason: "UF/IFAS Manatee chart: peppers are a good companion for eggplant. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - guideId: datil-pepper
+    reason: "UF/IFAS Manatee chart: peppers are a good companion for eggplant. The chart says peppers, not datil. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - guideId: dill
+    reason: "Penn State Extension: dill with eggplant helps control Colorado potato beetle by attracting predators. One source read, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Penn State Extension, Herbs Make Good Plant Partners and Companions (updated 2026-04-22)"]
+  - guideId: greek-oregano
+    reason: "Oregon State Extension: oregano enhances tomatoes, potatoes, peppers and eggplants. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)"]
+otherNeighbours:
+  - name: "bush beans"
+    role: good
+    reason: "UF/IFAS Manatee chart: bush beans are good companions for eggplant. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - name: "pole beans"
+    role: good
+    reason: "UF/IFAS Manatee chart: pole beans are good companions for eggplant. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - name: "peas"
+    role: good
+    reason: "UF/IFAS Manatee chart: peas are good companions for eggplant. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - name: "potato"
+    role: good
+    reason: "UF/IFAS Manatee chart lists potato as a good companion for eggplant (the row wraps, so the column is read from the layout). Both are nightshades and share the potato beetle. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - name: "spinach"
+    role: good
+    reason: "UF/IFAS Manatee chart: spinach is a good companion for eggplant. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - name: "cilantro"
+    role: good
+    reason: "Penn State Extension: cilantro with eggplant helps control Colorado potato beetle by attracting predators. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Penn State Extension, Herbs Make Good Plant Partners and Companions (updated 2026-04-22)"]
+  - name: "celery"
+    role: good
+    reason: "Virginia Cooperative Extension lists eggplant and celery as companions. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Virginia Cooperative Extension, Companion Planting in Gardening, SPES-620P (2026-01-08)"]
+  - name: "parsley"
+    role: good
+    reason: "Oregon State Extension: parsley enhances corn, tomatoes, potatoes, peppers and eggplant. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)"]
+  - name: "tarragon"
+    role: good
+    reason: "Oregon State Extension: tarragon is especially good for tomatoes, potatoes, peppers and eggplant. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)"]
+  - name: "catnip"
+    role: good
+    reason: "UF/IFAS Manatee herb chart: catnip is a good companion for eggplant and repels flea beetle (derived from Texas AgriLife). One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - name: "fennel"
+    role: bad
+    reason: "UF/IFAS Manatee chart: fennel is a bad companion for eggplant (most plants dislike fennel). One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 2
 revisedOn: 2026-12-26

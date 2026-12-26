@@ -38,13 +38,17 @@
       "prov:label": "Soil Association, Companion planting (information sheet)",
       "plantdash:tier": "middle"
     },
+    "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers": {
+      "prov:label": "Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)",
+      "plantdash:tier": "high"
+    },
     "plantdash:src-texas-agricultural-extension-service-herb-companion-chart-data-courtesy-as-credited-in-the-uf-ifas-manatee-chart-not-read-at-source": {
       "prov:label": "Texas Agricultural Extension Service, herb companion chart (data courtesy, as credited in the UF/IFAS Manatee chart; not read at source)",
       "plantdash:tier": "unset"
     },
     "plantdash:claim-good-collards": {
       "prov:label": "good neighbour: collards",
-      "plantdash:evidence": "weak",
+      "plantdash:evidence": "documented",
       "plantdash:weight": {
         "$": "1",
         "type": "xsd:int"
@@ -52,7 +56,7 @@
     },
     "plantdash:claim-good-kale": {
       "prov:label": "good neighbour: kale",
-      "plantdash:evidence": "weak",
+      "plantdash:evidence": "documented",
       "plantdash:weight": {
         "$": "1",
         "type": "xsd:int"
@@ -92,7 +96,7 @@
     },
     "plantdash:claim-good-carrot": {
       "prov:label": "good neighbour: carrot",
-      "plantdash:evidence": "weak",
+      "plantdash:evidence": "documented",
       "plantdash:weight": {
         "$": "1",
         "type": "xsd:int"
@@ -106,19 +110,19 @@
     },
     "_:id4": {
       "prov:generatedEntity": "plantdash:claim-good-collards",
-      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+      "prov:usedEntity": "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers"
     },
     "_:id5": {
       "prov:generatedEntity": "plantdash:claim-good-collards",
-      "prov:usedEntity": "plantdash:src-soil-association-companion-planting-information-sheet"
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
     },
     "_:id7": {
       "prov:generatedEntity": "plantdash:claim-good-kale",
-      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+      "prov:usedEntity": "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers"
     },
     "_:id8": {
       "prov:generatedEntity": "plantdash:claim-good-kale",
-      "prov:usedEntity": "plantdash:src-soil-association-companion-planting-information-sheet"
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
     },
     "_:id10": {
       "prov:generatedEntity": "plantdash:claim-good-garden-sage",
@@ -138,11 +142,11 @@
     },
     "_:id18": {
       "prov:generatedEntity": "plantdash:claim-good-carrot",
-      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+      "prov:usedEntity": "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers"
     },
     "_:id19": {
       "prov:generatedEntity": "plantdash:claim-good-carrot",
-      "prov:usedEntity": "plantdash:src-soil-association-companion-planting-information-sheet"
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
     }
   },
   "activity": {
