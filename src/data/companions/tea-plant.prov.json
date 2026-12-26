@@ -1,0 +1,104 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-nc-state-extension-camellia-sinensis": {
+      "prov:label": "NC State Extension, Camellia sinensis",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-intercropping-cover-crops-for-a-vital-ecosystem-service-a-review-of-the-biocontrol-of-insect-pests-in-tea-agroecosystems-pmc10304037": {
+      "prov:label": "Intercropping cover crops for a vital ecosystem service: a review of the biocontrol of insect pests in tea agroecosystems (PMC10304037)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-tea-intercropping-trials-in-china-green-manure-raised-yield-40-to-50-percent-with-alfalfa-on-40-year-old-tea-soybean-raised-yield-and-quality-maize-shade-and-pests-camphor-roadside-trees-seen-in-search-results": {
+      "prov:label": "Tea intercropping trials in China (green manure raised yield 40 to 50 percent with alfalfa on 40-year-old tea; soybean raised yield and quality; maize shade and pests; camphor roadside trees; seen in search results)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:claim-good-soybean": {
+      "prov:label": "good neighbour: soybean",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-alfalfa": {
+      "prov:label": "good neighbour: alfalfa",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-maize": {
+      "prov:label": "good neighbour: maize",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-camphor-tree": {
+      "prov:label": "good neighbour: camphor tree",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    }
+  },
+  "activity": {
+    "plantdash:extract-tea-plant": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id1": {
+      "prov:activity": "plantdash:extract-tea-plant",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id2": {
+      "prov:entity": "plantdash:claim-good-soybean",
+      "prov:activity": "plantdash:extract-tea-plant"
+    },
+    "_:id4": {
+      "prov:entity": "plantdash:claim-good-alfalfa",
+      "prov:activity": "plantdash:extract-tea-plant"
+    },
+    "_:id6": {
+      "prov:entity": "plantdash:claim-good-maize",
+      "prov:activity": "plantdash:extract-tea-plant"
+    },
+    "_:id8": {
+      "prov:entity": "plantdash:claim-good-camphor-tree",
+      "prov:activity": "plantdash:extract-tea-plant"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id3": {
+      "prov:generatedEntity": "plantdash:claim-good-soybean",
+      "prov:usedEntity": "plantdash:src-tea-intercropping-trials-in-china-green-manure-raised-yield-40-to-50-percent-with-alfalfa-on-40-year-old-tea-soybean-raised-yield-and-quality-maize-shade-and-pests-camphor-roadside-trees-seen-in-search-results"
+    },
+    "_:id5": {
+      "prov:generatedEntity": "plantdash:claim-good-alfalfa",
+      "prov:usedEntity": "plantdash:src-tea-intercropping-trials-in-china-green-manure-raised-yield-40-to-50-percent-with-alfalfa-on-40-year-old-tea-soybean-raised-yield-and-quality-maize-shade-and-pests-camphor-roadside-trees-seen-in-search-results"
+    },
+    "_:id7": {
+      "prov:generatedEntity": "plantdash:claim-good-maize",
+      "prov:usedEntity": "plantdash:src-tea-intercropping-trials-in-china-green-manure-raised-yield-40-to-50-percent-with-alfalfa-on-40-year-old-tea-soybean-raised-yield-and-quality-maize-shade-and-pests-camphor-roadside-trees-seen-in-search-results"
+    },
+    "_:id9": {
+      "prov:generatedEntity": "plantdash:claim-good-camphor-tree",
+      "prov:usedEntity": "plantdash:src-tea-intercropping-trials-in-china-green-manure-raised-yield-40-to-50-percent-with-alfalfa-on-40-year-old-tea-soybean-raised-yield-and-quality-maize-shade-and-pests-camphor-roadside-trees-seen-in-search-results"
+    }
+  }
+}

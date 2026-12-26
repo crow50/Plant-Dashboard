@@ -1,0 +1,92 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-uf-ifas-extension-volusia-county-funtime-w-fungi-2023": {
+      "prov:label": "UF/IFAS Extension Volusia County, Funtime w/ Fungi! (2023)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-out-grow-wine-cap-mushrooms-outdoors-2026": {
+      "prov:label": "Out-Grow, Wine Cap Mushrooms Outdoors (2026)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-fungaia-growing-wine-cap-mushrooms-in-a-garden-bed": {
+      "prov:label": "Fungaia, Growing wine cap mushrooms in a garden bed",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-southern-north-central-sare-fnc20-1208-final-report-field-and-forest-products-wine-cap-with-vegetables-2020-to-2023": {
+      "prov:label": "Southern/North Central SARE FNC20-1208 final report (Field and Forest Products, Wine Cap with vegetables, 2020 to 2023)",
+      "plantdash:tier": "middle"
+    },
+    "plantdash:claim-good-heat-set-tomato": {
+      "prov:label": "good neighbour: heat-set-tomato",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.5",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-corn": {
+      "prov:label": "good neighbour: corn",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.5",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-black-bean": {
+      "prov:label": "good neighbour: black bean",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.5",
+        "type": "xsd:double"
+      }
+    }
+  },
+  "activity": {
+    "plantdash:extract-wine-cap": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id1": {
+      "prov:activity": "plantdash:extract-wine-cap",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id2": {
+      "prov:entity": "plantdash:claim-good-heat-set-tomato",
+      "prov:activity": "plantdash:extract-wine-cap"
+    },
+    "_:id4": {
+      "prov:entity": "plantdash:claim-good-corn",
+      "prov:activity": "plantdash:extract-wine-cap"
+    },
+    "_:id6": {
+      "prov:entity": "plantdash:claim-good-black-bean",
+      "prov:activity": "plantdash:extract-wine-cap"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id3": {
+      "prov:generatedEntity": "plantdash:claim-good-heat-set-tomato",
+      "prov:usedEntity": "plantdash:src-southern-north-central-sare-fnc20-1208-final-report-field-and-forest-products-wine-cap-with-vegetables-2020-to-2023"
+    },
+    "_:id5": {
+      "prov:generatedEntity": "plantdash:claim-good-corn",
+      "prov:usedEntity": "plantdash:src-southern-north-central-sare-fnc20-1208-final-report-field-and-forest-products-wine-cap-with-vegetables-2020-to-2023"
+    },
+    "_:id7": {
+      "prov:generatedEntity": "plantdash:claim-good-black-bean",
+      "prov:usedEntity": "plantdash:src-southern-north-central-sare-fnc20-1208-final-report-field-and-forest-products-wine-cap-with-vegetables-2020-to-2023"
+    }
+  }
+}

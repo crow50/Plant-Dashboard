@@ -7,3 +7,8 @@ Searched in batch 13 (2026-12-26) and earlier in the basil pass: UF/IFAS Manatee
 ## Pass 2 (2026-12-26)
 
 Added from the datil pepper search: dill (Virginia Cooperative Extension) and the Florida jalapeno pepper weevil trial (marigold, cilantro, cabbage), all weak.
+
+## Pass 2 (2026-12-26), batch 13
+
+No new search beyond the pepper work in batches 4 and 6 (Oregon State: oregano, parsley and tarragon enhance peppers; rosemary cut pepper pests in a greenhouse trial; Florida jalapeno trial: basil, marigold, cabbage, cilantro; Verticillium wilt: blackberry lists peppers as a poor neighbour by site history). Those claims sit on the greek-oregano, culinary-rosemary and blackberry guides; this guide's own list already carries basil (documented), dill, marigold, cilantro and cabbage (weak).
+Status: no further change.

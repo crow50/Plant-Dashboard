@@ -81,10 +81,70 @@ sources:
     url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/sweet-potato-vine
     accessed: 2026-12-24
     note: Ipomoea batatas listing for dogs, cats, and horses (no toxicity reported)
+  - name: "Frontiers in Plant Science 2025 (North Carolina), winter cover crops and biopesticides for sweet potato nematodes (PMC12676265; seen in search results)"
+    url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12676265/
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed; root-knot nematode (Meloidogyne incognita) was lowest by midseason after rye; combining cover crops with biopesticides improved yield and soil biology; a rotation result"
+  - name: "Weed Technology 2025 (Indiana), buckwheat and silage tarps on sweetpotato between-row weed control (seen in search results)"
+    url: https://www.cambridge.org/core/journals/weed-technology/article/effect-of-buckwheat-and-silage-tarps-on-sweetpotato-betweenrow-weed-control/3D2C51C64CB8DD032FC622A316E456FA
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed; total yield 11,048 kg per hectare with buckwheat living mulch against 19,792 with cultivation and 17,814 with tarps; weeds were 0 plants per square metre under tarps and about 184 with buckwheat"
+  - name: "Blomme et al. 2020, Sensitivity and tolerance of different annual crops to different levels of banana shade and dry season weather (Frontiers in Sustainable Food Systems 4: 545926)"
+    url: https://doi.org/10.3389/fsufs.2020.545926
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed, open access; abstract read via Crossref: field trials in South Kivu, DR Congo"
+  - name: "Achievements of Banana (Musa sp.)-Based Intercropping Systems in Improving Crop Sustainability (Horticulturae 10(9): 956, 2024)"
+    url: https://www.mdpi.com/2311-7524/10/9/956
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed review, open access; read 2026-12-26"
+  - name: "Search results: moringa intercropping trials (South Africa legume trial with okra and kale; Nigeria maize and sweet potato; Zimbabwe rape; groundnut aflatoxin; allelopathy test on broad bean and maize)"
+    url: https://ajol.info/index.php/naj/article/view/125611/115147
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed and thesis items seen only as search-result summaries; the full texts were not read"
+  - name: "Berry et al. 2009, Effect of intercropping on nematodes in two small-scale sugarcane farming systems in South Africa (Nematropica)"
+    url: https://journals.flvc.org/nematropica/en/article/view/64465
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed; abstract seen in search results: velvet bean, peanut and sweet potato raised Meloidogyne javanica and Pratylenchus zeae on cane roots; sugar bean lowered them; peanut cut cane yield 22 percent"
+
+companions:
+  - guideId: moringa
+    reason: "A Nigerian trial (seen in search results): moringa with sweet potato gave the highest growth and yield of both crops. One study, not read, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Search results: moringa intercropping trials (South Africa legume trial with okra and kale; Nigeria maize and sweet potato; Zimbabwe rape; groundnut aflatoxin; allelopathy test on broad bean and maize)"]
+  - guideId: dessert-banana
+    reason: "DR Congo field trials (Blomme 2020): sweet potato grew well under moderate to dense banana. A review adds that banana with sweet potato improved soil microbial populations, while a greenhouse study (not located) found sweet potato slowed banana growth. Mixed, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Blomme et al. 2020, Sensitivity and tolerance of different annual crops to different levels of banana shade and dry season weather (Frontiers in Sustainable Food Systems 4: 545926)", "Achievements of Banana (Musa sp.)-Based Intercropping Systems in Improving Crop Sustainability (Horticulturae 10(9): 956, 2024)"]
+  - guideId: cooking-plantain-horn
+    reason: "DR Congo banana-shade trials (Blomme 2020): sweet potato grew well under moderate to dense banana (plantain is a banana). One trial, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Blomme et al. 2020, Sensitivity and tolerance of different annual crops to different levels of banana shade and dry season weather (Frontiers in Sustainable Food Systems 4: 545926)"]
+badNeighbours:
+  - guideId: sugarcane
+    reason: "Berry et al. 2009 (South Africa, seen in search results): sweet potato intercropped with sugarcane raised root-knot and lesion nematodes on the cane roots. One study, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Berry et al. 2009, Effect of intercropping on nematodes in two small-scale sugarcane farming systems in South Africa (Nematropica)"]
+otherNeighbours:
+  - name: "buckwheat"
+    role: bad
+    reason: "An Indiana trial (Weed Technology 2025, seen in search results): buckwheat as a living mulch between sweet potato rows cut sweet potato yield from about 19,800 to 11,000 kg per hectare compared with cultivation. One trial, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Weed Technology 2025 (Indiana), buckwheat and silage tarps on sweetpotato between-row weed control (seen in search results)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
-revisedOn: 2026-12-24
+revision: 2
+revisedOn: 2026-12-26

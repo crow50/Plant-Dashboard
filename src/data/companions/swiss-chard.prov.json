@@ -1,0 +1,328 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-uf-ifas-gardening-solutions-vegetables": {
+      "prov:label": "UF/IFAS Gardening Solutions, Vegetables",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-epic-gardening-blog-15-companion-plants-to-grow-with-chard": {
+      "prov:label": "Epic Gardening (blog), 15 Companion Plants to Grow with Chard",
+      "plantdash:tier": "low"
+    },
+    "plantdash:src-university-of-maryland-extension-swiss-chard-leafminers-and-seed-maggot-update": {
+      "prov:label": "University of Maryland Extension, Swiss chard leafminers and seed maggot update",
+      "plantdash:tier": "high"
+    },
+    "plantdash:claim-good-softneck-garlic": {
+      "prov:label": "good neighbour: softneck-garlic",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-short-day-onion": {
+      "prov:label": "good neighbour: short-day-onion",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-collards": {
+      "prov:label": "good neighbour: collards",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-kale": {
+      "prov:label": "good neighbour: kale",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-spanish-lavender": {
+      "prov:label": "good neighbour: spanish-lavender",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-spearmint": {
+      "prov:label": "good neighbour: spearmint",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-nasturtium": {
+      "prov:label": "good neighbour: nasturtium",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-heat-set-tomato": {
+      "prov:label": "good neighbour: heat-set-tomato",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-bush-beans": {
+      "prov:label": "good neighbour: bush beans",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-bad-pole-beans": {
+      "prov:label": "bad neighbour: pole beans",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-celery": {
+      "prov:label": "good neighbour: celery",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-lettuce": {
+      "prov:label": "good neighbour: lettuce",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-radish": {
+      "prov:label": "good neighbour: radish",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-turnip": {
+      "prov:label": "good neighbour: turnip",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-cilantro": {
+      "prov:label": "good neighbour: cilantro",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-marigold": {
+      "prov:label": "good neighbour: marigold",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-chamomile": {
+      "prov:label": "good neighbour: chamomile",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-sweet-alyssum": {
+      "prov:label": "good neighbour: sweet alyssum",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    }
+  },
+  "activity": {
+    "plantdash:extract-swiss-chard": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id1": {
+      "prov:activity": "plantdash:extract-swiss-chard",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id2": {
+      "prov:entity": "plantdash:claim-good-softneck-garlic",
+      "prov:activity": "plantdash:extract-swiss-chard"
+    },
+    "_:id4": {
+      "prov:entity": "plantdash:claim-good-short-day-onion",
+      "prov:activity": "plantdash:extract-swiss-chard"
+    },
+    "_:id6": {
+      "prov:entity": "plantdash:claim-good-collards",
+      "prov:activity": "plantdash:extract-swiss-chard"
+    },
+    "_:id8": {
+      "prov:entity": "plantdash:claim-good-kale",
+      "prov:activity": "plantdash:extract-swiss-chard"
+    },
+    "_:id10": {
+      "prov:entity": "plantdash:claim-good-spanish-lavender",
+      "prov:activity": "plantdash:extract-swiss-chard"
+    },
+    "_:id12": {
+      "prov:entity": "plantdash:claim-good-spearmint",
+      "prov:activity": "plantdash:extract-swiss-chard"
+    },
+    "_:id14": {
+      "prov:entity": "plantdash:claim-good-nasturtium",
+      "prov:activity": "plantdash:extract-swiss-chard"
+    },
+    "_:id16": {
+      "prov:entity": "plantdash:claim-good-heat-set-tomato",
+      "prov:activity": "plantdash:extract-swiss-chard"
+    },
+    "_:id18": {
+      "prov:entity": "plantdash:claim-good-bush-beans",
+      "prov:activity": "plantdash:extract-swiss-chard"
+    },
+    "_:id20": {
+      "prov:entity": "plantdash:claim-bad-pole-beans",
+      "prov:activity": "plantdash:extract-swiss-chard"
+    },
+    "_:id22": {
+      "prov:entity": "plantdash:claim-good-celery",
+      "prov:activity": "plantdash:extract-swiss-chard"
+    },
+    "_:id24": {
+      "prov:entity": "plantdash:claim-good-lettuce",
+      "prov:activity": "plantdash:extract-swiss-chard"
+    },
+    "_:id26": {
+      "prov:entity": "plantdash:claim-good-radish",
+      "prov:activity": "plantdash:extract-swiss-chard"
+    },
+    "_:id28": {
+      "prov:entity": "plantdash:claim-good-turnip",
+      "prov:activity": "plantdash:extract-swiss-chard"
+    },
+    "_:id30": {
+      "prov:entity": "plantdash:claim-good-cilantro",
+      "prov:activity": "plantdash:extract-swiss-chard"
+    },
+    "_:id32": {
+      "prov:entity": "plantdash:claim-good-marigold",
+      "prov:activity": "plantdash:extract-swiss-chard"
+    },
+    "_:id34": {
+      "prov:entity": "plantdash:claim-good-chamomile",
+      "prov:activity": "plantdash:extract-swiss-chard"
+    },
+    "_:id36": {
+      "prov:entity": "plantdash:claim-good-sweet-alyssum",
+      "prov:activity": "plantdash:extract-swiss-chard"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id3": {
+      "prov:generatedEntity": "plantdash:claim-good-softneck-garlic",
+      "prov:usedEntity": "plantdash:src-epic-gardening-blog-15-companion-plants-to-grow-with-chard"
+    },
+    "_:id5": {
+      "prov:generatedEntity": "plantdash:claim-good-short-day-onion",
+      "prov:usedEntity": "plantdash:src-epic-gardening-blog-15-companion-plants-to-grow-with-chard"
+    },
+    "_:id7": {
+      "prov:generatedEntity": "plantdash:claim-good-collards",
+      "prov:usedEntity": "plantdash:src-epic-gardening-blog-15-companion-plants-to-grow-with-chard"
+    },
+    "_:id9": {
+      "prov:generatedEntity": "plantdash:claim-good-kale",
+      "prov:usedEntity": "plantdash:src-epic-gardening-blog-15-companion-plants-to-grow-with-chard"
+    },
+    "_:id11": {
+      "prov:generatedEntity": "plantdash:claim-good-spanish-lavender",
+      "prov:usedEntity": "plantdash:src-epic-gardening-blog-15-companion-plants-to-grow-with-chard"
+    },
+    "_:id13": {
+      "prov:generatedEntity": "plantdash:claim-good-spearmint",
+      "prov:usedEntity": "plantdash:src-epic-gardening-blog-15-companion-plants-to-grow-with-chard"
+    },
+    "_:id15": {
+      "prov:generatedEntity": "plantdash:claim-good-nasturtium",
+      "prov:usedEntity": "plantdash:src-epic-gardening-blog-15-companion-plants-to-grow-with-chard"
+    },
+    "_:id17": {
+      "prov:generatedEntity": "plantdash:claim-good-heat-set-tomato",
+      "prov:usedEntity": "plantdash:src-epic-gardening-blog-15-companion-plants-to-grow-with-chard"
+    },
+    "_:id19": {
+      "prov:generatedEntity": "plantdash:claim-good-bush-beans",
+      "prov:usedEntity": "plantdash:src-epic-gardening-blog-15-companion-plants-to-grow-with-chard"
+    },
+    "_:id21": {
+      "prov:generatedEntity": "plantdash:claim-bad-pole-beans",
+      "prov:usedEntity": "plantdash:src-epic-gardening-blog-15-companion-plants-to-grow-with-chard"
+    },
+    "_:id23": {
+      "prov:generatedEntity": "plantdash:claim-good-celery",
+      "prov:usedEntity": "plantdash:src-epic-gardening-blog-15-companion-plants-to-grow-with-chard"
+    },
+    "_:id25": {
+      "prov:generatedEntity": "plantdash:claim-good-lettuce",
+      "prov:usedEntity": "plantdash:src-epic-gardening-blog-15-companion-plants-to-grow-with-chard"
+    },
+    "_:id27": {
+      "prov:generatedEntity": "plantdash:claim-good-radish",
+      "prov:usedEntity": "plantdash:src-epic-gardening-blog-15-companion-plants-to-grow-with-chard"
+    },
+    "_:id29": {
+      "prov:generatedEntity": "plantdash:claim-good-turnip",
+      "prov:usedEntity": "plantdash:src-epic-gardening-blog-15-companion-plants-to-grow-with-chard"
+    },
+    "_:id31": {
+      "prov:generatedEntity": "plantdash:claim-good-cilantro",
+      "prov:usedEntity": "plantdash:src-epic-gardening-blog-15-companion-plants-to-grow-with-chard"
+    },
+    "_:id33": {
+      "prov:generatedEntity": "plantdash:claim-good-marigold",
+      "prov:usedEntity": "plantdash:src-epic-gardening-blog-15-companion-plants-to-grow-with-chard"
+    },
+    "_:id35": {
+      "prov:generatedEntity": "plantdash:claim-good-chamomile",
+      "prov:usedEntity": "plantdash:src-epic-gardening-blog-15-companion-plants-to-grow-with-chard"
+    },
+    "_:id37": {
+      "prov:generatedEntity": "plantdash:claim-good-sweet-alyssum",
+      "prov:usedEntity": "plantdash:src-epic-gardening-blog-15-companion-plants-to-grow-with-chard"
+    }
+  }
+}
