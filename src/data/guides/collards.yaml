@@ -43,10 +43,82 @@ sources:
     url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/
     accessed: 2026-12-26
     note: Florida cool-season greens context
+  - name: "Henderson County Master Gardeners (Texas A&M AgriLife Extension), Plant library: Collard greens"
+    url: https://txmg.org/hendersonmg/plant-library/collard-greens/
+    accessed: 2026-12-26
+    tier: high
+    note: "county Master Gardener page, not an AgriLife publication; read 2026-12-26"
+  - name: "Mitchell, Hu and Johanowicz 2000, Management of diamondback moth in cabbage using collard as a trap crop (HortScience 35(5): 875)"
+    url: https://doi.org/10.21273/hortsci.35.5.875
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed; abstract read via Crossref"
+  - name: "University of Minnesota Extension, Companion planting in home gardens"
+    url: https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/companion-planting-in-home-gardens
+    accessed: 2026-12-26
+    tier: high
+    note: "review of companion practices backed by research; read 2026-12-26"
+  - name: "Dover 1986, The effect of labiate herbs and white clover on Plutella xylostella oviposition (Entomologia Experimentalis et Applicata 42: 243-247)"
+    url: https://doi.org/10.1111/j.1570-7458.1986.tb01029.x
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed; abstract read via Crossref: greenhouse trial, sage and thyme beside Brussels sprouts cut diamondback moth egg-laying"
+
+companions:
+  - guideId: short-day-onion
+    reason: "Henderson County Master Gardeners (Texas A&M AgriLife Extension): collards grow well with onions. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Henderson County Master Gardeners (Texas A&M AgriLife Extension), Plant library: Collard greens"]
+  - guideId: softneck-garlic
+    reason: "Henderson County Master Gardeners (Texas A&M AgriLife Extension): collards grow well with garlic. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Henderson County Master Gardeners (Texas A&M AgriLife Extension), Plant library: Collard greens"]
+  - guideId: dill
+    reason: "Henderson County Master Gardeners (Texas A&M AgriLife Extension): collards grow well with dill. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Henderson County Master Gardeners (Texas A&M AgriLife Extension), Plant library: Collard greens"]
+  - guideId: common-thyme
+    reason: "A greenhouse trial (Dover 1986, restated by UMN Extension) found thyme beside Brussels sprouts cut diamondback moth egg-laying. Tested on Brussels sprouts, the same species (Brassica oleracea), not on collards. One study, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["University of Minnesota Extension, Companion planting in home gardens", "Dover 1986, The effect of labiate herbs and white clover on Plutella xylostella oviposition (Entomologia Experimentalis et Applicata 42: 243-247)"]
+  - guideId: garden-sage
+    reason: "A greenhouse trial (Dover 1986, restated by UMN Extension) found sage beside Brussels sprouts cut diamondback moth egg-laying. Tested on Brussels sprouts, the same species (Brassica oleracea), not on collards. One study, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["University of Minnesota Extension, Companion planting in home gardens", "Dover 1986, The effect of labiate herbs and white clover on Plutella xylostella oviposition (Entomologia Experimentalis et Applicata 42: 243-247)"]
+badNeighbours:
+  - guideId: strawberry
+    reason: "Henderson County Master Gardeners (Texas A&M AgriLife Extension): avoid planting collards near strawberries, which may attract pests that also attack collards. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Henderson County Master Gardeners (Texas A&M AgriLife Extension), Plant library: Collard greens"]
+otherNeighbours:
+  - name: "cilantro"
+    role: good
+    reason: "Henderson County Master Gardeners (Texas A&M AgriLife Extension): collards grow well with cilantro. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Henderson County Master Gardeners (Texas A&M AgriLife Extension), Plant library: Collard greens"]
+  - name: "beet"
+    role: good
+    reason: "Henderson County Master Gardeners (Texas A&M AgriLife Extension): collards grow well with beets. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Henderson County Master Gardeners (Texas A&M AgriLife Extension), Plant library: Collard greens"]
+  - name: "cabbage"
+    role: good
+    reason: "A peer-reviewed trial (HortScience 2000): collards planted around cabbage fields trapped diamondback moth and cut spraying, without more damage inside, though the cabbage looper was not stopped. Collards act as the trap crop, so it must be treated. One study, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Mitchell, Hu and Johanowicz 2000, Management of diamondback moth in cabbage using collard as a trap crop (HortScience 35(5): 875)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 2
 revisedOn: 2026-12-26

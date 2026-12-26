@@ -1,0 +1,100 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-uf-ifas-ask-ifas-mg040-banana-growing-in-the-florida-home-landscape": {
+      "prov:label": "UF/IFAS Ask IFAS MG040, Banana Growing in the Florida Home Landscape",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-seenivasan-manoranjitham-auxilia-and-soorianathasundaram-2013-management-of-nematodes-in-banana-through-bio-rationale-approaches-pest-management-in-horticultural-ecosystems-19-1-38": {
+      "prov:label": "Seenivasan, Manoranjitham, Auxilia and Soorianathasundaram 2013, Management of nematodes in banana through bio-rationale approaches (Pest Management in Horticultural Ecosystems 19(1): 38)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-seenivasan-2017-management-of-radopholus-similis-and-helicotylenchus-multicinctus-in-ratoon-banana-grown-under-high-density-planting-systems-international-journal-of-fruit-science-17": {
+      "prov:label": "Seenivasan 2017, Management of Radopholus similis and Helicotylenchus multicinctus in ratoon banana grown under high density planting systems (International Journal of Fruit Science 17)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-uf-ifas-cover-crop-benefits-for-south-florida-commercial-vegetable-producers-sl-242-ss461": {
+      "prov:label": "UF/IFAS, Cover Crop Benefits for South Florida Commercial Vegetable Producers (SL-242 / SS461)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-cirad-fruits-ayepe-osun-state-nigeria-and-journal-of-agronomy-research-2019-akure-plantain-and-cassava-intercrop-read-in-search-results-not-in-full": {
+      "prov:label": "CIRAD Fruits (Ayepe, Osun State, Nigeria) and Journal of Agronomy Research 2019 (Akure), plantain and cassava intercrop (read in search results, not in full)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:claim-good-cassava": {
+      "prov:label": "good neighbour: cassava",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-marigold": {
+      "prov:label": "good neighbour: marigold",
+      "plantdash:evidence": "documented",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-centrosema": {
+      "prov:label": "good neighbour: Centrosema",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    }
+  },
+  "activity": {
+    "plantdash:extract-cooking-plantain-horn": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id1": {
+      "prov:activity": "plantdash:extract-cooking-plantain-horn",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id2": {
+      "prov:entity": "plantdash:claim-good-cassava",
+      "prov:activity": "plantdash:extract-cooking-plantain-horn"
+    },
+    "_:id4": {
+      "prov:entity": "plantdash:claim-good-marigold",
+      "prov:activity": "plantdash:extract-cooking-plantain-horn"
+    },
+    "_:id7": {
+      "prov:entity": "plantdash:claim-good-centrosema",
+      "prov:activity": "plantdash:extract-cooking-plantain-horn"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id3": {
+      "prov:generatedEntity": "plantdash:claim-good-cassava",
+      "prov:usedEntity": "plantdash:src-cirad-fruits-ayepe-osun-state-nigeria-and-journal-of-agronomy-research-2019-akure-plantain-and-cassava-intercrop-read-in-search-results-not-in-full"
+    },
+    "_:id5": {
+      "prov:generatedEntity": "plantdash:claim-good-marigold",
+      "prov:usedEntity": "plantdash:src-seenivasan-manoranjitham-auxilia-and-soorianathasundaram-2013-management-of-nematodes-in-banana-through-bio-rationale-approaches-pest-management-in-horticultural-ecosystems-19-1-38"
+    },
+    "_:id6": {
+      "prov:generatedEntity": "plantdash:claim-good-marigold",
+      "prov:usedEntity": "plantdash:src-seenivasan-2017-management-of-radopholus-similis-and-helicotylenchus-multicinctus-in-ratoon-banana-grown-under-high-density-planting-systems-international-journal-of-fruit-science-17"
+    },
+    "_:id8": {
+      "prov:generatedEntity": "plantdash:claim-good-centrosema",
+      "prov:usedEntity": "plantdash:src-uf-ifas-cover-crop-benefits-for-south-florida-commercial-vegetable-producers-sl-242-ss461"
+    }
+  }
+}

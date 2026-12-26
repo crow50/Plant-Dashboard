@@ -1,0 +1,132 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-uf-ifas-gardening-solutions-thyme": {
+      "prov:label": "UF/IFAS Gardening Solutions, Thyme",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-extension-pasco-county-spice-up-your-life-a-beginners-guide-to-growing-thyme": {
+      "prov:label": "UF/IFAS Extension Pasco County, Spice Up Your Life: A Beginners Guide to Growing Thyme",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-nc-state-extension-gardener-plant-toolbox-thymus-vulgaris": {
+      "prov:label": "NC State Extension Gardener Plant Toolbox, Thymus vulgaris",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-aspca-animal-poison-control-thyme": {
+      "prov:label": "ASPCA Animal Poison Control, Thyme",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-aspca-animal-poison-control-spanish-thyme-look-alike": {
+      "prov:label": "ASPCA Animal Poison Control, Spanish Thyme (look-alike)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-university-of-minnesota-extension-companion-planting-in-home-gardens": {
+      "prov:label": "University of Minnesota Extension, Companion planting in home gardens",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-dover-1986-the-effect-of-labiate-herbs-and-white-clover-on-plutella-xylostella-oviposition-entomologia-experimentalis-et-applicata-42-243-247": {
+      "prov:label": "Dover 1986, The effect of labiate herbs and white clover on Plutella xylostella oviposition (Entomologia Experimentalis et Applicata 42: 243-247)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:claim-good-collards": {
+      "prov:label": "good neighbour: collards",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-kale": {
+      "prov:label": "good neighbour: kale",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-brussels-sprouts": {
+      "prov:label": "good neighbour: Brussels sprouts",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-broccoli": {
+      "prov:label": "good neighbour: broccoli",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    }
+  },
+  "activity": {
+    "plantdash:extract-common-thyme": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id1": {
+      "prov:activity": "plantdash:extract-common-thyme",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id2": {
+      "prov:entity": "plantdash:claim-good-collards",
+      "prov:activity": "plantdash:extract-common-thyme"
+    },
+    "_:id5": {
+      "prov:entity": "plantdash:claim-good-kale",
+      "prov:activity": "plantdash:extract-common-thyme"
+    },
+    "_:id8": {
+      "prov:entity": "plantdash:claim-good-brussels-sprouts",
+      "prov:activity": "plantdash:extract-common-thyme"
+    },
+    "_:id11": {
+      "prov:entity": "plantdash:claim-good-broccoli",
+      "prov:activity": "plantdash:extract-common-thyme"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id3": {
+      "prov:generatedEntity": "plantdash:claim-good-collards",
+      "prov:usedEntity": "plantdash:src-university-of-minnesota-extension-companion-planting-in-home-gardens"
+    },
+    "_:id4": {
+      "prov:generatedEntity": "plantdash:claim-good-collards",
+      "prov:usedEntity": "plantdash:src-dover-1986-the-effect-of-labiate-herbs-and-white-clover-on-plutella-xylostella-oviposition-entomologia-experimentalis-et-applicata-42-243-247"
+    },
+    "_:id6": {
+      "prov:generatedEntity": "plantdash:claim-good-kale",
+      "prov:usedEntity": "plantdash:src-university-of-minnesota-extension-companion-planting-in-home-gardens"
+    },
+    "_:id7": {
+      "prov:generatedEntity": "plantdash:claim-good-kale",
+      "prov:usedEntity": "plantdash:src-dover-1986-the-effect-of-labiate-herbs-and-white-clover-on-plutella-xylostella-oviposition-entomologia-experimentalis-et-applicata-42-243-247"
+    },
+    "_:id9": {
+      "prov:generatedEntity": "plantdash:claim-good-brussels-sprouts",
+      "prov:usedEntity": "plantdash:src-university-of-minnesota-extension-companion-planting-in-home-gardens"
+    },
+    "_:id10": {
+      "prov:generatedEntity": "plantdash:claim-good-brussels-sprouts",
+      "prov:usedEntity": "plantdash:src-dover-1986-the-effect-of-labiate-herbs-and-white-clover-on-plutella-xylostella-oviposition-entomologia-experimentalis-et-applicata-42-243-247"
+    },
+    "_:id12": {
+      "prov:generatedEntity": "plantdash:claim-good-broccoli",
+      "prov:usedEntity": "plantdash:src-university-of-minnesota-extension-companion-planting-in-home-gardens"
+    }
+  }
+}

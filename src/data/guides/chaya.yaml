@@ -71,10 +71,46 @@ sources:
     url: https://blogs.ifas.ufl.edu/sarasotaco/2024/04/30/low-maintenance-landscaping-shrubs/
     accessed: 2026-12-24
     note: zones 8a–11, full to partial sun, medium salt tolerance, high drought tolerance
+  - name: "Gustiar et al. 2025, Intercropping of leafy vegetables and Cnidoscolus aconitifolius with different canopy sizes in tropical climates (Tropical and Subtropical Agroecosystems)"
+    url: https://www.revista.ccba.uady.mx/ojs/index.php/TSA/article/view/5452
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed, open access; abstract read via Crossref"
+  - name: "ASHS 2015 and 2016 conference abstracts, chaya intercropped with roselle in Quintana Roo (read in search results; pages now unavailable)"
+    url: https://ashs.confex.com/ashs/2015/webprogram/Paper21502.html
+    accessed: 2026-12-26
+    tier: middle
+    note: "conference abstracts; not read directly"
+
+badNeighbours:
+  - guideId: roselle
+    reason: "ASHS conference abstracts (2015 and 2016, Quintana Roo): chaya intercropped with roselle was not recommended, and roselle had no positive effect on chaya leaf yield. Seen only in search results, so weak."
+    evidence: weak
+    weight: 0.5
+    sources: ["ASHS 2015 and 2016 conference abstracts, chaya intercropped with roselle in Quintana Roo (read in search results; pages now unavailable)"]
+otherNeighbours:
+  - name: "lettuce"
+    role: bad
+    reason: "Peer-reviewed trial (2025): lettuce under chaya canopies grew less than in monoculture because of shade, though the authors call intercropping a workable use of spare space. One study, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Gustiar et al. 2025, Intercropping of leafy vegetables and Cnidoscolus aconitifolius with different canopy sizes in tropical climates (Tropical and Subtropical Agroecosystems)"]
+  - name: "mustard greens"
+    role: bad
+    reason: "Peer-reviewed trial (2025): mustard greens under chaya canopies grew less than in monoculture because of shade, though the authors call intercropping a workable use of spare space. One study, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Gustiar et al. 2025, Intercropping of leafy vegetables and Cnidoscolus aconitifolius with different canopy sizes in tropical climates (Tropical and Subtropical Agroecosystems)"]
+  - name: "water spinach"
+    role: bad
+    reason: "Peer-reviewed trial (2025): water spinach under chaya canopies grew less than in monoculture because of shade, though the authors call intercropping a workable use of spare space. One study, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Gustiar et al. 2025, Intercropping of leafy vegetables and Cnidoscolus aconitifolius with different canopy sizes in tropical climates (Tropical and Subtropical Agroecosystems)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
-revisedOn: 2026-12-24
+revision: 2
+revisedOn: 2026-12-26
