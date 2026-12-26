@@ -1,0 +1,219 @@
+{
+  "actedOnBehalfOf": {
+    "_:id1": {
+      "prov:delegate": "plantdash:drafting-agent",
+      "prov:responsible": "plantdash:owner"
+    }
+  },
+  "activity": {
+    "plantdash:extraction-extoxnet": {
+      "prov:endTime": "2026-12-26T00:00:00+00:00",
+      "prov:type": "plantdash:Extraction"
+    },
+    "plantdash:extraction-fsanz": {
+      "prov:endTime": "2026-12-26T00:00:00+00:00",
+      "prov:type": "plantdash:Extraction"
+    },
+    "plantdash:retrieval-extoxnet": {
+      "prov:endTime": "2026-12-26T00:00:00+00:00",
+      "prov:type": "plantdash:Retrieval"
+    },
+    "plantdash:retrieval-fsanz": {
+      "prov:endTime": "2026-12-26T00:00:00+00:00",
+      "prov:type": "plantdash:Retrieval"
+    },
+    "plantdash:truth-finding-run": {
+      "plantdash:algorithm": "CRH-style weighted median and vote, shrinkage toward priors",
+      "plantdash:converged": true,
+      "plantdash:rounds": {
+        "$": "2",
+        "type": "xsd:int"
+      },
+      "plantdash:settings": "{\"loop\": {\"confidenceK\": 3, \"epsilon\": 0.001, \"maxRounds\": 20}, \"neighbours\": {\"FL\": [\"GA\", \"AL\"]}, \"regionFit\": {\"elsewhere\": 0.4, \"neighbouring\": 0.7, \"same\": 1.0}, \"thresholds\": {\"lowSupport\": 0.6, \"numberTolerance\": 0.05}, \"tiers\": {\"garden-or-database\": 0.7, \"nursery-or-grower\": 0.5, \"other\": 0.3, \"other-extension\": 0.8, \"region-extension\": 1.0}}",
+      "prov:type": "plantdash:TruthFindingRun"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "plantdash:description": "Claude Code session that read the sources and recorded the claims, acting for the owner",
+      "prov:type": "prov:SoftwareAgent"
+    },
+    "plantdash:owner": {
+      "prov:type": "prov:Person"
+    },
+    "plantdash:truth-finding-script": {
+      "plantdash:algorithm": "CRH-style weighted median and vote, shrinkage toward priors",
+      "plantdash:version": "0.1.0",
+      "prov:type": "prov:SoftwareAgent"
+    }
+  },
+  "entity": {
+    "plantdash:claim-extoxnet--toxicity-people-status": {
+      "plantdash:evidence": "Cyanogenic glycosides reduced by peeling, washing, then cooking and/or fermenting",
+      "plantdash:field": "toxicity.people.status",
+      "plantdash:value": "\"reported\"",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-fsanz--toxicity-people-status": {
+      "plantdash:evidence": "Raw roots contain cyanogenic glycosides; cooking methods remove 10 to 75 percent",
+      "plantdash:field": "toxicity.people.status",
+      "plantdash:value": "\"reported\"",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:resolved-toxicity-people-status": {
+      "plantdash:field": "toxicity.people.status",
+      "plantdash:flags": "",
+      "plantdash:spread": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "\"reported\"",
+      "plantdash:voterWeights": "{\"fsanz\": 0.12, \"extoxnet\": 0.32}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:source-extoxnet": {
+      "plantdash:region": "US",
+      "plantdash:tier": "other-extension",
+      "prov:label": "EXTOXNET, Natural toxicants: cassava (1997)",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "EXTOXNET (Oregon State / University of Idaho)",
+      "schema:url": "https://extoxnet.orst.edu/faqs/natural/ex3.htm"
+    },
+    "plantdash:source-fsanz": {
+      "plantdash:region": "AU",
+      "plantdash:tier": "other",
+      "prov:label": "Food Standards Australia New Zealand, Cassava and bamboo shoots",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "Food Standards Australia New Zealand",
+      "schema:url": "https://www.foodstandards.gov.au/consumer/prevention-of-foodborne-illness/cassava"
+    },
+    "plantdash:source-weight-extoxnet": {
+      "plantdash:prior": {
+        "$": "0.32",
+        "type": "xsd:double"
+      },
+      "plantdash:reliability": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:weight": {
+        "$": "0.32",
+        "type": "xsd:double"
+      },
+      "prov:type": "plantdash:SourceWeight"
+    },
+    "plantdash:source-weight-fsanz": {
+      "plantdash:prior": {
+        "$": "0.12",
+        "type": "xsd:double"
+      },
+      "plantdash:reliability": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:weight": {
+        "$": "0.12",
+        "type": "xsd:double"
+      },
+      "prov:type": "plantdash:SourceWeight"
+    }
+  },
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "schema": "https://schema.org/"
+  },
+  "used": {
+    "_:id13": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-fsanz--toxicity-people-status"
+    },
+    "_:id14": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-extoxnet--toxicity-people-status"
+    },
+    "_:id2": {
+      "prov:activity": "plantdash:retrieval-fsanz",
+      "prov:entity": "plantdash:source-fsanz",
+      "prov:type": "plantdash:read"
+    },
+    "_:id3": {
+      "prov:activity": "plantdash:extraction-fsanz",
+      "prov:entity": "plantdash:source-fsanz"
+    },
+    "_:id5": {
+      "prov:activity": "plantdash:retrieval-extoxnet",
+      "prov:entity": "plantdash:source-extoxnet",
+      "prov:type": "plantdash:read"
+    },
+    "_:id6": {
+      "prov:activity": "plantdash:extraction-extoxnet",
+      "prov:entity": "plantdash:source-extoxnet"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id12": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:agent": "plantdash:truth-finding-script"
+    },
+    "_:id4": {
+      "prov:activity": "plantdash:extraction-fsanz",
+      "prov:agent": "plantdash:drafting-agent"
+    },
+    "_:id7": {
+      "prov:activity": "plantdash:extraction-extoxnet",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasAttributedTo": {
+    "_:id16": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-toxicity-people-status"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id10": {
+      "prov:generatedEntity": "plantdash:claim-extoxnet--toxicity-people-status",
+      "prov:usedEntity": "plantdash:source-extoxnet"
+    },
+    "_:id17": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-toxicity-people-status",
+      "prov:usedEntity": "plantdash:claim-fsanz--toxicity-people-status"
+    },
+    "_:id18": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-toxicity-people-status",
+      "prov:usedEntity": "plantdash:claim-extoxnet--toxicity-people-status"
+    },
+    "_:id8": {
+      "prov:generatedEntity": "plantdash:claim-fsanz--toxicity-people-status",
+      "prov:usedEntity": "plantdash:source-fsanz"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id11": {
+      "prov:activity": "plantdash:extraction-extoxnet",
+      "prov:entity": "plantdash:claim-extoxnet--toxicity-people-status"
+    },
+    "_:id15": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-toxicity-people-status"
+    },
+    "_:id19": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:source-weight-fsanz"
+    },
+    "_:id20": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:source-weight-extoxnet"
+    },
+    "_:id9": {
+      "prov:activity": "plantdash:extraction-fsanz",
+      "prov:entity": "plantdash:claim-fsanz--toxicity-people-status"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+# Claims behind the carambola guide (issue #106), recorded 2026-12-26 from the fact-check batch 1.
+# Only values a source was read for are recorded. `quote` stays empty.
+guide: carambola
+region: { state: FL, zone: 10b }
+
+sources:
+  - id: nkf
+    name: "National Kidney Foundation, Starfruit - Benefits, risks, poisoning"
+    url: https://www.kidney.org/kidney-topics/why-you-should-avoid-eating-starfruit
+    publisher: National Kidney Foundation
+    tier: garden-or-database
+    region: { state: US }
+    accessed: 2026-12-26
+  - id: cleveland
+    name: "Cleveland Clinic, Starfruit (2026-11-13)"
+    url: https://health.clevelandclinic.org/starfruit
+    publisher: Cleveland Clinic
+    tier: other
+    region: { state: US }
+    accessed: 2026-12-26
+
+objects:
+  - { id: toxicity.people.status, kind: category, path: toxicity.people.status }
+
+claims:
+  - { source: nkf, object: toxicity.people.status, value: reported, evidence: "People with kidney disease should avoid starfruit" }
+  - { source: cleveland, object: toxicity.people.status, value: reported, evidence: "Do not eat it with kidney problems unless the healthcare provider says it is safe" }

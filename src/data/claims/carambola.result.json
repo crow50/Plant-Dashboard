@@ -1,0 +1,50 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "nkf",
+      "tier": 0.7,
+      "regionFit": 0.4,
+      "prior": 0.28,
+      "reliability": 1,
+      "weight": 0.28,
+      "counted": 1
+    },
+    {
+      "id": "cleveland",
+      "tier": 0.3,
+      "regionFit": 0.4,
+      "prior": 0.12,
+      "reliability": 1,
+      "weight": 0.12,
+      "counted": 1
+    }
+  ],
+  "objects": [
+    {
+      "id": "toxicity.people.status",
+      "kind": "category",
+      "guideValue": "reported",
+      "merged": [],
+      "pick": "reported",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "nkf",
+          "value": "reported",
+          "weight": 0.28,
+          "agrees": true
+        },
+        {
+          "source": "cleveland",
+          "value": "reported",
+          "weight": 0.12,
+          "agrees": true
+        }
+      ],
+      "flags": []
+    }
+  ]
+}

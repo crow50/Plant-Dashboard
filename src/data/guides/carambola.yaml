@@ -34,18 +34,26 @@ toxicity:
   people:
     status: reported
     note: >-
-      UF/IFAS MG373 warns that people diagnosed with kidney disease must not eat carambola (star fruit) unless their doctor advises it. Confirm the plant's identity.
+      People with kidney disease should avoid carambola (star fruit) unless their doctor says it is safe; the National Kidney Foundation and Cleveland Clinic both advise this. Confirm the plant's identity.
   pets: { status: none-found }
 
 sources:
-  - name: UF/IFAS Ask IFAS MG373, Tropical and Subtropical Fruit Crops
+  - name: UF/IFAS Ask IFAS MG373, Tropical and Subtropical Fruit Crops (not readable 2026-12-26, redirect loop; the kidney warning was not confirmed from it)
     url: https://ask.ifas.ufl.edu/publication/MG373
     accessed: 2026-12-26
-    note: size, wind protection, Jul–Sep & Nov–Feb seasons, kidney disease warning
+    note: size, wind protection, Jul–Sep & Nov–Feb seasons; text not checked
+  - name: National Kidney Foundation, Starfruit - Benefits, risks, poisoning
+    url: https://www.kidney.org/kidney-topics/why-you-should-avoid-eating-starfruit
+    accessed: 2026-12-26
+    note: people with kidney disease should avoid starfruit; consult a doctor or dietitian
+  - name: Cleveland Clinic, Starfruit (dated 2026-11-13)
+    url: https://health.clevelandclinic.org/starfruit
+    accessed: 2026-12-26
+    note: if you have kidney problems, don't eat it unless your healthcare provider says it's safe; lists kidney disease, kidney stones and dialysis-requiring kidney failure
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 2
 revisedOn: 2026-12-26

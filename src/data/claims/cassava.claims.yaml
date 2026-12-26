@@ -1,0 +1,27 @@
+# Claims behind the cassava guide (issue #106), recorded 2026-12-26 from the fact-check batch 1.
+# Only values a source was read for are recorded. `quote` stays empty.
+guide: cassava
+region: { state: FL, zone: 9b }
+
+sources:
+  - id: fsanz
+    name: "Food Standards Australia New Zealand, Cassava and bamboo shoots"
+    url: https://www.foodstandards.gov.au/consumer/prevention-of-foodborne-illness/cassava
+    publisher: Food Standards Australia New Zealand
+    tier: other
+    region: { state: AU }
+    accessed: 2026-12-26
+  - id: extoxnet
+    name: "EXTOXNET, Natural toxicants: cassava (1997)"
+    url: https://extoxnet.orst.edu/faqs/natural/ex3.htm
+    publisher: EXTOXNET (Oregon State / University of Idaho)
+    tier: other-extension
+    region: { state: US }
+    accessed: 2026-12-26
+
+objects:
+  - { id: toxicity.people.status, kind: category, path: toxicity.people.status }
+
+claims:
+  - { source: fsanz, object: toxicity.people.status, value: reported, evidence: "Raw roots contain cyanogenic glycosides; cooking methods remove 10 to 75 percent" }
+  - { source: extoxnet, object: toxicity.people.status, value: reported, evidence: "Cyanogenic glycosides reduced by peeling, washing, then cooking and/or fermenting" }
