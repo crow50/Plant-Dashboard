@@ -1,0 +1,152 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-uf-ifas-gardening-solutions-southern-peas-pigeon-peas-section": {
+      "prov:label": "UF/IFAS Gardening Solutions, Southern Peas (Pigeon Peas section)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-ask-ifas-hs727-cv125-chapter-11-legume-production": {
+      "prov:label": "UF/IFAS Ask IFAS HS727/CV125, Chapter 11: Legume Production",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-journal-of-nematology-1996-pigeonpea-intercrops-and-the-cyst-nematode-heterodera-cajani-on-indian-vertisols-seen-in-search-results": {
+      "prov:label": "Journal of Nematology 1996, Pigeonpea intercrops and the cyst nematode Heterodera cajani on Indian Vertisols (seen in search results)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-achievements-of-banana-musa-sp-based-intercropping-systems-in-improving-crop-sustainability-horticulturae-10-9-956-2024": {
+      "prov:label": "Achievements of Banana (Musa sp.)-Based Intercropping Systems in Improving Crop Sustainability (Horticulturae 10(9): 956, 2024)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-nigerian-2024-study-ginger-and-pigeon-pea-intercrop-land-equivalent-ratio-above-1-2-seen-in-search-results": {
+      "prov:label": "Nigerian 2024 study, ginger and pigeon pea intercrop (land equivalent ratio above 1.2; seen in search results)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-delaquis-de-haan-and-wyckhuys-2018-on-farm-diversity-offsets-environmental-pressures-in-tropical-agro-ecosystems-a-synthetic-review-for-cassava-based-systems-agriculture-ecosystems-and-environment-251-226-235": {
+      "prov:label": "Delaquis, de Haan and Wyckhuys 2018, On-farm diversity offsets environmental pressures in tropical agro-ecosystems: a synthetic review for cassava-based systems (Agriculture, Ecosystems and Environment 251: 226-235)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-search-results-moringa-intercropping-trials-south-africa-legume-trial-with-okra-and-kale-nigeria-maize-and-sweet-potato-zimbabwe-rape-groundnut-aflatoxin-allelopathy-test-on-broad-bean-and-maize": {
+      "prov:label": "Search results: moringa intercropping trials (South Africa legume trial with okra and kale; Nigeria maize and sweet potato; Zimbabwe rape; groundnut aflatoxin; allelopathy test on broad bean and maize)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:claim-good-ginger": {
+      "prov:label": "good neighbour: ginger",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-dessert-banana": {
+      "prov:label": "good neighbour: dessert-banana",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-sunn-hemp": {
+      "prov:label": "good neighbour: sunn-hemp",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-bad-cassava": {
+      "prov:label": "bad neighbour: cassava",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-bad-moringa": {
+      "prov:label": "bad neighbour: moringa",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-sorghum": {
+      "prov:label": "good neighbour: sorghum",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    }
+  },
+  "activity": {
+    "plantdash:extract-pigeon-pea": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id1": {
+      "prov:activity": "plantdash:extract-pigeon-pea",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id2": {
+      "prov:entity": "plantdash:claim-good-ginger",
+      "prov:activity": "plantdash:extract-pigeon-pea"
+    },
+    "_:id4": {
+      "prov:entity": "plantdash:claim-good-dessert-banana",
+      "prov:activity": "plantdash:extract-pigeon-pea"
+    },
+    "_:id6": {
+      "prov:entity": "plantdash:claim-good-sunn-hemp",
+      "prov:activity": "plantdash:extract-pigeon-pea"
+    },
+    "_:id8": {
+      "prov:entity": "plantdash:claim-bad-cassava",
+      "prov:activity": "plantdash:extract-pigeon-pea"
+    },
+    "_:id10": {
+      "prov:entity": "plantdash:claim-bad-moringa",
+      "prov:activity": "plantdash:extract-pigeon-pea"
+    },
+    "_:id12": {
+      "prov:entity": "plantdash:claim-good-sorghum",
+      "prov:activity": "plantdash:extract-pigeon-pea"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id3": {
+      "prov:generatedEntity": "plantdash:claim-good-ginger",
+      "prov:usedEntity": "plantdash:src-nigerian-2024-study-ginger-and-pigeon-pea-intercrop-land-equivalent-ratio-above-1-2-seen-in-search-results"
+    },
+    "_:id5": {
+      "prov:generatedEntity": "plantdash:claim-good-dessert-banana",
+      "prov:usedEntity": "plantdash:src-achievements-of-banana-musa-sp-based-intercropping-systems-in-improving-crop-sustainability-horticulturae-10-9-956-2024"
+    },
+    "_:id7": {
+      "prov:generatedEntity": "plantdash:claim-good-sunn-hemp",
+      "prov:usedEntity": "plantdash:src-achievements-of-banana-musa-sp-based-intercropping-systems-in-improving-crop-sustainability-horticulturae-10-9-956-2024"
+    },
+    "_:id9": {
+      "prov:generatedEntity": "plantdash:claim-bad-cassava",
+      "prov:usedEntity": "plantdash:src-delaquis-de-haan-and-wyckhuys-2018-on-farm-diversity-offsets-environmental-pressures-in-tropical-agro-ecosystems-a-synthetic-review-for-cassava-based-systems-agriculture-ecosystems-and-environment-251-226-235"
+    },
+    "_:id11": {
+      "prov:generatedEntity": "plantdash:claim-bad-moringa",
+      "prov:usedEntity": "plantdash:src-search-results-moringa-intercropping-trials-south-africa-legume-trial-with-okra-and-kale-nigeria-maize-and-sweet-potato-zimbabwe-rape-groundnut-aflatoxin-allelopathy-test-on-broad-bean-and-maize"
+    },
+    "_:id13": {
+      "prov:generatedEntity": "plantdash:claim-good-sorghum",
+      "prov:usedEntity": "plantdash:src-journal-of-nematology-1996-pigeonpea-intercrops-and-the-cyst-nematode-heterodera-cajani-on-indian-vertisols-seen-in-search-results"
+    }
+  }
+}

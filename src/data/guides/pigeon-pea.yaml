@@ -64,10 +64,69 @@ sources:
     url: https://ask.ifas.ufl.edu/publication/CV125
     accessed: 2026-12-24
     note: short-lived semi-perennial shrub, short-day fall flowering vs day-neutral types
+  - name: "Journal of Nematology 1996, Pigeonpea intercrops and the cyst nematode Heterodera cajani on Indian Vertisols (seen in search results)"
+    url: https://journals.flvc.org/jon/article/view/66815
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed; pigeonpea as an intercrop raised H. cajani and total plant-parasitic nematodes about threefold; sorghum lowered H. cajani"
+  - name: "Achievements of Banana (Musa sp.)-Based Intercropping Systems in Improving Crop Sustainability (Horticulturae 10(9): 956, 2024)"
+    url: https://www.mdpi.com/2311-7524/10/9/956
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed review, open access; read 2026-12-26"
+  - name: "Nigerian 2024 study, ginger and pigeon pea intercrop (land equivalent ratio above 1.2; seen in search results)"
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed per the search summary; the paper itself was not found or read"
+  - name: "Delaquis, de Haan and Wyckhuys 2018, On-farm diversity offsets environmental pressures in tropical agro-ecosystems: a synthetic review for cassava-based systems (Agriculture, Ecosystems and Environment 251: 226-235)"
+    url: https://cgspace.cgiar.org/server/api/core/bitstreams/becd781f-1237-4bd9-91a9-98a27298cd15/content
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed review of cassava intercrops; read in full"
+  - name: "Search results: moringa intercropping trials (South Africa legume trial with okra and kale; Nigeria maize and sweet potato; Zimbabwe rape; groundnut aflatoxin; allelopathy test on broad bean and maize)"
+    url: https://ajol.info/index.php/naj/article/view/125611/115147
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed and thesis items seen only as search-result summaries; the full texts were not read"
+
+companions:
+  - guideId: ginger
+    reason: "A 2024 Nigerian study (seen in a search summary, not read) found ginger with pigeon pea out-yielded either alone (land equivalent ratio above 1.2). One study, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Nigerian 2024 study, ginger and pigeon pea intercrop (land equivalent ratio above 1.2; seen in search results)"]
+  - guideId: dessert-banana
+    reason: "A review (Horticulturae 2024) cites a study in which pigeon pea and sunn hemp green manures gave greater banana growth. One cited study, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Achievements of Banana (Musa sp.)-Based Intercropping Systems in Improving Crop Sustainability (Horticulturae 10(9): 956, 2024)"]
+  - guideId: sunn-hemp
+    reason: "A review (Horticulturae 2024) cites a study in which pigeon pea and sunn hemp green manures together gave greater banana growth. Weak."
+    evidence: weak
+    weight: 1
+    sources: ["Achievements of Banana (Musa sp.)-Based Intercropping Systems in Improving Crop Sustainability (Horticulturae 10(9): 956, 2024)"]
+badNeighbours:
+  - guideId: cassava
+    reason: "Cassava review: land equivalent ratio below 1 for cassava with pigeonpea, all trials at one Australian site, and the authors call it inconclusive. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Delaquis, de Haan and Wyckhuys 2018, On-farm diversity offsets environmental pressures in tropical agro-ecosystems: a synthetic review for cassava-based systems (Agriculture, Ecosystems and Environment 251: 226-235)"]
+  - guideId: moringa
+    reason: "A South African trial (seen in search results): legumes including pigeon pea grown under moringa rows cut moringa leaf yield. One study, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Search results: moringa intercropping trials (South Africa legume trial with okra and kale; Nigeria maize and sweet potato; Zimbabwe rape; groundnut aflatoxin; allelopathy test on broad bean and maize)"]
+otherNeighbours:
+  - name: "sorghum"
+    role: good
+    reason: "Journal of Nematology 1996 (Indian Vertisols, seen in search results): pigeonpea as an intercrop raised the cyst nematode, and continuous sorghum lowered it, so sorghum may help in infested fields; pigeonpea-based systems held about three times more plant-parasitic nematodes. Mixed, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Journal of Nematology 1996, Pigeonpea intercrops and the cyst nematode Heterodera cajani on Indian Vertisols (seen in search results)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
-revisedOn: 2026-12-24
+revision: 2
+revisedOn: 2026-12-26

@@ -1,0 +1,72 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-uf-ifas-gardening-solutions-pomegranates": {
+      "prov:label": "UF/IFAS Gardening Solutions, Pomegranates",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-ask-ifas-pp349-diseases-of-pomegranate-punica-granatum-in-florida": {
+      "prov:label": "UF/IFAS Ask IFAS PP349, Diseases of Pomegranate (Punica granatum) in Florida",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-indian-journal-of-agricultural-sciences-2020-legume-and-cereal-intercrops-in-young-pomegranate-rajasthan-seen-in-search-results": {
+      "prov:label": "Indian Journal of Agricultural Sciences 2020, legume and cereal intercrops in young pomegranate, Rajasthan (seen in search results)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:claim-good-groundnut": {
+      "prov:label": "good neighbour: groundnut",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-wheat": {
+      "prov:label": "good neighbour: wheat",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    }
+  },
+  "activity": {
+    "plantdash:extract-pomegranate": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id1": {
+      "prov:activity": "plantdash:extract-pomegranate",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id2": {
+      "prov:entity": "plantdash:claim-good-groundnut",
+      "prov:activity": "plantdash:extract-pomegranate"
+    },
+    "_:id4": {
+      "prov:entity": "plantdash:claim-good-wheat",
+      "prov:activity": "plantdash:extract-pomegranate"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id3": {
+      "prov:generatedEntity": "plantdash:claim-good-groundnut",
+      "prov:usedEntity": "plantdash:src-indian-journal-of-agricultural-sciences-2020-legume-and-cereal-intercrops-in-young-pomegranate-rajasthan-seen-in-search-results"
+    },
+    "_:id5": {
+      "prov:generatedEntity": "plantdash:claim-good-wheat",
+      "prov:usedEntity": "plantdash:src-indian-journal-of-agricultural-sciences-2020-legume-and-cereal-intercrops-in-young-pomegranate-rajasthan-seen-in-search-results"
+    }
+  }
+}
