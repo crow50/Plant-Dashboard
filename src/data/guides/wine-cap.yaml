@@ -1,0 +1,77 @@
+# Wine cap / Garden Giant mushroom (Stropharia rugosoannulata), tuned to Florida 9b.
+# A fungus, not a plant: it is started by inoculating a bed of wood chips, not by planting.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Wine cap mushroom
+lifecycle: perennial
+lifecycleNote: >-
+  Outdoor saprotrophic bed mushroom (not a plant) grown in shaded hardwood wood chips or straw.
+  Established beds can produce for 2 to 3+ years when topped up with fresh wood chips annually.
+layer: fungus
+uses: [vegetable]
+description: >-
+  Also called Garden Giant or King Stropharia (Stropharia rugosoannulata). Ideal for food-forest
+  mulched paths and shaded fruit-tree guilds—breaks down woody mulch into rich soil while
+  producing burgundy-capped mushrooms in cool, damp spells.
+careNotes: >-
+  Build a shaded, well-drained bed (never tilled once established) using moistened hardwood
+  chips (avoid heavy conifer/pine/cedar chips) and/or wheat straw layered with grain or sawdust
+  spawn to about 6 inches deep. Keep as damp as a wrung-out sponge (about 1 inch of water per
+  week). Top up with 2 to 4 inches of fresh chips each fall to keep the colony thriving.
+advisory: >-
+  An outdoor bed is an open system where wild fungi can colonize alongside your spawn—positively
+  identify every mushroom (wine-colored cap, grey-violet gills, prominent ring) and cook
+  thoroughly before eating.
+
+sun: partial-shade
+zones: { min: 4a, max: 10b }
+
+plantingWindows:
+  - zones: { min: 8a, max: 9b }
+    method: inoculate
+    substrate: wood-chips
+    months: { from: 10, to: 3 }
+
+tasks:
+  water: { everyDays: 5 }
+  harvest: { everyDays: 7, window: { from: 10, to: 4 } }
+  inspect: { everyDays: 14 }
+
+harvest:
+  parts:
+    - part: fruiting bodies (caps and stems)
+      when: Cool, damp periods (59–70°F) while caps are still convex and unopened.
+      how: Cut cleanly at the base and brush off debris; cook thoroughly before eating.
+      afterHarvest: continues
+      amountUnit: oz
+
+toxicity:
+  people:
+    status: reported
+    note: >-
+      Must be thoroughly cooked before eating—do not consume raw. Outdoor wood-chip beds are open
+      systems where wild fungi can appear alongside planted spawn, so positively confirm the
+      mushroom's identity (wine-red cap, grey-violet gills) before every harvest.
+  pets:
+    status: none-found
+    animals: [dogs, cats]
+
+sources:
+  - name: "UF/IFAS Extension Volusia County, Funtime w/ Fungi! (2023)"
+    url: https://blogs.ifas.ufl.edu/volusiaco/2023/11/21/funtime-w-fungi/
+    accessed: 2026-12-24
+    note: general fungal safety and wild look-alike caution
+  - name: Out-Grow, Wine Cap Mushrooms Outdoors (2026)
+    url: https://www.out-grow.com/blogs/growing-mushrooms/wine-cap-mushrooms-should-you-grow-them-outdoors
+    accessed: 2026-12-24
+    note: outdoor bed-only guidance, 59–70°F optimum, 1 in/wk water, hardwood chips vs <=50% conifer, fall top-up
+  - name: Fungaia, Growing wine cap mushrooms in a garden bed
+    url: https://www.fungaia.it/en/pages/guida-fungo-del-vino
+    accessed: 2026-12-24
+    note: harvest convex caps, key ID traits (wine-colored cap, grey-violet gills, ring), cook thoroughly
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-24

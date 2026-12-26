@@ -2,7 +2,11 @@
 import type { Recurrence, Stage, TaskKind } from '../db/records';
 import { addDays } from './dates';
 
-type SeasonWindow = NonNullable<Recurrence['window']>;
+type SeasonWindow = { from: number; to: number };
+type Windows = Recurrence['window'];
+
+/** One window or several (issue #213), as a list. */
+const windowsOf = (window: Windows): SeasonWindow[] => (window === undefined ? [] : Array.isArray(window) ? window : [window]);
 
 const monthOf = (date: string) => Number(date.slice(5, 7));
 
@@ -35,13 +39,15 @@ export function intervalFor(recurrence: Recurrence, stage: Stage): number | null
 }
 
 /**
- * Puts a candidate date where a Task may sit: never before today, and inside the seasonal window,
- * or at the start of the next one.
+ * Puts a candidate date where a Task may sit: never before today, and inside a seasonal window, or at
+ * the start of the nearest one. With two windows (spring and fall) a date between them waits for the
+ * fall one, and a date after the fall one waits for next spring.
  */
-export function place(candidate: string, window: SeasonWindow | undefined, today: string): string {
+export function place(candidate: string, window: Windows, today: string): string {
   const date = candidate < today ? today : candidate;
-  if (!window || inWindow(date, window)) return date;
-  return nextWindowStart(date, window);
+  const windows = windowsOf(window);
+  if (windows.length === 0 || windows.some(w => inWindow(date, w))) return date;
+  return windows.map(w => nextWindowStart(date, w)).reduce((first, next) => (next < first ? next : first));
 }
 
 /**

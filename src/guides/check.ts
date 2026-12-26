@@ -45,6 +45,17 @@ function checkFeeding(guide: BuiltInGuide): string[] {
   });
 }
 
+/**
+ * A fungus is started by inoculating something, and nothing else is (issues #211, #212): the layer and the
+ * method go together, so a mushroom cannot be filed as a ground cover with "division" again.
+ */
+function checkFungus({ layer, plantingWindows = [] }: BuiltInGuide): string[] {
+  const inoculates = plantingWindows.some((w) => w.method === 'inoculate');
+  if (layer === 'fungus' && !inoculates) return ['layer: a fungus needs an inoculate planting window with a substrate'];
+  if (layer !== 'fungus' && inoculates) return ['plantingWindows: only a fungus is inoculated'];
+  return [];
+}
+
 function checkStamps({ reviews, sources, revision }: BuiltInGuide): string[] {
   return REVIEW_SECTIONS.flatMap((section) => {
     const stamp = reviews[section];
@@ -92,7 +103,7 @@ export function checkGuides(
 
   const live = new Set(data.guides.map((g) => g.id));
   for (const guide of data.guides) {
-    const found = [...checkFeeding(guide), ...checkStamps(guide)];
+    const found = [...checkFeeding(guide), ...checkStamps(guide), ...checkFungus(guide)];
     for (const list of ['companions', 'badNeighbours'] as const) {
       for (const { guideId: other } of guide[list] ?? []) {
         if (other === guide.id || !live.has(other)) {

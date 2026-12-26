@@ -21,8 +21,14 @@ A Plant Guide you create yourself for something the built-in ones don't cover (a
 _Avoid_: Custom plant
 
 **Layer**:
-A Plant's vertical position in a food forest: canopy, understory, shrub, herbaceous, ground cover, root, or vine. Set on the Plant Guide and overridable on the Plant.
+A Plant's vertical position in a food forest: canopy, understory, shrub, herbaceous, ground cover, root, or vine; or **fungus**, for a mushroom, which is not a plant but is kept as one. Set on the Plant Guide and overridable on the Plant. A fungus guide is started by inoculating (see **Planting window**), and the build refuses a fungus without an inoculate window or an inoculate window on anything else.
 _Avoid_: Zone, category
+
+**Planting window**:
+When and how a Plant Guide says to start the plant in a range of Hardiness Zones: a range of months and a method (seed, transplant, cutting, division, offset, or **inoculate**, which is for fungi). An inoculate window names what the spawn goes into, the **substrate**: logs, straw, wood chips or sawdust blocks. Shown on the Plant page as "How to start it".
+
+**Seasonal window**:
+The months a kind of Task is held to, such as harvesting from October to March. A Task can have **more than one**: lion's mane fruits in spring and again in fall, so its harvest Task has two. A due date inside any window stays; one between or after them waits for the nearest start.
 
 **Uses**:
 The tags saying what a Plant is good for: fruit, vegetable, nut, tea, herb, medicinal, nitrogen-fixer, pollinator and so on. A plant can have several. Chosen from one fixed list the app owns, the same for built-in and Custom Plant Guides. Replaces the old single "category".

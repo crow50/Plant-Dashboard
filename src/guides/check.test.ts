@@ -192,3 +192,47 @@ describe('a review stamp', () => {
     expect(errorsOf(later)).toContain('reviews.core');
   });
 });
+
+describe('a fungus guide (issues #211, #212, #213)', () => {
+  const MUSHROOM = MINIMAL.replace('layer: understory', 'layer: fungus').replace(
+    'tasks:\n',
+    `plantingWindows:
+  - { zones: { min: 8a, max: 9b }, method: inoculate, substrate: logs, months: { from: 12, to: 2 } }
+tasks:
+`,
+  );
+
+  it('is a layer, started by inoculating a substrate', () => {
+    expect(check({ fig: MUSHROOM }).errors).toEqual([]);
+    expect(check({ fig: MUSHROOM }).data.guides[0]).toMatchObject({ layer: 'fungus', plantingWindows: [{ method: 'inoculate', substrate: 'logs' }] });
+  });
+
+  it('may take each of the four substrates', () => {
+    for (const substrate of ['logs', 'straw', 'wood-chips', 'sawdust-blocks']) {
+      expect(check({ fig: MUSHROOM.replace('substrate: logs', `substrate: ${substrate}`) }).errors).toEqual([]);
+    }
+    expect(errorsOf(MUSHROOM.replace('substrate: logs', 'substrate: moss'))).toContain('substrate');
+  });
+
+  it('needs an inoculate window with a substrate when the layer is fungus', () => {
+    expect(errorsOf(MINIMAL.replace('layer: understory', 'layer: fungus'))).toContain('a fungus needs an inoculate planting window');
+    expect(errorsOf(MUSHROOM.replace('method: inoculate, substrate: logs', 'method: division'))).toContain('a fungus needs an inoculate planting window');
+  });
+
+  it('an inoculate window needs its substrate, and only inoculate has one', () => {
+    expect(errorsOf(MUSHROOM.replace(', substrate: logs', ''))).toContain('inoculate needs a substrate');
+    expect(errorsOf(MINIMAL.replace('tasks:\n', 'plantingWindows:\n  - { zones: { min: 8a, max: 9b }, method: seed, substrate: logs, months: { from: 3, to: 5 } }\ntasks:\n'))).toContain('inoculate needs a substrate, and only inoculate has one');
+  });
+
+  it('only a fungus is inoculated', () => {
+    expect(errorsOf(MUSHROOM.replace('layer: fungus', 'layer: shrub'))).toContain('only a fungus is inoculated');
+  });
+
+  it('may have one seasonal window or two, but not a list of one', () => {
+    const task = (window: string) => MINIMAL.replace('water: { everyDays: 3 }', `water: { everyDays: 3 }\n  harvest: { everyDays: 7, window: ${window} }`);
+    expect(check({ fig: task('{ from: 3, to: 5 }') }).errors).toEqual([]);
+    expect(check({ fig: task('[{ from: 3, to: 5 }, { from: 10, to: 11 }]') }).errors).toEqual([]);
+    expect(errorsOf(task('[{ from: 3, to: 5 }]'))).toContain('tasks.harvest.window');
+    expect(errorsOf(task('[{ from: 3, to: 13 }, { from: 10, to: 11 }]'))).toContain('tasks.harvest.window');
+  });
+});

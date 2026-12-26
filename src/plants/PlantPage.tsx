@@ -6,14 +6,14 @@ import UndoToast, { type Toast } from '../components/UndoToast';
 import { useGardenStore, usePlantLog, useRecentLog, useRecords } from '../db/react';
 import FeedHint from '../feeding/FeedHint';
 import { suggestFeed } from '../feeding/suggest';
-import { REMOVAL_REASONS, type Area, type LogEntry, type LogKind, type Plant, type RemovalReason, type Stage, type TaskKind } from '../db/records';
+import { REMOVAL_REASONS, type Area, type Recurrence, type LogEntry, type LogKind, type Plant, type RemovalReason, type Stage, type TaskKind } from '../db/records';
 import { LAYERS, STAGES } from '../guides/constants';
 import Toxicity from '../guides/Toxicity';
 import { toLocalDate } from '../scheduling/dates';
 import Failure from '../supplies/Failure';
 import { useSave } from '../supplies/useSave';
 import LogCare, { type Logged } from './LogCare';
-import { CARE_LABELS, everyText, KIND_LABELS, retiredGuideById, spacingText, STAGE_LABELS, words, type GuideView } from './guides';
+import { CARE_LABELS, everyText, KIND_LABELS, plantingText, retiredGuideById, seasonText, spacingText, STAGE_LABELS, words, type GuideView } from './guides';
 import { useGrowing } from './GrowingFields';
 import { useGuides } from './useGuides';
 import { NotFoundRedirect } from '../components/NotFoundNotice';
@@ -375,12 +375,24 @@ function GuideFacts({ guide, layer }: { guide: GuideView; layer?: string }) {
         </section>
       )}
       <Toxicity toxicity={guide.toxicity} />
+      {guide.plantingWindows && guide.plantingWindows.length > 0 && (
+        <section className="space-y-1 text-sm text-garden-200">
+          <h2 className="text-lg font-semibold text-white">How to start it</h2>
+          <ul className="list-disc pl-5">
+            {guide.plantingWindows.map((window, i) => (
+              <li key={i}>
+                {plantingText(window)} (Zones {window.zones.min} to {window.zones.max})
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <section className="space-y-1 text-sm text-garden-200">
         <h2 className="text-lg font-semibold text-white">Care schedule</h2>
         <ul className="list-disc pl-5">
-          {(Object.entries(guide.tasks) as [keyof typeof KIND_LABELS, { everyDays: number }][]).map(([kind, r]) => (
+          {(Object.entries(guide.tasks) as [keyof typeof KIND_LABELS, Recurrence][]).map(([kind, r]) => (
             <li key={kind}>
-              {KIND_LABELS[kind]} {everyText(r.everyDays)}
+              {KIND_LABELS[kind]} {everyText(r.everyDays)}{seasonText(r.window)}
             </li>
           ))}
         </ul>

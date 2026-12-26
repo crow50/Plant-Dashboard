@@ -37,6 +37,13 @@ describe('limits that suit a garden', () => {
   });
 });
 
+describe('a guide of your own can be a fungus (issue #211)', () => {
+  it('takes the fungus layer, and no other that is not on the list', () => {
+    expect(() => checkGuideContent({ ...content, layer: 'fungus' })).not.toThrow();
+    expect(() => checkGuideContent({ ...content, layer: 'mushroom' as never })).toThrow('Layer');
+  });
+});
+
 describe('editing and archiving', () => {
   it('updates the content and keeps what the guide was copied from', () => {
     const next = put(planUpdateCustomGuide([guide({ copiedFrom: { guideId: 'b', revision: 1 } })], 'g1', { ...content, name: 'Red gooseberry' }, ctx));

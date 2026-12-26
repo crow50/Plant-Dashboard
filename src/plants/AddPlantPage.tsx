@@ -6,10 +6,10 @@ import { STAGES } from '../guides/constants';
 import Toxicity from '../guides/Toxicity';
 import Failure from '../supplies/Failure';
 import { useSave } from '../supplies/useSave';
-import { everyText, KIND_LABELS, STAGE_LABELS, words, zoneFit, type GuideView } from './guides';
+import { everyText, KIND_LABELS, seasonText, STAGE_LABELS, words, zoneFit, type GuideView } from './guides';
 import { useGrowing } from './GrowingFields';
 import { useGuides } from './useGuides';
-import type { Stage, TaskKind } from '../db/records';
+import type { Recurrence, Stage, TaskKind } from '../db/records';
 import { BackButton, BackLink } from '../components/BackLink';
 
 /** Pick a Plant Guide, then an Area, and the Plant starts with the guide's Tasks (issue #72). */
@@ -119,7 +119,7 @@ export default function AddPlantPage() {
     );
   }
 
-  const tasks = Object.entries(guide.tasks) as [TaskKind, { everyDays: number }][];
+  const tasks = Object.entries(guide.tasks) as [TaskKind, Recurrence][];
   const fit = garden ? zoneFit(guide, garden) : 'unknown';
 
   return (
@@ -198,7 +198,7 @@ export default function AddPlantPage() {
         <ul className="list-disc pl-5">
           {tasks.map(([kind, r]) => (
             <li key={kind}>
-              {KIND_LABELS[kind]} {everyText(r.everyDays)}
+              {KIND_LABELS[kind]} {everyText(r.everyDays)}{seasonText(r.window)}
             </li>
           ))}
         </ul>

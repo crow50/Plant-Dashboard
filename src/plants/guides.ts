@@ -1,7 +1,11 @@
 // What the screens know about Plant Guides: lookup, search and plain words for their fields.
 import { plantGuides, retiredGuides } from 'virtual:plant-guides';
-import type { CustomPlantGuide, Garden, LogKind, Stage, TaskKind } from '../db/records';
+import type { CustomPlantGuide, Garden, LogKind, Recurrence, Stage, TaskKind } from '../db/records';
+import type { PLANTING_METHODS, SUBSTRATES } from '../guides/constants';
 import type { BuiltInGuide, GuideContent } from '../guides/schema';
+
+type PlantingMethod = (typeof PLANTING_METHODS)[number];
+type Substrate = (typeof SUBSTRATES)[number];
 
 /** A built-in guide, or a Custom one dressed the same way so every screen reads either (issue #158). */
 export type GuideView = BuiltInGuide & { custom?: true; archived?: boolean };
@@ -98,6 +102,37 @@ export function spacingText(inches: number) {
   const feet = Math.floor(inches / 12);
   const rest = Math.round((inches - feet * 12) * 10) / 10;
   return rest === 0 ? `${feet} ft` : `${feet} ft ${rest} in`;
+}
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const monthRangeText = ({ from, to }: { from: number; to: number }) => (from === to ? MONTHS[from - 1] : `${MONTHS[from - 1]} to ${MONTHS[to - 1]}`);
+
+/** "in Mar to May and Oct to Nov": the months a Task is held to (issue #213), or nothing when it has none. */
+export function seasonText(window: Recurrence['window']): string {
+  if (window === undefined) return '';
+  const ranges = Array.isArray(window) ? window : [window];
+  return ` in ${ranges.map(monthRangeText).join(' and ')}`;
+}
+
+const METHOD_TEXT: Record<PlantingMethod, string> = {
+  seed: 'sow seed',
+  transplant: 'transplant',
+  cutting: 'take cuttings',
+  division: 'divide',
+  offset: 'plant offsets',
+  inoculate: 'inoculate',
+};
+const SUBSTRATE_TEXT: Record<Substrate, string> = {
+  logs: 'logs',
+  straw: 'straw',
+  'wood-chips': 'wood chips',
+  'sawdust-blocks': 'sawdust blocks',
+};
+
+/** "Dec to Feb: inoculate logs", "Mar to May: sow seed" (issue #212). */
+export function plantingText(window: NonNullable<GuideContent['plantingWindows']>[number]): string {
+  const what = window.substrate ? `${METHOD_TEXT[window.method]} ${SUBSTRATE_TEXT[window.substrate]}` : METHOD_TEXT[window.method];
+  return `${monthRangeText(window.months)}: ${what}`;
 }
 
 export const CARE_LABELS: Record<LogKind, string> = {
