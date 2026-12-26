@@ -1,0 +1,77 @@
+# Oyster mushroom (Pleurotus ostreatus / Florida Pleurotus spp.), tuned to Florida 9b.
+# A fungus, not a plant: it is started by inoculating pasteurized straw (or logs), not by planting.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Oyster mushroom
+lifecycle: perennial
+lifecycleNote: >-
+  Saprotrophic wood- and straw-decay fungus (not a plant). Often grown indoors or under a shade
+  house in fast cycles on pasteurized straw bags, or on hardwood logs outdoors.
+layer: fungus
+uses: [vegetable]
+description: >-
+  Delicate, fast-colonizing culinary mushrooms (Pleurotus species) available in tan, cream, grey,
+  pink, and yellow strains. In Florida, most oyster strains fruit well in fall, while golden
+  oyster favors summer warmth. Can be grown from ready-made kits, pasteurized wheat straw bags,
+  or hardwood logs.
+careNotes: >-
+  Per UF/IFAS SS662 (straw-bag method): cut wheat straw into 4 to 5 inch lengths, soak
+  overnight, drain, and pasteurize at 165°F for 1 to 2 hours. Cool cleanly, mix 5 to 10% spawn
+  by volume or weight, pack firmly into bags with 10 to 15 small cross cuts (1/4 in), and
+  incubate in the dark at 75 to 77°F and 80 to 90% relative humidity.
+advisory: >-
+  UF/IFAS PP384 stresses extreme caution with uncultivated or wild look-alikes. Always positively
+  identify outdoor flushes and cook mushrooms before eating.
+
+sun: full-shade
+zones: { min: 5a, max: 11b }
+
+plantingWindows:
+  - zones: { min: 8a, max: 10b }
+    method: inoculate
+    substrate: straw
+    months: { from: 1, to: 12 }
+
+tasks:
+  water: { everyDays: 3 }
+  harvest: { everyDays: 7, window: { from: 9, to: 5 } }
+  inspect: { everyDays: 14 }
+
+harvest:
+  parts:
+    - part: fruiting bodies (shelf clusters)
+      when: When caps flatten slightly but before edges curl upward and drop heavy spores.
+      how: Cut or twist entire cluster cleanly from the substrate bag or log.
+      afterHarvest: continues
+      amountUnit: oz
+
+toxicity:
+  people:
+    status: none-found
+  pets:
+    status: none-found
+    animals: [dogs, cats]
+
+sources:
+  - name: "UF/IFAS Ask IFAS SS662, D.I.Y. FunGuide: Grow Your Own Oyster Mushrooms at Home"
+    url: https://ask.ifas.ufl.edu/publication/ss662
+    accessed: 2026-12-24
+    note: full straw-bag protocol (4–5 in cut, 165°F 1–2 hr pasteurize, 5–10% spawn, 75–77°F / 80–90% RH)
+  - name: UF/IFAS Ask IFAS PP384, Oyster Mushrooms (Pleurotus species) of Florida
+    url: https://ask.ifas.ufl.edu/publication/PP384
+    accessed: 2026-12-24
+    note: Florida Pleurotus species grow year-round; extreme caution with wild look-alikes
+  - name: UF/IFAS Gardening Solutions, Growing Mushrooms at Home
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/growing-mushrooms-at-home/
+    accessed: 2026-12-24
+    note: kit/indoor vs shade house, color strains (tan, cream, grey, pink, yellow)
+  - name: UF/IFAS Extension Santa Rosa County, Growing Mushrooms Outdoors (2026)
+    url: https://blogs.ifas.ufl.edu/santarosaco/2026/09/11/growing-mushrooms-outdoors/
+    accessed: 2026-12-24
+    note: seasonal FL fruiting (most oysters fall, golden oyster summer)
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-24

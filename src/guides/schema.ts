@@ -7,6 +7,8 @@ import {
   EMPHASES,
   FEEDER_CLASSES,
   LAYERS,
+  PLANTING_METHODS,
+  SUBSTRATES,
   LIFECYCLES,
   STAGES,
   TASK_KINDS,
@@ -35,10 +37,13 @@ const zoneRange = z
   .strictObject({ min: zone, max: zone })
   .refine(...ordered<{ min: string; max: string }>(zoneRank));
 
+/** One seasonal window, or two or more (issue #213): lion's mane fruits in spring and again in fall. */
+const seasonWindows = z.union([monthRange, z.array(monthRange).min(2)]);
+
 const recurrence = z
   .strictObject({
     everyDays: count,
-    window: monthRange.optional(),
+    window: seasonWindows.optional(),
     /** Days between Tasks per Stage. A Stage it leaves out uses `everyDays`. */
     byStage: z.partialRecord(z.enum(STAGES), count).optional(),
     /** Stages with no Task of this kind, such as no feeding while dormant. Water is never paused. */
@@ -116,11 +121,15 @@ export const guideContent = z.strictObject({
   minTempF: z.number().optional(),
   plantingWindows: z
     .array(
-      z.strictObject({
-        zones: zoneRange,
-        method: z.enum(['seed', 'transplant', 'cutting', 'division', 'offset']),
-        months: monthRange,
-      }),
+      z
+        .strictObject({
+          zones: zoneRange,
+          method: z.enum(PLANTING_METHODS),
+          /** What it is inoculated into: required for the inoculate method and only for it (issue #212). */
+          substrate: z.enum(SUBSTRATES).optional(),
+          months: monthRange,
+        })
+        .refine((w) => (w.method === 'inoculate') === (w.substrate !== undefined), 'inoculate needs a substrate, and only inoculate has one'),
     )
     .optional(),
   /** The Tasks a new Plant starts with. A kind with no entry has no Task. */

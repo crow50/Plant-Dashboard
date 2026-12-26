@@ -1,0 +1,84 @@
+# Shiitake mushroom (Lentinula edodes), tuned to Florida 9b.
+# A fungus, not a plant: it is started by inoculating hardwood logs, not by planting.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Shiitake mushroom
+lifecycle: perennial
+lifecycleNote: >-
+  Saprotrophic wood-decay fungus (not a plant). Inoculated hardwood logs produce seasonal
+  flushes for multiple years once colonized after a 6 to 18 month spawn run.
+layer: fungus
+uses: [vegetable]
+description: >-
+  Culinary shiitake (Lentinula edodes), prized for smoky flavor and dense meaty texture.
+  In Florida, grown outdoors on freshly cut dormant hardwood logs (oak, laurel/water oak,
+  sweetgum, red maple, or poplar) placed in deep shade. Choose strains suited to Florida's
+  mild winters and warm summers.
+careNotes: >-
+  Cut fresh dormant hardwood logs (2 to 7 inches in diameter, 3 to 4 feet long) between
+  December and early February so competing wild fungi have not already moved in. Drill holes,
+  insert plug spawn, and seal with wax. Store inoculated logs in a cool, moist, well-ventilated
+  shaded spot during the 6 to 18 month spawn run. Fruits best at 50 to 70°F (fall and winter in
+  Florida).
+advisory: >-
+  Cook shiitake thoroughly before eating: raw or undercooked shiitake can trigger flagellate
+  dermatitis (whiplash-like itchy rash) caused by heat-labile lentinan. Always confirm mushroom
+  identity before consuming anything grown outdoors—wild look-alikes can be dangerous.
+
+sun: full-shade
+zones: { min: 6a, max: 10b }
+
+plantingWindows:
+  - zones: { min: 8a, max: 9b }
+    method: inoculate
+    substrate: logs
+    months: { from: 12, to: 2 }
+
+tasks:
+  water: { everyDays: 7 }
+  harvest: { everyDays: 7, window: { from: 10, to: 3 } }
+  inspect: { everyDays: 30 }
+
+harvest:
+  parts:
+    - part: fruiting bodies (caps and stems)
+      when: Fall through winter (50–70°F) when caps expand but gills are still slightly curled inward.
+      how: Twist or slice cleanly at the base of the stem; cook thoroughly before eating.
+      afterHarvest: continues
+      amountUnit: oz
+
+toxicity:
+  people:
+    status: reported
+    note: >-
+      Raw or undercooked shiitake (Lentinula edodes) can cause shiitake flagellate dermatitis—a
+      pruritic whiplash-like skin rash appearing 24 hours to 5 days after eating, triggered by
+      the heat-labile polysaccharide lentinan (NIH/PMC). Thorough cooking degrades lentinan.
+      Always confirm the mushroom's identity before eating.
+  pets:
+    status: none-found
+    animals: [dogs, cats]
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Growing Mushrooms at Home
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/growing-mushrooms-at-home/
+    accessed: 2026-12-24
+    note: fresh dormant logs (Dec–early Feb), 2–7 in × 3–4 ft, plug spawn, Florida-suited strains
+  - name: UF/IFAS Extension Santa Rosa County, Growing Mushrooms Outdoors (2026)
+    url: https://blogs.ifas.ufl.edu/santarosaco/2026/09/11/growing-mushrooms-outdoors/
+    accessed: 2026-12-24
+    note: oak/sweetgum/red maple/poplar logs, wax sealing, 6–18 mo spawn run, 50–70°F fruiting, fall/winter FL timing
+  - name: "UF/IFAS Extension Volusia County, Funtime w/ Fungi! (2023)"
+    url: https://blogs.ifas.ufl.edu/volusiaco/2023/11/21/funtime-w-fungi/
+    accessed: 2026-12-24
+    note: wild look-alike safety warning
+  - name: NIH/PMC, Shiitake dermatitis (PMC4371686)
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4371686/
+    accessed: 2026-12-24
+    note: flagellate dermatitis from raw/undercooked shiitake (heat-labile lentinan)
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-24

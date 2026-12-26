@@ -10,7 +10,13 @@ export const LAYERS = [
   'ground-cover',
   'root',
   'vine',
+  // Mushrooms are not plants but are grown as Plants here (issue #211).
+  'fungus',
 ] as const;
+/** How a plant is started (issue #212). Inoculate is for fungi: spawn goes into a substrate. */
+export const PLANTING_METHODS = ['seed', 'transplant', 'cutting', 'division', 'offset', 'inoculate'] as const;
+/** What a fungus is inoculated into (issue #212). */
+export const SUBSTRATES = ['logs', 'straw', 'wood-chips', 'sawdust-blocks'] as const;
 export const USES = [
   'fruit',
   'vegetable',
