@@ -75,6 +75,11 @@ sources:
     url: https://extension.missouri.edu/publications/af1021
     accessed: 2026-12-26
     tier: high
+  - name: "Missouri Extension, Pawpaw (AF1021, agroforestry guide)"
+    url: https://extension.missouri.edu/publications/af1021
+    accessed: 2026-12-26
+    tier: high
+    note: "alley cropping suits pawpaw; a berry shrub such as aronia can go between trees in the row; vegetables, low fruits or cut flowers in the alley; overstory nut trees shade pawpaw and cut fruiting; read 2026-12-26"
 
 companions:
   - guideId: pecan
@@ -82,10 +87,17 @@ companions:
     evidence: weak
     weight: 1
     sources: ["University of Missouri Extension, Growing and Marketing Pawpaw in Missouri (AF1021; introductory page read)"]
+otherNeighbours:
+  - name: "aronia"
+    role: good
+    reason: "Missouri Extension: where irrigation avoids water competition, a berry shrub such as aronia can be planted between pawpaw trees within the row. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Missouri Extension, Pawpaw (AF1021, agroforestry guide)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 2
-revisedOn: 2026-12-24
+revision: 3
+revisedOn: 2026-12-26

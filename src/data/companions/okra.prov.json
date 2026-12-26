@@ -1,0 +1,104 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-uf-ifas-gardening-solutions-okra": {
+      "prov:label": "UF/IFAS Gardening Solutions, Okra",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-extension-nassau-county-growing-okra-2017": {
+      "prov:label": "UF/IFAS Extension Nassau County, Growing Okra (2017)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-wang-et-al-2005-influence-of-cover-crops-in-rotation-on-improving-okra-yield-and-suppressing-parasitic-nematodes-proceedings-of-the-florida-state-horticultural-society-118": {
+      "prov:label": "Wang et al. 2005, Influence of cover crops in rotation on improving okra yield and suppressing parasitic nematodes (Proceedings of the Florida State Horticultural Society 118)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-uf-ifas-cover-crops-for-managing-root-knot-nematodes-in892-eny063": {
+      "prov:label": "UF/IFAS, Cover Crops for Managing Root-Knot Nematodes (IN892 / ENY063)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-sare-project-ls17-279-dingha-et-al-intercropping-cowpea-with-okra-squash-and-watermelon-final-report-read-in-search-results": {
+      "prov:label": "SARE project LS17-279 (Dingha et al.), Intercropping cowpea with okra, squash and watermelon (final report; read in search results)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:claim-good-sunn-hemp": {
+      "prov:label": "good neighbour: sunn-hemp",
+      "plantdash:evidence": "documented",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-cowpea": {
+      "prov:label": "good neighbour: cowpea",
+      "plantdash:evidence": "documented",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-velvet-bean": {
+      "prov:label": "good neighbour: velvet bean",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    }
+  },
+  "activity": {
+    "plantdash:extract-okra": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id1": {
+      "prov:activity": "plantdash:extract-okra",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id2": {
+      "prov:entity": "plantdash:claim-good-sunn-hemp",
+      "prov:activity": "plantdash:extract-okra"
+    },
+    "_:id5": {
+      "prov:entity": "plantdash:claim-good-cowpea",
+      "prov:activity": "plantdash:extract-okra"
+    },
+    "_:id8": {
+      "prov:entity": "plantdash:claim-good-velvet-bean",
+      "prov:activity": "plantdash:extract-okra"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id3": {
+      "prov:generatedEntity": "plantdash:claim-good-sunn-hemp",
+      "prov:usedEntity": "plantdash:src-wang-et-al-2005-influence-of-cover-crops-in-rotation-on-improving-okra-yield-and-suppressing-parasitic-nematodes-proceedings-of-the-florida-state-horticultural-society-118"
+    },
+    "_:id4": {
+      "prov:generatedEntity": "plantdash:claim-good-sunn-hemp",
+      "prov:usedEntity": "plantdash:src-uf-ifas-cover-crops-for-managing-root-knot-nematodes-in892-eny063"
+    },
+    "_:id6": {
+      "prov:generatedEntity": "plantdash:claim-good-cowpea",
+      "prov:usedEntity": "plantdash:src-wang-et-al-2005-influence-of-cover-crops-in-rotation-on-improving-okra-yield-and-suppressing-parasitic-nematodes-proceedings-of-the-florida-state-horticultural-society-118"
+    },
+    "_:id7": {
+      "prov:generatedEntity": "plantdash:claim-good-cowpea",
+      "prov:usedEntity": "plantdash:src-sare-project-ls17-279-dingha-et-al-intercropping-cowpea-with-okra-squash-and-watermelon-final-report-read-in-search-results"
+    },
+    "_:id9": {
+      "prov:generatedEntity": "plantdash:claim-good-velvet-bean",
+      "prov:usedEntity": "plantdash:src-wang-et-al-2005-influence-of-cover-crops-in-rotation-on-improving-okra-yield-and-suppressing-parasitic-nematodes-proceedings-of-the-florida-state-horticultural-society-118"
+    }
+  }
+}
