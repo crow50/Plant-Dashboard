@@ -28,7 +28,7 @@ browser (SDK, tunnel option) --POST /telemetry/envelope--> this site's Worker --
 - **Same origin.** The CSP stays `connect-src 'self' https://api.open-meteo.com https://phzmapi.org`.
   The tracker's address is not in the app, and an ad blocker does not see a third-party request.
 - **`src/worker.ts`** is the only server code. `wrangler.jsonc` sends `/telemetry/*` to it
-  (`assets.run_worker_first`); every other path is a static file and never runs it.
+  (`assets.run_worker_first`), as does anything that looks like a file (`/*.*`), so a file that is not there answers 404 and not the app (`src/worker/assets.ts`, issue #188); the pages themselves (`/garden`, `/plants/<id>`) are static fallbacks and never run it.
 - **`src/worker/envelope.ts`** forwards a body only if it is POST, at most 32 KB, and exactly one
   `event` item whose DSN key and project match the secret below. Sessions, attachments, a second
   item and anything not JSON get `400`. It forwards no request header (so no IP address, user agent

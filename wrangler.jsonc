@@ -1,6 +1,7 @@
 {
   "name": "plant-dashboard",
-  // Only /telemetry/envelope runs code (src/worker.ts). Everything else is a static file.
+  // Code (src/worker.ts) runs for /telemetry/* and for any path that looks like a file, so a missing file is a
+  // 404 (issue #188). The pages themselves (/garden, /plants/<id>) are not files and never run it.
   "main": "src/worker.ts",
   "compatibility_date": "2024-05-04",
   // The address the app moves to (issue #84): Drive sign-in is tied to one origin.
@@ -12,7 +13,7 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "run_worker_first": ["/telemetry/*"],
+    "run_worker_first": ["/telemetry/*", "/*.*"],
     // Deep links such as /garden serve the app instead of a 404.
     "not_found_handling": "single-page-application"
   }
