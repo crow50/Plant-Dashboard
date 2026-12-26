@@ -13,7 +13,7 @@ import { toLocalDate } from '../scheduling/dates';
 import Failure from '../supplies/Failure';
 import { useSave } from '../supplies/useSave';
 import LogCare, { type Logged } from './LogCare';
-import { CARE_LABELS, everyText, KIND_LABELS, retiredGuideById, STAGE_LABELS, words, type GuideView } from './guides';
+import { CARE_LABELS, everyText, KIND_LABELS, retiredGuideById, spacingText, STAGE_LABELS, words, type GuideView } from './guides';
 import { useGrowing } from './GrowingFields';
 import { useGuides } from './useGuides';
 import { NotFoundRedirect } from '../components/NotFoundNotice';
@@ -347,7 +347,7 @@ function GuideFacts({ guide, layer }: { guide: GuideView; layer?: string }) {
     ['Layer', layer && words(layer)],
     ['Sun', guide.sun && words(guide.sun)],
     ['Soil pH', guide.soilPh && `${guide.soilPh.min} to ${guide.soilPh.max}`],
-    ['Spacing', guide.spacing !== undefined ? `${guide.spacing} in` : undefined],
+    ['Spacing', guide.spacing !== undefined ? spacingText(guide.spacing) : undefined],
     ['Days to maturity', guide.daysToMaturity && `${guide.daysToMaturity.min} to ${guide.daysToMaturity.max}`],
     ['Hardiness Zones', guide.zones && `${guide.zones.min} to ${guide.zones.max}`],
     ['Lowest temperature', guide.minTempF !== undefined ? `${guide.minTempF}°F` : undefined],

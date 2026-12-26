@@ -77,13 +77,27 @@ export const KIND_LABELS: Record<TaskKind, string> = {
 
 export const words = (value: string) => value.replace(/-/g, ' ').replace(/^./, c => c.toUpperCase());
 
-/** "every 3 days", "every week", "about once a year". */
+/**
+ * An interval in the largest unit it comes to evenly (issue #189): "every 3 days", "every 2 weeks",
+ * "every month", "every 4 months", "once a year", "every 2 years". Anything else stays in days.
+ */
 export function everyText(days: number) {
   if (days === 1) return 'every day';
   if (days === 7) return 'every week';
   if (days >= 360 && days <= 370) return 'once a year';
+  const years = Math.round(days / 365);
+  if (years >= 2 && Math.abs(days - years * 365) <= 5) return `every ${years} years`;
   if (days % 7 === 0 && days < 60) return `every ${days / 7} weeks`;
+  if (days % 30 === 0 && days <= 330) return days === 30 ? 'every month' : `every ${days / 30} months`;
   return `every ${days} days`;
+}
+
+/** Spacing is kept in inches; from 3 feet up it reads in feet: "8 in", "4 ft", "4 ft 6 in", "40 ft". */
+export function spacingText(inches: number) {
+  if (inches < 36) return `${inches} in`;
+  const feet = Math.floor(inches / 12);
+  const rest = Math.round((inches - feet * 12) * 10) / 10;
+  return rest === 0 ? `${feet} ft` : `${feet} ft ${rest} in`;
 }
 
 export const CARE_LABELS: Record<LogKind, string> = {
