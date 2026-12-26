@@ -1,0 +1,68 @@
+# Italian / Phoenix oyster mushroom (Pleurotus pulmonarius), tuned to Florida 9b.
+# A fungus, not a plant: it is started by inoculating a substrate, not by planting.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Italian oyster mushroom
+lifecycle: perennial
+lifecycleNote: >-
+  Saprotrophic wood-decay fungus (not a plant). Warm-tolerant oyster widely sold in North America
+  as Italian oyster or Phoenix oyster (Pleurotus pulmonarius).
+layer: fungus
+uses: [vegetable]
+description: >-
+  Mild, tender, light tan-to-gray oyster (Pleurotus pulmonarius) favored as a versatile summer
+  variety. Fruits faster and tolerates warmer Florida nights better than blue or snow oyster
+  while keeping better shelf life and lighter spore loads than pink oyster.
+careNotes: >-
+  Supplier fruiting ranges span 55 to 80°F depending on strain (Phoenix/warm selections thrive at
+  60–80°F, taking 5–14 days from pinning to harvest and yielding roughly 2–3 lb per mature block).
+  Keep shaded outdoors on straw, sawdust blocks, or fresh hardwood logs with steady misting.
+advisory: >-
+  Confirm mushroom identity before eating anything grown outdoors—wild look-alikes exist across
+  Florida (UF/IFAS PP384).
+sun: full-shade
+zones: { min: 8a, max: 11b }
+plantingWindows:
+  - zones: { min: 8a, max: 9b }
+    method: inoculate
+    substrate: straw
+    months: { from: 3, to: 11 }
+tasks:
+  water: { everyDays: 2, window: { from: 3, to: 11 } }
+  harvest: { everyDays: 4, window: { from: 3, to: 11 } }
+  inspect: { everyDays: 14 }
+harvest:
+  parts:
+    - part: fruiting bodies (caps and stems)
+      when: Warm shoulder seasons through summer (60–80°F typical for warm strains) before cap margins flatten and curl upward.
+      how: Twist or cut clusters cleanly at the base; cook thoroughly before eating.
+      afterHarvest: continues
+      amountUnit: oz
+toxicity:
+  people:
+    status: none-found
+  pets:
+    status: none-found
+    animals: [dogs, cats]
+sources:
+  - name: "MushroomGrowLab, Oyster Mushroom Species Guide"
+    url: https://mushroomgrowlab.com/species/oyster/
+    accessed: 2026-12-26
+    note: 65–80°F fruiting, ~3 weeks, warm-tolerant summer variety often sold as Italian oyster
+  - name: "MidAm Mushrooms, Mushroom Blocks"
+    url: https://www.midammushrooms.com/mushroom-blocks-1
+    accessed: 2026-12-26
+    note: Phoenix Oyster (P. pulmonarius) 60–80°F, 5–14 days fruiting, 2–3 lb yield
+  - name: "Redwood Mushroom Supply, Introduction to Fruiting"
+    url: https://www.redwoodmushroomsupply.com/blogs/news/introduction-to-fruiting
+    accessed: 2026-12-26
+    note: lists 55–70°F (strain-dependent lower end)
+  - name: "UF/IFAS Ask IFAS, Oyster Mushrooms of Florida (PP384)"
+    url: https://ask.ifas.ufl.edu/publication/PP384
+    accessed: 2026-12-26
+    note: Florida oyster context and wild look-alike caution
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

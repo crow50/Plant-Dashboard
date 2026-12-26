@@ -1,0 +1,67 @@
+# Pink oyster mushroom (Pleurotus djamor), tuned to Florida 9b.
+# A fungus, not a plant: it is started by inoculating a substrate, not by planting.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Pink oyster mushroom
+lifecycle: perennial
+lifecycleNote: >-
+  Saprotrophic wood-decay fungus (not a plant). Grows rapidly on pasteurized straw, sawdust
+  blocks, or soft hardwood logs in hot, humid Florida weather.
+layer: fungus
+uses: [vegetable]
+description: >-
+  Tropical pink oyster (Pleurotus djamor) prized for vibrant salmon-pink clusters and a savory,
+  bacon-like flavor when cooked crisp. In Florida Zone 9b it is one of the best warm-season
+  outdoor oysters, fruiting during hot months when cool-season oysters stall.
+careNotes: >-
+  Spawn run takes about 11 to 14 days on warm substrates. Fruiting peaks between 68 and 85°F
+  (slows below roughly 68°F and stalls in sustained cold). Do not refrigerate grain spawn—use it
+  within about 2 weeks. Because pink oyster drops heavier spore loads than other common oysters,
+  keep blocks outdoors or in well-ventilated spaces and harvest promptly before edges flatten.
+advisory: >-
+  Heavy spore producer: site fruiting blocks outdoors or with strong ventilation to avoid indoor
+  spore exposure. Always confirm mushroom identity before consuming anything grown outdoors—wild
+  look-alikes can be dangerous.
+sun: full-shade
+zones: { min: 9a, max: 11b }
+minTempF: 55
+plantingWindows:
+  - zones: { min: 8a, max: 9b }
+    method: inoculate
+    substrate: straw
+    months: { from: 4, to: 10 }
+tasks:
+  water: { everyDays: 2, window: { from: 4, to: 10 } }
+  harvest: { everyDays: 3, window: { from: 4, to: 10 } }
+  inspect: { everyDays: 14 }
+harvest:
+  parts:
+    - part: fruiting bodies (caps and stems)
+      when: Warm weather (68–85°F), typically ~2 weeks from fruiting initiation, while cap edges remain slightly curled and vibrant pink.
+      how: Twist or cut the whole cluster cleanly at the base; cook thoroughly and use quickly (fresh fridge life is only 2–3 days).
+      afterHarvest: continues
+      amountUnit: oz
+toxicity:
+  people:
+    status: none-found
+  pets:
+    status: none-found
+    animals: [dogs, cats]
+sources:
+  - name: "Field & Forest Products, Pink Oyster (Pleurotus djamor) Grain Spawn"
+    url: https://fieldforest.net/pink-oyster-pleurotus-djamor-grain-spawn/
+    accessed: 2026-12-26
+    note: 11–14 day spawn run, 68–80°F fruiting, do not refrigerate spawn (use within 2 weeks)
+  - name: "MushroomGrowLab, Oyster Mushroom Species Guide"
+    url: https://mushroomgrowlab.com/species/oyster/
+    accessed: 2026-12-26
+    note: 75–85°F fruiting, ~2 weeks kit to harvest, 2–3 day shelf life, heaviest spore load of the five oysters
+  - name: "UF/IFAS Ask IFAS, Oyster Mushrooms of Florida (PP384)"
+    url: https://ask.ifas.ufl.edu/publication/PP384
+    accessed: 2026-12-26
+    note: Florida wild oyster context and extreme caution with wild look-alikes
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26
