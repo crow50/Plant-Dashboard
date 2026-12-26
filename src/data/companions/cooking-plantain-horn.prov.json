@@ -24,8 +24,44 @@
       "prov:label": "CIRAD Fruits (Ayepe, Osun State, Nigeria) and Journal of Agronomy Research 2019 (Akure), plantain and cassava intercrop (read in search results, not in full)",
       "plantdash:tier": "high"
     },
+    "plantdash:src-blomme-et-al-2020-sensitivity-and-tolerance-of-different-annual-crops-to-different-levels-of-banana-shade-and-dry-season-weather-frontiers-in-sustainable-food-systems-4-545926": {
+      "prov:label": "Blomme et al. 2020, Sensitivity and tolerance of different annual crops to different levels of banana shade and dry season weather (Frontiers in Sustainable Food Systems 4: 545926)",
+      "plantdash:tier": "high"
+    },
     "plantdash:claim-good-cassava": {
       "prov:label": "good neighbour: cassava",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-sweet-potato": {
+      "prov:label": "good neighbour: sweet-potato",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-ginger": {
+      "prov:label": "good neighbour: ginger",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-eggplant": {
+      "prov:label": "good neighbour: eggplant",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-bad-cassava": {
+      "prov:label": "bad neighbour: cassava",
       "plantdash:evidence": "weak",
       "plantdash:weight": {
         "$": "1",
@@ -71,10 +107,26 @@
       "prov:activity": "plantdash:extract-cooking-plantain-horn"
     },
     "_:id4": {
+      "prov:entity": "plantdash:claim-good-sweet-potato",
+      "prov:activity": "plantdash:extract-cooking-plantain-horn"
+    },
+    "_:id6": {
+      "prov:entity": "plantdash:claim-good-ginger",
+      "prov:activity": "plantdash:extract-cooking-plantain-horn"
+    },
+    "_:id8": {
+      "prov:entity": "plantdash:claim-good-eggplant",
+      "prov:activity": "plantdash:extract-cooking-plantain-horn"
+    },
+    "_:id10": {
+      "prov:entity": "plantdash:claim-bad-cassava",
+      "prov:activity": "plantdash:extract-cooking-plantain-horn"
+    },
+    "_:id12": {
       "prov:entity": "plantdash:claim-good-marigold",
       "prov:activity": "plantdash:extract-cooking-plantain-horn"
     },
-    "_:id7": {
+    "_:id15": {
       "prov:entity": "plantdash:claim-good-centrosema",
       "prov:activity": "plantdash:extract-cooking-plantain-horn"
     }
@@ -85,14 +137,30 @@
       "prov:usedEntity": "plantdash:src-cirad-fruits-ayepe-osun-state-nigeria-and-journal-of-agronomy-research-2019-akure-plantain-and-cassava-intercrop-read-in-search-results-not-in-full"
     },
     "_:id5": {
+      "prov:generatedEntity": "plantdash:claim-good-sweet-potato",
+      "prov:usedEntity": "plantdash:src-blomme-et-al-2020-sensitivity-and-tolerance-of-different-annual-crops-to-different-levels-of-banana-shade-and-dry-season-weather-frontiers-in-sustainable-food-systems-4-545926"
+    },
+    "_:id7": {
+      "prov:generatedEntity": "plantdash:claim-good-ginger",
+      "prov:usedEntity": "plantdash:src-blomme-et-al-2020-sensitivity-and-tolerance-of-different-annual-crops-to-different-levels-of-banana-shade-and-dry-season-weather-frontiers-in-sustainable-food-systems-4-545926"
+    },
+    "_:id9": {
+      "prov:generatedEntity": "plantdash:claim-good-eggplant",
+      "prov:usedEntity": "plantdash:src-blomme-et-al-2020-sensitivity-and-tolerance-of-different-annual-crops-to-different-levels-of-banana-shade-and-dry-season-weather-frontiers-in-sustainable-food-systems-4-545926"
+    },
+    "_:id11": {
+      "prov:generatedEntity": "plantdash:claim-bad-cassava",
+      "prov:usedEntity": "plantdash:src-blomme-et-al-2020-sensitivity-and-tolerance-of-different-annual-crops-to-different-levels-of-banana-shade-and-dry-season-weather-frontiers-in-sustainable-food-systems-4-545926"
+    },
+    "_:id13": {
       "prov:generatedEntity": "plantdash:claim-good-marigold",
       "prov:usedEntity": "plantdash:src-seenivasan-manoranjitham-auxilia-and-soorianathasundaram-2013-management-of-nematodes-in-banana-through-bio-rationale-approaches-pest-management-in-horticultural-ecosystems-19-1-38"
     },
-    "_:id6": {
+    "_:id14": {
       "prov:generatedEntity": "plantdash:claim-good-marigold",
       "prov:usedEntity": "plantdash:src-seenivasan-2017-management-of-radopholus-similis-and-helicotylenchus-multicinctus-in-ratoon-banana-grown-under-high-density-planting-systems-international-journal-of-fruit-science-17"
     },
-    "_:id8": {
+    "_:id16": {
       "prov:generatedEntity": "plantdash:claim-good-centrosema",
       "prov:usedEntity": "plantdash:src-uf-ifas-cover-crop-benefits-for-south-florida-commercial-vegetable-producers-sl-242-ss461"
     }

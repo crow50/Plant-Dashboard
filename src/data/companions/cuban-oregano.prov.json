@@ -1,0 +1,76 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-uf-ifas-extension-orange-county-easy-herbs-for-central-florida-2020": {
+      "prov:label": "UF/IFAS Extension Orange County, Easy Herbs for Central Florida (2020)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-aspca-animal-poison-control-spanish-thyme": {
+      "prov:label": "ASPCA Animal Poison Control, Spanish Thyme",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-pouet-deletre-and-rhino-2022-repellency-of-wild-oregano-plectranthus-amboinicus-volatiles-and-essential-oils-against-the-silverleaf-whitefly-neotropical-entomology-read-in-search-results": {
+      "prov:label": "Pouet, Deletre and Rhino 2022, repellency of wild oregano (Plectranthus amboinicus) volatiles and essential oils against the silverleaf whitefly (Neotropical Entomology; read in search results)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-hegab-et-al-2016-plectranthus-amboinicus-intercropped-with-cucumber-against-whitefly-thrips-and-spider-mites-annals-of-agricultural-science-moshtohor-read-in-search-results": {
+      "prov:label": "Hegab et al. 2016, Plectranthus amboinicus intercropped with cucumber against whitefly, thrips and spider mites (Annals of Agricultural Science, Moshtohor; read in search results)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:claim-good-heat-set-tomato": {
+      "prov:label": "good neighbour: heat-set-tomato",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-cucumber": {
+      "prov:label": "good neighbour: cucumber",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    }
+  },
+  "activity": {
+    "plantdash:extract-cuban-oregano": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id1": {
+      "prov:activity": "plantdash:extract-cuban-oregano",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id2": {
+      "prov:entity": "plantdash:claim-good-heat-set-tomato",
+      "prov:activity": "plantdash:extract-cuban-oregano"
+    },
+    "_:id4": {
+      "prov:entity": "plantdash:claim-good-cucumber",
+      "prov:activity": "plantdash:extract-cuban-oregano"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id3": {
+      "prov:generatedEntity": "plantdash:claim-good-heat-set-tomato",
+      "prov:usedEntity": "plantdash:src-pouet-deletre-and-rhino-2022-repellency-of-wild-oregano-plectranthus-amboinicus-volatiles-and-essential-oils-against-the-silverleaf-whitefly-neotropical-entomology-read-in-search-results"
+    },
+    "_:id5": {
+      "prov:generatedEntity": "plantdash:claim-good-cucumber",
+      "prov:usedEntity": "plantdash:src-hegab-et-al-2016-plectranthus-amboinicus-intercropped-with-cucumber-against-whitefly-thrips-and-spider-mites-annals-of-agricultural-science-moshtohor-read-in-search-results"
+    }
+  }
+}

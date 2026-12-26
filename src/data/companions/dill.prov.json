@@ -24,8 +24,68 @@
       "prov:label": "NC State Extension Gardener Plant Toolbox, Anethum graveolens (dill)",
       "plantdash:tier": "high"
     },
+    "plantdash:src-penn-state-extension-herbs-make-good-plant-partners-and-companions-updated-2026-04-22": {
+      "prov:label": "Penn State Extension, Herbs Make Good Plant Partners and Companions (updated 2026-04-22)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife": {
+      "prov:label": "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-virginia-cooperative-extension-companion-planting-in-gardening-spes-620p-2026-01-08": {
+      "prov:label": "Virginia Cooperative Extension, Companion Planting in Gardening, SPES-620P (2026-01-08)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-henderson-county-master-gardeners-texas-a-m-agrilife-extension-plant-library-collard-greens": {
+      "prov:label": "Henderson County Master Gardeners (Texas A&M AgriLife Extension), Plant library: Collard greens",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-texas-agricultural-extension-service-herb-companion-chart-data-courtesy-as-credited-in-the-uf-ifas-manatee-chart-not-read-at-source": {
+      "prov:label": "Texas Agricultural Extension Service, herb companion chart (data courtesy, as credited in the UF/IFAS Manatee chart; not read at source)",
+      "plantdash:tier": "unset"
+    },
     "plantdash:claim-good-short-day-onion": {
       "prov:label": "good neighbour: short-day-onion",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-collards": {
+      "prov:label": "good neighbour: collards",
+      "plantdash:evidence": "documented",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-kale": {
+      "prov:label": "good neighbour: kale",
+      "plantdash:evidence": "documented",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-eggplant": {
+      "prov:label": "good neighbour: eggplant",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-sweet-pepper": {
+      "prov:label": "good neighbour: sweet-pepper",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-datil-pepper": {
+      "prov:label": "good neighbour: datil-pepper",
       "plantdash:evidence": "weak",
       "plantdash:weight": {
         "$": "1",
@@ -81,6 +141,80 @@
       }
     }
   },
+  "wasDerivedFrom": {
+    "_:id1": {
+      "prov:generatedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife",
+      "prov:usedEntity": "plantdash:src-texas-agricultural-extension-service-herb-companion-chart-data-courtesy-as-credited-in-the-uf-ifas-manatee-chart-not-read-at-source"
+    },
+    "_:id4": {
+      "prov:generatedEntity": "plantdash:claim-good-short-day-onion",
+      "prov:usedEntity": "plantdash:src-penn-state-extension-herb-garden-plants-dill-updated-2026-04-22"
+    },
+    "_:id6": {
+      "prov:generatedEntity": "plantdash:claim-good-collards",
+      "prov:usedEntity": "plantdash:src-penn-state-extension-herbs-make-good-plant-partners-and-companions-updated-2026-04-22"
+    },
+    "_:id7": {
+      "prov:generatedEntity": "plantdash:claim-good-collards",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id8": {
+      "prov:generatedEntity": "plantdash:claim-good-collards",
+      "prov:usedEntity": "plantdash:src-henderson-county-master-gardeners-texas-a-m-agrilife-extension-plant-library-collard-greens"
+    },
+    "_:id10": {
+      "prov:generatedEntity": "plantdash:claim-good-kale",
+      "prov:usedEntity": "plantdash:src-penn-state-extension-herbs-make-good-plant-partners-and-companions-updated-2026-04-22"
+    },
+    "_:id11": {
+      "prov:generatedEntity": "plantdash:claim-good-kale",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id13": {
+      "prov:generatedEntity": "plantdash:claim-good-eggplant",
+      "prov:usedEntity": "plantdash:src-penn-state-extension-herbs-make-good-plant-partners-and-companions-updated-2026-04-22"
+    },
+    "_:id15": {
+      "prov:generatedEntity": "plantdash:claim-good-sweet-pepper",
+      "prov:usedEntity": "plantdash:src-virginia-cooperative-extension-companion-planting-in-gardening-spes-620p-2026-01-08"
+    },
+    "_:id17": {
+      "prov:generatedEntity": "plantdash:claim-good-datil-pepper",
+      "prov:usedEntity": "plantdash:src-virginia-cooperative-extension-companion-planting-in-gardening-spes-620p-2026-01-08"
+    },
+    "_:id19": {
+      "prov:generatedEntity": "plantdash:claim-bad-carrot",
+      "prov:usedEntity": "plantdash:src-penn-state-extension-herb-garden-plants-dill-updated-2026-04-22"
+    },
+    "_:id20": {
+      "prov:generatedEntity": "plantdash:claim-bad-carrot",
+      "prov:usedEntity": "plantdash:src-nc-state-extension-gardener-plant-toolbox-anethum-graveolens-dill"
+    },
+    "_:id22": {
+      "prov:generatedEntity": "plantdash:claim-good-cucumber",
+      "prov:usedEntity": "plantdash:src-penn-state-extension-herb-garden-plants-dill-updated-2026-04-22"
+    },
+    "_:id23": {
+      "prov:generatedEntity": "plantdash:claim-good-cucumber",
+      "prov:usedEntity": "plantdash:src-nc-state-extension-gardener-plant-toolbox-anethum-graveolens-dill"
+    },
+    "_:id25": {
+      "prov:generatedEntity": "plantdash:claim-good-cabbage",
+      "prov:usedEntity": "plantdash:src-penn-state-extension-herb-garden-plants-dill-updated-2026-04-22"
+    },
+    "_:id27": {
+      "prov:generatedEntity": "plantdash:claim-good-lettuce",
+      "prov:usedEntity": "plantdash:src-penn-state-extension-herb-garden-plants-dill-updated-2026-04-22"
+    },
+    "_:id29": {
+      "prov:generatedEntity": "plantdash:claim-good-corn",
+      "prov:usedEntity": "plantdash:src-penn-state-extension-herb-garden-plants-dill-updated-2026-04-22"
+    },
+    "_:id31": {
+      "prov:generatedEntity": "plantdash:claim-good-broccoli",
+      "prov:usedEntity": "plantdash:src-nc-state-extension-gardener-plant-toolbox-anethum-graveolens-dill"
+    }
+  },
   "activity": {
     "plantdash:extract-dill": {
       "prov:label": "companion data extracted from sources"
@@ -92,77 +226,59 @@
     }
   },
   "wasAssociatedWith": {
-    "_:id1": {
+    "_:id2": {
       "prov:activity": "plantdash:extract-dill",
       "prov:agent": "plantdash:drafting-agent"
     }
   },
   "wasGeneratedBy": {
-    "_:id2": {
+    "_:id3": {
       "prov:entity": "plantdash:claim-good-short-day-onion",
       "prov:activity": "plantdash:extract-dill"
     },
-    "_:id4": {
-      "prov:entity": "plantdash:claim-bad-carrot",
+    "_:id5": {
+      "prov:entity": "plantdash:claim-good-collards",
       "prov:activity": "plantdash:extract-dill"
     },
-    "_:id7": {
-      "prov:entity": "plantdash:claim-good-cucumber",
-      "prov:activity": "plantdash:extract-dill"
-    },
-    "_:id10": {
-      "prov:entity": "plantdash:claim-good-cabbage",
+    "_:id9": {
+      "prov:entity": "plantdash:claim-good-kale",
       "prov:activity": "plantdash:extract-dill"
     },
     "_:id12": {
-      "prov:entity": "plantdash:claim-good-lettuce",
+      "prov:entity": "plantdash:claim-good-eggplant",
       "prov:activity": "plantdash:extract-dill"
     },
     "_:id14": {
-      "prov:entity": "plantdash:claim-good-corn",
+      "prov:entity": "plantdash:claim-good-sweet-pepper",
       "prov:activity": "plantdash:extract-dill"
     },
     "_:id16": {
+      "prov:entity": "plantdash:claim-good-datil-pepper",
+      "prov:activity": "plantdash:extract-dill"
+    },
+    "_:id18": {
+      "prov:entity": "plantdash:claim-bad-carrot",
+      "prov:activity": "plantdash:extract-dill"
+    },
+    "_:id21": {
+      "prov:entity": "plantdash:claim-good-cucumber",
+      "prov:activity": "plantdash:extract-dill"
+    },
+    "_:id24": {
+      "prov:entity": "plantdash:claim-good-cabbage",
+      "prov:activity": "plantdash:extract-dill"
+    },
+    "_:id26": {
+      "prov:entity": "plantdash:claim-good-lettuce",
+      "prov:activity": "plantdash:extract-dill"
+    },
+    "_:id28": {
+      "prov:entity": "plantdash:claim-good-corn",
+      "prov:activity": "plantdash:extract-dill"
+    },
+    "_:id30": {
       "prov:entity": "plantdash:claim-good-broccoli",
       "prov:activity": "plantdash:extract-dill"
-    }
-  },
-  "wasDerivedFrom": {
-    "_:id3": {
-      "prov:generatedEntity": "plantdash:claim-good-short-day-onion",
-      "prov:usedEntity": "plantdash:src-penn-state-extension-herb-garden-plants-dill-updated-2026-04-22"
-    },
-    "_:id5": {
-      "prov:generatedEntity": "plantdash:claim-bad-carrot",
-      "prov:usedEntity": "plantdash:src-penn-state-extension-herb-garden-plants-dill-updated-2026-04-22"
-    },
-    "_:id6": {
-      "prov:generatedEntity": "plantdash:claim-bad-carrot",
-      "prov:usedEntity": "plantdash:src-nc-state-extension-gardener-plant-toolbox-anethum-graveolens-dill"
-    },
-    "_:id8": {
-      "prov:generatedEntity": "plantdash:claim-good-cucumber",
-      "prov:usedEntity": "plantdash:src-penn-state-extension-herb-garden-plants-dill-updated-2026-04-22"
-    },
-    "_:id9": {
-      "prov:generatedEntity": "plantdash:claim-good-cucumber",
-      "prov:usedEntity": "plantdash:src-nc-state-extension-gardener-plant-toolbox-anethum-graveolens-dill"
-    },
-    "_:id11": {
-      "prov:generatedEntity": "plantdash:claim-good-cabbage",
-      "prov:usedEntity": "plantdash:src-penn-state-extension-herb-garden-plants-dill-updated-2026-04-22"
-    },
-    "_:id13": {
-      "prov:generatedEntity": "plantdash:claim-good-lettuce",
-      "prov:usedEntity": "plantdash:src-penn-state-extension-herb-garden-plants-dill-updated-2026-04-22"
-    },
-    "_:id15": {
-      "prov:generatedEntity": "plantdash:claim-good-corn",
-      "prov:usedEntity": "plantdash:src-penn-state-extension-herb-garden-plants-dill-updated-2026-04-22"
-    },
-    "_:id17": {
-      "prov:generatedEntity": "plantdash:claim-good-broccoli",
-      "prov:usedEntity": "plantdash:src-nc-state-extension-gardener-plant-toolbox-anethum-graveolens-dill"
     }
   }
 }

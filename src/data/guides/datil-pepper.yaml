@@ -55,10 +55,63 @@ sources:
     url: https://blogs.ifas.ufl.edu/flaglerco/2025/08/11/the-heart-of-town-datil-fest/
     accessed: 2026-12-26
     note: Putnam/Flagler/St. Johns regional adaptation
+  - name: "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"
+    url: https://mail.growables.org/informationVeg/documents/CompanionGuideUF.pdf
+    accessed: 2026-12-26
+    tier: high
+    derivedFrom: "Texas Agricultural Extension Service, herb companion chart (data courtesy, as credited in the UF/IFAS Manatee chart; not read at source)"
+    note: "county extension charts; the herb chart is credited to the Texas Agricultural Extension Service, so herb rows are a copy and count once with it"
+  - name: "Virginia Cooperative Extension, Companion Planting in Gardening, SPES-620P (2026-01-08)"
+    url: https://pubs.ext.vt.edu/SPES/spes-620.html
+    accessed: 2026-12-26
+    tier: high
+    note: "examples: pepper with basil and zinnia, dill with pepper, kale with zinnia, eggplant with celery; collards as a trap crop; read 2026-12-26"
+  - name: "Adeleye, Seal and Liburd 2022, Pepper weevil suppression on jalapeno pepper using non-host insect repellent plants (Crop Protection; abstract seen in search results)"
+    url: https://doi.org/10.1016/j.cropro.2021.105893
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed, Florida; basil, marigold, cabbage and cilantro intercropped with jalapeno cut pepper weevil adults; closed to read, so the result is from a search-result excerpt"
+
+companions:
+  - guideId: sweet-basil
+    reason: "UF/IFAS Manatee chart: basil and pepper are good companions. Virginia Cooperative Extension shows pepper with basil. A Florida trial (jalapeno) found basil intercropped with pepper cut pepper weevil adults. Charts say 'pepper', not datil specifically. Two extension sources plus a trial."
+    evidence: documented
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)", "Virginia Cooperative Extension, Companion Planting in Gardening, SPES-620P (2026-01-08)", "Adeleye, Seal and Liburd 2022, Pepper weevil suppression on jalapeno pepper using non-host insect repellent plants (Crop Protection; abstract seen in search results)"]
+  - guideId: eggplant
+    reason: "UF/IFAS Manatee chart (eggplant row): peppers are a good companion. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+otherNeighbours:
+  - name: "dill"
+    role: good
+    reason: "Virginia Cooperative Extension lists dill and pepper as companions. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Virginia Cooperative Extension, Companion Planting in Gardening, SPES-620P (2026-01-08)"]
+  - name: "marigold"
+    role: good
+    reason: "Florida trial (jalapeno): marigold intercropped with pepper cut pepper weevil adults. Seen in a search-result excerpt, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Adeleye, Seal and Liburd 2022, Pepper weevil suppression on jalapeno pepper using non-host insect repellent plants (Crop Protection; abstract seen in search results)"]
+  - name: "cilantro"
+    role: good
+    reason: "Florida trial (jalapeno): cilantro intercropped with pepper cut pepper weevil adults. Seen in a search-result excerpt, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Adeleye, Seal and Liburd 2022, Pepper weevil suppression on jalapeno pepper using non-host insect repellent plants (Crop Protection; abstract seen in search results)"]
+  - name: "cabbage"
+    role: good
+    reason: "Florida trial (jalapeno): cabbage intercropped with pepper cut pepper weevil adults. Seen in a search-result excerpt, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Adeleye, Seal and Liburd 2022, Pepper weevil suppression on jalapeno pepper using non-host insect repellent plants (Crop Protection; abstract seen in search results)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 2
 revisedOn: 2026-12-26

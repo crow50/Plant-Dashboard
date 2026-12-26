@@ -92,6 +92,27 @@ sources:
     url: https://plants.ces.ncsu.edu/plants/anethum-graveolens/common-name/dill/
     accessed: 2026-12-26
     tier: high
+  - name: "Penn State Extension, Herbs Make Good Plant Partners and Companions (updated 2026-04-22)"
+    url: https://extension.psu.edu/herbs-make-good-plant-partners-and-companions
+    accessed: 2026-12-26
+    tier: high
+    note: "table of herb and vegetable partners with the pest effect; read 2026-12-26"
+  - name: "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"
+    url: https://mail.growables.org/informationVeg/documents/CompanionGuideUF.pdf
+    accessed: 2026-12-26
+    tier: high
+    derivedFrom: "Texas Agricultural Extension Service, herb companion chart (data courtesy, as credited in the UF/IFAS Manatee chart; not read at source)"
+    note: "county extension charts; the herb chart is credited to the Texas Agricultural Extension Service, so herb rows are a copy and count once with it"
+  - name: "Virginia Cooperative Extension, Companion Planting in Gardening, SPES-620P (2026-01-08)"
+    url: https://pubs.ext.vt.edu/SPES/spes-620.html
+    accessed: 2026-12-26
+    tier: high
+    note: "examples: pepper with basil and zinnia, dill with pepper, kale with zinnia, eggplant with celery; collards as a trap crop; read 2026-12-26"
+  - name: "Henderson County Master Gardeners (Texas A&M AgriLife Extension), Plant library: Collard greens"
+    url: https://txmg.org/hendersonmg/plant-library/collard-greens/
+    accessed: 2026-12-26
+    tier: high
+    note: "county Master Gardener page, not an AgriLife publication; read 2026-12-26"
 
 companions:
   - guideId: short-day-onion
@@ -99,6 +120,31 @@ companions:
     evidence: weak
     weight: 1
     sources: ["Penn State Extension, Herb Garden Plants: Dill (updated 2026-04-22)"]
+  - guideId: collards
+    reason: "Penn State Extension: dill deters imported cabbageworm egg-laying on cole crops. UF/IFAS Manatee chart: dill and the cabbage family are good companions. Henderson County Master Gardeners (AgriLife): collards grow well with dill. Three extension sources."
+    evidence: documented
+    weight: 1
+    sources: ["Penn State Extension, Herbs Make Good Plant Partners and Companions (updated 2026-04-22)", "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)", "Henderson County Master Gardeners (Texas A&M AgriLife Extension), Plant library: Collard greens"]
+  - guideId: kale
+    reason: "Penn State Extension: dill deters imported cabbageworm egg-laying on cole crops (kale is one). UF/IFAS Manatee chart: dill and the cabbage family are good companions. Two extension sources; neither names kale."
+    evidence: documented
+    weight: 1
+    sources: ["Penn State Extension, Herbs Make Good Plant Partners and Companions (updated 2026-04-22)", "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - guideId: eggplant
+    reason: "Penn State Extension: dill (and cilantro) with eggplant helps control Colorado potato beetle by increasing predators. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Penn State Extension, Herbs Make Good Plant Partners and Companions (updated 2026-04-22)"]
+  - guideId: sweet-pepper
+    reason: "Virginia Cooperative Extension lists dill and pepper as companions. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Virginia Cooperative Extension, Companion Planting in Gardening, SPES-620P (2026-01-08)"]
+  - guideId: datil-pepper
+    reason: "Virginia Cooperative Extension lists dill and pepper as companions. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Virginia Cooperative Extension, Companion Planting in Gardening, SPES-620P (2026-01-08)"]
 otherNeighbours:
   - name: carrot
     role: bad
@@ -141,5 +187,5 @@ reviews:
   core: null
   feeding: null
   companions: null
-revision: 2
-revisedOn: 2026-12-24
+revision: 3
+revisedOn: 2026-12-26

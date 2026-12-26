@@ -52,15 +52,50 @@ sources:
     url: https://pubs.ext.vt.edu/SPES/spes-620.html
     accessed: 2026-12-26
     note: examples of companions include pepper and basil (Fig. 2)
+  - name: "Virginia Cooperative Extension, Companion Planting in Gardening, SPES-620P (2026-01-08)"
+    url: https://pubs.ext.vt.edu/SPES/spes-620.html
+    accessed: 2026-12-26
+    tier: high
+    note: "examples: pepper with basil and zinnia, dill with pepper, kale with zinnia, eggplant with celery; collards as a trap crop; read 2026-12-26"
+  - name: "Adeleye, Seal and Liburd 2022, Pepper weevil suppression on jalapeno pepper using non-host insect repellent plants (Crop Protection; abstract seen in search results)"
+    url: https://doi.org/10.1016/j.cropro.2021.105893
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed, Florida; basil, marigold, cabbage and cilantro intercropped with jalapeno cut pepper weevil adults; closed to read, so the result is from a search-result excerpt"
 
 companions:
   - guideId: sweet-basil
     reason: "Pepper is a listed good companion for basil in the UF/IFAS Manatee vegetable chart and in Virginia Cooperative Extension SPES-620P."
     evidence: documented
+otherNeighbours:
+  - name: "dill"
+    role: good
+    reason: "Virginia Cooperative Extension lists dill and pepper as companions. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Virginia Cooperative Extension, Companion Planting in Gardening, SPES-620P (2026-01-08)"]
+  - name: "marigold"
+    role: good
+    reason: "Florida trial (jalapeno): marigold intercropped with pepper cut pepper weevil adults. Seen in a search-result excerpt, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Adeleye, Seal and Liburd 2022, Pepper weevil suppression on jalapeno pepper using non-host insect repellent plants (Crop Protection; abstract seen in search results)"]
+  - name: "cilantro"
+    role: good
+    reason: "Florida trial (jalapeno): cilantro intercropped with pepper cut pepper weevil adults. Seen in a search-result excerpt, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Adeleye, Seal and Liburd 2022, Pepper weevil suppression on jalapeno pepper using non-host insect repellent plants (Crop Protection; abstract seen in search results)"]
+  - name: "cabbage"
+    role: good
+    reason: "Florida trial (jalapeno): cabbage intercropped with pepper cut pepper weevil adults. Seen in a search-result excerpt, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Adeleye, Seal and Liburd 2022, Pepper weevil suppression on jalapeno pepper using non-host insect repellent plants (Crop Protection; abstract seen in search results)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 2
+revision: 3
 revisedOn: 2026-12-26
