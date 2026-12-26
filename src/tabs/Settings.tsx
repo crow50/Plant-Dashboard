@@ -30,6 +30,10 @@ export default function SettingsTab() {
           </p>
         )}
         <p className="text-sm text-garden-300">Version {__APP_VERSION__}</p>
+        {/* Temporary, for the Drive sync test on the phone (issue #83): a page of its own, so a plain link. */}
+        <a href="/spike/drive/" className="inline-flex min-h-11 items-center text-sm text-garden-300 underline">
+          Drive sign-in test (temporary)
+        </a>
       </div>
 
       <BackupSection />
