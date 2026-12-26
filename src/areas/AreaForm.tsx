@@ -129,7 +129,7 @@ export default function AreaForm({
         </p>
       </div>
       <div>
-        <label className="flex items-center gap-2 text-garden-100">
+        <label className="flex min-h-11 items-center gap-2 text-garden-100">
           <input
             type="checkbox"
             checked={sheltered}
@@ -146,7 +146,7 @@ export default function AreaForm({
         </p>
       </div>
       <div>
-        <label className="flex items-center gap-2 text-garden-100">
+        <label className="flex min-h-11 items-center gap-2 text-garden-100">
           <input
             type="checkbox"
             checked={heated}

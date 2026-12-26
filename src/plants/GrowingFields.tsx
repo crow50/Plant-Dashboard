@@ -54,7 +54,7 @@ export function useGrowing(initial?: PlantContainer) {
             </div>
           </div>
           <details className="space-y-3 text-sm text-garden-200">
-            <summary className="cursor-pointer underline">More about the container (optional)</summary>
+            <summary className="flex min-h-11 cursor-pointer items-center underline">More about the container (optional)</summary>
             <div className="space-y-3 pt-3">
               <div>
                 <label className="label" htmlFor="container-shelter">

@@ -168,7 +168,7 @@ export default function CustomGuideForm({
         <legend className="label">Uses</legend>
         <div className="flex flex-wrap gap-2">
           {USES.map(use => (
-            <label key={use} className="flex items-center gap-1 text-sm text-garden-100">
+            <label key={use} className="flex min-h-11 items-center gap-1 text-sm text-garden-100">
               <input
                 type="checkbox"
                 checked={uses.includes(use)}

@@ -8,10 +8,10 @@ export default function ErrorReportingSection() {
   return (
     <div className="card space-y-2 p-4">
       <h2 className="font-semibold text-white">Help fix bugs</h2>
-      <label className="flex items-start gap-3 text-sm text-garden-100">
+      <label className="flex min-h-11 items-start gap-3 text-sm text-garden-100">
         <input
           type="checkbox"
-          className="mt-1"
+          className="mt-0.5 h-5 w-5 shrink-0"
           checked={on}
           onChange={event => void setErrorReporting(event.target.checked)}
         />
