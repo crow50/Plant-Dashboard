@@ -39,10 +39,37 @@ sources:
     url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/tropical-spinaches/
     accessed: 2026-12-26
     note: Florida summer leafy-green growing context
+  - name: "CIFOR-ICRAF and IPB studies of katuk in agroforestry and shade (seen in search results; the poster itself returned 401)"
+    url: https://cifor-icraf.org/publications/sea/Publications/files/poster/PO0258-10.pdf
+    accessed: 2026-12-26
+    tier: high
+    note: "poster: katuk, kangkung, amaranth, chili and eggplant as understory vegetables in a timber-banana-annual system, best at medium light; brochure: katuk with cassava in Bogor; IPB: katuk best under about 60 percent shade"
+
+companions:
+  - guideId: cassava
+    reason: "An ICRAF brochure reports katuk intercropped with cassava in Bogor gave a net income of about IDR 16 million per 500 square metres a year. Seen in a search result, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["CIFOR-ICRAF and IPB studies of katuk in agroforestry and shade (seen in search results; the poster itself returned 401)"]
+  - guideId: dessert-banana
+    reason: "A CIFOR-ICRAF poster grew katuk as an understory vegetable in a timber, banana and annual crop system; medium light suited vegetables best. Seen in a search result, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["CIFOR-ICRAF and IPB studies of katuk in agroforestry and shade (seen in search results; the poster itself returned 401)"]
+  - guideId: eggplant
+    reason: "The same CIFOR-ICRAF understory trial grew eggplant beside katuk under medium light. Seen in a search result, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["CIFOR-ICRAF and IPB studies of katuk in agroforestry and shade (seen in search results; the poster itself returned 401)"]
+  - guideId: datil-pepper
+    reason: "The same CIFOR-ICRAF understory trial grew chili beside katuk under medium light. The trial crop was chili, not datil. Seen in a search result, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["CIFOR-ICRAF and IPB studies of katuk in agroforestry and shade (seen in search results; the poster itself returned 401)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 2
 revisedOn: 2026-12-26
