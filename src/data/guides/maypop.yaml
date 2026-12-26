@@ -1,0 +1,49 @@
+# Maypop (native passionvine) (Passiflora incarnata), tuned to Florida 9b.
+# Category: Vines
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Maypop (native passionvine)
+lifecycle: perennial
+layer: vine
+uses: [fruit, pollinator, ornamental]
+description: >-
+  Cold-hardy Florida native passionvine (larval host for Gulf fritillary and zebra longwing butterflies) with fragrant lavender flowers and tart aromatic summer fruit.
+careNotes: >-
+  Plant in full sun to partial shade in well-drained soil along a sturdy trellis. Dies back in winter and resprouts vigorously via spreading root suckers.
+advisory: >-
+  Spreads aggressively by root suckers in loose sandy soil—site thoughtfully.
+
+sun: full-sun
+soilPh: { min: 6.0, max: 7.0 }
+spacing: 48 # inches
+zones: { min: 5a, max: 10b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 3, to: 5 }
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 9, to: 10 }
+
+tasks:
+  water: { everyDays: 7 }
+  feed: { everyDays: 90 }
+  harvest: { everyDays: 7 }
+  inspect: { everyDays: 30 }
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Native Vines / Passionflower context
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/
+    accessed: 2026-12-26
+    note: Florida native butterfly host passionvine
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

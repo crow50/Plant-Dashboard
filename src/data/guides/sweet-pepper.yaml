@@ -1,0 +1,53 @@
+# Sweet bell pepper (Capsicum annuum), tuned to Florida 9b.
+# Category: Annual vegetables
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Sweet bell pepper
+lifecycle: annual
+layer: herbaceous
+uses: [vegetable]
+description: >-
+  Warm-season Florida staple producing crisp sweet bell or cubanelle peppers in spring and fall.
+careNotes: >-
+  Transplant in full sun (light afternoon shade in late spring heat) in well-drained sandy soil amended with compost. Keep soil evenly moist.
+advisory: >-
+  Nightshade foliage can irritate pets if chewed.
+
+sun: full-sun
+soilPh: { min: 6.0, max: 6.8 }
+spacing: 18 # inches
+zones: { min: 8a, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 2, to: 4 }
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 8, to: 9 }
+
+tasks:
+  water: { everyDays: 3 }
+  feed: { everyDays: 14 }
+  harvest: { everyDays: 7 }
+  inspect: { everyDays: 14 }
+
+risks:
+  - issueId: aphids
+  - issueId: spider-mites
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Hot & Sweet Peppers
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/hot-peppers/
+    accessed: 2026-12-26
+    note: Florida pepper cultivation overview
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

@@ -1,0 +1,45 @@
+# Longevity spinach (Gynura procumbens), tuned to Florida 9b.
+# Category: Perennial greens
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Longevity spinach
+lifecycle: perennial
+layer: ground-cover
+uses: [vegetable]
+description: >-
+  Fast-spreading heat-tolerant perennial green (2–3 ft) with orange flowers that set no seed. Great raw in salads/smoothies or sautéed.
+careNotes: >-
+  Space 18–24 inches apart in full sun to partial shade with average irrigation. Propagate from stem cuttings; pinch flowers to keep leaf output high.
+advisory: >-
+  Tender to frost; bring cuttings indoors during Zone 9b winter freezes.
+
+sun: partial-shade
+spacing: 21 # inches
+zones: { min: 9b, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: cutting
+    months: { from: 3, to: 6 }
+
+tasks:
+  water: { everyDays: 4 }
+  feed: { everyDays: 30 }
+  harvest: { everyDays: 7 }
+  inspect: { everyDays: 30 }
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Tropical Spinaches
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/tropical-spinaches/
+    accessed: 2026-12-26
+    note: 2–3 ft, 18–24 in spacing, orange sterile flowers, cuttings, cold sensitivity
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

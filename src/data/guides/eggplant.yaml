@@ -1,0 +1,54 @@
+# Eggplant (Solanum melongena), tuned to Florida 9b.
+# Category: Annual vegetables
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Eggplant
+lifecycle: annual
+layer: shrub
+uses: [vegetable]
+description: >-
+  Heat-loving summer nightshade producing glossy purple or slender Asian fruits reliably across Florida summers.
+careNotes: >-
+  Plant in full sun in well-drained compost-rich soil with steady irrigation and regular harvest.
+advisory: >-
+  Foliage/stems contain nightshade alkaloids; discourage pet chewing.
+
+sun: full-sun
+soilPh: { min: 6.0, max: 6.8 }
+spacing: 24 # inches
+zones: { min: 8a, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 2, to: 4 }
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 8, to: 9 }
+
+tasks:
+  water: { everyDays: 3 }
+  feed: { everyDays: 21 }
+  harvest: { everyDays: 7 }
+  inspect: { everyDays: 14 }
+
+risks:
+  - issueId: spider-mites
+  - issueId: aphids
+  - issueId: nematodes
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Vegetables
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/
+    accessed: 2026-12-26
+    note: Florida warm-season vegetable context
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

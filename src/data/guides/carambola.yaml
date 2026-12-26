@@ -1,0 +1,51 @@
+# Carambola (star fruit) (Averrhoa carambola), tuned to Florida 9b.
+# Category: Fruit trees
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Carambola (star fruit)
+lifecycle: perennial
+layer: canopy
+uses: [fruit, ornamental]
+description: >-
+  Small-to-medium spreading tree (kept 10–15 ft by pruning; up to 35 ft) producing crisp, juicy yellow star-shaped fruit in two main Florida seasons (Jul–Sep and Nov–Feb).
+careNotes: >-
+  Plant in full sun with wind protection in well-drained soil. Prune periodically to maintain manageable canopy height.
+advisory: >-
+  CRITICAL: People diagnosed with kidney disease must NOT eat carambola unless cleared by their doctor (UF/IFAS MG373). Protect from Zone 9b freezes.
+
+sun: full-sun
+spacing: 180 # inches
+zones: { min: 9b, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 3, to: 5 }
+
+tasks:
+  water: { everyDays: 7 }
+  feed: { everyDays: 90 }
+  harvest: { everyDays: 14 }
+  inspect: { everyDays: 30 }
+
+risks:
+  - issueId: iron-chlorosis
+
+toxicity:
+  people:
+    status: reported
+    note: >-
+      UF/IFAS MG373 warns that people diagnosed with kidney disease must not eat carambola (star fruit) unless their doctor advises it. Confirm the plant's identity.
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Ask IFAS MG373, Tropical and Subtropical Fruit Crops
+    url: https://ask.ifas.ufl.edu/publication/MG373
+    accessed: 2026-12-26
+    note: size, wind protection, Jul–Sep & Nov–Feb seasons, kidney disease warning
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

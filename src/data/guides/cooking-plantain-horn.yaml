@@ -1,0 +1,51 @@
+# Cooking plantain (horn type) (Musa × paradisiaca (Horn group)), tuned to Florida 9b.
+# Category: Variants
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Cooking plantain (horn type)
+lifecycle: perennial
+layer: canopy
+uses: [fruit, vegetable, biomass]
+description: >-
+  Starchy cooking banana variant (distinct from dessert bananas already in repo) prized for frying, boiling, and roasting (tostones/maduros).
+careNotes: >-
+  Plant in full sun, sheltered from wind, in rich organic soil with consistent water and heavy potassium/nitrogen feeding. Chop-and-drop spent pseudostems for mulch.
+advisory: >-
+  Frost kills top growth in Zone 9b; mulch rhizomes heavily to protect for spring resprouting.
+
+sun: full-sun
+soilPh: { min: 5.5, max: 6.5 }
+spacing: 120 # inches
+zones: { min: 9b, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: division
+    months: { from: 3, to: 5 }
+
+tasks:
+  water: { everyDays: 4 }
+  feed: { everyDays: 30 }
+  harvest: { everyDays: 30 }
+  inspect: { everyDays: 21 }
+
+risks:
+  - issueId: sigatoka
+  - issueId: banana-weevil
+  - issueId: nematodes
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Ask IFAS MG040, Banana Growing in the Florida Home Landscape
+    url: https://ask.ifas.ufl.edu/publication/MG040
+    accessed: 2026-12-26
+    note: general Florida banana/plantain culture
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

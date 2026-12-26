@@ -1,0 +1,45 @@
+# Longan (Dimocarpus longan), tuned to Florida 9b.
+# Category: Fruit trees
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Longan
+lifecycle: perennial
+layer: canopy
+uses: [fruit, ornamental]
+description: >-
+  Dense, symmetrical evergreen tree up to 40 feet tall producing sweet translucent fruit under golden-brown leathery skin in June to early July. Bears within 3–5 years of transplanting.
+careNotes: >-
+  Plant in full sun in well-drained soil with wind protection. Expect alternate or unreliable bearing in some years.
+advisory: >-
+  Zone 9b freezes damage new growth and flowers; protect young trees during cold snaps.
+
+sun: full-sun
+spacing: 240 # inches
+zones: { min: 9b, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 3, to: 5 }
+
+tasks:
+  water: { everyDays: 7 }
+  feed: { everyDays: 90 }
+  harvest: { everyDays: 14 }
+  inspect: { everyDays: 30 }
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Ask IFAS MG373, Tropical and Subtropical Fruit Crops
+    url: https://ask.ifas.ufl.edu/publication/MG373
+    accessed: 2026-12-26
+    note: up to 40 ft, sunny well-drained wind-protected site, Jun–Jul harvest, unreliable bearing
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

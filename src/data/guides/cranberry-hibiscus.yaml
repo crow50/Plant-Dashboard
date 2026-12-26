@@ -1,0 +1,51 @@
+# Cranberry hibiscus (Hibiscus acetosella), tuned to Florida 9b.
+# Category: Perennial greens
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Cranberry hibiscus
+lifecycle: perennial
+layer: shrub
+uses: [vegetable, ornamental, pollinator]
+description: >-
+  Burgundy-leaved tart edible shrub (3–5 ft) with hibiscus blooms that double as salad greens, tea colorant, and summer hedge.
+careNotes: >-
+  Plant in full sun in well-drained soil. Pinch tips regularly to encourage bushy leafy growth; thrives in peak Florida heat.
+advisory: >-
+  Top growth freezes back in Zone 9b winters; save stem cuttings or seed for spring.
+
+sun: full-sun
+spacing: 36 # inches
+zones: { min: 9b, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: cutting
+    months: { from: 3, to: 6 }
+  - zones: { min: 9a, max: 9b }
+    method: seed
+    months: { from: 3, to: 5 }
+
+tasks:
+  water: { everyDays: 5 }
+  feed: { everyDays: 45 }
+  harvest: { everyDays: 14 }
+  inspect: { everyDays: 30 }
+
+risks:
+  - issueId: aphids
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Tropical edibles context
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/
+    accessed: 2026-12-26
+    note: Florida warm-season edible garden context
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

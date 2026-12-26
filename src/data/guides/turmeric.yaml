@@ -1,0 +1,49 @@
+# Turmeric (Curcuma longa), tuned to Florida 9b.
+# Category: Roots
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Turmeric
+lifecycle: perennial
+layer: root
+uses: [spice, herb]
+description: >-
+  Shade-tolerant understory rhizome producing vivid orange aromatic roots for cooking and golden milk; sister crop to ginger.
+careNotes: >-
+  Plant firm plump rhizomes in Feb–Mar in partial shade and organic-rich well-drained soil. Dies back in fall/winter; harvest after tops yellow.
+advisory: >-
+  Mulch deeply over winter in Zone 9b and avoid waterlogged dormant soil.
+
+sun: partial-shade
+soilPh: { min: 6.0, max: 6.5 }
+spacing: 12 # inches
+zones: { min: 8b, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: division
+    months: { from: 2, to: 3 }
+
+tasks:
+  water: { everyDays: 4 }
+  feed: { everyDays: 30 }
+  harvest: { everyDays: 30 }
+  inspect: { everyDays: 30 }
+
+risks:
+  - issueId: root-rot
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Extension Marion County, Growing Turmeric & Ginger (2023)
+    url: https://blogs.ifas.ufl.edu/marionco/2023/09/01/growing-turmeric-ginger-in-florida-part-1-of-2/
+    accessed: 2026-12-26
+    note: selecting firm plump rhizomes for Florida
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

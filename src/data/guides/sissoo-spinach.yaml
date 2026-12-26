@@ -1,0 +1,45 @@
+# Sissoo spinach (Brazilian spinach) (Alternanthera sissoo), tuned to Florida 9b.
+# Category: Perennial greens
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Sissoo spinach (Brazilian spinach)
+lifecycle: perennial
+layer: ground-cover
+uses: [vegetable]
+description: >-
+  Low, crinkled-leaf edible groundcover prized for crisp, non-mucilaginous summer greens in salads and sautés.
+careNotes: >-
+  Propagate by stem cuttings in moist well-drained soil in partial shade to sun. Trim frequently to keep foliage compact and tender.
+advisory: >-
+  Dies back in Zone 9b freezes; protect with mulch or overwinter cuttings in pots.
+
+sun: partial-shade
+spacing: 18 # inches
+zones: { min: 9b, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: cutting
+    months: { from: 3, to: 6 }
+
+tasks:
+  water: { everyDays: 4 }
+  feed: { everyDays: 30 }
+  harvest: { everyDays: 7 }
+  inspect: { everyDays: 30 }
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Extension Manatee County, The Garden Bench (Jan 2025)
+    url: https://sfyl.ifas.ufl.edu/media/sfylifasufledu/manatee/docs/pdfs/master-gardners/newsletters/January-2025--The-Garden-Bench-(2).pdf
+    accessed: 2026-12-26
+    note: tropical spinach overview for Florida
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

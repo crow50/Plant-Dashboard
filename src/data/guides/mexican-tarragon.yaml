@@ -1,0 +1,48 @@
+# Mexican tarragon (Tagetes lucida), tuned to Florida 9b.
+# Category: Herbs
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Mexican tarragon
+lifecycle: perennial
+layer: herbaceous
+uses: [herb, pollinator, ornamental]
+description: >-
+  Heat-loving anise-flavored substitute for French tarragon that blooms bright yellow-orange in fall. Hard freezes kill top growth, which typically recovers in spring.
+careNotes: >-
+  Plant in full sun in well-drained soil. Very low maintenance once established; avoid over-harvesting at once.
+advisory: >-
+  Asteraceae family: some people develop contact dermatitis when handling foliage.
+
+sun: full-sun
+spacing: 18 # inches
+zones: { min: 8b, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 3, to: 5 }
+
+tasks:
+  water: { everyDays: 7 }
+  feed: { everyDays: 90 }
+  harvest: { everyDays: 14 }
+  inspect: { everyDays: 30 }
+
+toxicity:
+  people:
+    status: reported
+    note: >-
+      UF/IFAS notes some individuals develop contact dermatitis when handling Asteraceae plants like Mexican tarragon. Confirm the plant's identity.
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Mexican Tarragon
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/mexican-tarragon/
+    accessed: 2026-12-26
+    note: anise flavor, fall flowers, freeze recovery, Asteraceae dermatitis caution
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

@@ -1,0 +1,50 @@
+# Galangal (Alpinia galanga), tuned to Florida 9b.
+# Category: Roots
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Galangal
+lifecycle: perennial
+layer: root
+uses: [spice, herb]
+description: >-
+  Tall aromatic ginger relative essential in Thai and Southeast Asian broths, yielding citrusy-peppery rhizomes.
+careNotes: >-
+  Plant rhizomes in spring in partial shade and rich, moist, well-drained soil. Keep heavily mulched through Zone 9b winters.
+advisory: >-
+  Top growth freezes back in hard snaps; protect rhizome crown with deep mulch.
+
+sun: partial-shade
+soilPh: { min: 6.0, max: 6.5 }
+spacing: 18 # inches
+zones: { min: 9a, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: division
+    months: { from: 2, to: 4 }
+
+tasks:
+  water: { everyDays: 4 }
+  feed: { everyDays: 30 }
+  harvest: { everyDays: 30 }
+  inspect: { everyDays: 30 }
+
+risks:
+  - issueId: nematodes
+  - issueId: root-rot
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Ask IFAS IN1378, Asian Vegetables Nematodes
+    url: https://ask.ifas.ufl.edu/publication/IN1378
+    accessed: 2026-12-26
+    note: documents Alpinia galanga among Florida Asian root crops
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

@@ -1,0 +1,45 @@
+# Chinese jujube ('Li') (Ziziphus jujuba 'Li'), tuned to Florida 9b.
+# Category: Fruit trees
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: "Chinese jujube ('Li')"
+lifecycle: perennial
+layer: canopy
+uses: [fruit]
+description: >-
+  Deciduous, drought- and disease-tolerant 'Chinese date' tree producing large, sweet apple-flavored fruits fresh or dried. Distinguish from Thai/Taiwan jujube (Ziziphus mauritiana).
+careNotes: >-
+  Plant in full sun in well-drained soil. Very low maintenance once established; watch for root suckers on own-root trees.
+advisory: >-
+  Avoid confusing with spiny tropical Indian/Taiwan jujube; check pollination/crop set across cultivars.
+
+sun: full-sun
+spacing: 180 # inches
+zones: { min: 6a, max: 10b }
+
+plantingWindows:
+  - zones: { min: 8a, max: 9b }
+    method: transplant
+    months: { from: 12, to: 2 }
+
+tasks:
+  water: { everyDays: 14 }
+  feed: { everyDays: 180 }
+  harvest: { everyDays: 14 }
+  inspect: { everyDays: 30 }
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Ask IFAS HS1477, Jujube as a Florida Fruit Crop
+    url: https://ask.ifas.ufl.edu/publication/HS1477
+    accessed: 2026-12-26
+    note: Chinese vs Thai jujube, drought/disease tolerance, cultivar trial notes
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

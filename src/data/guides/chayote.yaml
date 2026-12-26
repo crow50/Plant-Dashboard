@@ -1,0 +1,49 @@
+# Chayote (Sechium edule), tuned to Florida 9b.
+# Category: Vines
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Chayote
+lifecycle: perennial
+layer: vine
+uses: [vegetable]
+description: >-
+  Vigorous tropical climbing squash ('vegetable pear', mirliton) bearing smooth light-green fruits ('Florida Green', 'Monticello White'). Best yields arrive in years 2–3.
+careNotes: >-
+  Plant an ENTIRE fruit on its side (narrow end sloping up) in early spring on a sturdy arbor or fence. In North/Central FL, cover completely if frost threatens. Feed at 30 days, mid-summer, and fruit set.
+advisory: >-
+  Harvest fruits young for tender edible rind and seed; vines need heavy trellis support.
+
+sun: full-sun
+soilPh: { min: 6.0, max: 6.8 }
+spacing: 72 # inches
+zones: { min: 9a, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: seed
+    months: { from: 2, to: 4 }
+
+tasks:
+  water: { everyDays: 4 }
+  feed: { everyDays: 45 }
+  harvest: { everyDays: 7 }
+  inspect: { everyDays: 21 }
+
+risks:
+  - issueId: powdery-mildew
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Chayote
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/chayote/
+    accessed: 2026-12-26
+    note: "entire-fruit planting, 'Florida Green'/'Monticello White', trellis, fertilization, 2–3 yr peak"
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

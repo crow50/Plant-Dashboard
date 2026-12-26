@@ -1,0 +1,50 @@
+# Softneck garlic (Allium sativum (softneck)), tuned to Florida 9b.
+# Category: Annual vegetables
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Softneck garlic
+lifecycle: annual
+layer: herbaceous
+uses: [vegetable, spice]
+description: >-
+  Low-chill softneck garlic suited to mild Florida winters (better than hardneck types in Zone 9b).
+careNotes: >-
+  Plant individual cloves pointed-end up in fall (Oct–Nov) in full sun and rich well-drained soil; harvest when lower leaves brown in late spring.
+advisory: >-
+  ASPCA lists garlic (Allium sativum) as toxic to dogs, cats, and horses (hemolytic/Heinz body anemia).
+
+sun: full-sun
+soilPh: { min: 6.0, max: 7.0 }
+spacing: 6 # inches
+zones: { min: 7a, max: 10b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: division
+    months: { from: 10, to: 11 }
+
+tasks:
+  water: { everyDays: 5 }
+  feed: { everyDays: 30 }
+  harvest: { everyDays: 30 }
+  inspect: { everyDays: 21 }
+
+toxicity:
+  people: { status: none-found }
+  pets:
+    status: reported
+    animals: [dogs, cats, horses]
+    note: >-
+      ASPCA lists garlic (Allium sativum) as toxic to dogs, cats, and horses due to N-propyl disulfide causing vomiting and hemolytic/Heinz body anemia. Confirm the plant's identity.
+
+sources:
+  - name: ASPCA Animal Poison Control, Garlic
+    url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/garlic
+    accessed: 2026-12-26
+    note: N-propyl disulfide toxicity in dogs, cats, horses
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

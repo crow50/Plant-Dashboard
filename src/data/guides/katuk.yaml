@@ -1,0 +1,48 @@
+# Katuk (sweet leaf bush) (Sauropus androgynus), tuned to Florida 9b.
+# Category: Shrubs
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Katuk (sweet leaf bush)
+lifecycle: perennial
+layer: shrub
+uses: [vegetable]
+description: >-
+  Fast-growing tropical leafy shrub producing nutty, sweet-pea-flavored shoots and leaves through Florida summer heat.
+careNotes: >-
+  Propagate from stem cuttings in moist, fertile, well-drained soil with partial shade. Prune frequently to keep lush tender shoots at waist height.
+advisory: >-
+  Eat cooked in moderate amounts—excessive raw katuk juice has been linked to lung injury (bronchiolitis obliterans) in medical literature.
+
+sun: partial-shade
+spacing: 36 # inches
+zones: { min: 9b, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: cutting
+    months: { from: 3, to: 6 }
+
+tasks:
+  water: { everyDays: 4 }
+  feed: { everyDays: 30 }
+  harvest: { everyDays: 7 }
+  inspect: { everyDays: 30 }
+
+toxicity:
+  people:
+    status: reported
+    note: >-
+      Excessive consumption of raw katuk leaves or juice has been linked to bronchiolitis obliterans (serious lung injury). Consume thoroughly cooked in moderate culinary amounts only and confirm the plant's identity.
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Extension, tropical perennial greens context
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/tropical-spinaches/
+    accessed: 2026-12-26
+    note: Florida summer leafy-green growing context
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

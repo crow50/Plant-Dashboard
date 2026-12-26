@@ -1,0 +1,49 @@
+# Winged bean (Psophocarpus tetragonolobus), tuned to Florida 9b.
+# Category: Vines
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Winged bean
+lifecycle: perennial
+layer: vine
+uses: [vegetable, nitrogen-fixer]
+description: >-
+  Tropical nitrogen-fixing climbing vine with four-winged edible pods, flowers, young leaves, and tubers.
+careNotes: >-
+  Plant in spring in full sun on a trellis; most varieties are short-day and bloom mainly in fall in Florida.
+advisory: >-
+  Hard Zone 9b freezes kill top vines; select day-neutral types if available.
+
+sun: full-sun
+soilPh: { min: 6.0, max: 6.8 }
+spacing: 24 # inches
+zones: { min: 9b, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: seed
+    months: { from: 3, to: 5 }
+
+tasks:
+  water: { everyDays: 4 }
+  feed: { everyDays: 60 }
+  harvest: { everyDays: 7 }
+  inspect: { everyDays: 21 }
+
+risks:
+  - issueId: nematodes
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Ask IFAS HS727/CV125, Legume Production
+    url: https://ask.ifas.ufl.edu/publication/CV125
+    accessed: 2026-12-26
+    note: short-day fall flowering vs day-neutral winged bean varieties
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

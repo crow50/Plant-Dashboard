@@ -1,0 +1,53 @@
+# Low-chill plum (Gulf series) (Prunus salicina (Gulf series)), tuned to Florida 9b.
+# Category: Fruit trees
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Low-chill plum (Gulf series)
+lifecycle: perennial
+layer: understory
+uses: [fruit]
+description: >-
+  UF/IFAS low-chill Japanese-type plum selections (such as 'Gulfbeauty', 'Gulfblaze', 'Gulfgold', 'Gulfruby') bred for North and Central Florida winters.
+careNotes: >-
+  Plant bare-root in winter in full sun and well-drained soil. Usually requires a second compatible cultivar for cross-pollination; prune to open center.
+advisory: >-
+  Like all Prunus species, stems, leaves, and pits contain cyanogenic glycosides—especially when wilting. Keep dropped pits and clippings away from pets.
+
+sun: full-sun
+soilPh: { min: 6.0, max: 6.5 }
+spacing: 180 # inches
+zones: { min: 8a, max: 9b }
+
+plantingWindows:
+  - zones: { min: 8a, max: 9b }
+    method: transplant
+    months: { from: 12, to: 2 }
+
+tasks:
+  water: { everyDays: 10 }
+  feed: { everyDays: 180 }
+  harvest: { everyDays: 7 }
+  inspect: { everyDays: 30 }
+
+risks:
+  - issueId: anthracnose
+
+toxicity:
+  people: { status: none-found }
+  pets:
+    status: reported
+    animals: [dogs, cats, horses]
+    note: >-
+      ASPCA lists Prunus species as toxic to dogs, cats, and horses due to cyanogenic glycosides in stems, leaves, and seeds (especially wilting). Confirm the plant's identity.
+
+sources:
+  - name: ASPCA Animal Poison Control, Plum
+    url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/plum
+    accessed: 2026-12-26
+    note: Prunus cyanogenic glycoside toxicity
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

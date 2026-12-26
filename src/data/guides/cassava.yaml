@@ -1,0 +1,56 @@
+# Cassava (yuca) (Manihot esculenta), tuned to Florida 9b.
+# Category: Roots
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Cassava (yuca)
+lifecycle: perennial
+layer: shrub
+uses: [vegetable]
+description: >-
+  Drought-tolerant woody root crop producing heavy starchy tubers in 8–12 months across hot sandy Florida soils.
+careNotes: >-
+  Plant hardwood stem cuttings in spring after frost in full sun and well-drained sandy soil. Minimal inputs once established; harvest before hard freezes.
+advisory: >-
+  CRITICAL: Raw cassava roots and leaves contain cyanogenic glycosides—always peel thoroughly and cook completely before eating. Keep raw peels and foliage away from pets.
+
+sun: full-sun
+soilPh: { min: 5.5, max: 6.5 }
+spacing: 36 # inches
+zones: { min: 9a, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: cutting
+    months: { from: 3, to: 5 }
+
+tasks:
+  water: { everyDays: 10 }
+  feed: { everyDays: 90 }
+  harvest: { everyDays: 30 }
+  inspect: { everyDays: 30 }
+
+risks:
+  - issueId: nematodes
+
+toxicity:
+  people:
+    status: reported
+    note: >-
+      Raw cassava roots and leaves contain cyanogenic glycosides. Always peel completely and cook thoroughly before eating; never consume raw, and confirm the plant's identity.
+  pets:
+    status: reported
+    animals: [dogs, cats, horses]
+    note: >-
+      Raw cassava roots, peels, and leaves contain cyanogenic glycosides harmful to pets. Keep raw trimmings out of reach and confirm the plant's identity.
+
+sources:
+  - name: UF/IFAS Ask IFAS IN1378, Asian Vegetables Nematodes
+    url: https://ask.ifas.ufl.edu/publication/IN1378
+    accessed: 2026-12-26
+    note: documents Manihot esculenta in Florida
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

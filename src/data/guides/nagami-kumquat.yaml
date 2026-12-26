@@ -1,0 +1,61 @@
+# Kumquat ('Nagami') (Citrus japonica 'Nagami'), tuned to Florida 9b.
+# Category: Citrus
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: "Kumquat ('Nagami')"
+lifecycle: perennial
+layer: shrub
+uses: [fruit, ornamental]
+description: >-
+  Cold-hardy evergreen citrus producing oval orange fruits with sweet peel and tart pulp (eaten whole, minus 2–5 seeds), holding on the tree October through March.
+careNotes: >-
+  Plant in full sun in well-drained soil or large container. Use citrus-formulated fertilizer; prune lightly after April or late summer before new bloom.
+advisory: >-
+  Check #71 note regarding citrus/HLB pressure in Florida. Citrus oils/seeds can irritate pets.
+
+sun: full-sun
+soilPh: { min: 6.0, max: 7.0 }
+spacing: 180 # inches
+zones: { min: 8b, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 2, to: 4 }
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 9, to: 10 }
+
+tasks:
+  water: { everyDays: 7 }
+  feed: { everyDays: 90 }
+  harvest: { everyDays: 14 }
+  inspect: { everyDays: 14 }
+
+risks:
+  - issueId: scale-insects
+  - issueId: aphids
+
+toxicity:
+  people: { status: none-found }
+  pets:
+    status: reported
+    animals: [dogs, cats, horses]
+    note: >-
+      Citrus essential oils, leaves, peels, and seeds can cause gastrointestinal upset in pets. Confirm the plant's identity.
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Citrus
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/citrus/
+    accessed: 2026-12-26
+    note: Nagami cold-hardiness, eaten whole, spacing
+  - name: UF/IFAS Extension Gulf County, Kumquat (2016)
+    url: https://blogs.ifas.ufl.edu/gulfco/2016/07/05/the-forgotten-fruit-and-the-forgotten-coast/
+    accessed: 2026-12-26
+    note: Oct–Mar maturity, 2–5 seeds, pruning timing, container care
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

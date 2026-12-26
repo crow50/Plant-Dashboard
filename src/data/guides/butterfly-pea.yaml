@@ -1,0 +1,46 @@
+# Butterfly pea (Clitoria ternatea), tuned to Florida 9b.
+# Category: Vines
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Butterfly pea
+lifecycle: perennial
+layer: vine
+uses: [tea, nitrogen-fixer, ornamental]
+description: >-
+  Vigorous Asian nitrogen-fixing vine (up to 15 ft) with vibrant cobalt-blue edible flowers used for pH-reactive color-changing tea and dye, plus edible young shoots and pods.
+careNotes: >-
+  Plant in full sun on a light trellis in well-drained soil. Steep dried flowers in hot water (turn pink with lemon juice). Save seeds each fall for spring replanting in colder Zone 9b spots.
+advisory: >-
+  Treated as an annual in North Florida; dies back in hard freezes.
+
+sun: full-sun
+soilPh: { min: 6.0, max: 7.0 }
+spacing: 18 # inches
+zones: { min: 9b, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: seed
+    months: { from: 3, to: 5 }
+
+tasks:
+  water: { everyDays: 5 }
+  feed: { everyDays: 60 }
+  harvest: { everyDays: 7 }
+  inspect: { everyDays: 30 }
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Butterfly Pea
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/butterfly-pea/
+    accessed: 2026-12-26
+    note: nitrogen fixing, 15 ft vine, edible flowers/shoots/pods, color-changing tea
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

@@ -1,0 +1,52 @@
+# Firebush (Hamelia patens), tuned to Florida 9b.
+# Category: Natives and support
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Firebush
+lifecycle: perennial
+layer: shrub
+uses: [pollinator, ornamental]
+description: >-
+  Florida native shrub (6–12 ft) with orange-red tubular blooms virtually year-round, supporting hummingbirds, butterflies, and berry-eating songbirds.
+careNotes: >-
+  Plant in full sun to shade in well-drained soil (Apr–Sep in Zone 9). Drought-tolerant once established; minimal fertilizer needed. Avoid aggressive shearing that removes flower buds.
+advisory: >-
+  Dwarf non-native var. glabra is commonly sold in nurseries—verify true native Hamelia patens var. patens. Poor salt tolerance.
+
+sun: full-sun
+spacing: 48 # inches
+zones: { min: 9a, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 4, to: 9 }
+
+tasks:
+  water: { everyDays: 10 }
+  feed: { everyDays: 365 }
+  inspect: { everyDays: 30 }
+
+risks:
+  - issueId: scale-insects
+  - issueId: aphids
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: "UF/IFAS Ask IFAS FP237, Hamelia patens: Firebush"
+    url: https://ask.ifas.ufl.edu/publication/FP237
+    accessed: 2026-12-26
+    note: zones 9–11, 6–12 ft, 36–60 in spacing, year-round flowers, poor salt tolerance
+  - name: UF/IFAS Gardening Solutions, Firebush
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/firebush/
+    accessed: 2026-12-26
+    note: native vs non-native dwarf glabra distinction
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

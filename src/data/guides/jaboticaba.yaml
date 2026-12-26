@@ -1,0 +1,49 @@
+# Jaboticaba (Plinia cauliflora), tuned to Florida 9b.
+# Category: Fruit trees
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Jaboticaba
+lifecycle: perennial
+layer: understory
+uses: [fruit, ornamental]
+description: >-
+  Slow-growing bushy Brazilian fruit tree seldom exceeding 20 feet in Florida. Bears purple grape-like berries directly on the trunk and main branches multiple times per year.
+careNotes: >-
+  Plant in full sun in moist, well-drained, slightly acidic soil. Does not tolerate drought; mulch and irrigate consistently. Little pruning or spraying needed.
+advisory: >-
+  Needs slightly acidic soil; alkaline sites require micronutrient care. Protect young trees during Zone 9b freezes.
+
+sun: full-sun
+soilPh: { min: 5.5, max: 6.5 }
+spacing: 144 # inches
+zones: { min: 9b, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 3, to: 5 }
+
+tasks:
+  water: { everyDays: 5 }
+  feed: { everyDays: 90 }
+  harvest: { everyDays: 14 }
+  inspect: { everyDays: 30 }
+
+risks:
+  - issueId: iron-chlorosis
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Ask IFAS MG373, Tropical and Subtropical Fruit Crops
+    url: https://ask.ifas.ufl.edu/publication/MG373
+    accessed: 2026-12-26
+    note: size <20 ft, slightly acid soil, no drought tolerance, variable multiple crops
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

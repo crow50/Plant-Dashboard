@@ -1,0 +1,57 @@
+# Butterfly milkweed (Asclepias tuberosa), tuned to Florida 9b.
+# Category: Natives and support
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Butterfly milkweed
+lifecycle: perennial
+layer: herbaceous
+uses: [pollinator, ornamental]
+description: >-
+  Native orange-blooming monarch butterfly host plant with deep taproot and high drought tolerance once established.
+careNotes: >-
+  Plant in full sun in sharply well-drained sandy soil. Do not disturb taproot once established; goes dormant in winter.
+advisory: >-
+  ASPCA lists Asclepias species as toxic to dogs, cats, and horses (cardiotoxins/neurotoxins). Keep pets from chewing foliage.
+
+sun: full-sun
+spacing: 18 # inches
+zones: { min: 3a, max: 9b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 3, to: 5 }
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 9, to: 10 }
+
+tasks:
+  water: { everyDays: 14 }
+  feed: { everyDays: 365 }
+  inspect: { everyDays: 30 }
+
+risks:
+  - issueId: aphids
+
+toxicity:
+  people:
+    status: reported
+    note: >-
+      Asclepias species contain cardiac glycosides/irritant sap; handle with gloves and keep away from children. Confirm the plant's identity.
+  pets:
+    status: reported
+    animals: [dogs, cats, horses]
+    note: >-
+      ASPCA lists milkweed (Asclepias spp.) as toxic to dogs, cats, and horses (cardiotoxins/neurotoxins: vomiting, weakness, seizures, pulse changes). Confirm the plant's identity.
+
+sources:
+  - name: ASPCA Animal Poison Control, Milkweed
+    url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/milkweed
+    accessed: 2026-12-26
+    note: Asclepias cardiotoxin/neurotoxin toxicity to dogs, cats, horses
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

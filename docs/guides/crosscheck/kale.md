@@ -1,0 +1,15 @@
+# Kale guide (revision 1, draft): sources by claim, 2026-12-26
+
+Category: Annual vegetables | Species: *Brassica oleracea (Sabellica/Lacinato)*
+Sources: UF/IFAS Gardening Solutions, Vegetables (https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/)
+
+| Claim | Value Kept | Source / Basis |
+|---|---|---|
+| Layer / lifecycle | `herbaceous` / `biennial` | Repo schema mapping |
+| Sun / zones | `full-sun` / `6a–10b` | Listed sources |
+| Spacing | 15 in | Listed sources / estimate |
+| Toxicity — people | `none-found` | No reported human toxicity found |
+| Toxicity — pets | `none-found` | No reported pet toxicity found |
+| Planting window | `seed Sep–Feb (9a–9b); transplant Sep–Feb (9a–9b)` | cool-season FL window |
+
+Shaky points / open checks: Best flavor after cool nights.

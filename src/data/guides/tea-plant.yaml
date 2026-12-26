@@ -1,0 +1,54 @@
+# Tea plant (Camellia sinensis), tuned to Florida 9b.
+# Category: Shrubs
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Tea plant
+lifecycle: perennial
+layer: shrub
+uses: [tea, ornamental]
+description: >-
+  Evergreen camellia shrub grown for young tender leaves processed into green, oolong, or black tea.
+careNotes: >-
+  Plant in partial shade (especially afternoon shade in Florida summers) in well-drained acidic soil (pH 5.0–6.0). Keep evenly moist with pine bark mulch.
+advisory: >-
+  Contains caffeine; keep harvested leaves and plants away from pets.
+
+sun: partial-shade
+soilPh: { min: 5.0, max: 6.0 }
+spacing: 48 # inches
+zones: { min: 7a, max: 9b }
+
+plantingWindows:
+  - zones: { min: 8a, max: 9b }
+    method: transplant
+    months: { from: 10, to: 2 }
+
+tasks:
+  water: { everyDays: 5 }
+  feed: { everyDays: 90 }
+  harvest: { everyDays: 14 }
+  inspect: { everyDays: 30 }
+
+risks:
+  - issueId: scale-insects
+  - issueId: spider-mites
+
+toxicity:
+  people: { status: none-found }
+  pets:
+    status: reported
+    animals: [dogs, cats, horses]
+    note: >-
+      Tea leaves contain caffeine and related methylxanthines that can cause vomiting, restlessness, and heart-rate effects in pets if ingested in quantity. Confirm the plant's identity.
+
+sources:
+  - name: NC State Extension, Camellia sinensis
+    url: https://plants.ces.ncsu.edu/plants/camellia-sinensis/
+    accessed: 2026-12-26
+    note: cultural overview and acidic partial-shade habitat
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

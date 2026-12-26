@@ -1,0 +1,50 @@
+# Spotted beebalm (horsemint) (Monarda punctata), tuned to Florida 9b.
+# Category: Natives and support
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Spotted beebalm (horsemint)
+lifecycle: perennial
+layer: herbaceous
+uses: [pollinator, ornamental]
+description: >-
+  Tough Florida native wildflower with stacked pink-and-cream bracts attracting bees, wasps, and beneficial predatory insects around fruit trees.
+careNotes: >-
+  Plant in full sun in dry, sandy, well-drained soil. Drought-tolerant once established; minimal inputs.
+advisory: >-
+  Avoid overly wet or heavily fertilized soils.
+
+sun: full-sun
+spacing: 18 # inches
+zones: { min: 3a, max: 9b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 9, to: 11 }
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 3, to: 4 }
+
+tasks:
+  water: { everyDays: 14 }
+  feed: { everyDays: 365 }
+  inspect: { everyDays: 30 }
+
+risks:
+  - issueId: powdery-mildew
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Native Pollinators context
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/
+    accessed: 2026-12-26
+    note: Florida native pollinator habitat context
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

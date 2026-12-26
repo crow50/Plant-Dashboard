@@ -1,0 +1,50 @@
+# Short-day onion (Allium cepa (short-day)), tuned to Florida 9b.
+# Category: Annual vegetables
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Short-day onion
+lifecycle: annual
+layer: herbaceous
+uses: [vegetable]
+description: >-
+  Short-day bulbing onions adapted to Florida's winter day length (10–12 hrs), planted in fall for late-spring harvest.
+careNotes: >-
+  Plant sets or transplants Oct–Dec in full sun and loose well-drained soil. Keep weed-free and evenly watered until tops begin falling over.
+advisory: >-
+  ASPCA lists onion (Allium cepa) as toxic to dogs, cats, and horses (N-propyl disulfide causing hemolytic/Heinz body anemia).
+
+sun: full-sun
+soilPh: { min: 6.0, max: 6.8 }
+spacing: 4 # inches
+zones: { min: 8a, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 10, to: 12 }
+
+tasks:
+  water: { everyDays: 4 }
+  feed: { everyDays: 21 }
+  harvest: { everyDays: 30 }
+  inspect: { everyDays: 21 }
+
+toxicity:
+  people: { status: none-found }
+  pets:
+    status: reported
+    animals: [dogs, cats, horses]
+    note: >-
+      ASPCA lists onion (Allium cepa) as toxic to dogs, cats, and horses due to N-propyl disulfide causing vomiting and hemolytic/Heinz body anemia. Confirm the plant's identity.
+
+sources:
+  - name: ASPCA Animal Poison Control, Onion
+    url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/onion
+    accessed: 2026-12-26
+    note: N-propyl disulfide toxicity in dogs, cats, horses
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

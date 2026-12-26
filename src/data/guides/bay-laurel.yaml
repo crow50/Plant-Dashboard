@@ -1,0 +1,54 @@
+# Bay laurel (sweet bay) (Laurus nobilis), tuned to Florida 9b.
+# Category: Shrubs
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Bay laurel (sweet bay)
+lifecycle: perennial
+layer: shrub
+uses: [herb, ornamental]
+description: >-
+  Slow-growing evergreen aromatic shrub/small tree providing culinary bay leaves year-round.
+careNotes: >-
+  Plant in full sun to light afternoon shade in well-drained soil (great in large containers). Avoid soggy soil and prune lightly to shape.
+advisory: >-
+  Do not confuse culinary Laurus nobilis with native redbay (Persea borbonia) or ornamental cherry laurel (Prunus caroliniana).
+
+sun: full-sun
+soilPh: { min: 6.0, max: 7.0 }
+spacing: 72 # inches
+zones: { min: 8a, max: 10b }
+
+plantingWindows:
+  - zones: { min: 8a, max: 9b }
+    method: transplant
+    months: { from: 10, to: 3 }
+
+tasks:
+  water: { everyDays: 10 }
+  feed: { everyDays: 180 }
+  harvest: { everyDays: 30 }
+  inspect: { everyDays: 30 }
+
+risks:
+  - issueId: scale-insects
+  - issueId: root-rot
+
+toxicity:
+  people: { status: none-found }
+  pets:
+    status: reported
+    animals: [dogs, cats, horses]
+    note: >-
+      Eugenol and essential oils in bay leaves can irritate the GI tract of pets if chewed or ingested in quantity. Confirm the plant's identity.
+
+sources:
+  - name: NC State Extension, Laurus nobilis
+    url: https://plants.ces.ncsu.edu/plants/laurus-nobilis/
+    accessed: 2026-12-26
+    note: zones 8–10, evergreen culinary herb, well-drained soil
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

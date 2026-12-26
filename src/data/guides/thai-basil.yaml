@@ -1,0 +1,52 @@
+# Thai basil (Ocimum basilicum var. thyrsiflora), tuned to Florida 9b.
+# Category: Herbs
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Thai basil
+lifecycle: annual
+layer: herbaceous
+uses: [herb, pollinator]
+description: >-
+  Heat-tolerant anise-flavored culinary basil with purple stems and pink-purple blossoms essential for Southeast Asian cooking.
+careNotes: >-
+  Plant in full sun and moist well-drained soil after frost. Pinch flower tips to prolong leaf harvest.
+advisory: >-
+  Watch for basil downy mildew in humid Florida weather.
+
+sun: full-sun
+soilPh: { min: 6.0, max: 7.0 }
+spacing: 15 # inches
+zones: { min: 9a, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: seed
+    months: { from: 3, to: 5 }
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 3, to: 6 }
+
+tasks:
+  water: { everyDays: 3 }
+  feed: { everyDays: 30 }
+  harvest: { everyDays: 7 }
+  inspect: { everyDays: 14 }
+
+risks:
+  - issueId: basil-downy-mildew
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Extension Orange County, Easy Herbs for Central Florida (2020)
+    url: https://blogs.ifas.ufl.edu/orangeco/2020/04/13/easy-herbs-for-central-florida/
+    accessed: 2026-12-26
+    note: Central FL basil care and downy mildew context
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

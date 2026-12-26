@@ -1,0 +1,47 @@
+# Florida coreopsis (Coreopsis leavenworthii), tuned to Florida 9b.
+# Category: Natives and support
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Florida coreopsis
+lifecycle: annual
+layer: herbaceous
+uses: [pollinator, ornamental]
+description: >-
+  Florida's state wildflower—airy native annual/short-lived perennial producing cheerful yellow blooms spring through fall for bees and beneficial insects.
+careNotes: >-
+  Direct-sow in full sun on sandy, moist-to-dry soils. Allow spent blooms to drop seed for self-perpetuating wildflower patches.
+advisory: >-
+  Avoid heavy fertilizer, which makes stems floppy.
+
+sun: full-sun
+spacing: 12 # inches
+zones: { min: 8a, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: seed
+    months: { from: 9, to: 11 }
+  - zones: { min: 9a, max: 9b }
+    method: seed
+    months: { from: 2, to: 4 }
+
+tasks:
+  water: { everyDays: 10 }
+  feed: { everyDays: 365 }
+  inspect: { everyDays: 60 }
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Coreopsis
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/coreopsis/
+    accessed: 2026-12-26
+    note: Florida native state wildflower context
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26
