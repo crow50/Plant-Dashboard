@@ -50,6 +50,7 @@ import {
 import {
   planCreateArea,
   planDeleteArea,
+  planSetPairHidden,
   planCreateGarden,
   planChangeStockUnit,
   planCreateSupply,
@@ -364,6 +365,19 @@ export async function openGardenStore({
 
     async updateArea(id: string, input: NewArea) {
       await execute(['area'], ({ area }, ctx) => planUpdateArea(area, id, input, ctx));
+    },
+
+    async setPairHidden(areaId: string, pair: string, hidden: boolean) {
+      await execute(['area'], ({ area }, ctx) => planSetPairHidden(area, areaId, pair, hidden, ctx));
+    },
+
+    /** Brings back every clash hidden in an Area. */
+    async showHiddenPairs(areaId: string) {
+      await execute(['area'], ({ area }, ctx) => {
+        const found = area.find(a => a.id === areaId && !a.deletedAt);
+        if (!found) throw new Error('That Area does not exist');
+        return [{ store: 'area', put: { ...found, dismissedPairs: [], updatedAt: ctx.now } }];
+      });
     },
 
     async deleteArea(id: string) {

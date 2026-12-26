@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import type { Area, Change, Plant, SoilTest } from './records';
-import { planCreateArea, planCreateGarden, planDeleteArea, planPurge, planUpdateArea, planUpdateGarden } from './planners';
+import { planCreateArea, planCreateGarden, planDeleteArea, planPurge, planSetPairHidden, planUpdateArea, planUpdateGarden } from './planners';
 
 const ctx = { now: '2026-03-04T15:30:00.000Z', newId: () => 'new-id' };
 
@@ -333,5 +333,31 @@ describe('deleting an Area (issue #181)', () => {
     expect(() => planDeleteArea([area('a'), area('c', { parentAreaId: 'a' })], [], [], 'a', ctx)).toThrow('Areas inside');
     expect(() => planDeleteArea([area('a', { deletedAt: 'x' })], [], [], 'a', ctx)).toThrow('does not exist');
     expect(() => planDeleteArea([], [], [], 'a', ctx)).toThrow('does not exist');
+  });
+});
+
+describe('hiding a clash in an Area (issue #82)', () => {
+  const stamp = { createdAt: '2026-01-01T00:00:00.000Z', updatedAt: '2026-01-01T00:00:00.000Z' };
+  const area = (over: Partial<Area> = {}): Area => ({ id: 'a', ...stamp, name: 'Berry row', kind: 'bed', sheltered: false, heated: false, dismissedPairs: [], ...over });
+
+  it('stores the pair, the same whichever guide is named first, and only once', () => {
+    const [first] = planSetPairHidden([area()], 'a', 'lavender|blueberry', true, ctx);
+    const hidden = (first as { put: Area }).put;
+    expect(hidden.dismissedPairs).toEqual(['blueberry|lavender']);
+    expect(hidden.updatedAt).toBe(ctx.now);
+    const [again] = planSetPairHidden([hidden], 'a', 'blueberry|lavender', true, ctx);
+    expect((again as { put: Area }).put.dismissedPairs).toEqual(['blueberry|lavender']);
+  });
+
+  it('shows a clash again, and leaves other pairs alone', () => {
+    const [change] = planSetPairHidden([area({ dismissedPairs: ['basil|mint', 'blueberry|lavender'] })], 'a', 'lavender|blueberry', false, ctx);
+    expect((change as { put: Area }).put.dismissedPairs).toEqual(['basil|mint']);
+  });
+
+  it('refuses an Area that is not there and something that is not a pair', () => {
+    expect(() => planSetPairHidden([], 'a', 'x|y', true, ctx)).toThrow('does not exist');
+    expect(() => planSetPairHidden([area({ deletedAt: 'x' })], 'a', 'x|y', true, ctx)).toThrow('does not exist');
+    expect(() => planSetPairHidden([area()], 'a', 'one', true, ctx)).toThrow('two guides');
+    expect(() => planSetPairHidden([area()], 'a', 'a|b|c', true, ctx)).toThrow('two guides');
   });
 });
