@@ -1,0 +1,416 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-aspca-animal-poison-control-onion": {
+      "prov:label": "ASPCA Animal Poison Control, Onion",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife": {
+      "prov:label": "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-uvah-and-coaker-1984-effect-of-mixed-cropping-on-some-insect-pests-of-carrots-and-onions-entomologia-experimentalis-et-applicata": {
+      "prov:label": "Uvah and Coaker 1984, Effect of mixed cropping on some insect pests of carrots and onions (Entomologia Experimentalis et Applicata)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-ramert-and-ekbom-1996-intercropping-as-a-management-strategy-against-carrot-rust-fly-agris-record-abstract-read": {
+      "prov:label": "Ramert and Ekbom 1996, Intercropping as a management strategy against carrot rust fly (AGRIS record, abstract read)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-penn-state-extension-herb-garden-plants-dill-updated-2026-04-22": {
+      "prov:label": "Penn State Extension, Herb Garden Plants: Dill (updated 2026-04-22)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers": {
+      "prov:label": "Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-henderson-county-master-gardeners-texas-a-m-agrilife-extension-plant-library-collard-greens": {
+      "prov:label": "Henderson County Master Gardeners (Texas A&M AgriLife Extension), Plant library: Collard greens",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-texas-agricultural-extension-service-herb-companion-chart-data-courtesy-as-credited-in-the-uf-ifas-manatee-chart-not-read-at-source": {
+      "prov:label": "Texas Agricultural Extension Service, herb companion chart (data courtesy, as credited in the UF/IFAS Manatee chart; not read at source)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:claim-good-dill": {
+      "prov:label": "good neighbour: dill",
+      "plantdash:evidence": "documented",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-collards": {
+      "prov:label": "good neighbour: collards",
+      "plantdash:evidence": "documented",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-kale": {
+      "prov:label": "good neighbour: kale",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-heat-set-tomato": {
+      "prov:label": "good neighbour: heat-set-tomato",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-sweet-pepper": {
+      "prov:label": "good neighbour: sweet-pepper",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-datil-pepper": {
+      "prov:label": "good neighbour: datil-pepper",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-strawberry": {
+      "prov:label": "good neighbour: strawberry",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-bad-garden-sage": {
+      "prov:label": "bad neighbour: garden-sage",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-carrot": {
+      "prov:label": "good neighbour: carrot",
+      "plantdash:evidence": "documented",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-beet": {
+      "prov:label": "good neighbour: beet",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-lettuce": {
+      "prov:label": "good neighbour: lettuce",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-celery": {
+      "prov:label": "good neighbour: celery",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-cucumber": {
+      "prov:label": "good neighbour: cucumber",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-spinach": {
+      "prov:label": "good neighbour: spinach",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-squash": {
+      "prov:label": "good neighbour: squash",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-turnip": {
+      "prov:label": "good neighbour: turnip",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-lavender": {
+      "prov:label": "good neighbour: lavender",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-summer-savory": {
+      "prov:label": "good neighbour: summer savory",
+      "plantdash:evidence": "documented",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-bad-asparagus": {
+      "prov:label": "bad neighbour: asparagus",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-bad-beans": {
+      "prov:label": "bad neighbour: beans",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-bad-peas": {
+      "prov:label": "bad neighbour: peas",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id1": {
+      "prov:generatedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife",
+      "prov:usedEntity": "plantdash:src-texas-agricultural-extension-service-herb-companion-chart-data-courtesy-as-credited-in-the-uf-ifas-manatee-chart-not-read-at-source"
+    },
+    "_:id4": {
+      "prov:generatedEntity": "plantdash:claim-good-dill",
+      "prov:usedEntity": "plantdash:src-penn-state-extension-herb-garden-plants-dill-updated-2026-04-22"
+    },
+    "_:id5": {
+      "prov:generatedEntity": "plantdash:claim-good-dill",
+      "prov:usedEntity": "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers"
+    },
+    "_:id7": {
+      "prov:generatedEntity": "plantdash:claim-good-collards",
+      "prov:usedEntity": "plantdash:src-henderson-county-master-gardeners-texas-a-m-agrilife-extension-plant-library-collard-greens"
+    },
+    "_:id8": {
+      "prov:generatedEntity": "plantdash:claim-good-collards",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id10": {
+      "prov:generatedEntity": "plantdash:claim-good-kale",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id12": {
+      "prov:generatedEntity": "plantdash:claim-good-heat-set-tomato",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id14": {
+      "prov:generatedEntity": "plantdash:claim-good-sweet-pepper",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id16": {
+      "prov:generatedEntity": "plantdash:claim-good-datil-pepper",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id18": {
+      "prov:generatedEntity": "plantdash:claim-good-strawberry",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id20": {
+      "prov:generatedEntity": "plantdash:claim-bad-garden-sage",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id22": {
+      "prov:generatedEntity": "plantdash:claim-good-carrot",
+      "prov:usedEntity": "plantdash:src-uvah-and-coaker-1984-effect-of-mixed-cropping-on-some-insect-pests-of-carrots-and-onions-entomologia-experimentalis-et-applicata"
+    },
+    "_:id23": {
+      "prov:generatedEntity": "plantdash:claim-good-carrot",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id25": {
+      "prov:generatedEntity": "plantdash:claim-good-beet",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id27": {
+      "prov:generatedEntity": "plantdash:claim-good-lettuce",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id29": {
+      "prov:generatedEntity": "plantdash:claim-good-celery",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id31": {
+      "prov:generatedEntity": "plantdash:claim-good-cucumber",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id33": {
+      "prov:generatedEntity": "plantdash:claim-good-spinach",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id35": {
+      "prov:generatedEntity": "plantdash:claim-good-squash",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id37": {
+      "prov:generatedEntity": "plantdash:claim-good-turnip",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id39": {
+      "prov:generatedEntity": "plantdash:claim-good-lavender",
+      "prov:usedEntity": "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers"
+    },
+    "_:id41": {
+      "prov:generatedEntity": "plantdash:claim-good-summer-savory",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id42": {
+      "prov:generatedEntity": "plantdash:claim-good-summer-savory",
+      "prov:usedEntity": "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers"
+    },
+    "_:id44": {
+      "prov:generatedEntity": "plantdash:claim-bad-asparagus",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id46": {
+      "prov:generatedEntity": "plantdash:claim-bad-beans",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id48": {
+      "prov:generatedEntity": "plantdash:claim-bad-peas",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    }
+  },
+  "activity": {
+    "plantdash:extract-short-day-onion": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id2": {
+      "prov:activity": "plantdash:extract-short-day-onion",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id3": {
+      "prov:entity": "plantdash:claim-good-dill",
+      "prov:activity": "plantdash:extract-short-day-onion"
+    },
+    "_:id6": {
+      "prov:entity": "plantdash:claim-good-collards",
+      "prov:activity": "plantdash:extract-short-day-onion"
+    },
+    "_:id9": {
+      "prov:entity": "plantdash:claim-good-kale",
+      "prov:activity": "plantdash:extract-short-day-onion"
+    },
+    "_:id11": {
+      "prov:entity": "plantdash:claim-good-heat-set-tomato",
+      "prov:activity": "plantdash:extract-short-day-onion"
+    },
+    "_:id13": {
+      "prov:entity": "plantdash:claim-good-sweet-pepper",
+      "prov:activity": "plantdash:extract-short-day-onion"
+    },
+    "_:id15": {
+      "prov:entity": "plantdash:claim-good-datil-pepper",
+      "prov:activity": "plantdash:extract-short-day-onion"
+    },
+    "_:id17": {
+      "prov:entity": "plantdash:claim-good-strawberry",
+      "prov:activity": "plantdash:extract-short-day-onion"
+    },
+    "_:id19": {
+      "prov:entity": "plantdash:claim-bad-garden-sage",
+      "prov:activity": "plantdash:extract-short-day-onion"
+    },
+    "_:id21": {
+      "prov:entity": "plantdash:claim-good-carrot",
+      "prov:activity": "plantdash:extract-short-day-onion"
+    },
+    "_:id24": {
+      "prov:entity": "plantdash:claim-good-beet",
+      "prov:activity": "plantdash:extract-short-day-onion"
+    },
+    "_:id26": {
+      "prov:entity": "plantdash:claim-good-lettuce",
+      "prov:activity": "plantdash:extract-short-day-onion"
+    },
+    "_:id28": {
+      "prov:entity": "plantdash:claim-good-celery",
+      "prov:activity": "plantdash:extract-short-day-onion"
+    },
+    "_:id30": {
+      "prov:entity": "plantdash:claim-good-cucumber",
+      "prov:activity": "plantdash:extract-short-day-onion"
+    },
+    "_:id32": {
+      "prov:entity": "plantdash:claim-good-spinach",
+      "prov:activity": "plantdash:extract-short-day-onion"
+    },
+    "_:id34": {
+      "prov:entity": "plantdash:claim-good-squash",
+      "prov:activity": "plantdash:extract-short-day-onion"
+    },
+    "_:id36": {
+      "prov:entity": "plantdash:claim-good-turnip",
+      "prov:activity": "plantdash:extract-short-day-onion"
+    },
+    "_:id38": {
+      "prov:entity": "plantdash:claim-good-lavender",
+      "prov:activity": "plantdash:extract-short-day-onion"
+    },
+    "_:id40": {
+      "prov:entity": "plantdash:claim-good-summer-savory",
+      "prov:activity": "plantdash:extract-short-day-onion"
+    },
+    "_:id43": {
+      "prov:entity": "plantdash:claim-bad-asparagus",
+      "prov:activity": "plantdash:extract-short-day-onion"
+    },
+    "_:id45": {
+      "prov:entity": "plantdash:claim-bad-beans",
+      "prov:activity": "plantdash:extract-short-day-onion"
+    },
+    "_:id47": {
+      "prov:entity": "plantdash:claim-bad-peas",
+      "prov:activity": "plantdash:extract-short-day-onion"
+    }
+  }
+}

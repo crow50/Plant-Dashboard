@@ -1,0 +1,128 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-uf-ifas-gardening-solutions-roselle": {
+      "prov:label": "UF/IFAS Gardening Solutions, Roselle",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-extension-st-lucie-county-roselle-in-florida-a-heat-tolerant-superfood": {
+      "prov:label": "UF/IFAS Extension St. Lucie County, Roselle in Florida: A Heat-Tolerant Superfood",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-aspca-animal-poison-control-hibiscus-genus-reference": {
+      "prov:label": "ASPCA Animal Poison Control, Hibiscus (genus reference)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-roselle-intercropping-studies-experimental-agriculture-nigerian-and-ethiopian-trials-sudan-agroforestry-seen-in-search-results": {
+      "prov:label": "Roselle intercropping studies (Experimental Agriculture, Nigerian and Ethiopian trials, Sudan agroforestry; seen in search results)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-ashs-2015-and-2016-conference-abstracts-chaya-intercropped-with-roselle-in-quintana-roo-read-in-search-results-pages-now-unavailable": {
+      "prov:label": "ASHS 2015 and 2016 conference abstracts, chaya intercropped with roselle in Quintana Roo (read in search results; pages now unavailable)",
+      "plantdash:tier": "middle"
+    },
+    "plantdash:claim-good-cowpea": {
+      "prov:label": "good neighbour: cowpea",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-bad-chaya": {
+      "prov:label": "bad neighbour: chaya",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.5",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-groundnut": {
+      "prov:label": "good neighbour: groundnut",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-bad-millet-and-sorghum": {
+      "prov:label": "bad neighbour: millet and sorghum",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-bad-common-bean": {
+      "prov:label": "bad neighbour: common bean",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    }
+  },
+  "activity": {
+    "plantdash:extract-roselle": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id1": {
+      "prov:activity": "plantdash:extract-roselle",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id2": {
+      "prov:entity": "plantdash:claim-good-cowpea",
+      "prov:activity": "plantdash:extract-roselle"
+    },
+    "_:id4": {
+      "prov:entity": "plantdash:claim-bad-chaya",
+      "prov:activity": "plantdash:extract-roselle"
+    },
+    "_:id6": {
+      "prov:entity": "plantdash:claim-good-groundnut",
+      "prov:activity": "plantdash:extract-roselle"
+    },
+    "_:id8": {
+      "prov:entity": "plantdash:claim-bad-millet-and-sorghum",
+      "prov:activity": "plantdash:extract-roselle"
+    },
+    "_:id10": {
+      "prov:entity": "plantdash:claim-bad-common-bean",
+      "prov:activity": "plantdash:extract-roselle"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id3": {
+      "prov:generatedEntity": "plantdash:claim-good-cowpea",
+      "prov:usedEntity": "plantdash:src-roselle-intercropping-studies-experimental-agriculture-nigerian-and-ethiopian-trials-sudan-agroforestry-seen-in-search-results"
+    },
+    "_:id5": {
+      "prov:generatedEntity": "plantdash:claim-bad-chaya",
+      "prov:usedEntity": "plantdash:src-ashs-2015-and-2016-conference-abstracts-chaya-intercropped-with-roselle-in-quintana-roo-read-in-search-results-pages-now-unavailable"
+    },
+    "_:id7": {
+      "prov:generatedEntity": "plantdash:claim-good-groundnut",
+      "prov:usedEntity": "plantdash:src-roselle-intercropping-studies-experimental-agriculture-nigerian-and-ethiopian-trials-sudan-agroforestry-seen-in-search-results"
+    },
+    "_:id9": {
+      "prov:generatedEntity": "plantdash:claim-bad-millet-and-sorghum",
+      "prov:usedEntity": "plantdash:src-roselle-intercropping-studies-experimental-agriculture-nigerian-and-ethiopian-trials-sudan-agroforestry-seen-in-search-results"
+    },
+    "_:id11": {
+      "prov:generatedEntity": "plantdash:claim-bad-common-bean",
+      "prov:usedEntity": "plantdash:src-roselle-intercropping-studies-experimental-agriculture-nigerian-and-ethiopian-trials-sudan-agroforestry-seen-in-search-results"
+    }
+  }
+}
