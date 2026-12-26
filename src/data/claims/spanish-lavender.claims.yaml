@@ -1,0 +1,10 @@
+# Claims behind the spanish-lavender guide (issue #106), from docs/guides/crosscheck/spanish-lavender.md.
+# Only what a source that was read says is recorded.
+guide: spanish-lavender
+region: { state: FL, zone: 9b }
+sources:
+  blog0: "UF/IFAS Extension Pasco County, Spice Up Your Life: A Beginners Guide to Growing Lavender"
+  ncsu2: "NC State Extension Gardener Plant Toolbox, Lavandula stoechas"
+claims:
+  zones.min: { blog0: "8a", ncsu2: "8a" }
+  zones.max: { blog0: "11b", ncsu2: "9b" }

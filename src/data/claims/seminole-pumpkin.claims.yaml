@@ -1,0 +1,12 @@
+# Claims behind the seminole-pumpkin guide (issue #106), from docs/guides/crosscheck/seminole-pumpkin.md.
+# Only what a source that was read says is recorded.
+guide: seminole-pumpkin
+region: { state: FL, zone: 9b }
+sources:
+  gs0: "UF/IFAS Gardening Solutions, Seminole Pumpkin"
+  blog1: "UF/IFAS Extension Hillsborough County, Growing Seminole Pumpkin in Florida"
+  blog2: "UF/IFAS Extension Polk County, Something to Talk About: Seminole Pumpkins!"
+claims:
+  spacing: { gs0: 48, blog1: { value: 36, note: "3 ft mounds" } }
+  plantingWindows.0.months: { gs0: { value: [2, 3, 4], note: "north and central Florida" }, blog1: [3, 4, 5, 6], blog2: { value: [3, 4], note: "optimal months" } }
+  minTempF: { blog2: { value: 32, note: "freezing weather not tolerated" } }

@@ -1,0 +1,59 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "aspca2",
+      "tier": 0.7,
+      "regionFit": 0.4,
+      "prior": 0.28,
+      "reliability": 1,
+      "weight": 0.28,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "toxicity.pets.status",
+      "kind": "category",
+      "guideValue": "none-found",
+      "merged": [],
+      "pick": "none-found",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "aspca2",
+          "value": "none-found",
+          "weight": 0.28,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "aspca2",
+        "name": "ASPCA Animal Poison Control, Dill",
+        "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/dill",
+        "publisher": "ASPCA",
+        "tier": "garden-or-database",
+        "region": {
+          "state": "US"
+        },
+        "accessed": "2026-12-24"
+      }
+    ],
+    "claims": [
+      {
+        "source": "aspca2",
+        "object": "toxicity.pets.status",
+        "value": "none-found"
+      }
+    ]
+  }
+}

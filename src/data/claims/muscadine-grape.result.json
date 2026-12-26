@@ -1,0 +1,88 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "aspca1",
+      "tier": 0.3,
+      "regionFit": 0.4,
+      "prior": 0.12,
+      "reliability": 1,
+      "weight": 0.12,
+      "counted": 1
+    },
+    {
+      "id": "s2",
+      "tier": 0.3,
+      "regionFit": 0.4,
+      "prior": 0.12,
+      "reliability": 1,
+      "weight": 0.12,
+      "counted": 1
+    }
+  ],
+  "objects": [
+    {
+      "id": "toxicity.pets.status",
+      "kind": "category",
+      "guideValue": "reported",
+      "merged": [],
+      "pick": "reported",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "aspca1",
+          "value": "reported",
+          "weight": 0.12,
+          "agrees": true
+        },
+        {
+          "source": "s2",
+          "value": "reported",
+          "weight": 0.12,
+          "agrees": true
+        }
+      ],
+      "flags": []
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "aspca1",
+        "name": "ASPCApro, Toxic Component in Grapes and Raisins Identified",
+        "url": "https://www.aspcapro.org/resource/toxic-component-grapes-and-raisins-identified",
+        "tier": "other",
+        "region": {
+          "state": "INT"
+        },
+        "accessed": "2026-12-24"
+      },
+      {
+        "id": "s2",
+        "name": "Cornell University College of Veterinary Medicine, Grape and raisin toxicity",
+        "url": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/grape-and-raisin-toxicity",
+        "tier": "other",
+        "region": {
+          "state": "INT"
+        },
+        "accessed": "2026-12-24"
+      }
+    ],
+    "claims": [
+      {
+        "source": "aspca1",
+        "object": "toxicity.pets.status",
+        "value": "reported",
+        "note": "grapes, dogs"
+      },
+      {
+        "source": "s2",
+        "object": "toxicity.pets.status",
+        "value": "reported",
+        "note": "grapes, dogs"
+      }
+    ]
+  }
+}

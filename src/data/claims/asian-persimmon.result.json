@@ -1,0 +1,84 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "ifas2",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "soilPh.min",
+      "kind": "number",
+      "guideValue": 6,
+      "merged": [],
+      "pick": 6,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ifas2",
+          "value": 6,
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "soilPh.max",
+      "kind": "number",
+      "guideValue": 7,
+      "merged": [],
+      "pick": 7,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ifas2",
+          "value": 7,
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "ifas2",
+        "name": "UF/IFAS Ask IFAS HS1389, Japanese Persimmon Production Areas and Suitability",
+        "url": "https://ask.ifas.ufl.edu/publication/HS1389",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-24"
+      }
+    ],
+    "claims": [
+      {
+        "source": "ifas2",
+        "object": "soilPh.min",
+        "value": 6
+      },
+      {
+        "source": "ifas2",
+        "object": "soilPh.max",
+        "value": 7
+      }
+    ]
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "blog1",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "zones.min",
+      "kind": "category",
+      "guideValue": "8a",
+      "merged": [],
+      "pick": "8a",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "blog1",
+          "value": "8a",
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "zones.max",
+      "kind": "category",
+      "guideValue": "10b",
+      "merged": [],
+      "pick": "10b",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "blog1",
+          "value": "10b",
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "blog1",
+        "name": "UF/IFAS Extension Hernando County, American Beautyberry (2021)",
+        "url": "https://blogs.ifas.ufl.edu/hernandoco/2021/11/05/american-beautyberry-an-easy-grow-beauty-and-biodiversity-knock-out/",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-24"
+      }
+    ],
+    "claims": [
+      {
+        "source": "blog1",
+        "object": "zones.min",
+        "value": "8a"
+      },
+      {
+        "source": "blog1",
+        "object": "zones.max",
+        "value": "10b"
+      }
+    ]
+  }
+}

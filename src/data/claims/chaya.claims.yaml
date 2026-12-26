@@ -1,0 +1,8 @@
+# Claims behind the chaya guide (issue #106), from docs/guides/crosscheck/chaya.md.
+# Only what a source that was read says is recorded.
+guide: chaya
+region: { state: FL, zone: 9b }
+sources:
+  ext0: "UF/IFAS Extension Manatee County, The Garden Bench \u2014 Tropical Spinach (Jan 2025)"
+claims:
+  toxicity.people.status: { ext0: { value: "reported", note: "raw leaves contain hydrocyanic acid" } }

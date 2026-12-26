@@ -1,0 +1,10 @@
+# Claims behind the mulberry guide (issue #106), from docs/guides/crosscheck/mulberry.md.
+# Only what a source that was read says is recorded.
+guide: mulberry
+region: { state: FL, zone: 9b }
+sources:
+  gs0: "UF/IFAS Gardening Solutions, Mulberry"
+  aspca3: "ASPCA Animal Poison Control, Mulberry Tree"
+claims:
+  toxicity.people.status: { gs0: { value: "reported", note: "milky sap can cause skin rashes" } }
+  toxicity.pets.status: { aspca3: "none-found" }

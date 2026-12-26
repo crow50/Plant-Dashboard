@@ -1,0 +1,60 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "ext0",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "toxicity.people.status",
+      "kind": "category",
+      "guideValue": "reported",
+      "merged": [],
+      "pick": "reported",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ext0",
+          "value": "reported",
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "ext0",
+        "name": "UF/IFAS Extension Manatee County, The Garden Bench — Tropical Spinach (Jan 2025)",
+        "url": "https://sfyl.ifas.ufl.edu/media/sfylifasufledu/manatee/docs/pdfs/master-gardners/newsletters/January-2025--The-Garden-Bench-(2).pdf",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-24"
+      }
+    ],
+    "claims": [
+      {
+        "source": "ext0",
+        "object": "toxicity.people.status",
+        "value": "reported",
+        "note": "raw leaves contain hydrocyanic acid"
+      }
+    ]
+  }
+}

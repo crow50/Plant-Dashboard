@@ -1,0 +1,60 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "s1",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "toxicity.people.status",
+      "kind": "category",
+      "guideValue": "reported",
+      "merged": [],
+      "pick": "reported",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "s1",
+          "value": "reported",
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "s1",
+        "name": "UF/IFAS Plant Directory, Sambucus nigra subsp. canadensis",
+        "url": "https://plant-directory.ifas.ufl.edu/plant-directory/sambucus-nigra-subsp-canadensis/",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-24"
+      }
+    ],
+    "claims": [
+      {
+        "source": "s1",
+        "object": "toxicity.people.status",
+        "value": "reported",
+        "note": "berries toxic raw, edible cooked"
+      }
+    ]
+  }
+}

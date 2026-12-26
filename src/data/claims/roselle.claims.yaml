@@ -1,0 +1,10 @@
+# Claims behind the roselle guide (issue #106), from docs/guides/crosscheck/roselle.md.
+# Only what a source that was read says is recorded.
+guide: roselle
+region: { state: FL, zone: 9b }
+sources:
+  gs0: "UF/IFAS Gardening Solutions, Roselle"
+  blog1: "UF/IFAS Extension St. Lucie County, Roselle in Florida: A Heat-Tolerant Superfood"
+claims:
+  zones.min: { gs0: "9a", blog1: "9a" }
+  zones.max: { gs0: "10b", blog1: "10b" }

@@ -1,0 +1,111 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "ext1",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "zones.min",
+      "kind": "category",
+      "guideValue": "8a",
+      "merged": [],
+      "pick": "8a",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ext1",
+          "value": "8a",
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "zones.max",
+      "kind": "category",
+      "guideValue": "10b",
+      "merged": [],
+      "pick": "10b",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ext1",
+          "value": "10b",
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "spacing",
+      "kind": "number",
+      "guideValue": 180,
+      "merged": [],
+      "pick": 210,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ext1",
+          "value": 210,
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source",
+        "differs-from-guide"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "ext1",
+        "name": "UF/IFAS Extension Santa Rosa County, Satsuma Mandarin",
+        "url": "https://sfyl.ifas.ufl.edu/media/sfylifasufledu/santa-rosa/docs/pdfs/demo-garden-3/Satsuma-Mandarin.pdf",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-24"
+      }
+    ],
+    "claims": [
+      {
+        "source": "ext1",
+        "object": "zones.min",
+        "value": "8a"
+      },
+      {
+        "source": "ext1",
+        "object": "zones.max",
+        "value": "10b"
+      },
+      {
+        "source": "ext1",
+        "object": "spacing",
+        "value": 210,
+        "note": "15 to 20 ft, midpoint"
+      }
+    ]
+  }
+}

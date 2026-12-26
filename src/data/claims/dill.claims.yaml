@@ -1,0 +1,8 @@
+# Claims behind the dill guide (issue #106), from docs/guides/crosscheck/dill.md.
+# Only what a source that was read says is recorded.
+guide: dill
+region: { state: FL, zone: 9b }
+sources:
+  aspca2: "ASPCA Animal Poison Control, Dill"
+claims:
+  toxicity.pets.status: { aspca2: "none-found" }

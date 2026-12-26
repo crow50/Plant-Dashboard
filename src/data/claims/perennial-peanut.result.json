@@ -1,0 +1,84 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "blog0",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "soilPh.min",
+      "kind": "number",
+      "guideValue": 5.8,
+      "merged": [],
+      "pick": 5.8,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "blog0",
+          "value": 5.8,
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "soilPh.max",
+      "kind": "number",
+      "guideValue": 7,
+      "merged": [],
+      "pick": 7,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "blog0",
+          "value": 7,
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "blog0",
+        "name": "UF/IFAS Extension Gulf County, Perennial Peanut (2016)",
+        "url": "https://blogs.ifas.ufl.edu/gulfco/2016/09/16/perennial-peanut-a-great-choice-for-panhandle-pastures-and-landscapes/",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-24"
+      }
+    ],
+    "claims": [
+      {
+        "source": "blog0",
+        "object": "soilPh.min",
+        "value": 5.8
+      },
+      {
+        "source": "blog0",
+        "object": "soilPh.max",
+        "value": 7
+      }
+    ]
+  }
+}

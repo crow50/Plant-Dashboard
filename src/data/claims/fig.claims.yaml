@@ -1,0 +1,8 @@
+# Claims behind the fig guide (issue #106), from docs/guides/crosscheck/fig.md.
+# Only what a source that was read says is recorded.
+guide: fig
+region: { state: FL, zone: 9b }
+sources:
+  gs0: "UF/IFAS Gardening Solutions, Figs"
+claims:
+  minTempF: { gs0: 18 }

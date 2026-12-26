@@ -1,0 +1,10 @@
+# Claims behind the satsuma-mandarin guide (issue #106), from docs/guides/crosscheck/satsuma-mandarin.md.
+# Only what a source that was read says is recorded.
+guide: satsuma-mandarin
+region: { state: FL, zone: 9b }
+sources:
+  ext1: "UF/IFAS Extension Santa Rosa County, Satsuma Mandarin"
+claims:
+  zones.min: { ext1: "8a" }
+  zones.max: { ext1: "10b" }
+  spacing: { ext1: { value: 210, note: "15 to 20 ft, midpoint" } }
