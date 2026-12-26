@@ -10,6 +10,7 @@ const read = (path: string) => readFileSync(path, 'utf8');
 const dir = 'src/data/claims';
 const guides = readdirSync(dir).filter(f => f.endsWith('.claims.yaml')).map(f => f.replace('.claims.yaml', ''));
 const slug = (text: string) => text.replace(/[. /]/g, '-');
+const sourceId = (name: string) => `plantdash:src-${name.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase()}`;
 
 type Relation = Record<string, Record<string, string>>;
 
@@ -23,7 +24,11 @@ describe.each(guides)('%s', guide => {
   const prov = JSON.parse(read(`${dir}/${guide}.prov.json`)) as Record<string, Record<string, unknown>> & { wasDerivedFrom: Relation; wasGeneratedBy: Relation; used: Relation };
 
   it('has a result that is what the claims give now (run npm run truth)', () => {
-    expect(JSON.parse(read(`${dir}/${guide}.result.json`))).toEqual(JSON.parse(JSON.stringify(result)));
+    // The date a source was read may move without changing anything here, so sources are matched by name alone.
+    const { input: stored, ...rest } = JSON.parse(read(`${dir}/${guide}.result.json`));
+    expect(rest).toEqual(JSON.parse(JSON.stringify(result)));
+    expect(stored.claims).toEqual(input.claims);
+    expect(stored.sources.map((s: { name: string }) => s.name)).toEqual(input.sources.map(s => s.name));
   });
 
   it('has a report that is what the result gives now (run npm run truth)', () => {
@@ -43,13 +48,15 @@ describe.each(guides)('%s', guide => {
   it('records every source with a retrieval and every claim as derived from its source', () => {
     const derivations = Object.values(prov.wasDerivedFrom);
     for (const source of input.sources) {
-      expect(prov.entity[`plantdash:source-${source.id}`], source.id).toBeDefined();
-      expect(prov.activity[`plantdash:retrieval-${source.id}`], source.id).toBeDefined();
+      const id = sourceId(source.name);
+      expect(prov.entity[id], id).toBeDefined();
+      expect(prov.activity[id.replace('src-', 'retrieval-src-')], source.id).toBeDefined();
     }
     for (const claim of input.claims) {
       const id = `plantdash:claim-${claim.source}--${slug(claim.object)}`;
       expect(prov.entity[id], id).toBeDefined();
-      expect(derivations.some(d => d['prov:generatedEntity'] === id && d['prov:usedEntity'] === `plantdash:source-${claim.source}`), `${id} derived from its source`).toBe(true);
+      const from = sourceId(input.sources.find(s => s.id === claim.source)!.name);
+      expect(derivations.some(d => d['prov:generatedEntity'] === id && d['prov:usedEntity'] === from), `${id} derived from its source`).toBe(true);
     }
   });
 
@@ -69,7 +76,8 @@ describe.each(guides)('%s', guide => {
 
   it('records a copy declared in the claims as a derivation between the two sources', () => {
     for (const source of input.sources.filter(s => s.derivedFrom)) {
-      expect(Object.values(prov.wasDerivedFrom).some(d => d['prov:generatedEntity'] === `plantdash:source-${source.id}` && d['prov:usedEntity'] === `plantdash:source-${source.derivedFrom}`)).toBe(true);
+      const original = source.derivedFrom!.startsWith('external:') ? source.derivedFrom!.slice(9) : input.sources.find(s => s.id === source.derivedFrom)!.name;
+      expect(Object.values(prov.wasDerivedFrom).some(d => d['prov:generatedEntity'] === sourceId(source.name) && d['prov:usedEntity'] === sourceId(original))).toBe(true);
     }
   });
 });
@@ -84,5 +92,39 @@ describe('reading the guide', () => {
     expect(monthsOf({ from: 12, to: 2 })).toEqual([1, 2, 12]);
     expect(monthsOf({ from: 4, to: 5 })).toEqual([4, 5]);
     expect(monthsOf({ from: 3, to: 3 })).toEqual([3]);
+  });
+});
+
+describe('a claims file that leans on the guide', () => {
+  const guide = `
+sources:
+  - { name: UF figs, url: "https://gardeningsolutions.ifas.ufl.edu/figs", accessed: 2026-12-24 }
+  - { name: A copy, url: "https://example.com/figs", tier: middle, derivedFrom: UF figs }
+  - { name: Chart one, url: "https://plants.ces.ncsu.edu/a", derivedFrom: An unread chart }
+  - { name: Chart two, url: "https://extension.psu.edu/b", derivedFrom: An unread chart }
+spacing: 180
+`;
+  const claims = `
+guide: fig
+region: { state: FL }
+sources: { uf: UF figs, copy: A copy, one: Chart one, two: Chart two }
+claims:
+  spacing: { uf: 180, copy: 120, one: 100, two: 100 }
+`;
+  const config = read(`${dir}/truth.config.yaml`);
+  const files: Record<string, string> = { 'src/data/claims/fig.claims.yaml': claims, 'src/data/claims/truth.config.yaml': config, 'src/data/guides/fig.yaml': guide };
+  const { input } = loadInput('fig', path => files[path]);
+
+  it("takes each source's address, date, tier and region from the guide and the domain table", () => {
+    expect(input.sources[0]).toMatchObject({ tier: 'region-extension', region: { state: 'FL' }, accessed: '2026-12-24' });
+    expect(input.sources[1]).toMatchObject({ tier: 'nursery-or-grower', region: { state: 'INT' }, derivedFrom: 'uf' });
+    expect(input.sources[2]).toMatchObject({ tier: 'other-extension', region: { state: 'NC' }, derivedFrom: 'external:An unread chart' });
+    expect(input.objects).toEqual([{ id: 'spacing', kind: 'number', guideValue: 180 }]);
+  });
+
+  it('counts a copy with its original, and two copies of an unread original once', () => {
+    const [spacing] = discover(input).objects;
+    expect(spacing.voters.map(v => v.source)).toEqual(['uf', 'one']);
+    expect(spacing.merged).toEqual([{ source: 'copy', into: 'uf' }, { source: 'two', into: 'one' }]);
   });
 });

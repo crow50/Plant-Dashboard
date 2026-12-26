@@ -33,5 +33,28 @@
         "single-source"
       ]
     }
-  ]
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "aspca-milkweed",
+        "name": "ASPCA Animal Poison Control, Milkweed",
+        "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/milkweed",
+        "publisher": "ASPCA",
+        "tier": "garden-or-database",
+        "region": {
+          "state": "US"
+        },
+        "accessed": "2026-12-26"
+      }
+    ],
+    "claims": [
+      {
+        "source": "aspca-milkweed",
+        "object": "toxicity.pets.status",
+        "value": "reported",
+        "evidence": "Toxic to dogs, cats and horses (Asclepias species)"
+      }
+    ]
+  }
 }

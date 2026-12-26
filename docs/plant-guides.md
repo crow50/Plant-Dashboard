@@ -99,3 +99,21 @@ source, no source, a tie, or a guide value other than the pick. After a run, a s
 the picks shows a reliability below 1; one that speaks to few fields stays near its prior.
 
 To add a guide: write its claims file from the cross-check table, then run both commands and commit the outputs.
+The short form names the guide's own sources, so nothing is recorded twice:
+
+```yaml
+guide: fig
+region: { state: FL, zone: 9b }
+sources:                       # short id: the source's name in the guide's `sources`
+  gs: "UF/IFAS Gardening Solutions, Figs"
+claims:                        # field (its path in the guide): what each source says
+  minTempF: { gs: 18 }
+```
+
+Address, date read and `derivedFrom` come from the guide. Tier and region come from the web address, by the
+`domains` table in `truth.config.yaml`; a source can override them (`{ name: ..., tier: ..., region: { state: FL } }`).
+A list of months is written `[12, 1, 2]`. Record only what a source that was read says.
+
+**Neighbour claims** are not copied into claims files. `src/guides/truth/neighbours.ts` scores them straight from the
+guides' `companions`, `badNeighbours` and `otherNeighbours` (issue #82), one question per pair of guides. Nothing from
+that run is checked in; its PROV record is the companion one in `src/data/companions/`, whose source ids match these.

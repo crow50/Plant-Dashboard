@@ -9,8 +9,9 @@ Activities: retrieval of a source, extraction of its claims, the truth finding r
 Agents: the drafting agent and the truth finding script (software), the owner (person).
 """
 import json
+import re
 import sys
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 import yaml
@@ -30,10 +31,15 @@ def slug(text):
     return str(text).replace(".", "-").replace(" ", "-").replace("/", "-")
 
 
+def source_id(name):
+    """The id a source has in every PROV record here, companion ones included (scripts/companions/write_prov.py)."""
+    return "src-" + re.sub(r"[^A-Za-z0-9]+", "-", str(name)).strip("-").lower()
+
+
 def main(guide):
     root = Path(__file__).resolve().parents[2]
-    claims_file = yaml.safe_load((root / f"src/data/claims/{guide}.claims.yaml").read_text())
     result = json.loads((root / f"src/data/claims/{guide}.result.json").read_text())
+    claims_file = result["input"]
     config = yaml.safe_load((root / "src/data/claims/truth.config.yaml").read_text())
     guide_file = yaml.safe_load((root / f"src/data/guides/{guide}.yaml").read_text())
 
@@ -58,25 +64,39 @@ def main(guide):
     by_source = {}
     for source in claims_file["sources"]:
         sid = source["id"]
-        entity = doc.entity(f"plantdash:source-{sid}", {
+        named = source_id(source["name"])
+        entity = doc.entity(f"plantdash:{named}", {
             "prov:type": "schema:WebPage",
             "prov:label": source["name"],
-            "schema:url": source["url"],
+            "schema:url": source.get("url", ""),
             "schema:publisher": source.get("publisher", ""),
             "plantdash:tier": source["tier"],
             "plantdash:region": source["region"]["state"],
         })
-        retrieval = doc.activity(f"plantdash:retrieval-{sid}", None, at(source["accessed"]), {"prov:type": "plantdash:Retrieval"})
+        accessed = date.fromisoformat(str(source["accessed"])) if source.get("accessed") else None
+        when = at(accessed) if accessed else None
+        retrieval = doc.activity(f"plantdash:retrieval-{named}", None, when, {"prov:type": "plantdash:Retrieval"})
         doc.used(retrieval, entity, other_attributes={"prov:type": "plantdash:read"})
-        extraction = doc.activity(f"plantdash:extraction-{sid}", None, at(source["accessed"]), {"prov:type": "plantdash:Extraction"})
+        extraction = doc.activity(f"plantdash:extraction-{named}", None, when, {"prov:type": "plantdash:Extraction"})
         doc.used(extraction, entity)
         doc.wasAssociatedWith(extraction, drafter)
         by_source[sid] = {"entity": entity, "extraction": extraction}
+    originals = {}
     for source in claims_file["sources"]:
-        if source.get("derivedFrom"):
-            # One source restating another: the pair counts as one vote where both speak.
-            doc.wasDerivedFrom(by_source[source["id"]]["entity"], by_source[source["derivedFrom"]]["entity"],
-                               other_attributes={"prov:type": "prov:Revision", "plantdash:declaredBy": "hand"})
+        original = source.get("derivedFrom")
+        if not original:
+            continue
+        if original.startswith("external:"):
+            # The original was not read; it is still the one thing its copies restate.
+            name = original[len("external:"):]
+            if name not in originals:
+                originals[name] = doc.entity(f"plantdash:{source_id(name)}", {"prov:label": name})
+            target = originals[name]
+        else:
+            target = by_source[original]["entity"]
+        # One source restating another: the pair counts as one vote where both speak.
+        doc.wasDerivedFrom(by_source[source["id"]]["entity"], target,
+                           other_attributes={"prov:type": "prov:Revision", "plantdash:declaredBy": "hand"})
 
     claim_entities = {}
     for claim in claims_file["claims"]:
