@@ -8,6 +8,7 @@ import Toxicity from '../guides/Toxicity';
 import type { BuiltInGuide } from '../guides/schema';
 import type { Recurrence, TaskKind } from '../db/records';
 import { CustomGuidePage } from './CustomGuidePages';
+import SourceCheck from './SourceCheck';
 import {
   everyText,
   factRows,
@@ -47,6 +48,7 @@ function Signed({ guide, section, title, children }: { guide: BuiltInGuide; sect
         {stampText(guide, section)}
         {guide.reviews[section] && `, at revision ${guide.reviews[section].revision}`}.
       </p>
+      <SourceCheck guideId={guide.id} section={section} />
       {children}
     </section>
   );

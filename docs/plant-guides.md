@@ -115,6 +115,9 @@ Address, date read and `derivedFrom` come from the guide. Tier and region come f
 A list of months is written `[12, 1, 2]`, and a figure worked out from a
 phrase as `{ value: 108, note: "midpoint of 8 to 10 ft" }`. Record only what a source that was read says.
 
+The same flags show on the guide's page in the app (Guides screen), under the section they concern: Facts,
+Feeding or Companions. The build works them out from the claims, so they are never out of date there.
+
 **Neighbour claims** are not copied into claims files. `src/guides/truth/neighbours.ts` scores them straight from the
 guides' `companions`, `badNeighbours` and `otherNeighbours` (issue #82), one question per pair of guides. Nothing from
 that run is checked in; its PROV record is the companion one in `src/data/companions/`, whose source ids match these.

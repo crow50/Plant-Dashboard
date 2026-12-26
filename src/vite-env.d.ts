@@ -12,6 +12,11 @@ interface ImportMetaEnv {
   readonly VITE_RELEASE?: string;
 }
 
+/** What truth finding wants a reviewer to look at, per guide (scripts/truthPlugin.ts). */
+declare module 'virtual:guide-checks' {
+  export const guideChecks: Record<string, import('./guides/truth/review').GuideReview>;
+}
+
 /** The built-in Plant Guides, checked and bundled by scripts/plantGuidesPlugin.ts. */
 declare module 'virtual:plant-guides' {
   export const plantGuides: import('./guides/schema').BuiltInGuide[];

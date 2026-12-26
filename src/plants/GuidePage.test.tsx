@@ -58,4 +58,14 @@ describe('the Guides screen', () => {
       cleanup();
     }
   }, 60_000);
+
+  it('shows the source check beside the section it concerns, and says when nothing was compared', () => {
+    at('/guides/lychee');
+    const facts = screen.getByRole('region', { name: 'Facts' });
+    expect(within(facts).getByRole('region', { name: 'Source check' }).textContent).toContain('Soil pH, highest');
+    expect(within(facts).getByRole('region', { name: 'Source check' }).textContent).toContain('A flag does not stop you signing off.');
+    cleanup();
+    at('/guides/blackberry');
+    expect(within(screen.getByRole('region', { name: 'Companions' })).getByRole('region', { name: 'Source check' }).textContent).toContain('do not agree');
+  });
 });
