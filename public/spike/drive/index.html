@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Drive sign-in test (temporary, issue #83)</title>
+    <link rel="stylesheet" href="drive.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Drive sign-in test</h1>
+      <p class="note">
+        Temporary, for <a href="https://github.com/crow50/Plant-Dashboard/issues/83">issue #83</a>. It touches only a file
+        called <code>plant-dashboard-spike.json</code> in this app's hidden Drive app-data folder, and keeps your client
+        ID and the last sign-in time on this device. It is deleted after the test.
+      </p>
+
+      <label for="client-id">Google OAuth client ID (Web application)</label>
+      <input id="client-id" autocomplete="off" spellcheck="false" placeholder="123456-abc.apps.googleusercontent.com" />
+
+      <h2>1. Sign in</h2>
+      <div class="row">
+        <button id="sign-in" type="button">Sign in (asks for consent)</button>
+        <button id="renew-quiet" type="button">Renew without asking</button>
+        <button id="renew-hint" type="button">Renew, same account</button>
+      </div>
+
+      <h2>2. A file in the app-data folder</h2>
+      <div class="row">
+        <button id="create" type="button">Create</button>
+        <button id="list" type="button">List</button>
+        <button id="read" type="button">Read</button>
+        <button id="update" type="button">Update</button>
+        <button id="remove" type="button">Delete</button>
+      </div>
+
+      <h2>3. Is the token still good?</h2>
+      <div class="row"><button id="check" type="button">Try it now</button></div>
+      <p id="status" class="note" role="status">Not signed in.</p>
+
+      <h2>Log</h2>
+      <div class="row"><button id="copy" type="button">Copy the log</button><button id="clear" type="button">Clear</button></div>
+      <pre id="log" aria-live="polite"></pre>
+    </main>
+    <script src="drive.js"></script>
+  </body>
+</html>

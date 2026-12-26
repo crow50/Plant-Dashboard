@@ -23,6 +23,17 @@
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-origin
 
+# The Drive sign-in test page (issue #83), temporary: the only place that loads Google's sign-in script and may
+# talk to Drive. Linked only from Settings, and gone when the test is done. Its COOP lets the sign-in popup talk back.
+# It is a directory (/spike/drive/) because a path with a dot is a file as far as the Worker is concerned (issue #188).
+/spike/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; script-src 'self' https://accounts.google.com; style-src 'self'; connect-src 'self' https://www.googleapis.com https://oauth2.googleapis.com https://accounts.google.com; frame-src https://accounts.google.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'
+  ! Cross-Origin-Opener-Policy
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  ! Cross-Origin-Resource-Policy
+  Cross-Origin-Resource-Policy: same-site
+
 /assets/*
   ! Cache-Control
   Cache-Control: public, max-age=0, must-revalidate
