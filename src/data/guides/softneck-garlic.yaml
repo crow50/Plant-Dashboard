@@ -41,10 +41,83 @@ sources:
     url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/garlic
     accessed: 2026-12-26
     note: N-propyl disulfide toxicity in dogs, cats, horses
+  - name: "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"
+    url: https://mail.growables.org/informationVeg/documents/CompanionGuideUF.pdf
+    accessed: 2026-12-26
+    tier: high
+    derivedFrom: "Texas Agricultural Extension Service, herb companion chart (data courtesy, as credited in the UF/IFAS Manatee chart; not read at source)"
+    note: "county extension charts; the herb chart is credited to the Texas Agricultural Extension Service, so herb rows are a copy and count once with it"
+  - name: "Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)"
+    url: https://extension.oregonstate.edu/sites/default/files/documents/12846/companion-herbs-flowers.pdf
+    accessed: 2026-12-26
+    tier: high
+    note: "one-page extension list of what each herb or flower enhances and repels; read 2026-12-26"
+  - name: "Henderson County Master Gardeners (Texas A&M AgriLife Extension), Plant library: Collard greens"
+    url: https://txmg.org/hendersonmg/plant-library/collard-greens/
+    accessed: 2026-12-26
+    tier: high
+    note: "county Master Gardener page, not an AgriLife publication; read 2026-12-26"
+  - name: "Zimbabwe trial, rape intercropped with garlic or onion against cabbage aphid (University of Zimbabwe repository; seen in search results)"
+    url: https://cris.library.msu.ac.zw/jspui/bitstream/11408/1623/1/Evaluation%20of%20Allium%20sativum%20and%20Allium%20cepa%20intercrops%20on%20the%20control%20of%20Brevicoryne%20brassicae.pdf
+    accessed: 2026-12-26
+    tier: middle
+    note: "university repository paper; peer-review status unclear; garlic or onion between rape cut aphids and leaf damage"
+  - name: "Plant Pest Research 2025, canola intercropped with garlic against diamondback moth (land equivalent ratio 1.19 to 1.42; seen in search results)"
+    url: https://iprj.guilan.ac.ir/article_9268.html?lang=en
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed per the search summary; pest results not seen"
+
+companions:
+  - guideId: collards
+    reason: "Henderson County Master Gardeners (AgriLife): collards grow well with garlic. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Henderson County Master Gardeners (Texas A&M AgriLife Extension), Plant library: Collard greens"]
+  - guideId: heat-set-tomato
+    reason: "UF/IFAS Manatee chart (tomato row): garlic is a good companion for tomato. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - guideId: dill
+    reason: "Oregon State Extension: dill enhances lettuce, spinach, onion, garlic, cole crops, cucumbers, melons. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)"]
+  - guideId: spanish-lavender
+    reason: "Oregon State Extension: lavender enhances garlic (and onion, tomatoes, cole crops). The source says lavender, not Spanish lavender. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)"]
+otherNeighbours:
+  - name: "rape and canola"
+    role: good
+    reason: "A Zimbabwe trial (university repository, review status unclear) found rape intercropped with garlic or onion had fewer cabbage aphids and less leaf damage; a 2025 canola and garlic trial gave land equivalent ratios of 1.19 to 1.42. Weak."
+    evidence: weak
+    weight: 1
+    sources: ["Zimbabwe trial, rape intercropped with garlic or onion against cabbage aphid (University of Zimbabwe repository; seen in search results)", "Plant Pest Research 2025, canola intercropped with garlic against diamondback moth (land equivalent ratio 1.19 to 1.42; seen in search results)"]
+  - name: "rose"
+    role: good
+    reason: "UF/IFAS Manatee herb chart (derived from Texas AgriLife): garlic is a good companion for roses and repels Japanese beetles and aphids. A Cornell page in search results found garlic chives did not protect roses from Japanese beetle. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - name: "raspberry"
+    role: good
+    reason: "UF/IFAS Manatee herb chart (derived from Texas AgriLife): garlic is a good companion for raspberries. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - name: "summer savory"
+    role: good
+    reason: "Oregon State Extension: savory enhances peas, beans, onions and garlic. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 2
 revisedOn: 2026-12-26

@@ -1,0 +1,156 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-uf-ifas-extension-pasco-county-spice-up-your-life-a-beginners-guide-to-growing-lavender": {
+      "prov:label": "UF/IFAS Extension Pasco County, Spice Up Your Life: A Beginners Guide to Growing Lavender",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-extension-nassau-county-fact-sheet-lavender": {
+      "prov:label": "UF/IFAS Extension Nassau County, Fact sheet: Lavender",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-nc-state-extension-gardener-plant-toolbox-lavandula-stoechas": {
+      "prov:label": "NC State Extension Gardener Plant Toolbox, Lavandula stoechas",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-aspca-animal-poison-control-lavender": {
+      "prov:label": "ASPCA Animal Poison Control, Lavender",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers": {
+      "prov:label": "Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife": {
+      "prov:label": "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-texas-agricultural-extension-service-herb-companion-chart-data-courtesy-as-credited-in-the-uf-ifas-manatee-chart-not-read-at-source": {
+      "prov:label": "Texas Agricultural Extension Service, herb companion chart (data courtesy, as credited in the UF/IFAS Manatee chart; not read at source)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:claim-good-collards": {
+      "prov:label": "good neighbour: collards",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-kale": {
+      "prov:label": "good neighbour: kale",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-short-day-onion": {
+      "prov:label": "good neighbour: short-day-onion",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-softneck-garlic": {
+      "prov:label": "good neighbour: softneck-garlic",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-heat-set-tomato": {
+      "prov:label": "good neighbour: heat-set-tomato",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-culinary-rosemary": {
+      "prov:label": "good neighbour: culinary-rosemary",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id1": {
+      "prov:generatedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife",
+      "prov:usedEntity": "plantdash:src-texas-agricultural-extension-service-herb-companion-chart-data-courtesy-as-credited-in-the-uf-ifas-manatee-chart-not-read-at-source"
+    },
+    "_:id4": {
+      "prov:generatedEntity": "plantdash:claim-good-collards",
+      "prov:usedEntity": "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers"
+    },
+    "_:id6": {
+      "prov:generatedEntity": "plantdash:claim-good-kale",
+      "prov:usedEntity": "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers"
+    },
+    "_:id8": {
+      "prov:generatedEntity": "plantdash:claim-good-short-day-onion",
+      "prov:usedEntity": "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers"
+    },
+    "_:id10": {
+      "prov:generatedEntity": "plantdash:claim-good-softneck-garlic",
+      "prov:usedEntity": "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers"
+    },
+    "_:id12": {
+      "prov:generatedEntity": "plantdash:claim-good-heat-set-tomato",
+      "prov:usedEntity": "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers"
+    },
+    "_:id14": {
+      "prov:generatedEntity": "plantdash:claim-good-culinary-rosemary",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    }
+  },
+  "activity": {
+    "plantdash:extract-spanish-lavender": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id2": {
+      "prov:activity": "plantdash:extract-spanish-lavender",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id3": {
+      "prov:entity": "plantdash:claim-good-collards",
+      "prov:activity": "plantdash:extract-spanish-lavender"
+    },
+    "_:id5": {
+      "prov:entity": "plantdash:claim-good-kale",
+      "prov:activity": "plantdash:extract-spanish-lavender"
+    },
+    "_:id7": {
+      "prov:entity": "plantdash:claim-good-short-day-onion",
+      "prov:activity": "plantdash:extract-spanish-lavender"
+    },
+    "_:id9": {
+      "prov:entity": "plantdash:claim-good-softneck-garlic",
+      "prov:activity": "plantdash:extract-spanish-lavender"
+    },
+    "_:id11": {
+      "prov:entity": "plantdash:claim-good-heat-set-tomato",
+      "prov:activity": "plantdash:extract-spanish-lavender"
+    },
+    "_:id13": {
+      "prov:entity": "plantdash:claim-good-culinary-rosemary",
+      "prov:activity": "plantdash:extract-spanish-lavender"
+    }
+  }
+}

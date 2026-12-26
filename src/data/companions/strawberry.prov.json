@@ -20,6 +20,34 @@
       "prov:label": "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb rows credited to Texas AgriLife)",
       "plantdash:tier": "high"
     },
+    "plantdash:src-griffiths-lee-nicholls-and-goulson-2020-companion-planting-to-attract-pollinators-increases-the-yield-and-quality-of-strawberry-fruit-in-gardens-and-allotments-ecological-entomology": {
+      "prov:label": "Griffiths-Lee, Nicholls and Goulson 2020, Companion planting to attract pollinators increases the yield and quality of strawberry fruit in gardens and allotments (Ecological Entomology)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-university-of-minnesota-extension-berries-bees-and-borage-2018": {
+      "prov:label": "University of Minnesota Extension, Berries, bees and borage (2018)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers": {
+      "prov:label": "Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-uf-ifas-trap-crops-and-intercropping-for-whitefly-and-other-pests-in922-read-in-search-results": {
+      "prov:label": "UF/IFAS, Trap crops and intercropping for whitefly and other pests (IN922; read in search results)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-frontiers-in-ecology-and-evolution-2025-interplanted-sweet-alyssum-and-alfalfa-in-organic-day-neutral-strawberry-seen-in-search-results": {
+      "prov:label": "Frontiers in Ecology and Evolution 2025, interplanted sweet alyssum and alfalfa in organic day-neutral strawberry (seen in search results)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-henderson-county-master-gardeners-texas-a-m-agrilife-extension-plant-library-collard-greens": {
+      "prov:label": "Henderson County Master Gardeners (Texas A&M AgriLife Extension), Plant library: Collard greens",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-penn-state-extension-bramble-disease-verticillium-wilt": {
+      "prov:label": "Penn State Extension, Bramble disease: Verticillium wilt",
+      "plantdash:tier": "high"
+    },
     "plantdash:claim-good-short-day-onion": {
       "prov:label": "good neighbour: short-day-onion",
       "plantdash:evidence": "weak",
@@ -30,6 +58,38 @@
     },
     "plantdash:claim-good-nasturtium": {
       "prov:label": "good neighbour: nasturtium",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-borage": {
+      "prov:label": "good neighbour: borage",
+      "plantdash:evidence": "documented",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-bad-collards": {
+      "prov:label": "bad neighbour: collards",
+      "plantdash:evidence": "documented",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-bad-kale": {
+      "prov:label": "bad neighbour: kale",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-bad-blackberry": {
+      "prov:label": "bad neighbour: blackberry",
       "plantdash:evidence": "weak",
       "plantdash:weight": {
         "$": "1",
@@ -83,6 +143,22 @@
         "$": "1",
         "type": "xsd:int"
       }
+    },
+    "plantdash:claim-good-alfalfa": {
+      "prov:label": "good neighbour: alfalfa",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-sweet-alyssum": {
+      "prov:label": "good neighbour: sweet alyssum",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
     }
   },
   "activity": {
@@ -111,27 +187,51 @@
       "prov:activity": "plantdash:extract-strawberry"
     },
     "_:id6": {
-      "prov:entity": "plantdash:claim-good-bush-beans",
+      "prov:entity": "plantdash:claim-good-borage",
       "prov:activity": "plantdash:extract-strawberry"
     },
-    "_:id8": {
-      "prov:entity": "plantdash:claim-good-lettuce",
-      "prov:activity": "plantdash:extract-strawberry"
-    },
-    "_:id10": {
-      "prov:entity": "plantdash:claim-good-radish",
-      "prov:activity": "plantdash:extract-strawberry"
-    },
-    "_:id12": {
-      "prov:entity": "plantdash:claim-good-spinach",
+    "_:id11": {
+      "prov:entity": "plantdash:claim-bad-collards",
       "prov:activity": "plantdash:extract-strawberry"
     },
     "_:id14": {
-      "prov:entity": "plantdash:claim-bad-cabbage",
+      "prov:entity": "plantdash:claim-bad-kale",
       "prov:activity": "plantdash:extract-strawberry"
     },
     "_:id16": {
+      "prov:entity": "plantdash:claim-bad-blackberry",
+      "prov:activity": "plantdash:extract-strawberry"
+    },
+    "_:id18": {
+      "prov:entity": "plantdash:claim-good-bush-beans",
+      "prov:activity": "plantdash:extract-strawberry"
+    },
+    "_:id20": {
+      "prov:entity": "plantdash:claim-good-lettuce",
+      "prov:activity": "plantdash:extract-strawberry"
+    },
+    "_:id22": {
+      "prov:entity": "plantdash:claim-good-radish",
+      "prov:activity": "plantdash:extract-strawberry"
+    },
+    "_:id24": {
+      "prov:entity": "plantdash:claim-good-spinach",
+      "prov:activity": "plantdash:extract-strawberry"
+    },
+    "_:id26": {
+      "prov:entity": "plantdash:claim-bad-cabbage",
+      "prov:activity": "plantdash:extract-strawberry"
+    },
+    "_:id28": {
       "prov:entity": "plantdash:claim-bad-potato",
+      "prov:activity": "plantdash:extract-strawberry"
+    },
+    "_:id30": {
+      "prov:entity": "plantdash:claim-good-alfalfa",
+      "prov:activity": "plantdash:extract-strawberry"
+    },
+    "_:id32": {
+      "prov:entity": "plantdash:claim-good-sweet-alyssum",
       "prov:activity": "plantdash:extract-strawberry"
     }
   },
@@ -145,28 +245,68 @@
       "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-rows-credited-to-texas-agrilife"
     },
     "_:id7": {
-      "prov:generatedEntity": "plantdash:claim-good-bush-beans",
-      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-rows-credited-to-texas-agrilife"
+      "prov:generatedEntity": "plantdash:claim-good-borage",
+      "prov:usedEntity": "plantdash:src-griffiths-lee-nicholls-and-goulson-2020-companion-planting-to-attract-pollinators-increases-the-yield-and-quality-of-strawberry-fruit-in-gardens-and-allotments-ecological-entomology"
+    },
+    "_:id8": {
+      "prov:generatedEntity": "plantdash:claim-good-borage",
+      "prov:usedEntity": "plantdash:src-university-of-minnesota-extension-berries-bees-and-borage-2018"
     },
     "_:id9": {
-      "prov:generatedEntity": "plantdash:claim-good-lettuce",
+      "prov:generatedEntity": "plantdash:claim-good-borage",
+      "prov:usedEntity": "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers"
+    },
+    "_:id10": {
+      "prov:generatedEntity": "plantdash:claim-good-borage",
       "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-rows-credited-to-texas-agrilife"
     },
-    "_:id11": {
-      "prov:generatedEntity": "plantdash:claim-good-radish",
-      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-rows-credited-to-texas-agrilife"
+    "_:id12": {
+      "prov:generatedEntity": "plantdash:claim-bad-collards",
+      "prov:usedEntity": "plantdash:src-henderson-county-master-gardeners-texas-a-m-agrilife-extension-plant-library-collard-greens"
     },
     "_:id13": {
-      "prov:generatedEntity": "plantdash:claim-good-spinach",
+      "prov:generatedEntity": "plantdash:claim-bad-collards",
       "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-rows-credited-to-texas-agrilife"
     },
     "_:id15": {
-      "prov:generatedEntity": "plantdash:claim-bad-cabbage",
+      "prov:generatedEntity": "plantdash:claim-bad-kale",
       "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-rows-credited-to-texas-agrilife"
     },
     "_:id17": {
+      "prov:generatedEntity": "plantdash:claim-bad-blackberry",
+      "prov:usedEntity": "plantdash:src-penn-state-extension-bramble-disease-verticillium-wilt"
+    },
+    "_:id19": {
+      "prov:generatedEntity": "plantdash:claim-good-bush-beans",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-rows-credited-to-texas-agrilife"
+    },
+    "_:id21": {
+      "prov:generatedEntity": "plantdash:claim-good-lettuce",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-rows-credited-to-texas-agrilife"
+    },
+    "_:id23": {
+      "prov:generatedEntity": "plantdash:claim-good-radish",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-rows-credited-to-texas-agrilife"
+    },
+    "_:id25": {
+      "prov:generatedEntity": "plantdash:claim-good-spinach",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-rows-credited-to-texas-agrilife"
+    },
+    "_:id27": {
+      "prov:generatedEntity": "plantdash:claim-bad-cabbage",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-rows-credited-to-texas-agrilife"
+    },
+    "_:id29": {
       "prov:generatedEntity": "plantdash:claim-bad-potato",
       "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-rows-credited-to-texas-agrilife"
+    },
+    "_:id31": {
+      "prov:generatedEntity": "plantdash:claim-good-alfalfa",
+      "prov:usedEntity": "plantdash:src-uf-ifas-trap-crops-and-intercropping-for-whitefly-and-other-pests-in922-read-in-search-results"
+    },
+    "_:id33": {
+      "prov:generatedEntity": "plantdash:claim-good-sweet-alyssum",
+      "prov:usedEntity": "plantdash:src-frontiers-in-ecology-and-evolution-2025-interplanted-sweet-alyssum-and-alfalfa-in-organic-day-neutral-strawberry-seen-in-search-results"
     }
   }
 }

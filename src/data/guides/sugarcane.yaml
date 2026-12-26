@@ -70,10 +70,52 @@ sources:
     url: https://ask.ifas.ufl.edu/publication/EP475
     accessed: 2026-12-24
     note: listed among North/Central Florida front-yard edibles
+  - name: "Berry et al. 2009, Effect of intercropping on nematodes in two small-scale sugarcane farming systems in South Africa (Nematropica)"
+    url: https://journals.flvc.org/nematropica/en/article/view/64465
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed; abstract seen in search results: velvet bean, peanut and sweet potato raised Meloidogyne javanica and Pratylenchus zeae on cane roots; sugar bean lowered them; peanut cut cane yield 22 percent"
+  - name: "Indian sugarcane intercrop trials (soybean 122.8 and sunn hemp 117.3 t per hectare of cane against 74.3 for sole cane; AGRIS record seen in search results)"
+    url: https://agris.fao.org/search/en/records/647127703c73b155c849946e
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed per the search summary; yield trial, no nematode counts; not read in full"
+
+companions:
+  - guideId: sunn-hemp
+    reason: "An Indian sugarcane trial (seen in search results): sunn hemp intercropped with sugarcane gave 117 t per hectare of cane against 74 for sole cane. Yield trial, not read in full, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Indian sugarcane intercrop trials (soybean 122.8 and sunn hemp 117.3 t per hectare of cane against 74.3 for sole cane; AGRIS record seen in search results)"]
+badNeighbours:
+  - guideId: sweet-potato
+    reason: "Berry et al. 2009 (South Africa, Nematropica; seen in search results): sweet potato intercropped with sugarcane raised root-knot and lesion nematodes on the cane roots, though cane yield did not change. One study, not read in full, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Berry et al. 2009, Effect of intercropping on nematodes in two small-scale sugarcane farming systems in South Africa (Nematropica)"]
+otherNeighbours:
+  - name: "peanut"
+    role: bad
+    reason: "Berry et al. 2009 (South Africa): peanut intercropped with sugarcane raised nematodes on the cane roots and cut cane yield 22 percent. One study, not read in full, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Berry et al. 2009, Effect of intercropping on nematodes in two small-scale sugarcane farming systems in South Africa (Nematropica)"]
+  - name: "soybean"
+    role: good
+    reason: "An Indian sugarcane trial (seen in search results): soybean intercropped with sugarcane gave 122.8 t per hectare of cane against 74.3 for sole cane. Yield trial, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Indian sugarcane intercrop trials (soybean 122.8 and sunn hemp 117.3 t per hectare of cane against 74.3 for sole cane; AGRIS record seen in search results)"]
+  - name: "sugar bean"
+    role: good
+    reason: "Berry et al. 2009 (South Africa): sugar bean intercropped with sugarcane lowered nematode numbers on the cane roots and did not change yield. One study, not read in full, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Berry et al. 2009, Effect of intercropping on nematodes in two small-scale sugarcane farming systems in South Africa (Nematropica)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
-revisedOn: 2026-12-24
+revision: 2
+revisedOn: 2026-12-26

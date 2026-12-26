@@ -1,0 +1,192 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-aspca-animal-poison-control-garlic": {
+      "prov:label": "ASPCA Animal Poison Control, Garlic",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife": {
+      "prov:label": "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers": {
+      "prov:label": "Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-henderson-county-master-gardeners-texas-a-m-agrilife-extension-plant-library-collard-greens": {
+      "prov:label": "Henderson County Master Gardeners (Texas A&M AgriLife Extension), Plant library: Collard greens",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-zimbabwe-trial-rape-intercropped-with-garlic-or-onion-against-cabbage-aphid-university-of-zimbabwe-repository-seen-in-search-results": {
+      "prov:label": "Zimbabwe trial, rape intercropped with garlic or onion against cabbage aphid (University of Zimbabwe repository; seen in search results)",
+      "plantdash:tier": "middle"
+    },
+    "plantdash:src-plant-pest-research-2025-canola-intercropped-with-garlic-against-diamondback-moth-land-equivalent-ratio-1-19-to-1-42-seen-in-search-results": {
+      "prov:label": "Plant Pest Research 2025, canola intercropped with garlic against diamondback moth (land equivalent ratio 1.19 to 1.42; seen in search results)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-texas-agricultural-extension-service-herb-companion-chart-data-courtesy-as-credited-in-the-uf-ifas-manatee-chart-not-read-at-source": {
+      "prov:label": "Texas Agricultural Extension Service, herb companion chart (data courtesy, as credited in the UF/IFAS Manatee chart; not read at source)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:claim-good-collards": {
+      "prov:label": "good neighbour: collards",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-heat-set-tomato": {
+      "prov:label": "good neighbour: heat-set-tomato",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-dill": {
+      "prov:label": "good neighbour: dill",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-spanish-lavender": {
+      "prov:label": "good neighbour: spanish-lavender",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-rape-and-canola": {
+      "prov:label": "good neighbour: rape and canola",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-rose": {
+      "prov:label": "good neighbour: rose",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-raspberry": {
+      "prov:label": "good neighbour: raspberry",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-summer-savory": {
+      "prov:label": "good neighbour: summer savory",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id1": {
+      "prov:generatedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife",
+      "prov:usedEntity": "plantdash:src-texas-agricultural-extension-service-herb-companion-chart-data-courtesy-as-credited-in-the-uf-ifas-manatee-chart-not-read-at-source"
+    },
+    "_:id4": {
+      "prov:generatedEntity": "plantdash:claim-good-collards",
+      "prov:usedEntity": "plantdash:src-henderson-county-master-gardeners-texas-a-m-agrilife-extension-plant-library-collard-greens"
+    },
+    "_:id6": {
+      "prov:generatedEntity": "plantdash:claim-good-heat-set-tomato",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id8": {
+      "prov:generatedEntity": "plantdash:claim-good-dill",
+      "prov:usedEntity": "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers"
+    },
+    "_:id10": {
+      "prov:generatedEntity": "plantdash:claim-good-spanish-lavender",
+      "prov:usedEntity": "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers"
+    },
+    "_:id12": {
+      "prov:generatedEntity": "plantdash:claim-good-rape-and-canola",
+      "prov:usedEntity": "plantdash:src-zimbabwe-trial-rape-intercropped-with-garlic-or-onion-against-cabbage-aphid-university-of-zimbabwe-repository-seen-in-search-results"
+    },
+    "_:id13": {
+      "prov:generatedEntity": "plantdash:claim-good-rape-and-canola",
+      "prov:usedEntity": "plantdash:src-plant-pest-research-2025-canola-intercropped-with-garlic-against-diamondback-moth-land-equivalent-ratio-1-19-to-1-42-seen-in-search-results"
+    },
+    "_:id15": {
+      "prov:generatedEntity": "plantdash:claim-good-rose",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id17": {
+      "prov:generatedEntity": "plantdash:claim-good-raspberry",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id19": {
+      "prov:generatedEntity": "plantdash:claim-good-summer-savory",
+      "prov:usedEntity": "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers"
+    }
+  },
+  "activity": {
+    "plantdash:extract-softneck-garlic": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id2": {
+      "prov:activity": "plantdash:extract-softneck-garlic",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id3": {
+      "prov:entity": "plantdash:claim-good-collards",
+      "prov:activity": "plantdash:extract-softneck-garlic"
+    },
+    "_:id5": {
+      "prov:entity": "plantdash:claim-good-heat-set-tomato",
+      "prov:activity": "plantdash:extract-softneck-garlic"
+    },
+    "_:id7": {
+      "prov:entity": "plantdash:claim-good-dill",
+      "prov:activity": "plantdash:extract-softneck-garlic"
+    },
+    "_:id9": {
+      "prov:entity": "plantdash:claim-good-spanish-lavender",
+      "prov:activity": "plantdash:extract-softneck-garlic"
+    },
+    "_:id11": {
+      "prov:entity": "plantdash:claim-good-rape-and-canola",
+      "prov:activity": "plantdash:extract-softneck-garlic"
+    },
+    "_:id14": {
+      "prov:entity": "plantdash:claim-good-rose",
+      "prov:activity": "plantdash:extract-softneck-garlic"
+    },
+    "_:id16": {
+      "prov:entity": "plantdash:claim-good-raspberry",
+      "prov:activity": "plantdash:extract-softneck-garlic"
+    },
+    "_:id18": {
+      "prov:entity": "plantdash:claim-good-summer-savory",
+      "prov:activity": "plantdash:extract-softneck-garlic"
+    }
+  }
+}

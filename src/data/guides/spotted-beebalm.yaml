@@ -41,10 +41,15 @@ sources:
     url: https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/
     accessed: 2026-12-26
     note: Florida native pollinator habitat context
+  - name: "Michigan State University native plants, Horsemint and spotted bee balm (natural enemy survey)"
+    url: https://www.canr.msu.edu/nativeplants/plant_facts/horsemint_spotted_bee_balm
+    accessed: 2026-12-26
+    tier: high
+    note: "second most attractive of the surveyed natives to natural enemies in the late season, with six times as many as the grass control; also drew some pests; seen in search results"
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 2
 revisedOn: 2026-12-26
