@@ -33,8 +33,6 @@ export default function AreaForm({
   // Once the owner has chosen, changing the kind no longer decides it for them.
   const [chosen, setChosen] = useState({ sheltered: initial !== undefined, heated: initial !== undefined });
   const [parentId, setParentId] = useState(initial?.parentAreaId ?? initialParentId ?? '');
-  const [size, setSize] = useState(initial?.containerSize ?? '');
-  const [material, setMaterial] = useState(initial?.containerMaterial ?? '');
   const [ph, setPh] = useState(initial?.soil?.ph?.toString() ?? '');
   const [texture, setTexture] = useState(initial?.soil?.texture ?? '');
   const [failure, setFailure] = useState<string | null>(null);
@@ -60,8 +58,6 @@ export default function AreaForm({
         heated,
         ...(zone !== '' && { permacultureZone: Number(zone) }),
         ...(parentId && { parentAreaId: parentId }),
-        containerSize: size.trim(),
-        containerMaterial: material.trim(),
         ...((phValue !== undefined || textureValue) && {
           soil: { ...(phValue !== undefined && { ph: phValue }), ...(textureValue && { texture: textureValue }) },
         }),
@@ -185,34 +181,6 @@ export default function AreaForm({
             ))}
           </select>
         </div>
-      )}
-      {kind === 'container' && (
-        <>
-          <div>
-            <label className="label" htmlFor="area-size">
-              Container size
-            </label>
-            <input
-              id="area-size"
-              className="input"
-              placeholder="5 gal"
-              value={size}
-              onChange={e => setSize(e.target.value)}
-            />
-          </div>
-          <div>
-            <label className="label" htmlFor="area-material">
-              Container material
-            </label>
-            <input
-              id="area-material"
-              className="input"
-              placeholder="Terracotta"
-              value={material}
-              onChange={e => setMaterial(e.target.value)}
-            />
-          </div>
-        </>
       )}
       <fieldset className="space-y-4">
         <legend className="label">Soil (optional)</legend>

@@ -20,6 +20,7 @@ import {
   type Layer,
   type LogEntry,
   type Plant,
+  type PlantContainer,
   type RemovalReason,
   type Recurrence,
   type Stage,
@@ -37,6 +38,8 @@ export interface NewPlant {
   name: string;
   stage: Stage;
   layer?: Layer;
+  /** Set when it is grown in a container; left out, it is in the ground (issue #203). */
+  container?: PlantContainer;
 }
 
 const alive = <R extends { deletedAt?: string }>(records: R[]) => records.filter(r => !r.deletedAt);
@@ -47,7 +50,23 @@ function livePlant(plants: Plant[], id: string): Plant {
   return plant;
 }
 
-function checkFields(areas: Area[], { areaId, name, stage, layer }: Omit<NewPlant, 'guideId'>) {
+/** What is kept of a container: trimmed, with nothing empty in it. In a container with no details is `{}`. */
+function cleanContainer(container: PlantContainer): PlantContainer {
+  const size = container.size?.trim();
+  const material = container.material?.trim();
+  const texture = container.texture?.trim();
+  const { ph, sheltered } = container;
+  if (ph !== undefined && !(Number.isFinite(ph) && ph >= 0 && ph <= 14)) throw new Error('pH is a number from 0 to 14');
+  return {
+    ...(size && { size }),
+    ...(material && { material }),
+    ...(sheltered !== undefined && { sheltered }),
+    ...(ph !== undefined && { ph }),
+    ...(texture && { texture }),
+  };
+}
+
+function checkFields(areas: Area[], { areaId, name, stage, layer }: Omit<NewPlant, 'guideId' | 'container'>) {
   if (!name.trim()) throw new Error('A Plant needs a name');
   if (!alive(areas).some(a => a.id === areaId)) throw new Error('That Area does not exist');
   if (!STAGES.includes(stage)) throw new Error('That is not a Stage');
@@ -59,6 +78,7 @@ const scheduling = (plant: Plant, recurrence: GuideTasks): SchedulingPlant => ({
   areaId: plant.areaId,
   stage: plant.stage,
   recurrence,
+  ...(plant.container && { container: plant.container }),
 });
 
 /** The Plant, and the Tasks its guide starts it with: water today, the rest one interval out. */
@@ -80,6 +100,7 @@ export function planAddPlant(
     name: input.name.trim(),
     stage: input.stage,
     ...(input.layer && { layer: input.layer }),
+    ...(input.container && { container: cleanContainer(input.container) }),
     addedOn: today,
   };
   return [
@@ -93,9 +114,11 @@ export interface PlantDetails {
   areaId: string;
   /** Undefined takes the guide's Layer. */
   layer?: Layer;
+  /** Undefined means in the ground: an earlier container is taken off. */
+  container?: PlantContainer;
 }
 
-/** Name, Area and Layer. A Stage change is `planSetStage`, which also dates the Tasks again. */
+/** Name, Area, Layer and container. A Stage change is `planSetStage`, which also dates the Tasks again. */
 export function planUpdatePlant(
   plants: Plant[],
   areas: Area[],
@@ -103,7 +126,7 @@ export function planUpdatePlant(
   details: PlantDetails,
   ctx: PlanContext,
 ): Change[] {
-  const { layer: _old, ...plant } = livePlant(plants, id);
+  const { layer: _old, container: _container, ...plant } = livePlant(plants, id);
   checkFields(areas, { ...details, stage: plant.stage });
   return [
     {
@@ -113,6 +136,7 @@ export function planUpdatePlant(
         name: details.name.trim(),
         areaId: details.areaId,
         ...(details.layer && { layer: details.layer }),
+        ...(details.container && { container: cleanContainer(details.container) }),
         updatedAt: ctx.now,
       },
     },

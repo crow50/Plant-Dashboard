@@ -551,6 +551,15 @@ describe('counting rain as watering', () => {
     expect(putTasks(changes)[1].dueDate).toBe('2026-03-13');
   });
 
+  it("reads a Plant's container before its Area: a pot under cover is not rained on, a pot in a greenhouse can be", () => {
+    const covered = plant({ id: 'p5', areaId: 'a1', container: { sheltered: true } });
+    const open = plant({ id: 'p6', areaId: 'greenhouse', container: { sheltered: false } });
+    const more = [...tasks, task({ id: 't5', plantId: 'p5' }), task({ id: 't6', plantId: 'p6' })];
+    const changes = planCountRain({ plants: [...plants, covered, open], areas, tasks: more, logEntries: [] }, today, ctx());
+    const watered = changes.flatMap(c => ('put' in c && c.store === 'logEntry' ? [c.put.plantId] : []));
+    expect(watered.sort()).toEqual(['p1', 'p6']);
+  });
+
   it('does nothing when no Plant qualifies', () => {
     expect(planCountRain({ plants: [plants[1]], areas, tasks, logEntries: [] }, today, ctx())).toEqual([]);
   });

@@ -51,7 +51,12 @@ _Avoid_: Heavy producer, high yield
 
 **Area**:
 A named place in your Garden where Plants live. A Garden is one site with many Areas: "Raised bed 3", "Guild under the pear", "Greenhouse", "Kitchen windowsill". Inherits the Garden's Hardiness Zone and base soil and can override them.
-_Avoid_: Location, location type, plot, bed or guild (each is one kind of Area)
+An Area is a place, never a pot: a pot is how a Plant is grown (see **Container**).
+_Avoid_: Location, location type, plot, bed or guild (each is one kind of Area), container Area
+
+**Container**:
+How a Plant is grown when it is not in the ground: a size and a material ("1 gallon fabric"), and optionally whether rain reaches it and its potting mix's pH and texture. It belongs to the Plant, so a pot moves between Areas with it. Whatever a Container sets is used before the Area's own rain and soil; what it leaves out comes from the Area. A Plant with no Container is in the ground. Before schema version 2 a container was a kind of Area; the migration gave each Plant in one the Area's size and material and made the Area a plain place of kind Other.
+_Avoid_: Pot Area, container Area
 
 **Soil Test**:
 A dated reading of an Area's soil (pH, nutrients, texture). Taken often enough to set a baseline and show what amendments the Area needs; the Area shows its latest one. Plants inherit soil from their Area.

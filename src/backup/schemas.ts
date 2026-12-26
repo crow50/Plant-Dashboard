@@ -78,8 +78,6 @@ export const SCHEMAS: { [S in StoreName]: v.GenericSchema<unknown, Records[S]> }
     sheltered: v.boolean(),
     heated: v.boolean(),
     parentAreaId: v.optional(v.string()),
-    containerSize: v.optional(v.string()),
-    containerMaterial: v.optional(v.string()),
     soil: v.optional(
       v.looseObject({ ph: v.optional(v.number()), texture: v.optional(v.string()) }),
     ),
@@ -94,6 +92,15 @@ export const SCHEMAS: { [S in StoreName]: v.GenericSchema<unknown, Records[S]> }
     addedOn: calendarDate,
     removedOn: v.optional(calendarDate),
     removalReason: v.optional(v.picklist(REMOVAL_REASONS)),
+    container: v.optional(
+      v.looseObject({
+        size: v.optional(v.string()),
+        material: v.optional(v.string()),
+        sheltered: v.optional(v.boolean()),
+        ph: v.optional(v.pipe(v.number(), v.minValue(0), v.maxValue(14))),
+        texture: v.optional(v.string()),
+      }),
+    ),
   }),
   customPlantGuide: record({
     content: v.custom<GuideContent>(

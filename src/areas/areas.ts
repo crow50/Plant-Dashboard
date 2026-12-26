@@ -1,12 +1,11 @@
 // What the screens know about Areas: names, kind presets, ordering and inheritance.
 import { isTopLevel } from '../db/nesting';
-import { AREA_KINDS, type Area, type AreaKind, type SoilOverrides } from '../db/records';
+import { AREA_KINDS, type Area, type AreaKind, type Plant, type SoilOverrides } from '../db/records';
 
 export { AREA_KINDS };
 
 const KINDS: Record<AreaKind, { label: string; sheltered: boolean; heated: boolean }> = {
   bed: { label: 'Bed', sheltered: false, heated: false },
-  container: { label: 'Container', sheltered: false, heated: false },
   indoorShelf: { label: 'Indoor shelf', sheltered: true, heated: true },
   // Unheated unless the owner says otherwise.
   greenhouse: { label: 'Greenhouse', sheltered: true, heated: false },
@@ -51,3 +50,29 @@ export function orderAreas(areas: readonly Area[]) {
     children: areas.filter(child => child.parentAreaId === area.id).sort(compare),
   }));
 }
+
+/**
+ * Whether rain reaches a Plant's place: the Plant's container says first (a pot can be under cover on an open
+ * porch), then the Area (issue #203).
+ */
+export const shelteredFor = (plant: Pick<Plant, 'container'>, area: Pick<Area, 'sheltered'>) =>
+  plant.container?.sheltered ?? area.sheltered;
+
+/** The soil a Plant grows in: the container's own pH and texture first, field by field, then the Area's. */
+export function soilFor(plant: Pick<Plant, 'container'>, area: Area, areas: readonly Area[]): SoilOverrides {
+  const { ph, texture } = plant.container ?? {};
+  return { ...effectiveSoil(area, areas), ...(ph !== undefined && { ph }), ...(texture && { texture }) };
+}
+
+/** "1 gallon fabric", "in a container", or nothing for a Plant in the ground. */
+export function containerText(plant: Pick<Plant, 'container'>): string | undefined {
+  if (!plant.container) return undefined;
+  const words = [plant.container.size, plant.container.material].map(w => w?.trim()).filter(Boolean);
+  return words.length > 0 ? words.join(' ') : 'in a container';
+}
+
+/** What a Plant is called where it is listed: "Aloe vera, 1 gallon fabric". */
+export const plantLabel = (plant: Pick<Plant, 'name' | 'container'>) => {
+  const container = containerText(plant);
+  return container ? `${plant.name}, ${container}` : plant.name;
+};

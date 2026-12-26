@@ -73,8 +73,6 @@ export interface NewArea {
   sheltered: boolean;
   heated: boolean;
   parentAreaId?: string;
-  containerSize?: string;
-  containerMaterial?: string;
   soil?: SoilOverrides;
 }
 
@@ -87,7 +85,6 @@ function areaFields(input: NewArea) {
   if (zone !== undefined && !(Number.isInteger(zone) && zone >= 0 && zone <= 5)) {
     throw new Error('Permaculture Zone is a whole number from 0 to 5');
   }
-  const container = input.kind === 'container';
   return {
     name,
     kind: input.kind,
@@ -95,8 +92,6 @@ function areaFields(input: NewArea) {
     sheltered: input.sheltered,
     heated: input.heated,
     ...(input.parentAreaId && { parentAreaId: input.parentAreaId }),
-    ...(container && input.containerSize && { containerSize: input.containerSize }),
-    ...(container && input.containerMaterial && { containerMaterial: input.containerMaterial }),
     ...(input.soil && { soil: input.soil }),
   };
 }

@@ -1,5 +1,6 @@
 // Cold alerts (issue #80, rules from #59): pure, so they are tested without a clock or a network.
 import { addDays } from '../scheduling/dates';
+import { shelteredFor } from '../areas/areas';
 import type { Area, Plant } from '../db/records';
 import type { Day } from './forecast';
 
@@ -41,12 +42,12 @@ const levelFor = (lowF: number, limitF: number): Level | undefined =>
 
 /**
  * The next three nights against each Plant's limit. Left out: removed and Dormant Plants, and Plants in a
- * Sheltered Area. A Plant with no limit is counted, never alerted.
+ * Sheltered Area, or in a sheltered container. A Plant with no limit is counted, never alerted.
  */
 export function coldAlerts(days: readonly Day[], today: string, plants: readonly Plant[], areas: readonly Area[], limitOf: LimitOf): ColdResult {
   const exposed = plants.flatMap(plant => {
     const area = areas.find(a => a.id === plant.areaId && !a.deletedAt);
-    return !plant.removedOn && !plant.deletedAt && plant.stage !== 'dormant' && area && !area.sheltered ? [{ plant, area }] : [];
+    return !plant.removedOn && !plant.deletedAt && plant.stage !== 'dormant' && area && !shelteredFor(plant, area) ? [{ plant, area }] : [];
   });
   const withLimit = exposed.flatMap(e => {
     const limitF = limitOf(e.plant);

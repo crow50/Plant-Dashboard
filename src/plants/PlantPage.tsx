@@ -1,12 +1,12 @@
 import { format, parseISO } from 'date-fns';
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { orderAreas } from '../areas/areas';
+import { containerText, orderAreas, shelteredFor, soilFor } from '../areas/areas';
 import UndoToast, { type Toast } from '../components/UndoToast';
 import { useGardenStore, usePlantLog, useRecentLog, useRecords } from '../db/react';
 import FeedHint from '../feeding/FeedHint';
 import { suggestFeed } from '../feeding/suggest';
-import { REMOVAL_REASONS, type LogEntry, type LogKind, type Plant, type RemovalReason, type Stage, type TaskKind } from '../db/records';
+import { REMOVAL_REASONS, type Area, type LogEntry, type LogKind, type Plant, type RemovalReason, type Stage, type TaskKind } from '../db/records';
 import { LAYERS, STAGES } from '../guides/constants';
 import Toxicity from '../guides/Toxicity';
 import { toLocalDate } from '../scheduling/dates';
@@ -14,6 +14,7 @@ import Failure from '../supplies/Failure';
 import { useSave } from '../supplies/useSave';
 import LogCare, { type Logged } from './LogCare';
 import { CARE_LABELS, everyText, KIND_LABELS, retiredGuideById, STAGE_LABELS, words, type GuideView } from './guides';
+import { useGrowing } from './GrowingFields';
 import { useGuides } from './useGuides';
 import { NotFoundRedirect } from '../components/NotFoundNotice';
 import { quietNotFound } from '../components/notFound';
@@ -76,6 +77,7 @@ function PlantDetail({ plant }: { plant: Plant }) {
           {guide?.name ?? 'Plant Guide no longer available'}
           {area && ` · in ${area.name}`}
         </p>
+        {plant.container && <p className="text-garden-200">Grown in a container: {containerText(plant)}</p>}
         {plant.removedOn ? (
           <p className="text-sm text-amber-200">
             Removed {day(plant.removedOn)}
@@ -181,6 +183,7 @@ function PlantDetail({ plant }: { plant: Plant }) {
       )}
       <History plant={plant} entries={log} onUndo={ids => save(() => store.undoLog(ids))} onDismiss={id => save(() => store.dismissShortfall(id))} />
 
+      {area && <WhereItGrows plant={plant} area={area} areas={areas} />}
       {guide ? <GuideFacts guide={guide} layer={layer} /> : <MissingGuide id={plant.guideId} />}
 
       <section className="space-y-2">
@@ -295,6 +298,33 @@ function History({
   );
 }
 
+/** Rain and soil for this Plant: its container's say first, then the Area's (issue #203). */
+function WhereItGrows({ plant, area, areas }: { plant: Plant; area: Area; areas: readonly Area[] }) {
+  const container = plant.container;
+  const soil = soilFor(plant, area, areas);
+  const rainFrom = container?.sheltered !== undefined ? 'its container' : area.name;
+  const fromContainer = (own: unknown) => (container && own !== undefined && own !== '' ? 'its container' : area.name);
+  const rows: [string, string][] = [
+    ['Grown', container ? `In a container${containerText(plant) !== 'in a container' ? `: ${containerText(plant)}` : ''}` : 'In the ground'],
+    ['Rain', `${shelteredFor(plant, area) ? 'Does not reach it' : 'Reaches it'} (from ${rainFrom})`],
+    ...(soil.ph !== undefined ? ([['Soil pH', `${soil.ph} (from ${fromContainer(container?.ph)})`]] as [string, string][]) : []),
+    ...(soil.texture ? ([['Soil texture', `${soil.texture} (from ${fromContainer(container?.texture)})`]] as [string, string][]) : []),
+  ];
+  return (
+    <section className="card space-y-2 p-4">
+      <h2 className="text-lg font-semibold text-white">Where it grows</h2>
+      <dl className="grid grid-cols-2 gap-2 text-sm text-garden-200">
+        {rows.map(([term, value]) => (
+          <div key={term} className="contents">
+            <dt>{term}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
 function MissingGuide({ id }: { id: string }) {
   const retired = retiredGuideById(id);
   return (
@@ -366,6 +396,7 @@ function EditPanel({ plant, guide, onDone }: { plant: Plant; guide?: GuideView; 
   const [name, setName] = useState(plant.name);
   const [areaId, setAreaId] = useState(plant.areaId);
   const [layer, setLayer] = useState(plant.layer ?? '');
+  const growing = useGrowing(plant.container);
   const { save, saving, failure } = useSave();
   const choices = orderAreas(areas).flatMap(({ area, children }) => [area, ...children]);
 
@@ -379,6 +410,7 @@ function EditPanel({ plant, guide, onDone }: { plant: Plant; guide?: GuideView; 
             name,
             areaId,
             layer: LAYERS.find(l => l === layer),
+            container: growing.container,
           });
           onDone();
         });
@@ -415,6 +447,7 @@ function EditPanel({ plant, guide, onDone }: { plant: Plant; guide?: GuideView; 
           ))}
         </select>
       </div>
+      {growing.fields}
       <Failure message={failure} />
       <button type="submit" className="btn-primary" disabled={saving || !name.trim()}>
         Save

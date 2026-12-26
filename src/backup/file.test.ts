@@ -255,3 +255,30 @@ describe('Supplies in a backup file', () => {
     expect(message).toContain(field);
   });
 });
+
+describe('a backup made before containers moved to Plants (issue #203)', () => {
+  it('still restores: the container Area becomes a place and its Plant takes the pot', () => {
+    const file = backupObject();
+    file.schemaVersion = 1;
+    file.area = [{ ...bed, id: 'pots', name: 'Patio pots', kind: 'container', containerSize: '1 gallon', containerMaterial: 'fabric' }];
+    file.plant = [{ id: 'aloe', createdAt: T0, updatedAt: T0, guideId: 'aloe-vera', areaId: 'pots', name: 'Aloe vera', stage: 'vegetative', addedOn: '2026-01-01' }];
+
+    const result = parseBackup(JSON.stringify(file));
+
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.snapshot.area[0]).toMatchObject({ name: 'Patio pots', kind: 'other' });
+    expect(result.snapshot.area[0]).not.toHaveProperty('containerSize');
+    expect(result.snapshot.plant[0]).toMatchObject({ container: { size: '1 gallon', material: 'fabric' } });
+  });
+
+  it('a current file with a container Plant reads back whole, and a bad pH is refused', () => {
+    const file = backupObject();
+    file.plant = [{ id: 'aloe', createdAt: T0, updatedAt: T0, guideId: 'aloe-vera', areaId: bed.id, name: 'Aloe vera', stage: 'vegetative', addedOn: '2026-01-01', container: { size: '1 gallon', material: 'fabric', ph: 6.5, sheltered: true } }];
+    const ok = parseBackup(JSON.stringify(file));
+    expect(ok.ok && ok.snapshot.plant[0].container).toEqual({ size: '1 gallon', material: 'fabric', ph: 6.5, sheltered: true });
+
+    file.plant[0].container.ph = 20;
+    expect(rejection(JSON.stringify(file)).message).toContain('plant');
+  });
+});

@@ -10,6 +10,7 @@ import {
   type Task,
   type TaskKind,
 } from '../db/records';
+import { shelteredFor } from '../areas/areas';
 import type { PlanContext } from '../db/planners';
 import type { Unit } from '../supplies/units';
 import { addDays, daysBetween } from './dates';
@@ -21,6 +22,8 @@ export interface SchedulingPlant {
   areaId: string;
   stage: Stage;
   recurrence: Partial<Record<TaskKind, Recurrence>>;
+  /** Where its container says rain does not reach it, over the Area's say (issue #203). */
+  container?: { sheltered?: boolean };
 }
 
 const kindsOf = (plant: SchedulingPlant) =>
@@ -276,7 +279,7 @@ export function planCountRain(
 ): Change[] {
   const rained = plants.filter(plant => {
     const area = areas.find(a => a.id === plant.areaId && !a.deletedAt);
-    return area && !area.sheltered && openTask(tasks, plant.id, 'water');
+    return area && !shelteredFor(plant, area) && openTask(tasks, plant.id, 'water');
   });
   return planAreaLog({ plants: rained, kind: 'water', date, source: 'rain' }, { tasks, logEntries }, today, ctx);
 }
