@@ -39,10 +39,22 @@ sources:
     url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/mexican-tarragon/
     accessed: 2026-12-26
     note: anise flavor, fall flowers, freeze recovery, Asteraceae dermatitis caution
+  - name: "NC State Extension Gardener Plant Toolbox, Tagetes lucida (Mexican tarragon)"
+    url: https://plants.ces.ncsu.edu/plants/tagetes-lucida/
+    accessed: 2026-12-26
+    tier: high
+    note: "pairs well in vegetable gardens with tomatoes; read 2026-12-26"
+
+companions:
+  - guideId: heat-set-tomato
+    reason: "NC State Extension: Mexican tarragon pairs well in vegetable gardens with tomatoes. No reason or study given. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["NC State Extension Gardener Plant Toolbox, Tagetes lucida (Mexican tarragon)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 2
 revisedOn: 2026-12-26

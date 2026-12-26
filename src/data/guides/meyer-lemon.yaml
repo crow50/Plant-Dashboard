@@ -48,10 +48,39 @@ sources:
     url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/citrus/
     accessed: 2026-12-26
     note: Meyer lemon cold-hardiness, Nov–Mar harvest, container suitability, 15 ft spacing
+  - name: "Insects 2025 (PMC12563739), orange jasmine (Murraya paniculata) shoots as a trap for Asian citrus psyllid"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12563739/
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed, open access; abstract read: sprayed new shoots caught more psyllid adults, especially females, than yellow sticky traps"
+  - name: "USDA ARS, Subtropical Insects and Horticulture Research (Fort Pierce) project 449041: SNAP plants for Asian citrus psyllid natural enemies"
+    url: https://www.ars.usda.gov/research/project/?accnNo=449041
+    accessed: 2026-12-26
+    tier: high
+    note: "project page, read: insectary plants for citrus and related landscaping plants such as orange jasmine in south Florida; results not given"
+  - name: "USDA NIFA CRIS project, Efficacy of interplanting citrus with guava as a control strategy for huanglongbing (seen in search results; page returned 404)"
+    url: https://portal.nifa.usda.gov/web/crisprojectpages/0419692-efficacy-of-interplanting-citrus-with-guava-as-a-control-strategy-for-huanglongbing.html
+    accessed: 2026-12-26
+    tier: high
+    note: "search summary: guava-interplanted citrus showed less psyllid and less huanglongbing, and guava volatiles may repel the psyllid; not read"
+
+otherNeighbours:
+  - name: "orange jasmine"
+    role: bad
+    reason: "Orange jasmine (Murraya paniculata) is a preferred host of the Asian citrus psyllid, which spreads citrus greening. A 2025 study shows its new shoots draw the psyllid so strongly that it can serve as a trap. Planted beside citrus it is a reservoir unless managed, so treat as a poor neighbour. One study plus a project page, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Insects 2025 (PMC12563739), orange jasmine (Murraya paniculata) shoots as a trap for Asian citrus psyllid", "USDA ARS, Subtropical Insects and Horticulture Research (Fort Pierce) project 449041: SNAP plants for Asian citrus psyllid natural enemies"]
+  - name: "guava"
+    role: good
+    reason: "A USDA project on interplanting citrus with guava reports less Asian citrus psyllid and less greening in guava-interplanted citrus, possibly through guava volatiles. Seen in a search summary, not read, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["USDA NIFA CRIS project, Efficacy of interplanting citrus with guava as a control strategy for huanglongbing (seen in search results; page returned 404)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 2
 revisedOn: 2026-12-26
