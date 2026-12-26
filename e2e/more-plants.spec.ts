@@ -18,7 +18,7 @@ test('unreviewed guides are marked, and a plant of your own is added from the se
   await expect(page.getByRole('button', { name: /^Pecan/ })).toContainText('Not reviewed');
   await page.getByRole('button', { name: /^Pecan/ }).click();
   await expect(page.getByText('The facts in this guide have not been reviewed yet.')).toBeVisible();
-  await page.getByRole('button', { name: '← Choose another guide' }).click();
+  await page.getByRole('button', { name: 'Choose another guide' }).click();
 
   // A name the guides do not have is offered as the owner's own; an exact match is not.
   await page.getByLabel('Search Plant Guides').fill('Pecan');

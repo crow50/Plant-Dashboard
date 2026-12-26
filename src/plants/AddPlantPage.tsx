@@ -9,6 +9,7 @@ import { useSave } from '../supplies/useSave';
 import { everyText, KIND_LABELS, STAGE_LABELS, words, zoneFit, type GuideView } from './guides';
 import { useGuides } from './useGuides';
 import type { Stage, TaskKind } from '../db/records';
+import { BackButton, BackLink } from '../components/BackLink';
 
 /** Pick a Plant Guide, then an Area, and the Plant starts with the guide's Tasks (issue #72). */
 export default function AddPlantPage() {
@@ -51,9 +52,9 @@ export default function AddPlantPage() {
     const typed = query.trim();
     return (
       <div className="space-y-4">
-        <Link to={areaId ? `/garden/areas/${areaId}` : '/garden'} className="text-sm text-garden-300">
-          ← Back
-        </Link>
+        <BackLink to={areaId ? `/garden/areas/${areaId}` : '/garden'} plain>
+          Back
+        </BackLink>
         <h1 className="text-2xl font-semibold text-white">Add a Plant</h1>
         <div>
           <label htmlFor="guide-search" className="label">
@@ -130,9 +131,7 @@ export default function AddPlantPage() {
         });
       }}
     >
-      <button type="button" className="text-sm text-garden-300" onClick={() => setGuide(undefined)}>
-        ← Choose another guide
-      </button>
+      <BackButton onClick={() => setGuide(undefined)}>Choose another guide</BackButton>
       <h1 className="text-2xl font-semibold text-white">Add {guide.name}</h1>
       {!guide.custom && (
         <Link to={`/guides/new?copy=${guide.id}`} className="text-sm text-garden-300 underline">
