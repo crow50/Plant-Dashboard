@@ -1,0 +1,124 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-uf-ifas-extension-santa-rosa-county-sugarcane-for-your-landscape-2026": {
+      "prov:label": "UF/IFAS Extension Santa Rosa County, Sugarcane for Your Landscape (2026)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-ask-ifas-enh1214-ep475-landscape-design-with-edibles": {
+      "prov:label": "UF/IFAS Ask IFAS ENH1214/EP475, Landscape Design with Edibles",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-berry-et-al-2009-effect-of-intercropping-on-nematodes-in-two-small-scale-sugarcane-farming-systems-in-south-africa-nematropica": {
+      "prov:label": "Berry et al. 2009, Effect of intercropping on nematodes in two small-scale sugarcane farming systems in South Africa (Nematropica)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-indian-sugarcane-intercrop-trials-soybean-122-8-and-sunn-hemp-117-3-t-per-hectare-of-cane-against-74-3-for-sole-cane-agris-record-seen-in-search-results": {
+      "prov:label": "Indian sugarcane intercrop trials (soybean 122.8 and sunn hemp 117.3 t per hectare of cane against 74.3 for sole cane; AGRIS record seen in search results)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:claim-good-sunn-hemp": {
+      "prov:label": "good neighbour: sunn-hemp",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-bad-sweet-potato": {
+      "prov:label": "bad neighbour: sweet-potato",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-bad-peanut": {
+      "prov:label": "bad neighbour: peanut",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-soybean": {
+      "prov:label": "good neighbour: soybean",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-sugar-bean": {
+      "prov:label": "good neighbour: sugar bean",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    }
+  },
+  "activity": {
+    "plantdash:extract-sugarcane": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id1": {
+      "prov:activity": "plantdash:extract-sugarcane",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id2": {
+      "prov:entity": "plantdash:claim-good-sunn-hemp",
+      "prov:activity": "plantdash:extract-sugarcane"
+    },
+    "_:id4": {
+      "prov:entity": "plantdash:claim-bad-sweet-potato",
+      "prov:activity": "plantdash:extract-sugarcane"
+    },
+    "_:id6": {
+      "prov:entity": "plantdash:claim-bad-peanut",
+      "prov:activity": "plantdash:extract-sugarcane"
+    },
+    "_:id8": {
+      "prov:entity": "plantdash:claim-good-soybean",
+      "prov:activity": "plantdash:extract-sugarcane"
+    },
+    "_:id10": {
+      "prov:entity": "plantdash:claim-good-sugar-bean",
+      "prov:activity": "plantdash:extract-sugarcane"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id3": {
+      "prov:generatedEntity": "plantdash:claim-good-sunn-hemp",
+      "prov:usedEntity": "plantdash:src-indian-sugarcane-intercrop-trials-soybean-122-8-and-sunn-hemp-117-3-t-per-hectare-of-cane-against-74-3-for-sole-cane-agris-record-seen-in-search-results"
+    },
+    "_:id5": {
+      "prov:generatedEntity": "plantdash:claim-bad-sweet-potato",
+      "prov:usedEntity": "plantdash:src-berry-et-al-2009-effect-of-intercropping-on-nematodes-in-two-small-scale-sugarcane-farming-systems-in-south-africa-nematropica"
+    },
+    "_:id7": {
+      "prov:generatedEntity": "plantdash:claim-bad-peanut",
+      "prov:usedEntity": "plantdash:src-berry-et-al-2009-effect-of-intercropping-on-nematodes-in-two-small-scale-sugarcane-farming-systems-in-south-africa-nematropica"
+    },
+    "_:id9": {
+      "prov:generatedEntity": "plantdash:claim-good-soybean",
+      "prov:usedEntity": "plantdash:src-indian-sugarcane-intercrop-trials-soybean-122-8-and-sunn-hemp-117-3-t-per-hectare-of-cane-against-74-3-for-sole-cane-agris-record-seen-in-search-results"
+    },
+    "_:id11": {
+      "prov:generatedEntity": "plantdash:claim-good-sugar-bean",
+      "prov:usedEntity": "plantdash:src-berry-et-al-2009-effect-of-intercropping-on-nematodes-in-two-small-scale-sugarcane-farming-systems-in-south-africa-nematropica"
+    }
+  }
+}

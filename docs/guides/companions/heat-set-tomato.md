@@ -12,3 +12,7 @@ Read: Conboy et al. 2019, PLOS ONE (abstract): French marigold next to tomato fr
 Found: oregano documented (two extension sources); marigold documented; weak: lavender, mint, garlic, onion, chives, borage, thyme, pepper, Cuban oregano; bad: corn, cabbage family (kale, collards).
 No sunn hemp or Florida cowpea trial on tomato found.
 Status: kept.
+
+## Pass 2 (2026-12-26), batch 12 addition
+
+From UF/IFAS HS1486 (Florida high-tunnel push-pull demonstrations): society garlic, lemongrass, African Blue basil and sweet alyssum with tomato, all weak (demonstrations, no effect sizes).

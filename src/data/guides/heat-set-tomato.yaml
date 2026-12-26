@@ -88,6 +88,11 @@ sources:
     accessed: 2026-12-26
     tier: high
     note: "review of companion practices backed by research; read 2026-12-26"
+  - name: "UF/IFAS, Push-pull Technology and Companion Planting: A Dual Strategy for Insect Pest Management in High Tunnel Vegetable Production and Organic Systems (HS1486, 2024)"
+    url: https://edis.ifas.ufl.edu/publication/HS1486/pdf
+    accessed: 2026-12-26
+    tier: high
+    note: "read: FAMU Quincy high-tunnel demonstrations; society garlic, citronella and lemongrass as push plants in tomato, French marigold and African Blue basil as refuge plants; low whitefly, aphid and thrips numbers; sweet alyssum drew many beneficial insects in Citra; preliminary demonstrations, no effect size"
 
 companions:
   - guideId: sweet-basil
@@ -148,6 +153,21 @@ companions:
     evidence: weak
     weight: 1
     sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - guideId: society-garlic
+    reason: "UF/IFAS HS1486: potted society garlic was a 'push' plant inside a tomato crop in a Florida high-tunnel demonstration; pest numbers stayed low. A demonstration, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS, Push-pull Technology and Companion Planting: A Dual Strategy for Insect Pest Management in High Tunnel Vegetable Production and Organic Systems (HS1486, 2024)"]
+  - guideId: lemongrass
+    reason: "UF/IFAS HS1486: potted lemongrass was a 'push' plant inside a tomato crop in a Florida high-tunnel demonstration; pest numbers stayed low. A demonstration, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS, Push-pull Technology and Companion Planting: A Dual Strategy for Insect Pest Management in High Tunnel Vegetable Production and Organic Systems (HS1486, 2024)"]
+  - guideId: african-blue-basil
+    reason: "UF/IFAS HS1486: potted African Blue basil sat at the corners of a Florida tomato high tunnel as a refuge plant for beneficial insects, with French marigold along the sides. A demonstration, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS, Push-pull Technology and Companion Planting: A Dual Strategy for Insect Pest Management in High Tunnel Vegetable Production and Organic Systems (HS1486, 2024)"]
 badNeighbours:
   - guideId: kale
     reason: "UF/IFAS Manatee chart: tomato and the cabbage family are bad companions (listed under both). A Kenya push-pull trial pairs kale with tomato, so sources conflict. One chart, so weak."
@@ -214,10 +234,16 @@ otherNeighbours:
     evidence: weak
     weight: 1
     sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - name: "sweet alyssum"
+    role: good
+    reason: "UF/IFAS HS1486: sweet alyssum drew lady beetles, lacewings, hoverflies and parasitoid wasps in an organic high tunnel at Citra through a tomato season; a Florida squash study found alyssum and African marigold raised biological control. One extension source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS, Push-pull Technology and Companion Planting: A Dual Strategy for Insect Pest Management in High Tunnel Vegetable Production and Organic Systems (HS1486, 2024)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 3
+revision: 4
 revisedOn: 2026-12-26

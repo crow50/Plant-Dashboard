@@ -1,0 +1,160 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-uf-ifas-gardening-solutions-mint": {
+      "prov:label": "UF/IFAS Gardening Solutions, Mint",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-extension-hillsborough-county-spring-herbs": {
+      "prov:label": "UF/IFAS Extension Hillsborough County, Spring herbs",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-nc-state-extension-gardener-plant-toolbox-mentha-spicata": {
+      "prov:label": "NC State Extension Gardener Plant Toolbox, Mentha spicata",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-utah-state-university-extension-how-to-grow-mint-in-your-garden-buckland-and-drost-2020": {
+      "prov:label": "Utah State University Extension, How to Grow Mint in Your Garden (Buckland and Drost, 2020)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-university-of-maryland-extension-mint": {
+      "prov:label": "University of Maryland Extension, Mint",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-aspca-animal-poison-control-toxic-and-non-toxic-plants-mint": {
+      "prov:label": "ASPCA Animal Poison Control, Toxic and Non-toxic Plants, Mint",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-extension-nassau-county-fact-sheet-spearmint-from-penn-state-extension": {
+      "prov:label": "UF/IFAS Extension Nassau County, Fact sheet Spearmint (from Penn State Extension)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers": {
+      "prov:label": "Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife": {
+      "prov:label": "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-uf-ifas-push-pull-technology-and-companion-planting-a-dual-strategy-for-insect-pest-management-in-high-tunnel-vegetable-production-and-organic-systems-hs1486-2024": {
+      "prov:label": "UF/IFAS, Push-pull Technology and Companion Planting: A Dual Strategy for Insect Pest Management in High Tunnel Vegetable Production and Organic Systems (HS1486, 2024)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-morningchores-blog-growing-galangal-companion-planting-list": {
+      "prov:label": "MorningChores (blog), Growing galangal: companion planting list",
+      "plantdash:tier": "low"
+    },
+    "plantdash:src-gardener-s-path-blog-how-to-plant-and-grow-galangal": {
+      "prov:label": "Gardener's Path (blog), How to plant and grow galangal",
+      "plantdash:tier": "low"
+    },
+    "plantdash:src-texas-agricultural-extension-service-herb-companion-chart-data-courtesy-as-credited-in-the-uf-ifas-manatee-chart-not-read-at-source": {
+      "prov:label": "Texas Agricultural Extension Service, herb companion chart (data courtesy, as credited in the UF/IFAS Manatee chart; not read at source)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:claim-good-kale": {
+      "prov:label": "good neighbour: kale",
+      "plantdash:evidence": "documented",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-collards": {
+      "prov:label": "good neighbour: collards",
+      "plantdash:evidence": "documented",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-heat-set-tomato": {
+      "prov:label": "good neighbour: heat-set-tomato",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-galangal": {
+      "prov:label": "good neighbour: galangal",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id1": {
+      "prov:generatedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife",
+      "prov:usedEntity": "plantdash:src-texas-agricultural-extension-service-herb-companion-chart-data-courtesy-as-credited-in-the-uf-ifas-manatee-chart-not-read-at-source"
+    },
+    "_:id4": {
+      "prov:generatedEntity": "plantdash:claim-good-kale",
+      "prov:usedEntity": "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers"
+    },
+    "_:id5": {
+      "prov:generatedEntity": "plantdash:claim-good-kale",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id7": {
+      "prov:generatedEntity": "plantdash:claim-good-collards",
+      "prov:usedEntity": "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers"
+    },
+    "_:id8": {
+      "prov:generatedEntity": "plantdash:claim-good-collards",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id10": {
+      "prov:generatedEntity": "plantdash:claim-good-heat-set-tomato",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id12": {
+      "prov:generatedEntity": "plantdash:claim-good-galangal",
+      "prov:usedEntity": "plantdash:src-morningchores-blog-growing-galangal-companion-planting-list"
+    },
+    "_:id13": {
+      "prov:generatedEntity": "plantdash:claim-good-galangal",
+      "prov:usedEntity": "plantdash:src-gardener-s-path-blog-how-to-plant-and-grow-galangal"
+    }
+  },
+  "activity": {
+    "plantdash:extract-spearmint": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id2": {
+      "prov:activity": "plantdash:extract-spearmint",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id3": {
+      "prov:entity": "plantdash:claim-good-kale",
+      "prov:activity": "plantdash:extract-spearmint"
+    },
+    "_:id6": {
+      "prov:entity": "plantdash:claim-good-collards",
+      "prov:activity": "plantdash:extract-spearmint"
+    },
+    "_:id9": {
+      "prov:entity": "plantdash:claim-good-heat-set-tomato",
+      "prov:activity": "plantdash:extract-spearmint"
+    },
+    "_:id11": {
+      "prov:entity": "plantdash:claim-good-galangal",
+      "prov:activity": "plantdash:extract-spearmint"
+    }
+  }
+}

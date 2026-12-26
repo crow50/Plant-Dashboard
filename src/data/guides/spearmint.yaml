@@ -100,7 +100,55 @@ sources:
     url: https://blogs.ifas.ufl.edu/nassauco/2017/06/11/fact-sheet-spearmint
     accessed: 2026-12-22
     note: soil pH 6.5, moist rich soil, buried pots, frequent cutting, pests and diseases
+  - name: "Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)"
+    url: https://extension.oregonstate.edu/sites/default/files/documents/12846/companion-herbs-flowers.pdf
+    accessed: 2026-12-26
+    tier: high
+    note: "one-page extension list of what each herb or flower enhances and repels; read 2026-12-26"
+  - name: "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"
+    url: https://mail.growables.org/informationVeg/documents/CompanionGuideUF.pdf
+    accessed: 2026-12-26
+    tier: high
+    derivedFrom: "Texas Agricultural Extension Service, herb companion chart (data courtesy, as credited in the UF/IFAS Manatee chart; not read at source)"
+    note: "county extension charts; the herb chart is credited to the Texas Agricultural Extension Service, so herb rows are a copy and count once with it"
+  - name: "UF/IFAS, Push-pull Technology and Companion Planting: A Dual Strategy for Insect Pest Management in High Tunnel Vegetable Production and Organic Systems (HS1486, 2024)"
+    url: https://edis.ifas.ufl.edu/publication/HS1486/pdf
+    accessed: 2026-12-26
+    tier: high
+    note: "read: FAMU Quincy high-tunnel demonstrations; society garlic, citronella and lemongrass as push plants in tomato, French marigold and African Blue basil as refuge plants; low whitefly, aphid and thrips numbers; sweet alyssum drew many beneficial insects in Citra; preliminary demonstrations, no effect size"
+  - name: "MorningChores (blog), Growing galangal: companion planting list"
+    url: https://morningchores.com/growing-galangal/
+    accessed: 2026-12-26
+    tier: low
+    note: "blog; plant with lemongrass, ginger, mint, cilantro, sweet woodruff; do not plant with tomatoes, eggplant, peppers, cucumber; read 2026-12-26"
+  - name: "Gardener's Path (blog), How to plant and grow galangal"
+    url: https://gardenerspath.com/plants/herbs/grow-galangal/
+    accessed: 2026-12-26
+    tier: low
+    note: "blog; companions cilantro, ginger, lemongrass, mint, red clover, sweet woodruff; avoid eggplant, melons, peppers, tomatoes; read 2026-12-26"
+
+companions:
+  - guideId: kale
+    reason: "Oregon State Extension (mints) and the UF/IFAS Manatee chart (mint): mint helps cole crops and repels cabbage looper, maggot and moth. Mint is very aggressive, so keep it in a pot. Two extension sources; kale is not named."
+    evidence: documented
+    weight: 1
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)", "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - guideId: collards
+    reason: "Oregon State Extension (mints) and the UF/IFAS Manatee chart (mint): mint helps cole crops and repels cabbage looper, maggot and moth. Mint is very aggressive, so keep it in a pot. Two extension sources; collards are not named."
+    evidence: documented
+    weight: 1
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)", "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - guideId: heat-set-tomato
+    reason: "UF/IFAS Manatee herb chart (derived from Texas AgriLife): mint is a good companion for tomatoes. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - guideId: galangal
+    reason: "Two gardening blogs list mint as a good companion for galangal. Blogs only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["MorningChores (blog), Growing galangal: companion planting list", "Gardener's Path (blog), How to plant and grow galangal"]
 
 reviews: { core: null, feeding: null, companions: null }
-revision: 1
-revisedOn: 2026-12-22
+revision: 2
+revisedOn: 2026-12-26

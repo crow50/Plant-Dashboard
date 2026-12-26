@@ -28,16 +28,44 @@
       "prov:label": "NC State Extension Gardener Plant Toolbox, Ocimum basilicum",
       "plantdash:tier": "unset"
     },
-    "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife": {
-      "prov:label": "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)",
-      "plantdash:tier": "unset"
-    },
+    "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife": [
+      {
+        "prov:label": "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)",
+        "plantdash:tier": "unset"
+      },
+      {
+        "prov:label": "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)",
+        "plantdash:tier": "high"
+      }
+    ],
     "plantdash:src-penn-state-extension-herbs-make-good-plant-partners-and-companions-updated-2026-04-22": {
       "prov:label": "Penn State Extension, Herbs Make Good Plant Partners and Companions (updated 2026-04-22)",
       "plantdash:tier": "unset"
     },
-    "plantdash:src-virginia-cooperative-extension-companion-planting-in-gardening-spes-620p-2026-01-08": {
-      "prov:label": "Virginia Cooperative Extension, Companion Planting in Gardening, SPES-620P (2026-01-08)",
+    "plantdash:src-virginia-cooperative-extension-companion-planting-in-gardening-spes-620p-2026-01-08": [
+      {
+        "prov:label": "Virginia Cooperative Extension, Companion Planting in Gardening, SPES-620P (2026-01-08)",
+        "plantdash:tier": "unset"
+      },
+      {
+        "prov:label": "Virginia Cooperative Extension, Companion Planting in Gardening, SPES-620P (2026-01-08)",
+        "plantdash:tier": "high"
+      }
+    ],
+    "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers": {
+      "prov:label": "Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-uf-ifas-push-pull-technology-and-companion-planting-a-dual-strategy-for-insect-pest-management-in-high-tunnel-vegetable-production-and-organic-systems-hs1486-2024": {
+      "prov:label": "UF/IFAS, Push-pull Technology and Companion Planting: A Dual Strategy for Insect Pest Management in High Tunnel Vegetable Production and Organic Systems (HS1486, 2024)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-adeleye-seal-and-liburd-2022-pepper-weevil-suppression-on-jalapeno-pepper-using-non-host-insect-repellent-plants-crop-protection-abstract-seen-in-search-results": {
+      "prov:label": "Adeleye, Seal and Liburd 2022, Pepper weevil suppression on jalapeno pepper using non-host insect repellent plants (Crop Protection; abstract seen in search results)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-texas-agricultural-extension-service-herb-companion-chart-data-courtesy-as-credited-in-the-uf-ifas-manatee-chart-not-read-at-source": {
+      "prov:label": "Texas Agricultural Extension Service, herb companion chart (data courtesy, as credited in the UF/IFAS Manatee chart; not read at source)",
       "plantdash:tier": "unset"
     },
     "plantdash:claim-good-heat-set-tomato": {
@@ -49,6 +77,60 @@
       "prov:label": "good neighbour: sweet-pepper",
       "plantdash:evidence": "documented",
       "plantdash:weight": ""
+    },
+    "plantdash:claim-good-datil-pepper": {
+      "prov:label": "good neighbour: datil-pepper",
+      "plantdash:evidence": "documented",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-marigold": {
+      "prov:label": "good neighbour: marigold",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-bad-rue": {
+      "prov:label": "bad neighbour: rue",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id1": {
+      "prov:generatedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife",
+      "prov:usedEntity": "plantdash:src-texas-agricultural-extension-service-herb-companion-chart-data-courtesy-as-credited-in-the-uf-ifas-manatee-chart-not-read-at-source"
+    },
+    "_:id6": {
+      "prov:generatedEntity": "plantdash:claim-good-datil-pepper",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id7": {
+      "prov:generatedEntity": "plantdash:claim-good-datil-pepper",
+      "prov:usedEntity": "plantdash:src-virginia-cooperative-extension-companion-planting-in-gardening-spes-620p-2026-01-08"
+    },
+    "_:id8": {
+      "prov:generatedEntity": "plantdash:claim-good-datil-pepper",
+      "prov:usedEntity": "plantdash:src-adeleye-seal-and-liburd-2022-pepper-weevil-suppression-on-jalapeno-pepper-using-non-host-insect-repellent-plants-crop-protection-abstract-seen-in-search-results"
+    },
+    "_:id10": {
+      "prov:generatedEntity": "plantdash:claim-good-marigold",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id11": {
+      "prov:generatedEntity": "plantdash:claim-good-marigold",
+      "prov:usedEntity": "plantdash:src-uf-ifas-push-pull-technology-and-companion-planting-a-dual-strategy-for-insect-pest-management-in-high-tunnel-vegetable-production-and-organic-systems-hs1486-2024"
+    },
+    "_:id13": {
+      "prov:generatedEntity": "plantdash:claim-bad-rue",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
     }
   },
   "activity": {
@@ -62,18 +144,30 @@
     }
   },
   "wasAssociatedWith": {
-    "_:id1": {
+    "_:id2": {
       "prov:activity": "plantdash:extract-sweet-basil",
       "prov:agent": "plantdash:drafting-agent"
     }
   },
   "wasGeneratedBy": {
-    "_:id2": {
+    "_:id3": {
       "prov:entity": "plantdash:claim-good-heat-set-tomato",
       "prov:activity": "plantdash:extract-sweet-basil"
     },
-    "_:id3": {
+    "_:id4": {
       "prov:entity": "plantdash:claim-good-sweet-pepper",
+      "prov:activity": "plantdash:extract-sweet-basil"
+    },
+    "_:id5": {
+      "prov:entity": "plantdash:claim-good-datil-pepper",
+      "prov:activity": "plantdash:extract-sweet-basil"
+    },
+    "_:id9": {
+      "prov:entity": "plantdash:claim-good-marigold",
+      "prov:activity": "plantdash:extract-sweet-basil"
+    },
+    "_:id12": {
+      "prov:entity": "plantdash:claim-bad-rue",
       "prov:activity": "plantdash:extract-sweet-basil"
     }
   }

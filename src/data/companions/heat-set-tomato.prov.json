@@ -44,6 +44,10 @@
       "prov:label": "University of Minnesota Extension, Companion planting in home gardens",
       "plantdash:tier": "high"
     },
+    "plantdash:src-uf-ifas-push-pull-technology-and-companion-planting-a-dual-strategy-for-insect-pest-management-in-high-tunnel-vegetable-production-and-organic-systems-hs1486-2024": {
+      "prov:label": "UF/IFAS, Push-pull Technology and Companion Planting: A Dual Strategy for Insect Pest Management in High Tunnel Vegetable Production and Organic Systems (HS1486, 2024)",
+      "plantdash:tier": "high"
+    },
     "plantdash:src-texas-agricultural-extension-service-herb-companion-chart-data-courtesy-as-credited-in-the-uf-ifas-manatee-chart-not-read-at-source": {
       "prov:label": "Texas Agricultural Extension Service, herb companion chart (data courtesy, as credited in the UF/IFAS Manatee chart; not read at source)",
       "plantdash:tier": "unset"
@@ -141,6 +145,30 @@
         "type": "xsd:int"
       }
     },
+    "plantdash:claim-good-society-garlic": {
+      "prov:label": "good neighbour: society-garlic",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-lemongrass": {
+      "prov:label": "good neighbour: lemongrass",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-african-blue-basil": {
+      "prov:label": "good neighbour: african-blue-basil",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
     "plantdash:claim-bad-kale": {
       "prov:label": "bad neighbour: kale",
       "plantdash:evidence": "weak",
@@ -228,6 +256,14 @@
         "$": "1",
         "type": "xsd:int"
       }
+    },
+    "plantdash:claim-good-sweet-alyssum": {
+      "prov:label": "good neighbour: sweet alyssum",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
     }
   },
   "wasDerivedFrom": {
@@ -288,64 +324,80 @@
       "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
     },
     "_:id29": {
+      "prov:generatedEntity": "plantdash:claim-good-society-garlic",
+      "prov:usedEntity": "plantdash:src-uf-ifas-push-pull-technology-and-companion-planting-a-dual-strategy-for-insect-pest-management-in-high-tunnel-vegetable-production-and-organic-systems-hs1486-2024"
+    },
+    "_:id31": {
+      "prov:generatedEntity": "plantdash:claim-good-lemongrass",
+      "prov:usedEntity": "plantdash:src-uf-ifas-push-pull-technology-and-companion-planting-a-dual-strategy-for-insect-pest-management-in-high-tunnel-vegetable-production-and-organic-systems-hs1486-2024"
+    },
+    "_:id33": {
+      "prov:generatedEntity": "plantdash:claim-good-african-blue-basil",
+      "prov:usedEntity": "plantdash:src-uf-ifas-push-pull-technology-and-companion-planting-a-dual-strategy-for-insect-pest-management-in-high-tunnel-vegetable-production-and-organic-systems-hs1486-2024"
+    },
+    "_:id35": {
       "prov:generatedEntity": "plantdash:claim-bad-kale",
       "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
     },
-    "_:id31": {
+    "_:id37": {
       "prov:generatedEntity": "plantdash:claim-bad-collards",
       "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
     },
-    "_:id33": {
+    "_:id39": {
       "prov:generatedEntity": "plantdash:claim-good-marigold",
       "prov:usedEntity": "plantdash:src-conboy-et-al-2019-companion-planting-with-french-marigolds-protects-tomato-plants-from-glasshouse-whiteflies-through-the-emission-of-airborne-limonene-plos-one-14-3-e0213071"
     },
-    "_:id34": {
+    "_:id40": {
       "prov:generatedEntity": "plantdash:claim-good-marigold",
-      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
-    },
-    "_:id35": {
-      "prov:generatedEntity": "plantdash:claim-good-marigold",
-      "prov:usedEntity": "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers"
-    },
-    "_:id36": {
-      "prov:generatedEntity": "plantdash:claim-good-marigold",
-      "prov:usedEntity": "plantdash:src-university-of-minnesota-extension-companion-planting-in-home-gardens"
-    },
-    "_:id38": {
-      "prov:generatedEntity": "plantdash:claim-good-parsley",
-      "prov:usedEntity": "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers"
-    },
-    "_:id39": {
-      "prov:generatedEntity": "plantdash:claim-good-parsley",
       "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
     },
     "_:id41": {
-      "prov:generatedEntity": "plantdash:claim-good-carrot",
-      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+      "prov:generatedEntity": "plantdash:claim-good-marigold",
+      "prov:usedEntity": "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers"
     },
-    "_:id43": {
-      "prov:generatedEntity": "plantdash:claim-good-celery",
-      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    "_:id42": {
+      "prov:generatedEntity": "plantdash:claim-good-marigold",
+      "prov:usedEntity": "plantdash:src-university-of-minnesota-extension-companion-planting-in-home-gardens"
+    },
+    "_:id44": {
+      "prov:generatedEntity": "plantdash:claim-good-parsley",
+      "prov:usedEntity": "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers"
     },
     "_:id45": {
-      "prov:generatedEntity": "plantdash:claim-good-cucumber",
+      "prov:generatedEntity": "plantdash:claim-good-parsley",
       "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
     },
     "_:id47": {
-      "prov:generatedEntity": "plantdash:claim-good-sunflower",
-      "prov:usedEntity": "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers"
+      "prov:generatedEntity": "plantdash:claim-good-carrot",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
     },
     "_:id49": {
-      "prov:generatedEntity": "plantdash:claim-good-tarragon",
-      "prov:usedEntity": "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers"
+      "prov:generatedEntity": "plantdash:claim-good-celery",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
     },
     "_:id51": {
-      "prov:generatedEntity": "plantdash:claim-bad-corn",
+      "prov:generatedEntity": "plantdash:claim-good-cucumber",
       "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
     },
     "_:id53": {
+      "prov:generatedEntity": "plantdash:claim-good-sunflower",
+      "prov:usedEntity": "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers"
+    },
+    "_:id55": {
+      "prov:generatedEntity": "plantdash:claim-good-tarragon",
+      "prov:usedEntity": "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers"
+    },
+    "_:id57": {
+      "prov:generatedEntity": "plantdash:claim-bad-corn",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id59": {
       "prov:generatedEntity": "plantdash:claim-bad-fennel",
       "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id61": {
+      "prov:generatedEntity": "plantdash:claim-good-sweet-alyssum",
+      "prov:usedEntity": "plantdash:src-uf-ifas-push-pull-technology-and-companion-planting-a-dual-strategy-for-insect-pest-management-in-high-tunnel-vegetable-production-and-organic-systems-hs1486-2024"
     }
   },
   "activity": {
@@ -414,47 +466,63 @@
       "prov:activity": "plantdash:extract-heat-set-tomato"
     },
     "_:id28": {
-      "prov:entity": "plantdash:claim-bad-kale",
+      "prov:entity": "plantdash:claim-good-society-garlic",
       "prov:activity": "plantdash:extract-heat-set-tomato"
     },
     "_:id30": {
-      "prov:entity": "plantdash:claim-bad-collards",
+      "prov:entity": "plantdash:claim-good-lemongrass",
       "prov:activity": "plantdash:extract-heat-set-tomato"
     },
     "_:id32": {
+      "prov:entity": "plantdash:claim-good-african-blue-basil",
+      "prov:activity": "plantdash:extract-heat-set-tomato"
+    },
+    "_:id34": {
+      "prov:entity": "plantdash:claim-bad-kale",
+      "prov:activity": "plantdash:extract-heat-set-tomato"
+    },
+    "_:id36": {
+      "prov:entity": "plantdash:claim-bad-collards",
+      "prov:activity": "plantdash:extract-heat-set-tomato"
+    },
+    "_:id38": {
       "prov:entity": "plantdash:claim-good-marigold",
       "prov:activity": "plantdash:extract-heat-set-tomato"
     },
-    "_:id37": {
+    "_:id43": {
       "prov:entity": "plantdash:claim-good-parsley",
       "prov:activity": "plantdash:extract-heat-set-tomato"
     },
-    "_:id40": {
+    "_:id46": {
       "prov:entity": "plantdash:claim-good-carrot",
       "prov:activity": "plantdash:extract-heat-set-tomato"
     },
-    "_:id42": {
+    "_:id48": {
       "prov:entity": "plantdash:claim-good-celery",
       "prov:activity": "plantdash:extract-heat-set-tomato"
     },
-    "_:id44": {
+    "_:id50": {
       "prov:entity": "plantdash:claim-good-cucumber",
       "prov:activity": "plantdash:extract-heat-set-tomato"
     },
-    "_:id46": {
+    "_:id52": {
       "prov:entity": "plantdash:claim-good-sunflower",
       "prov:activity": "plantdash:extract-heat-set-tomato"
     },
-    "_:id48": {
+    "_:id54": {
       "prov:entity": "plantdash:claim-good-tarragon",
       "prov:activity": "plantdash:extract-heat-set-tomato"
     },
-    "_:id50": {
+    "_:id56": {
       "prov:entity": "plantdash:claim-bad-corn",
       "prov:activity": "plantdash:extract-heat-set-tomato"
     },
-    "_:id52": {
+    "_:id58": {
       "prov:entity": "plantdash:claim-bad-fennel",
+      "prov:activity": "plantdash:extract-heat-set-tomato"
+    },
+    "_:id60": {
+      "prov:entity": "plantdash:claim-good-sweet-alyssum",
       "prov:activity": "plantdash:extract-heat-set-tomato"
     }
   }
