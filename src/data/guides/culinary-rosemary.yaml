@@ -109,6 +109,11 @@ sources:
     accessed: 2026-12-26
     tier: high
     note: "one-page extension list of what each herb or flower enhances and repels; read 2026-12-26"
+  - name: "Fernandez-Grandon et al. 2021, Intercropping rosemary with sweet pepper reduces major pest population densities without impacting natural enemy populations (Insects 12(1): 74)"
+    url: https://doi.org/10.3390/insects12010074
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed, open access; abstract read via Crossref: greenhouse trial"
 
 companions:
   - guideId: collards
@@ -141,6 +146,16 @@ companions:
     evidence: weak
     weight: 1
     sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - guideId: sweet-pepper
+    reason: "Greenhouse trial (Insects 2021): rosemary intercropped with sweet pepper cut populations of thrips, green peach aphid and whitefly without harming natural enemies. One study, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Fernandez-Grandon et al. 2021, Intercropping rosemary with sweet pepper reduces major pest population densities without impacting natural enemy populations (Insects 12(1): 74)"]
+  - guideId: datil-pepper
+    reason: "Greenhouse trial (Insects 2021) on sweet pepper (Capsicum annuum): rosemary intercropped cut thrips, aphids and whitefly. Datil is a different Capsicum species. One study, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Fernandez-Grandon et al. 2021, Intercropping rosemary with sweet pepper reduces major pest population densities without impacting natural enemy populations (Insects 12(1): 74)"]
 otherNeighbours:
   - name: "carrot"
     role: good
@@ -153,5 +168,5 @@ reviews:
   core: null
   feeding: { by: crow50, on: 2026-12-21, revision: 1 }
   companions: null
-revision: 4
+revision: 5
 revisedOn: 2026-12-26

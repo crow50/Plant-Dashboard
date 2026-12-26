@@ -11,3 +11,7 @@ Read: Henderson County Master Gardeners (Texas A&M AgriLife Extension plant libr
 Found: one extension source each for onion, garlic, dill (weak), strawberry (weak, bad). Thyme and sage are weak, by analogy (same species, Brassica oleracea, as the Brussels sprouts tested; not tested on collards). Cabbage (collards as its trap crop) weak.
 Not counted: UConn 2021 push-pull report (collard, kale and cress ringing cabbage, tomato repellent; data not yet analysed, not peer reviewed); UMass trap-crop mix (collard trap crop held more pests than the cash crop; peer-review status unclear).
 Status: kept as weak claims.
+
+## Pass 2 (2026-12-26)
+
+Added from the kale search: the UF/IFAS Manatee cabbage-family row (good with dill, mint, nasturtium, onions, rosemary, sage, thyme, marigold; bad with pole bean, strawberry, tomato) and the Oregon State and Penn State cole-crop lists. Dill, onion and strawberry now have two sources.

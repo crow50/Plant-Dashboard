@@ -57,15 +57,167 @@ sources:
     url: https://extension.psu.edu/herbs-make-good-plant-partners-and-companions
     accessed: 2026-12-26
     note: interplant basil with tomatoes; basil masks tomatoes from thrips and reduces tomato hornworm egg-laying
+  - name: "Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)"
+    url: https://extension.oregonstate.edu/sites/default/files/documents/12846/companion-herbs-flowers.pdf
+    accessed: 2026-12-26
+    tier: high
+    note: "one-page extension list of what each herb or flower enhances and repels; read 2026-12-26"
+  - name: "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"
+    url: https://mail.growables.org/informationVeg/documents/CompanionGuideUF.pdf
+    accessed: 2026-12-26
+    tier: high
+    derivedFrom: "Texas Agricultural Extension Service, herb companion chart (data courtesy, as credited in the UF/IFAS Manatee chart; not read at source)"
+    note: "county extension charts; the herb chart is credited to the Texas Agricultural Extension Service, so herb rows are a copy and count once with it"
+  - name: "Penn State Extension, Herbs Make Good Plant Partners and Companions (updated 2026-04-22)"
+    url: https://extension.psu.edu/herbs-make-good-plant-partners-and-companions
+    accessed: 2026-12-26
+    tier: high
+    note: "table of herb and vegetable partners with the pest effect; read 2026-12-26"
+  - name: "Penn State Extension, Herb Garden Plants: Oregano"
+    url: https://extension.psu.edu/herb-garden-plants-oregano
+    accessed: 2026-12-26
+    tier: high
+    note: "mature oregano is an excellent companion for tomatoes: its scent confuses and repels aphids, whiteflies and spider mites; read 2026-12-26"
+  - name: "Conboy et al. 2019, Companion planting with French marigolds protects tomato plants from glasshouse whiteflies through the emission of airborne limonene (PLOS ONE 14(3): e0213071)"
+    url: https://doi.org/10.1371/journal.pone.0213071
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed, open access; abstract read: marigold beside tomato from the start cut whitefly; planting it late as an emergency measure did little"
+  - name: "University of Minnesota Extension, Companion planting in home gardens"
+    url: https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/companion-planting-in-home-gardens
+    accessed: 2026-12-26
+    tier: high
+    note: "review of companion practices backed by research; read 2026-12-26"
 
 companions:
   - guideId: sweet-basil
     reason: "Basil interplanted with tomatoes can mask tomato plants from thrips and reduce tomato hornworm egg-laying (Penn State Extension; the same pairing is in the UF/IFAS Manatee chart)."
     evidence: documented
+  - guideId: greek-oregano
+    reason: "Penn State Extension: mature oregano is an excellent companion for tomatoes, its scent confusing aphids, whiteflies and spider mites. Oregon State Extension: oregano enhances tomatoes. Two extension sources."
+    evidence: documented
+    weight: 1
+    sources: ["Penn State Extension, Herb Garden Plants: Oregano", "Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)"]
+  - guideId: spanish-lavender
+    reason: "Oregon State Extension: lavender enhances tomatoes (and cole crops, lettuce, onion, garlic, squashes). The source says lavender, not Spanish lavender. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)"]
+  - guideId: garlic-chives
+    reason: "Oregon State Extension: chives enhance tomatoes. The source says chives, a relative of garlic chives. UF/IFAS Manatee chart: chive is a good companion for tomato. Both say chives, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)", "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - guideId: spearmint
+    reason: "UF/IFAS Manatee chart (herb row derived from Texas AgriLife): mint is a good companion for tomatoes. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - guideId: softneck-garlic
+    reason: "UF/IFAS Manatee chart: garlic is a good companion for tomato. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - guideId: short-day-onion
+    reason: "UF/IFAS Manatee chart: onion is a good companion for tomato. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - guideId: borage
+    reason: "UF/IFAS Manatee herb chart (derived from Texas AgriLife): tomatoes are good companions for borage, which repels tomato worm. One chart, so weak (the borage guide also cites the Old Farmer's Almanac, a lower tier)."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - guideId: common-thyme
+    reason: "Penn State Extension: underplanting tomato with thyme forms a mulch-like carpet that deters egg-laying by yellow-striped armyworm moths. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Penn State Extension, Herbs Make Good Plant Partners and Companions (updated 2026-04-22)"]
+  - guideId: sweet-pepper
+    reason: "UF/IFAS Manatee chart: pepper is a good companion for tomato. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - guideId: datil-pepper
+    reason: "UF/IFAS Manatee chart: pepper is a good companion for tomato. The chart says pepper, not datil. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - guideId: nasturtium
+    reason: "UF/IFAS Manatee chart: nasturtium is a good companion for tomato. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+badNeighbours:
+  - guideId: kale
+    reason: "UF/IFAS Manatee chart: tomato and the cabbage family are bad companions (listed under both). A Kenya push-pull trial pairs kale with tomato, so sources conflict. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - guideId: collards
+    reason: "UF/IFAS Manatee chart: tomato and the cabbage family are bad companions (listed under both). One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+otherNeighbours:
+  - name: "marigold"
+    role: good
+    reason: "Conboy et al. 2019 (PLOS ONE): French marigold beside tomato from the start cut glasshouse whiteflies. UF/IFAS Manatee chart, Oregon State Extension and UMN Extension also list marigold for tomato. Late planting did little. Several high-tier sources."
+    evidence: documented
+    weight: 1
+    sources: ["Conboy et al. 2019, Companion planting with French marigolds protects tomato plants from glasshouse whiteflies through the emission of airborne limonene (PLOS ONE 14(3): e0213071)", "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)", "Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)", "University of Minnesota Extension, Companion planting in home gardens"]
+  - name: "parsley"
+    role: good
+    reason: "Oregon State Extension and the UF/IFAS Manatee chart: parsley is a good companion for tomato. Two extension sources."
+    evidence: documented
+    weight: 1
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)", "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - name: "carrot"
+    role: good
+    reason: "UF/IFAS Manatee chart: carrots are good companions for tomato. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - name: "celery"
+    role: good
+    reason: "UF/IFAS Manatee chart: celery is a good companion for tomato. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - name: "cucumber"
+    role: good
+    reason: "UF/IFAS Manatee chart: cucumber is a good companion for tomato. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - name: "sunflower"
+    role: good
+    reason: "Oregon State Extension: sunflower enhances tomato and corn and distracts aphids and ants. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)"]
+  - name: "tarragon"
+    role: good
+    reason: "Oregon State Extension: tarragon is especially good for tomatoes, potatoes, peppers and eggplant. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)"]
+  - name: "corn"
+    role: bad
+    reason: "UF/IFAS Manatee chart (corn row): tomato is a bad companion for corn (shared earworm). One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - name: "fennel"
+    role: bad
+    reason: "UF/IFAS Manatee herb chart: most plants dislike fennel. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 2
+revision: 3
 revisedOn: 2026-12-26

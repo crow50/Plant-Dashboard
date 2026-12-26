@@ -42,7 +42,7 @@
     },
     "plantdash:claim-good-short-day-onion": {
       "prov:label": "good neighbour: short-day-onion",
-      "plantdash:evidence": "weak",
+      "plantdash:evidence": "documented",
       "plantdash:weight": {
         "$": "1",
         "type": "xsd:int"
@@ -58,7 +58,7 @@
     },
     "plantdash:claim-good-dill": {
       "prov:label": "good neighbour: dill",
-      "plantdash:evidence": "weak",
+      "plantdash:evidence": "documented",
       "plantdash:weight": {
         "$": "1",
         "type": "xsd:int"
@@ -80,8 +80,48 @@
         "type": "xsd:int"
       }
     },
+    "plantdash:claim-good-culinary-rosemary": {
+      "prov:label": "good neighbour: culinary-rosemary",
+      "plantdash:evidence": "documented",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-spearmint": {
+      "prov:label": "good neighbour: spearmint",
+      "plantdash:evidence": "documented",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-nasturtium": {
+      "prov:label": "good neighbour: nasturtium",
+      "plantdash:evidence": "documented",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-garlic-chives": {
+      "prov:label": "good neighbour: garlic-chives",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
     "plantdash:claim-bad-strawberry": {
       "prov:label": "bad neighbour: strawberry",
+      "plantdash:evidence": "documented",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-bad-heat-set-tomato": {
+      "prov:label": "bad neighbour: heat-set-tomato",
       "plantdash:evidence": "weak",
       "plantdash:weight": {
         "$": "1",
@@ -111,6 +151,22 @@
         "$": "1",
         "type": "xsd:int"
       }
+    },
+    "plantdash:claim-good-calendula": {
+      "prov:label": "good neighbour: calendula",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-marigold": {
+      "prov:label": "good neighbour: marigold",
+      "plantdash:evidence": "documented",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
     }
   },
   "wasDerivedFrom": {
@@ -122,61 +178,125 @@
       "prov:generatedEntity": "plantdash:claim-good-short-day-onion",
       "prov:usedEntity": "plantdash:src-henderson-county-master-gardeners-texas-a-m-agrilife-extension-plant-library-collard-greens"
     },
-    "_:id6": {
+    "_:id5": {
+      "prov:generatedEntity": "plantdash:claim-good-short-day-onion",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id7": {
       "prov:generatedEntity": "plantdash:claim-good-softneck-garlic",
       "prov:usedEntity": "plantdash:src-henderson-county-master-gardeners-texas-a-m-agrilife-extension-plant-library-collard-greens"
     },
-    "_:id8": {
+    "_:id9": {
       "prov:generatedEntity": "plantdash:claim-good-dill",
       "prov:usedEntity": "plantdash:src-henderson-county-master-gardeners-texas-a-m-agrilife-extension-plant-library-collard-greens"
     },
     "_:id10": {
-      "prov:generatedEntity": "plantdash:claim-good-common-thyme",
-      "prov:usedEntity": "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers"
+      "prov:generatedEntity": "plantdash:claim-good-dill",
+      "prov:usedEntity": "plantdash:src-penn-state-extension-herbs-make-good-plant-partners-and-companions-updated-2026-04-22"
     },
     "_:id11": {
+      "prov:generatedEntity": "plantdash:claim-good-dill",
+      "prov:usedEntity": "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers"
+    },
+    "_:id12": {
+      "prov:generatedEntity": "plantdash:claim-good-dill",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id14": {
+      "prov:generatedEntity": "plantdash:claim-good-common-thyme",
+      "prov:usedEntity": "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers"
+    },
+    "_:id15": {
       "prov:generatedEntity": "plantdash:claim-good-common-thyme",
       "prov:usedEntity": "plantdash:src-penn-state-extension-herbs-make-good-plant-partners-and-companions-updated-2026-04-22"
     },
-    "_:id12": {
+    "_:id16": {
       "prov:generatedEntity": "plantdash:claim-good-common-thyme",
       "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
     },
-    "_:id13": {
+    "_:id17": {
       "prov:generatedEntity": "plantdash:claim-good-common-thyme",
       "prov:usedEntity": "plantdash:src-dover-1986-the-effect-of-labiate-herbs-and-white-clover-on-plutella-xylostella-oviposition-entomologia-experimentalis-et-applicata-42-243-247"
     },
-    "_:id15": {
+    "_:id19": {
       "prov:generatedEntity": "plantdash:claim-good-garden-sage",
       "prov:usedEntity": "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers"
     },
-    "_:id16": {
+    "_:id20": {
       "prov:generatedEntity": "plantdash:claim-good-garden-sage",
       "prov:usedEntity": "plantdash:src-penn-state-extension-herbs-make-good-plant-partners-and-companions-updated-2026-04-22"
     },
-    "_:id17": {
+    "_:id21": {
       "prov:generatedEntity": "plantdash:claim-good-garden-sage",
       "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
     },
-    "_:id18": {
+    "_:id22": {
       "prov:generatedEntity": "plantdash:claim-good-garden-sage",
       "prov:usedEntity": "plantdash:src-dover-1986-the-effect-of-labiate-herbs-and-white-clover-on-plutella-xylostella-oviposition-entomologia-experimentalis-et-applicata-42-243-247"
     },
-    "_:id20": {
+    "_:id24": {
+      "prov:generatedEntity": "plantdash:claim-good-culinary-rosemary",
+      "prov:usedEntity": "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers"
+    },
+    "_:id25": {
+      "prov:generatedEntity": "plantdash:claim-good-culinary-rosemary",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id27": {
+      "prov:generatedEntity": "plantdash:claim-good-spearmint",
+      "prov:usedEntity": "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers"
+    },
+    "_:id28": {
+      "prov:generatedEntity": "plantdash:claim-good-spearmint",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id30": {
+      "prov:generatedEntity": "plantdash:claim-good-nasturtium",
+      "prov:usedEntity": "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers"
+    },
+    "_:id31": {
+      "prov:generatedEntity": "plantdash:claim-good-nasturtium",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id33": {
+      "prov:generatedEntity": "plantdash:claim-good-garlic-chives",
+      "prov:usedEntity": "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers"
+    },
+    "_:id35": {
       "prov:generatedEntity": "plantdash:claim-bad-strawberry",
       "prov:usedEntity": "plantdash:src-henderson-county-master-gardeners-texas-a-m-agrilife-extension-plant-library-collard-greens"
     },
-    "_:id22": {
+    "_:id36": {
+      "prov:generatedEntity": "plantdash:claim-bad-strawberry",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id38": {
+      "prov:generatedEntity": "plantdash:claim-bad-heat-set-tomato",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id40": {
       "prov:generatedEntity": "plantdash:claim-good-cilantro",
       "prov:usedEntity": "plantdash:src-henderson-county-master-gardeners-texas-a-m-agrilife-extension-plant-library-collard-greens"
     },
-    "_:id24": {
+    "_:id42": {
       "prov:generatedEntity": "plantdash:claim-good-beet",
       "prov:usedEntity": "plantdash:src-henderson-county-master-gardeners-texas-a-m-agrilife-extension-plant-library-collard-greens"
     },
-    "_:id26": {
+    "_:id44": {
       "prov:generatedEntity": "plantdash:claim-good-cabbage",
       "prov:usedEntity": "plantdash:src-mitchell-hu-and-johanowicz-2000-management-of-diamondback-moth-in-cabbage-using-collard-as-a-trap-crop-hortscience-35-5-875"
+    },
+    "_:id46": {
+      "prov:generatedEntity": "plantdash:claim-good-calendula",
+      "prov:usedEntity": "plantdash:src-penn-state-extension-herbs-make-good-plant-partners-and-companions-updated-2026-04-22"
+    },
+    "_:id48": {
+      "prov:generatedEntity": "plantdash:claim-good-marigold",
+      "prov:usedEntity": "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers"
+    },
+    "_:id49": {
+      "prov:generatedEntity": "plantdash:claim-good-marigold",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
     }
   },
   "activity": {
@@ -200,36 +320,64 @@
       "prov:entity": "plantdash:claim-good-short-day-onion",
       "prov:activity": "plantdash:extract-collards"
     },
-    "_:id5": {
+    "_:id6": {
       "prov:entity": "plantdash:claim-good-softneck-garlic",
       "prov:activity": "plantdash:extract-collards"
     },
-    "_:id7": {
+    "_:id8": {
       "prov:entity": "plantdash:claim-good-dill",
       "prov:activity": "plantdash:extract-collards"
     },
-    "_:id9": {
+    "_:id13": {
       "prov:entity": "plantdash:claim-good-common-thyme",
       "prov:activity": "plantdash:extract-collards"
     },
-    "_:id14": {
+    "_:id18": {
       "prov:entity": "plantdash:claim-good-garden-sage",
       "prov:activity": "plantdash:extract-collards"
     },
-    "_:id19": {
+    "_:id23": {
+      "prov:entity": "plantdash:claim-good-culinary-rosemary",
+      "prov:activity": "plantdash:extract-collards"
+    },
+    "_:id26": {
+      "prov:entity": "plantdash:claim-good-spearmint",
+      "prov:activity": "plantdash:extract-collards"
+    },
+    "_:id29": {
+      "prov:entity": "plantdash:claim-good-nasturtium",
+      "prov:activity": "plantdash:extract-collards"
+    },
+    "_:id32": {
+      "prov:entity": "plantdash:claim-good-garlic-chives",
+      "prov:activity": "plantdash:extract-collards"
+    },
+    "_:id34": {
       "prov:entity": "plantdash:claim-bad-strawberry",
       "prov:activity": "plantdash:extract-collards"
     },
-    "_:id21": {
+    "_:id37": {
+      "prov:entity": "plantdash:claim-bad-heat-set-tomato",
+      "prov:activity": "plantdash:extract-collards"
+    },
+    "_:id39": {
       "prov:entity": "plantdash:claim-good-cilantro",
       "prov:activity": "plantdash:extract-collards"
     },
-    "_:id23": {
+    "_:id41": {
       "prov:entity": "plantdash:claim-good-beet",
       "prov:activity": "plantdash:extract-collards"
     },
-    "_:id25": {
+    "_:id43": {
       "prov:entity": "plantdash:claim-good-cabbage",
+      "prov:activity": "plantdash:extract-collards"
+    },
+    "_:id45": {
+      "prov:entity": "plantdash:claim-good-calendula",
+      "prov:activity": "plantdash:extract-collards"
+    },
+    "_:id47": {
+      "prov:entity": "plantdash:claim-good-marigold",
       "prov:activity": "plantdash:extract-collards"
     }
   }

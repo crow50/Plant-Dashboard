@@ -42,6 +42,10 @@
       "prov:label": "Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)",
       "plantdash:tier": "high"
     },
+    "plantdash:src-fernandez-grandon-et-al-2021-intercropping-rosemary-with-sweet-pepper-reduces-major-pest-population-densities-without-impacting-natural-enemy-populations-insects-12-1-74": {
+      "prov:label": "Fernandez-Grandon et al. 2021, Intercropping rosemary with sweet pepper reduces major pest population densities without impacting natural enemy populations (Insects 12(1): 74)",
+      "plantdash:tier": "high"
+    },
     "plantdash:src-texas-agricultural-extension-service-herb-companion-chart-data-courtesy-as-credited-in-the-uf-ifas-manatee-chart-not-read-at-source": {
       "prov:label": "Texas Agricultural Extension Service, herb companion chart (data courtesy, as credited in the UF/IFAS Manatee chart; not read at source)",
       "plantdash:tier": "unset"
@@ -88,6 +92,22 @@
     },
     "plantdash:claim-good-winged-bean": {
       "prov:label": "good neighbour: winged-bean",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-sweet-pepper": {
+      "prov:label": "good neighbour: sweet-pepper",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-datil-pepper": {
+      "prov:label": "good neighbour: datil-pepper",
       "plantdash:evidence": "weak",
       "plantdash:weight": {
         "$": "1",
@@ -141,10 +161,18 @@
       "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
     },
     "_:id18": {
+      "prov:generatedEntity": "plantdash:claim-good-sweet-pepper",
+      "prov:usedEntity": "plantdash:src-fernandez-grandon-et-al-2021-intercropping-rosemary-with-sweet-pepper-reduces-major-pest-population-densities-without-impacting-natural-enemy-populations-insects-12-1-74"
+    },
+    "_:id20": {
+      "prov:generatedEntity": "plantdash:claim-good-datil-pepper",
+      "prov:usedEntity": "plantdash:src-fernandez-grandon-et-al-2021-intercropping-rosemary-with-sweet-pepper-reduces-major-pest-population-densities-without-impacting-natural-enemy-populations-insects-12-1-74"
+    },
+    "_:id22": {
       "prov:generatedEntity": "plantdash:claim-good-carrot",
       "prov:usedEntity": "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers"
     },
-    "_:id19": {
+    "_:id23": {
       "prov:generatedEntity": "plantdash:claim-good-carrot",
       "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
     }
@@ -191,6 +219,14 @@
       "prov:activity": "plantdash:extract-culinary-rosemary"
     },
     "_:id17": {
+      "prov:entity": "plantdash:claim-good-sweet-pepper",
+      "prov:activity": "plantdash:extract-culinary-rosemary"
+    },
+    "_:id19": {
+      "prov:entity": "plantdash:claim-good-datil-pepper",
+      "prov:activity": "plantdash:extract-culinary-rosemary"
+    },
+    "_:id21": {
       "prov:entity": "plantdash:claim-good-carrot",
       "prov:activity": "plantdash:extract-culinary-rosemary"
     }

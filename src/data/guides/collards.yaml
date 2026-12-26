@@ -82,20 +82,20 @@ sources:
 
 companions:
   - guideId: short-day-onion
-    reason: "Henderson County Master Gardeners (Texas A&M AgriLife Extension): collards grow well with onions. One source, so weak."
-    evidence: weak
+    reason: "Henderson County Master Gardeners (AgriLife): collards grow well with onions. UF/IFAS Manatee chart: onions are good companions for the cabbage family. Two extension sources."
+    evidence: documented
     weight: 1
-    sources: ["Henderson County Master Gardeners (Texas A&M AgriLife Extension), Plant library: Collard greens"]
+    sources: ["Henderson County Master Gardeners (Texas A&M AgriLife Extension), Plant library: Collard greens", "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
   - guideId: softneck-garlic
     reason: "Henderson County Master Gardeners (Texas A&M AgriLife Extension): collards grow well with garlic. One source, so weak."
     evidence: weak
     weight: 1
     sources: ["Henderson County Master Gardeners (Texas A&M AgriLife Extension), Plant library: Collard greens"]
   - guideId: dill
-    reason: "Henderson County Master Gardeners (Texas A&M AgriLife Extension): collards grow well with dill. One source, so weak."
-    evidence: weak
+    reason: "Henderson County Master Gardeners (AgriLife): collards grow well with dill. Penn State and Oregon State Extension: dill deters cabbageworm and cabbage looper on cole crops. UF/IFAS Manatee chart: dill and the cabbage family are good companions. Four extension sources."
+    evidence: documented
     weight: 1
-    sources: ["Henderson County Master Gardeners (Texas A&M AgriLife Extension), Plant library: Collard greens"]
+    sources: ["Henderson County Master Gardeners (Texas A&M AgriLife Extension), Plant library: Collard greens", "Penn State Extension, Herbs Make Good Plant Partners and Companions (updated 2026-04-22)", "Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)", "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
   - guideId: common-thyme
     reason: "Oregon State Extension and Penn State Extension: thyme helps cole crops (it deters cabbageworm, cabbage looper or cabbage moth egg-laying); UF/IFAS Manatee chart (derived from Texas AgriLife) lists thyme and the cabbage family as good companions; a greenhouse trial (Dover 1986) found thyme cut diamondback moth egg-laying on Brussels sprouts. Collards and kale are cole crops, though no source names them. Three extension sources."
     evidence: documented
@@ -106,12 +106,37 @@ companions:
     evidence: documented
     weight: 1
     sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)", "Penn State Extension, Herbs Make Good Plant Partners and Companions (updated 2026-04-22)", "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)", "Dover 1986, The effect of labiate herbs and white clover on Plutella xylostella oviposition (Entomologia Experimentalis et Applicata 42: 243-247)"]
-badNeighbours:
-  - guideId: strawberry
-    reason: "Henderson County Master Gardeners (Texas A&M AgriLife Extension): avoid planting collards near strawberries, which may attract pests that also attack collards. One source, so weak."
+  - guideId: culinary-rosemary
+    reason: "Oregon State Extension and the UF/IFAS Manatee chart (derived from Texas AgriLife): rosemary helps cole crops. Collards are a cole crop and are not named. Two extension sources."
+    evidence: documented
+    weight: 1
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)", "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - guideId: spearmint
+    reason: "Oregon State Extension (mints) and the UF/IFAS Manatee chart (mint): mint helps cole crops. Mint is aggressive. Two extension sources; collards are not named."
+    evidence: documented
+    weight: 1
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)", "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - guideId: nasturtium
+    reason: "Oregon State Extension and the UF/IFAS Manatee chart: nasturtium helps cole crops and repels cabbage looper. Two extension sources; collards are not named."
+    evidence: documented
+    weight: 1
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)", "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - guideId: garlic-chives
+    reason: "Oregon State Extension: chives enhance cole crops. The source says chives, a relative of garlic chives. One source, so weak."
     evidence: weak
     weight: 1
-    sources: ["Henderson County Master Gardeners (Texas A&M AgriLife Extension), Plant library: Collard greens"]
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)"]
+badNeighbours:
+  - guideId: strawberry
+    reason: "Henderson County Master Gardeners (AgriLife): avoid planting collards near strawberries, which may attract pests that also attack collards. UF/IFAS Manatee chart: strawberry is a bad companion for the cabbage family. Two extension sources."
+    evidence: documented
+    weight: 1
+    sources: ["Henderson County Master Gardeners (Texas A&M AgriLife Extension), Plant library: Collard greens", "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - guideId: heat-set-tomato
+    reason: "UF/IFAS Manatee chart: tomato is a bad companion for the cabbage family. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
 otherNeighbours:
   - name: "cilantro"
     role: good
@@ -131,10 +156,22 @@ otherNeighbours:
     evidence: weak
     weight: 1
     sources: ["Mitchell, Hu and Johanowicz 2000, Management of diamondback moth in cabbage using collard as a trap crop (HortScience 35(5): 875)"]
+  - name: "calendula"
+    role: good
+    reason: "Penn State Extension: calendula planted near collards deters aphids by attracting predators. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Penn State Extension, Herbs Make Good Plant Partners and Companions (updated 2026-04-22)"]
+  - name: "marigold"
+    role: good
+    reason: "Oregon State Extension (marigold enhances all crops) and the UF/IFAS Manatee chart (good for the cabbage family). Two extension sources; pest evidence is mixed."
+    evidence: documented
+    weight: 1
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)", "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 3
+revision: 4
 revisedOn: 2026-12-26
