@@ -49,6 +49,16 @@ sources:
     accessed: 2026-12-26
     tier: high
     note: "search results only; not read in full"
+  - name: "Mississippi State University Extension, Mayhaw Diseases (P2916)"
+    url: https://extension.msstate.edu/sites/default/files/publications/P2916_web.pdf
+    accessed: 2026-12-26
+    tier: high
+    note: "mayhaws get quince rust and cedar apple rust, which need a juniper or red cedar; Table 1 lists apple, pear, hawthorn/mayhaw, quince and other Rosaceae as hosts; read 2026-12-26"
+  - name: "University of Minnesota Extension, Cedar apple rust"
+    url: https://extension.umn.edu/plant-diseases/cedar-apple-rust
+    accessed: 2026-12-26
+    tier: high
+    note: "do not plant eastern red cedar and juniper within a few hundred yards of apples, hawthorns and other Rosaceae; read 2026-12-26"
 
 otherNeighbours:
   - name: Dorsett Golden apple
@@ -63,10 +73,16 @@ otherNeighbours:
     evidence: weak
     weight: 1.0
     sources: ["UF/IFAS MG368 and MG073, low-chill apple pollination (search results, not read in full)"]
+  - name: "juniper and eastern red cedar"
+    role: bad
+    reason: "Mississippi State Extension: apple (Table 1 of the mayhaw publication) gets quince rust and cedar apple rust, which need a juniper or red cedar nearby to complete their life cycle. UMN Extension: do not plant eastern red cedar and juniper within a few hundred yards of apples, hawthorns and other Rosaceae. Two extension sources."
+    evidence: documented
+    weight: 1
+    sources: ["Mississippi State University Extension, Mayhaw Diseases (P2916)", "University of Minnesota Extension, Cedar apple rust"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 2
+revision: 3
 revisedOn: 2026-12-26

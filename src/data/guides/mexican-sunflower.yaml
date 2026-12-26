@@ -49,10 +49,23 @@ sources:
     url: https://assessment.ifas.ufl.edu/assessments/tithonia-diversifolia/
     accessed: 2026-12-24
     note: contrast species only; predicted invasive, not recommended by UF/IFAS; cited to explain why the species changed
+  - name: "Involvement of allelopathy in the invasive potential of Tithonia diversifolia (PMC10073832; seen in search results)"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10073832
+    accessed: 2026-12-26
+    tier: high
+    note: "review/paper; aqueous extracts of Tithonia shoots suppressed radicle and plumule growth of maize seedlings"
+
+otherNeighbours:
+  - name: "maize"
+    role: bad
+    reason: "A study of Tithonia allelopathy (seen in search results): aqueous extracts of Tithonia shoots suppressed maize seedling growth. Field studies in Kenya used Tithonia biomass as a nutrient source for maize. Mixed, one lab result, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Involvement of allelopathy in the invasive potential of Tithonia diversifolia (PMC10073832; seen in search results)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
-revisedOn: 2026-12-24
+revision: 2
+revisedOn: 2026-12-26
