@@ -1,0 +1,92 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-uf-ifas-extension-santa-rosa-county-african-blue-basil-2022": {
+      "prov:label": "UF/IFAS Extension Santa Rosa County, African Blue Basil (2022)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-extension-escambia-county-african-blue-basil-a-pollinator-favorite-2017": {
+      "prov:label": "UF/IFAS Extension Escambia County, African Blue Basil: A Pollinator Favorite (2017)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-penn-state-extension-herbs-make-good-plant-partners-and-companions-updated-2026-04-22": {
+      "prov:label": "Penn State Extension, Herbs Make Good Plant Partners and Companions (updated 2026-04-22)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-gardenia-net-companion-guide-commercial-read-in-search-results-2026-12-26": {
+      "prov:label": "Gardenia.net companion guide (commercial; read in search results, 2026-12-26)",
+      "plantdash:tier": "low"
+    },
+    "plantdash:claim-good-heat-set-tomato": {
+      "prov:label": "good neighbour: heat-set-tomato",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1.0",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-sweet-pepper": {
+      "prov:label": "good neighbour: sweet-pepper",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-radish": {
+      "prov:label": "good neighbour: radish",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    }
+  },
+  "activity": {
+    "plantdash:extract-african-blue-basil": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id1": {
+      "prov:activity": "plantdash:extract-african-blue-basil",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id2": {
+      "prov:entity": "plantdash:claim-good-heat-set-tomato",
+      "prov:activity": "plantdash:extract-african-blue-basil"
+    },
+    "_:id4": {
+      "prov:entity": "plantdash:claim-good-sweet-pepper",
+      "prov:activity": "plantdash:extract-african-blue-basil"
+    },
+    "_:id6": {
+      "prov:entity": "plantdash:claim-good-radish",
+      "prov:activity": "plantdash:extract-african-blue-basil"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id3": {
+      "prov:generatedEntity": "plantdash:claim-good-heat-set-tomato",
+      "prov:usedEntity": "plantdash:src-penn-state-extension-herbs-make-good-plant-partners-and-companions-updated-2026-04-22"
+    },
+    "_:id5": {
+      "prov:generatedEntity": "plantdash:claim-good-sweet-pepper",
+      "prov:usedEntity": "plantdash:src-gardenia-net-companion-guide-commercial-read-in-search-results-2026-12-26"
+    },
+    "_:id7": {
+      "prov:generatedEntity": "plantdash:claim-good-radish",
+      "prov:usedEntity": "plantdash:src-gardenia-net-companion-guide-commercial-read-in-search-results-2026-12-26"
+    }
+  }
+}

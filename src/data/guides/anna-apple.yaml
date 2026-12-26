@@ -44,10 +44,29 @@ sources:
     url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/
     accessed: 2026-12-26
     note: Florida low-chill fruit guidance
+  - name: "UF/IFAS MG368 and MG073, low-chill apple pollination (search results, not read in full)"
+    url: https://ask.ifas.ufl.edu/publication/MG368
+    accessed: 2026-12-26
+    tier: high
+    note: "search results only; not read in full"
+
+otherNeighbours:
+  - name: Dorsett Golden apple
+    role: good
+    reason: "UF/IFAS: pollinizer for Anna; the two overlap at bloom in Gainesville. Cultivar, not a guide. Weak: read only in search results."
+    evidence: weak
+    weight: 1.0
+    sources: ["UF/IFAS MG368 and MG073, low-chill apple pollination (search results, not read in full)"]
+  - name: TropicSweet apple
+    role: good
+    reason: "UF/IFAS: pollinizer for Anna. Cultivar, not a guide. Weak: read only in search results."
+    evidence: weak
+    weight: 1.0
+    sources: ["UF/IFAS MG368 and MG073, low-chill apple pollination (search results, not read in full)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 2
 revisedOn: 2026-12-26
