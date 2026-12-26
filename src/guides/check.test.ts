@@ -9,8 +9,8 @@ root-rot:
   prevention: Plant where water drains.
 `;
 
-/** The least a built-in guide may hold. */
-const MINIMAL = `
+/** A built-in guide without the toxicity every one must have (issue #128). */
+const BARE = `
 name: Fig
 lifecycle: perennial
 layer: understory
@@ -22,6 +22,12 @@ sources:
 reviews: { core: null, feeding: null, companions: null }
 revision: 1
 revisedOn: 2026-12-14
+`;
+
+/** The least a built-in guide may hold. */
+const MINIMAL = `${BARE}toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
 `;
 
 const check = (guides: Record<string, string>, issues = ISSUES) => {
@@ -81,12 +87,12 @@ describe('a built-in guide file', () => {
 
 describe('toxicity', () => {
   const toxicity = (people: string, pets = '{ status: none-found }') =>
-    `${MINIMAL}toxicity:\n  people: ${people}\n  pets: ${pets}\n`;
+    `${BARE}toxicity:\n  people: ${people}\n  pets: ${pets}\n`;
 
-  it('is only a warning when a guide lacks it', () => {
-    const { errors, warnings } = check({ fig: MINIMAL });
-    expect(errors).toEqual([]);
-    expect(warnings).toEqual(['fig.yaml: toxicity: missing']);
+  it('is required: a guide without it fails the build', () => {
+    const { errors, warnings } = check({ fig: BARE });
+    expect(errors).toEqual(['fig.yaml: toxicity: missing']);
+    expect(warnings).toEqual([]);
   });
 
   it('is reported with a note, or none-found', () => {
@@ -108,7 +114,7 @@ describe('toxicity', () => {
   });
 
   it('needs both people and pets', () => {
-    expect(errorsOf(`${MINIMAL}toxicity:\n  people: { status: none-found }\n`)).toContain('toxicity.pets');
+    expect(errorsOf(`${BARE}toxicity:\n  people: { status: none-found }\n`)).toContain('toxicity.pets');
   });
 });
 

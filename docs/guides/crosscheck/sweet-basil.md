@@ -17,6 +17,7 @@ guide (general, does not list basil), Clemson HGIC. Florida sources weighted fir
 | Pinch tips and flower buds; pick new leaves | GS, Clemson | none | Same |
 | Downy mildew is the main disease; sweet types very prone; Thai, lemon, red less | GS, PP113, Clemson | none | Same |
 | Other risks: fusarium wilt, gray mold, aphids, root rot | Clemson | none | Same |
+| Toxicity: people and pets | ASPCA (Dec 26): non-toxic to dogs and cats. NC State: tagged non-toxic for cats and dogs; leaves and flowers are eaten as flavoring | **Neither source covers horses** | none-found; pets cover dogs and cats only |
 
 Shaky points: no Florida source gives planting months for central Florida or a feeding amount;
 spacing differs widely (10 in vs 2 ft); watering and feed intervals are mine.

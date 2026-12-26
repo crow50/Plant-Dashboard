@@ -32,3 +32,5 @@ feeding and harvesting rest on one source each.
 | Soap aloe sap foams and can irritate skin | UF/IFAS Charlotte County 2022 | Wikipedia mentions traditional skin use of its gel | Treat as ornamental |
 | Yellow latex is a laxative; FDA pulled it from OTC laxatives in 2002; gel on skin generally tolerated | NIH NCCIH; NCSU (latex skin irritation, anthraquinone) | none | Same |
 | Cold: soap aloe hurt below 32 F but recovers; aloe vera zones 8 to 11 | Wikipedia | NCSU puts aloe vera at zones 10 to 12 | Kept 32 F alert |
+| Toxicity: people | NIH NCCIH (read Dec 19): the latex under the leaf skin is a laxative | none | reported (moved here from the advisory) |
+| Toxicity: pets | ASPCA (Dec 26): toxic to dogs, cats and horses; saponins, anthraquinones; vomiting (not horses), lethargy, diarrhoea | none | reported |

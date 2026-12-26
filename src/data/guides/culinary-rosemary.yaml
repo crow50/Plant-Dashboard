@@ -62,6 +62,12 @@ risks:
   - issueId: mealybugs
   - issueId: scale-insects
 
+toxicity:
+  people: { status: none-found }
+  pets:
+    status: none-found
+    animals: [dogs, cats, horses]
+
 sources:
   - name: UF/IFAS Gardening Solutions, Rosemary
     url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/rosemary/
@@ -79,10 +85,18 @@ sources:
     url: https://blogs.ifas.ufl.edu/escambiaco/?p=38671
     accessed: 2026-12-21
     note: native look-alikes that are not culinary rosemary
+  - name: ASPCA Animal Poison Control, Toxic and Non-toxic Plants, Rosemary
+    url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/rosemary
+    accessed: 2026-12-26
+    note: non-toxic to dogs, cats and horses
+  - name: NC State Extension Gardener Plant Toolbox, Salvia rosmarinus
+    url: https://plants.ces.ncsu.edu/plants/salvia-rosmarinus/
+    accessed: 2026-12-26
+    note: tagged non-toxic for cats, dogs and horses; used as a flavoring
 
 reviews:
-  core: { by: crow50, on: 2026-12-21, revision: 1 }
+  core: null
   feeding: { by: crow50, on: 2026-12-21, revision: 1 }
   companions: null
-revision: 1
-revisedOn: 2026-12-21
+revision: 2
+revisedOn: 2026-12-26
