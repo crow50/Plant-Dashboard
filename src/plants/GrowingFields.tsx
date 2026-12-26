@@ -1,23 +1,47 @@
 // How a Plant is grown: in the ground, or in a container (issue #203). A container asks its size and
 // material; the rest is optional and only matters where it differs from the Area (rain, the potting mix).
 import { useState } from 'react';
-import type { PlantContainer } from '../db/records';
+import { CONTAINER_MATERIALS, CONTAINER_UNITS, type ContainerMaterial, type ContainerUnit, type PlantContainer } from '../db/records';
 
 type Shelter = '' | 'yes' | 'no';
+
+const UNIT_LABELS: Record<ContainerUnit, string> = {
+  gallon: 'Gallons',
+  liter: 'Liters',
+  quart: 'Quarts',
+  pint: 'Pints',
+  inch: 'Inches across',
+  cm: 'Centimeters across',
+};
+
+const MATERIAL_LABELS: Record<ContainerMaterial, string> = {
+  fabric: 'Fabric',
+  plastic: 'Plastic',
+  clay: 'Clay (terracotta)',
+  ceramic: 'Ceramic (glazed)',
+  wood: 'Wood',
+  metal: 'Metal',
+  concrete: 'Concrete',
+  other: 'Other',
+};
 
 /** The choice, as state and the fields to show it. `container` is undefined for a Plant in the ground. */
 export function useGrowing(initial?: PlantContainer) {
   const [inContainer, setInContainer] = useState(initial !== undefined);
-  const [size, setSize] = useState(initial?.size ?? '');
-  const [material, setMaterial] = useState(initial?.material ?? '');
+  const [amount, setAmount] = useState(initial?.size?.amount.toString() ?? '');
+  const [unit, setUnit] = useState<ContainerUnit>(initial?.size?.unit ?? 'gallon');
+  const [material, setMaterial] = useState<ContainerMaterial | ''>(initial?.material ?? '');
+  // What an earlier version let the owner type, which the new boxes could not hold: kept, and shown.
+  const [note, setNote] = useState(initial?.note ?? '');
   const [shelter, setShelter] = useState<Shelter>(initial?.sheltered === undefined ? '' : initial.sheltered ? 'yes' : 'no');
   const [ph, setPh] = useState(initial?.ph?.toString() ?? '');
   const [texture, setTexture] = useState(initial?.texture ?? '');
 
   const container: PlantContainer | undefined = inContainer
     ? {
-        ...(size.trim() && { size: size.trim() }),
-        ...(material.trim() && { material: material.trim() }),
+        ...(amount.trim() !== '' && { size: { amount: Number(amount), unit } }),
+        ...(material && { material }),
+        ...(note && { note }),
         ...(shelter !== '' && { sheltered: shelter === 'yes' }),
         ...(ph.trim() !== '' && { ph: Number(ph) }),
         ...(texture.trim() && { texture: texture.trim() }),
@@ -44,15 +68,53 @@ export function useGrowing(initial?: PlantContainer) {
               <label className="label" htmlFor="container-size">
                 Container size
               </label>
-              <input id="container-size" className="input" placeholder="1 gallon" value={size} onChange={e => setSize(e.target.value)} />
+              <input
+                id="container-size"
+                className="input"
+                type="number"
+                inputMode="numeric"
+                min={1}
+                max={1000}
+                step={1}
+                placeholder="5"
+                value={amount}
+                onChange={e => setAmount(e.target.value)}
+              />
             </div>
             <div className="flex-1">
-              <label className="label" htmlFor="container-material">
-                Container material
+              <label className="label" htmlFor="container-unit">
+                Unit
               </label>
-              <input id="container-material" className="input" placeholder="Fabric" value={material} onChange={e => setMaterial(e.target.value)} />
+              <select id="container-unit" className="select" value={unit} onChange={e => setUnit(e.target.value as ContainerUnit)}>
+                {CONTAINER_UNITS.map(u => (
+                  <option key={u} value={u}>
+                    {UNIT_LABELS[u]}
+                  </option>
+                ))}
+              </select>
             </div>
           </div>
+          <div>
+            <label className="label" htmlFor="container-material">
+              Container material
+            </label>
+            <select id="container-material" className="select" value={material} onChange={e => setMaterial(e.target.value as ContainerMaterial | '')}>
+              <option value="">Not set</option>
+              {CONTAINER_MATERIALS.map(m => (
+                <option key={m} value={m}>
+                  {MATERIAL_LABELS[m]}
+                </option>
+              ))}
+            </select>
+          </div>
+          {note && (
+            <p className="card-sm flex flex-wrap items-center justify-between gap-2 p-3 text-sm text-garden-200">
+              <span>From before, as you wrote it: “{note}”</span>
+              <button type="button" className="btn-secondary" onClick={() => setNote('')}>
+                Remove note
+              </button>
+            </p>
+          )}
           <details className="space-y-3 text-sm text-garden-200">
             <summary className="flex min-h-11 cursor-pointer items-center underline">More about the container (optional)</summary>
             <div className="space-y-3 pt-3">

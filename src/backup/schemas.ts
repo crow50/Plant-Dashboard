@@ -3,6 +3,8 @@
 import * as v from 'valibot';
 import {
   AREA_KINDS,
+  CONTAINER_MATERIALS,
+  CONTAINER_UNITS,
   LOCATION_SOURCES,
   NON_TASK_LOG_KINDS,
   REMOVAL_REASONS,
@@ -94,8 +96,11 @@ export const SCHEMAS: { [S in StoreName]: v.GenericSchema<unknown, Records[S]> }
     removalReason: v.optional(v.picklist(REMOVAL_REASONS)),
     container: v.optional(
       v.looseObject({
-        size: v.optional(v.string()),
-        material: v.optional(v.string()),
+        size: v.optional(
+          v.looseObject({ amount: v.pipe(v.number(), v.integer(), v.minValue(1)), unit: v.picklist(CONTAINER_UNITS) }),
+        ),
+        material: v.optional(v.picklist(CONTAINER_MATERIALS)),
+        note: v.optional(v.string()),
         sheltered: v.optional(v.boolean()),
         ph: v.optional(v.pipe(v.number(), v.minValue(0), v.maxValue(14))),
         texture: v.optional(v.string()),

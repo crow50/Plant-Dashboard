@@ -54,6 +54,29 @@ describe('planAddPlant', () => {
   });
 });
 
+describe('a Plant in a container (issue #206)', () => {
+  const input = { guideId: 'g', areaId: 'a1', name: 'x', stage: 'vegetative' as const };
+  const put = (container: Plant['container']) =>
+    (planAddPlant([area()], { ...input, container }, guideTasks, today, ctx())[0] as { put: Plant }).put;
+
+  it('keeps a whole-number size, a material and a note, and drops what is empty', () => {
+    expect(put({ size: { amount: 5, unit: 'gallon' }, material: 'fabric', note: ' 1.5 gallon ', texture: ' ' })).toMatchObject({
+      container: { size: { amount: 5, unit: 'gallon' }, material: 'fabric', note: '1.5 gallon' },
+    });
+    expect(put({}).container).toEqual({});
+    expect(put(undefined)).not.toHaveProperty('container');
+  });
+
+  it.each([1.5, 0, -2, 1001, NaN])('refuses a size of %s', amount => {
+    expect(() => put({ size: { amount, unit: 'gallon' } })).toThrow('whole number from 1 to 1000');
+  });
+
+  it('refuses a unit or a material that is not on the list', () => {
+    expect(() => put({ size: { amount: 5, unit: 'furlong' as never } })).toThrow('unit');
+    expect(() => put({ material: 'bamboo' as never })).toThrow('material');
+  });
+});
+
 describe('planUpdatePlant', () => {
   it('changes name, Area and Layer, and clears the Layer override', () => {
     const [change] = planUpdatePlant([plant({ layer: 'shrub' })], [area(), area({ id: 'a2' })], 'p1', { name: 'B2', areaId: 'a2' }, ctx());

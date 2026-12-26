@@ -81,16 +81,25 @@ export type Layer = (typeof LAYERS)[number];
 export const REMOVAL_REASONS = ['died', 'finished', 'moved', 'other'] as const;
 export type RemovalReason = (typeof REMOVAL_REASONS)[number];
 
+/** How big a container is. Inch and cm are the width across, for a pot sold by its diameter (issue #206). */
+export const CONTAINER_UNITS = ['gallon', 'liter', 'quart', 'pint', 'inch', 'cm'] as const;
+export type ContainerUnit = (typeof CONTAINER_UNITS)[number];
+
+/** What a container is made of: how fast it dries out depends on it, so it is a choice and not free text (issue #206). */
+export const CONTAINER_MATERIALS = ['fabric', 'plastic', 'clay', 'ceramic', 'wood', 'metal', 'concrete', 'other'] as const;
+export type ContainerMaterial = (typeof CONTAINER_MATERIALS)[number];
+
 /**
  * How a Plant grown in a pot or other container is kept (issue #203). A Plant in the ground has none.
  * Anything it sets (rain reaching it, its soil) is read before the Area's own; anything it leaves out
  * comes from the Area.
  */
 export interface PlantContainer {
-  /** In the owner's words: "1 gallon", "12 inch". */
-  size?: string;
-  /** "Fabric", "Terracotta". */
-  material?: string;
+  /** A whole number and its unit: 5 gallon, 20 liter, 12 inch across. */
+  size?: { amount: number; unit: ContainerUnit };
+  material?: ContainerMaterial;
+  /** What an earlier version let the owner type that is not a size or material above ("1.5 gallon", "bamboo"), kept as written. */
+  note?: string;
   /** The pot is under cover or not, whatever the Area says: rain does not reach it. */
   sheltered?: boolean;
   /** The potting mix's own soil, over the Area's. */

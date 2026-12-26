@@ -64,10 +64,16 @@ export function soilFor(plant: Pick<Plant, 'container'>, area: Area, areas: read
   return { ...effectiveSoil(area, areas), ...(ph !== undefined && { ph }), ...(texture && { texture }) };
 }
 
+/** "1 gallon", "12 inch across": the way a size reads in "1 gallon fabric". */
+export function containerSizeText(size: NonNullable<Plant['container']>['size']): string | undefined {
+  return size && `${size.amount} ${size.unit}${size.unit === 'inch' || size.unit === 'cm' ? ' across' : ''}`;
+}
+
 /** "1 gallon fabric", "in a container", or nothing for a Plant in the ground. */
 export function containerText(plant: Pick<Plant, 'container'>): string | undefined {
   if (!plant.container) return undefined;
-  const words = [plant.container.size, plant.container.material].map(w => w?.trim()).filter(Boolean);
+  const { size, material, note } = plant.container;
+  const words = [containerSizeText(size), material, note].filter(Boolean);
   return words.length > 0 ? words.join(' ') : 'in a container';
 }
 

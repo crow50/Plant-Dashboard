@@ -269,16 +269,24 @@ describe('a backup made before containers moved to Plants (issue #203)', () => {
     if (!result.ok) return;
     expect(result.snapshot.area[0]).toMatchObject({ name: 'Patio pots', kind: 'other' });
     expect(result.snapshot.area[0]).not.toHaveProperty('containerSize');
-    expect(result.snapshot.plant[0]).toMatchObject({ container: { size: '1 gallon', material: 'fabric' } });
+    expect(result.snapshot.plant[0]).toMatchObject({ container: { size: { amount: 1, unit: 'gallon' }, material: 'fabric' } });
   });
 
   it('a current file with a container Plant reads back whole, and a bad pH is refused', () => {
     const file = backupObject();
-    file.plant = [{ id: 'aloe', createdAt: T0, updatedAt: T0, guideId: 'aloe-vera', areaId: bed.id, name: 'Aloe vera', stage: 'vegetative', addedOn: '2026-01-01', container: { size: '1 gallon', material: 'fabric', ph: 6.5, sheltered: true } }];
+    file.plant = [{ id: 'aloe', createdAt: T0, updatedAt: T0, guideId: 'aloe-vera', areaId: bed.id, name: 'Aloe vera', stage: 'vegetative', addedOn: '2026-01-01', container: { size: { amount: 1, unit: 'gallon' }, material: 'fabric', note: 'was: bamboo', ph: 6.5, sheltered: true } }];
     const ok = parseBackup(JSON.stringify(file));
-    expect(ok.ok && ok.snapshot.plant[0].container).toEqual({ size: '1 gallon', material: 'fabric', ph: 6.5, sheltered: true });
+    expect(ok.ok && ok.snapshot.plant[0].container).toEqual({ size: { amount: 1, unit: 'gallon' }, material: 'fabric', note: 'was: bamboo', ph: 6.5, sheltered: true });
 
     file.plant[0].container.ph = 20;
+    expect(rejection(JSON.stringify(file)).message).toContain('plant');
+    file.plant[0].container.ph = 6.5;
+    for (const bad of [{ amount: 1.5, unit: 'gallon' }, { amount: 5, unit: 'furlong' }, { amount: 0, unit: 'liter' }]) {
+      file.plant[0].container.size = bad;
+      expect(rejection(JSON.stringify(file)).message).toContain('plant');
+    }
+    file.plant[0].container.size = { amount: 1, unit: 'gallon' };
+    file.plant[0].container.material = 'bamboo';
     expect(rejection(JSON.stringify(file)).message).toContain('plant');
   });
 });
