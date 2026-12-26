@@ -19,6 +19,30 @@ regionFit:
 neighbours:
   FL: [GA, AL]
 
+# A claims file may name one of the guide's own sources. Its tier and region then come from the web address:
+# the first line here whose host the address ends with. `region` is a US state, or US or INT.
+domains:
+  - { host: ifas.ufl.edu, tier: region-extension, region: FL, publisher: UF/IFAS Extension }
+  - { host: ces.ncsu.edu, tier: other-extension, region: NC, publisher: NC State Extension }
+  - { host: clemson.edu, tier: other-extension, region: SC, publisher: Clemson HGIC }
+  - { host: uga.edu, tier: other-extension, region: GA, publisher: UGA Extension }
+  - { host: psu.edu, tier: other-extension, region: PA, publisher: Penn State Extension }
+  - { host: umn.edu, tier: other-extension, region: MN, publisher: University of Minnesota Extension }
+  - { host: arizona.edu, tier: other-extension, region: AZ, publisher: University of Arizona Extension }
+  - { host: tamu.edu, tier: other-extension, region: TX, publisher: Texas A&M AgriLife }
+  - { host: oregonstate.edu, tier: other-extension, region: OR, publisher: Oregon State University }
+  - { host: msstate.edu, tier: other-extension, region: MS, publisher: Mississippi State Extension }
+  - { host: ext.vt.edu, tier: other-extension, region: VA, publisher: Virginia Cooperative Extension }
+  - { host: aspca.org, tier: garden-or-database, region: US, publisher: ASPCA }
+  - { host: nih.gov, tier: garden-or-database, region: US, publisher: US National Institutes of Health }
+  - { host: usda.gov, tier: garden-or-database, region: US, publisher: USDA }
+  # Peer-reviewed papers: the top tier, weighed for region like any other source.
+  - { host: doi.org, tier: region-extension, region: INT, publisher: Peer-reviewed }
+  - { host: mdpi.com, tier: region-extension, region: INT, publisher: Peer-reviewed }
+
+# For an address not listed above: what the guide's own `tier` on the source counts as here.
+guideTiers: { high: other-extension, middle: nursery-or-grower, low: other }
+
 thresholds:
   # A field with less support than this is flagged for the reviewer. It never blocks a stamp.
   lowSupport: 0.6

@@ -24,7 +24,8 @@ if (!existsSync(claimsFile)) {
 const read = (path: string) => readFileSync(path, 'utf8');
 const { input } = loadInput(guide, read);
 const result = roundResult(discover(input));
-writeFileSync(`src/data/claims/${guide}.result.json`, JSON.stringify(result, null, 2) + '\n');
+// The expanded input travels with the result, so the PROV writer reads one file and never works it out again.
+writeFileSync(`src/data/claims/${guide}.result.json`, JSON.stringify({ ...result, input: { sources: input.sources, claims: input.claims } }, null, 2) + '\n');
 writeFileSync(
   `docs/guides/truth/${guide}.md`,
   report({ guide, config: input.config, sources: input.sources, claims: input.claims, result }),
