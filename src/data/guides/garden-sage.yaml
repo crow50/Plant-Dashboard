@@ -44,6 +44,10 @@ sources:
     url: https://sfyl.ifas.ufl.edu/lawn-and-garden/spring-herbs/
     accessed: 2026-12-26
     note: well-drained soil, organic matter, Florida herb culture
+  - name: "NC State Extension Gardener Plant Toolbox, Salvia officinalis"
+    url: https://plants.ces.ncsu.edu/plants/salvia-officinalis/
+    accessed: 2026-12-26
+    note: "zones 4a to 8b; planting space 12 in to 6 ft; no poison tags"
   - name: "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"
     url: https://mail.growables.org/informationVeg/documents/CompanionGuideUF.pdf
     accessed: 2026-12-26
@@ -112,5 +116,5 @@ reviews:
   core: null
   feeding: null
   companions: null
-revision: 2
+revision: 3
 revisedOn: 2026-12-26

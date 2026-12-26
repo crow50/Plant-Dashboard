@@ -38,10 +38,14 @@ sources:
     url: https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/coreopsis/
     accessed: 2026-12-26
     note: Florida native state wildflower context
+  - name: "UF/IFAS, Coreopsis leavenworthii: Leavenworth's Tickseed (FP142)"
+    url: https://edis.ifas.ufl.edu/publication/FP142/pdf
+    accessed: 2026-12-26
+    note: "zones 8A to 11A (11B within); space 12 to 18 in"
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 2
 revisedOn: 2026-12-26

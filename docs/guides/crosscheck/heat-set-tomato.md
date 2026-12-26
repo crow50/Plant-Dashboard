@@ -13,3 +13,17 @@ Sources: UF/IFAS Gardening Solutions, Vegetables (https://gardeningsolutions.ifa
 | Planting window | `transplant Feb–Mar (9a–9b); transplant Aug–Sep (9a–9b)` | FL spring crop window |
 
 Shaky points / open checks: Plant spring/fall windows around peak July–August heat.
+
+## Fact-check batch 3 re-check (2026-12-26)
+
+Records each claim, what the sources read said, and what changed. Revision: revision 5 (values changed).
+
+| Claim | What the sources say | Result | Action |
+|---|---|---|---|
+| People: none-found | NC State: poisonous to humans, severity medium (leaves and stems cause headache, abdominal pain, vomiting, diarrhoea, GI upset) | Corrected | People status changed to reported: the ripe fruit is the food; leaves and stems are not |
+| Pets: reported | NC State: problem for cats, dogs and horses | Confirmed | Kept |
+| Spacing 30 in | NC State: planting space 3 to 6 ft for tomatoes in general; staked home plants are closer | Differs | Kept 30 in for staked heat-set types; flagged |
+
+## Not checked
+
+- No UF/IFAS tomato page was read; the cited source is the general vegetables page. Zones are not stated by NC State for the species page.

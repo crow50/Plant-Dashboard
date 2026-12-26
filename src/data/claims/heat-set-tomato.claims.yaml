@@ -1,0 +1,23 @@
+# Claims behind the heat-set-tomato guide (issue #106), recorded 2026-12-26 from the fact-check batch 3.
+# Only values a source was read for are recorded. `quote` stays empty.
+guide: heat-set-tomato
+region: { state: FL, zone: 9b }
+
+sources:
+  - id: ncsu-sl
+    name: "NC State Extension Gardener Plant Toolbox, Solanum lycopersicum"
+    url: https://plants.ces.ncsu.edu/plants/solanum-lycopersicum/
+    publisher: NC State Extension
+    tier: other-extension
+    region: { state: NC }
+    accessed: 2026-12-26
+
+objects:
+  - { id: spacing, kind: number, unit: inches, path: spacing }
+  - { id: toxicity.people.status, kind: category, path: toxicity.people.status }
+  - { id: toxicity.pets.status, kind: category, path: toxicity.pets.status }
+
+claims:
+  - { source: ncsu-sl, object: toxicity.people.status, value: reported, evidence: "Poisonous to humans, severity medium; leaves and stems" }
+  - { source: ncsu-sl, object: toxicity.pets.status, value: reported, evidence: "Problem for cats, dogs and horses" }
+  - { source: ncsu-sl, object: spacing, value: 54, evidence: "Planting space 3 to 6 ft; midpoint recorded" }

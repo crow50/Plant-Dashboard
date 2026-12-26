@@ -13,7 +13,7 @@ advisory: >-
   Like all Prunus species, stems, leaves, and pits contain cyanogenic glycosides—especially when wilting. Keep dropped pits and clippings away from pets.
 
 sun: full-sun
-soilPh: { min: 6.0, max: 6.5 }
+soilPh: { min: 5.5, max: 6.5 }
 spacing: 180 # inches
 zones: { min: 8a, max: 9b }
 
@@ -44,10 +44,14 @@ sources:
     url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/plum
     accessed: 2026-12-26
     note: Prunus cyanogenic glycoside toxicity
+  - name: "UF/IFAS, Low-Chill Plums for Florida (HS250)"
+    url: https://edis.ifas.ufl.edu/publication/HS250/pdf
+    accessed: 2026-12-26
+    note: "soil pH 5.5 to 6.5; 145 to 201 trees per acre; Gulf series for mild low-chill winters"
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 2
 revisedOn: 2026-12-26

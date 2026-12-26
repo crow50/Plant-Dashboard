@@ -1,0 +1,32 @@
+# Claims behind the gulf-plum guide (issue #106), recorded 2026-12-26 from the fact-check batch 3.
+# Only values a source was read for are recorded. `quote` stays empty.
+guide: gulf-plum
+region: { state: FL, zone: 9b }
+
+sources:
+  - id: aspca-plum
+    name: "ASPCA Animal Poison Control, Plum"
+    url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/plum
+    publisher: ASPCA
+    tier: garden-or-database
+    region: { state: US }
+    accessed: 2026-12-26
+  - id: ifas-hs250
+    name: "UF/IFAS, Low-Chill Plums for Florida (HS250)"
+    url: https://edis.ifas.ufl.edu/publication/HS250/pdf
+    publisher: UF/IFAS Extension
+    tier: region-extension
+    region: { state: FL }
+    accessed: 2026-12-26
+
+objects:
+  - { id: spacing, kind: number, unit: inches, path: spacing }
+  - { id: soilPh.min, kind: number, unit: pH, path: soilPh.min }
+  - { id: soilPh.max, kind: number, unit: pH, path: soilPh.max }
+  - { id: toxicity.pets.status, kind: category, path: toxicity.pets.status }
+
+claims:
+  - { source: aspca-plum, object: toxicity.pets.status, value: reported, evidence: "Plum (Prunus domestica): toxic to dogs, cats and horses" }
+  - { source: ifas-hs250, object: soilPh.min, value: 5.5, evidence: "Plums grow well at soil pH 5.5 to 6.5" }
+  - { source: ifas-hs250, object: soilPh.max, value: 6.5, evidence: "Plums grow well at soil pH 5.5 to 6.5" }
+  - { source: ifas-hs250, object: spacing, value: 192, evidence: "145 to 201 trees per acre, about 17 to 15 ft; midpoint recorded" }
