@@ -109,10 +109,30 @@ sources:
     url: https://plants.ces.ncsu.edu/plants/ocimum-basilicum/
     accessed: 2026-12-26
     note: tagged non-toxic for cats and dogs; no horse tag; leaves and flowers used as flavoring
+  - name: "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"
+    url: https://mail.growables.org/informationVeg/documents/CompanionGuideUF.pdf
+    accessed: 2026-12-26
+    note: basil row lists pepper, tomato and marigold as good companions; herb chart lists rue as a bad companion of sweet basil
+  - name: "Penn State Extension, Herbs Make Good Plant Partners and Companions (updated 2026-04-22)"
+    url: https://extension.psu.edu/herbs-make-good-plant-partners-and-companions
+    accessed: 2026-12-26
+    note: interplant basil with tomatoes; basil masks tomatoes from thrips; surrounding tomatoes with basil reduces tomato hornworm egg-laying
+  - name: "Virginia Cooperative Extension, Companion Planting in Gardening, SPES-620P (2026-01-08)"
+    url: https://pubs.ext.vt.edu/SPES/spes-620.html
+    accessed: 2026-12-26
+    note: examples of companions include pepper and basil (Fig. 2)
+
+companions:
+  - guideId: heat-set-tomato
+    reason: "Basil interplanted with tomatoes can mask tomato plants from thrips and reduce tomato hornworm egg-laying (Penn State Extension; the same pairing is in the UF/IFAS Manatee chart)."
+    evidence: documented
+  - guideId: sweet-pepper
+    reason: "Pepper is a listed good companion for basil in the UF/IFAS Manatee vegetable chart and in Virginia Cooperative Extension SPES-620P."
+    evidence: documented
 
 reviews:
   core: null
   feeding: { by: crow50, on: 2026-12-20, revision: 1 }
   companions: null
-revision: 2
+revision: 3
 revisedOn: 2026-12-26
