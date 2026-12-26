@@ -49,10 +49,23 @@ sources:
     url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/
     accessed: 2026-12-26
     note: Florida tomato culture context
+  - name: "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"
+    url: https://mail.growables.org/informationVeg/documents/CompanionGuideUF.pdf
+    accessed: 2026-12-26
+    note: tomato row lists basil among good companions; the same chart is the basil guide's source
+  - name: "Penn State Extension, Herbs Make Good Plant Partners and Companions (updated 2026-04-22)"
+    url: https://extension.psu.edu/herbs-make-good-plant-partners-and-companions
+    accessed: 2026-12-26
+    note: interplant basil with tomatoes; basil masks tomatoes from thrips and reduces tomato hornworm egg-laying
+
+companions:
+  - guideId: sweet-basil
+    reason: "Basil interplanted with tomatoes can mask tomato plants from thrips and reduce tomato hornworm egg-laying (Penn State Extension; the same pairing is in the UF/IFAS Manatee chart)."
+    evidence: documented
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 2
 revisedOn: 2026-12-26
