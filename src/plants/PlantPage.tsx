@@ -13,7 +13,7 @@ import { toLocalDate } from '../scheduling/dates';
 import Failure from '../supplies/Failure';
 import { useSave } from '../supplies/useSave';
 import LogCare, { type Logged } from './LogCare';
-import { CARE_LABELS, everyText, KIND_LABELS, plantingText, retiredGuideById, seasonText, spacingText, STAGE_LABELS, words, type GuideView } from './guides';
+import { CARE_LABELS, everyText, factRows, KIND_LABELS, plantingText, retiredGuideById, seasonText, STAGE_LABELS, stampText, words, type GuideView } from './guides';
 import { useGrowing } from './GrowingFields';
 import { useGuides } from './useGuides';
 import { pairsIn } from '../areas/neighbours';
@@ -376,28 +376,13 @@ function MissingGuide({ id }: { id: string }) {
   );
 }
 
-function stamp(guide: GuideView, section: 'core' | 'feeding' | 'companions') {
-  if (guide.custom) return 'Your own guide';
-  const s = guide.reviews[section];
-  return s ? `Reviewed by ${s.by} on ${day(s.on)}` : 'Not reviewed yet';
-}
-
 function GuideFacts({ guide, layer }: { guide: GuideView; layer?: string }) {
-  const facts: [string, string | undefined][] = [
-    ['Lifecycle', words(guide.lifecycle)],
-    ['Layer', layer && words(layer)],
-    ['Sun', guide.sun && words(guide.sun)],
-    ['Soil pH', guide.soilPh && `${guide.soilPh.min} to ${guide.soilPh.max}`],
-    ['Spacing', guide.spacing !== undefined ? spacingText(guide.spacing) : undefined],
-    ['Days to maturity', guide.daysToMaturity && `${guide.daysToMaturity.min} to ${guide.daysToMaturity.max}`],
-    ['Hardiness Zones', guide.zones && `${guide.zones.min} to ${guide.zones.max}`],
-    ['Lowest temperature', guide.minTempF !== undefined ? `${guide.minTempF}°F` : undefined],
-  ];
+  const facts = factRows(guide, layer);
   return (
     <>
       <section className="card space-y-2 p-4">
         <h2 className="text-lg font-semibold text-white">About this plant</h2>
-        <p className="text-xs text-garden-300">Facts: {stamp(guide, 'core')}.</p>
+        <p className="text-xs text-garden-300">Facts: {stampText(guide, 'core')}.</p>
         {guide.description && <p className="text-sm text-garden-100">{guide.description}</p>}
         <dl className="grid grid-cols-2 gap-2 text-sm text-garden-200">
           {facts.map(([term, value]) => (
@@ -437,7 +422,7 @@ function GuideFacts({ guide, layer }: { guide: GuideView; layer?: string }) {
             </li>
           ))}
         </ul>
-        <p className="text-xs text-garden-300">Feeding: {stamp(guide, 'feeding')}. Companions: {stamp(guide, 'companions')}.</p>
+        <p className="text-xs text-garden-300">Feeding: {stampText(guide, 'feeding')}. Companions: {stampText(guide, 'companions')}.</p>
       </section>
     </>
   );

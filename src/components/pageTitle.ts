@@ -9,6 +9,7 @@ const TITLES: [RegExp, string][] = [
   [/^\/garden\/areas\/[^/]+$/, 'Area'],
   [/^\/plants\/new$/, 'Add a Plant'],
   [/^\/plants\/[^/]+$/, 'Plant'],
+  [/^\/guides$/, 'Plant Guides'],
   [/^\/guides\/new$/, 'New Plant Guide'],
   [/^\/guides\/[^/]+$/, 'Plant Guide'],
   [/^\/shed$/, 'Shed'],

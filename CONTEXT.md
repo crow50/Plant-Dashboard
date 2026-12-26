@@ -13,7 +13,7 @@ Anything living in your Garden that you take care of: one tree, or a patch of th
 _Avoid_: Planting, specimen
 
 **Plant Guide**:
-Reference for a kind of plant: its needs, how and when to harvest it, and what to do after. The built-in ones are pre-populated and read-only, and each section of one (core facts, feeding, companions) shows whether a person has reviewed it. You add a Plant to your Garden from a Plant Guide.
+Reference for a kind of plant: its needs, how and when to harvest it, and what to do after. The built-in ones are pre-populated and read-only, and each section of one (core facts, feeding, companions) shows whether a person has reviewed it. You add a Plant to your Garden from a Plant Guide. The **Guides screen** (reached from the Garden tab) lists every built-in guide and opens each on its own, with its sources and what is signed off.
 _Avoid_: Plant database, catalog entry, species
 
 **Custom Plant Guide**:

@@ -1,6 +1,5 @@
 // A guide's toxicity, people first (issue #128). The app words "none found" itself, so no guide
-// can call a plant safe. No screen shows a Plant Guide yet; the guide page places this by the
-// advisory.
+// can call a plant safe.
 import { ANIMALS } from './constants';
 import type { GuideContent } from './schema';
 
