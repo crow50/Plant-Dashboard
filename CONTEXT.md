@@ -55,7 +55,7 @@ An Area is a place, never a pot: a pot is how a Plant is grown (see **Container*
 _Avoid_: Location, location type, plot, bed or guild (each is one kind of Area), container Area
 
 **Container**:
-How a Plant is grown when it is not in the ground: a size and a material ("1 gallon fabric"), and optionally whether rain reaches it and its potting mix's pH and texture. It belongs to the Plant, so a pot moves between Areas with it. Whatever a Container sets is used before the Area's own rain and soil; what it leaves out comes from the Area. A Plant with no Container is in the ground. Before schema version 2 a container was a kind of Area; the migration gave each Plant in one the Area's size and material and made the Area a plain place of kind Other.
+How a Plant is grown when it is not in the ground: a size (a whole number and a unit: gallons, liters, quarts, pints, or inches or centimeters across) and a material chosen from a list (fabric, plastic, clay, ceramic, wood, metal, concrete, other), shown as "1 gallon fabric", and optionally whether rain reaches it and its potting mix's pH and texture. It belongs to the Plant, so a pot moves between Areas with it. Whatever a Container sets is used before the Area's own rain and soil; what it leaves out comes from the Area. What an earlier version let the owner type that does not fit those ("1.5 gallon", "bamboo") is kept as written in a note. Size and material are choices so that they can later be handled differently for water retention. A Plant with no Container is in the ground. Before schema version 2 a container was a kind of Area; the migration gave each Plant in one the Area's size and material and made the Area a plain place of kind Other.
 _Avoid_: Pot Area, container Area
 
 **Soil Test**:

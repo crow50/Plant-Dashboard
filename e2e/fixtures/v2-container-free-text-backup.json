@@ -1,0 +1,65 @@
+{
+ "format": "plant-dashboard",
+ "schemaVersion": 2,
+ "exportedAt": "2026-12-01T00:00:00.000Z",
+ "deviceId": "v2-device",
+ "compactedThrough": null,
+ "gardenId": "11111111-1111-4111-8111-111111111111",
+ "garden": [
+  {
+   "id": "11111111-1111-4111-8111-111111111111",
+   "createdAt": "2026-12-01T00:00:00.000Z",
+   "updatedAt": "2026-12-01T00:00:00.000Z",
+   "name": "Free Text Garden",
+   "hardinessZone": "9b"
+  }
+ ],
+ "area": [
+  {
+   "id": "porch",
+   "createdAt": "2026-12-01T00:00:00.000Z",
+   "updatedAt": "2026-12-01T00:00:00.000Z",
+   "name": "Porch",
+   "kind": "other",
+   "sheltered": false,
+   "heated": false,
+   "dismissedPairs": []
+  }
+ ],
+ "plant": [
+  {
+   "id": "aloe",
+   "createdAt": "2026-12-01T00:00:00.000Z",
+   "updatedAt": "2026-12-01T00:00:00.000Z",
+   "guideId": "aloe-vera",
+   "areaId": "porch",
+   "name": "Aloe vera",
+   "stage": "vegetative",
+   "addedOn": "2026-11-01",
+   "container": {
+    "size": "5 gal",
+    "material": "Terracotta"
+   }
+  },
+  {
+   "id": "basil",
+   "createdAt": "2026-12-01T00:00:00.000Z",
+   "updatedAt": "2026-12-01T00:00:00.000Z",
+   "guideId": "sweet-basil",
+   "areaId": "porch",
+   "name": "Basil",
+   "stage": "vegetative",
+   "addedOn": "2026-11-01",
+   "container": {
+    "size": "1.5 gallon",
+    "material": "bamboo",
+    "sheltered": true
+   }
+  }
+ ],
+ "customPlantGuide": [],
+ "task": [],
+ "logEntry": [],
+ "supply": [],
+ "soilTest": []
+}

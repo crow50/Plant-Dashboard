@@ -148,7 +148,7 @@ describe('the Garden store', () => {
 
     expect(upgraded.getSnapshot('area')[0]).toMatchObject({ name: 'Patio pots', kind: 'other' });
     expect(upgraded.getSnapshot('area')[0]).not.toHaveProperty('containerSize');
-    expect(upgraded.getSnapshot('plant')[0]).toMatchObject({ container: { size: '1 gallon', material: 'fabric' } });
+    expect(upgraded.getSnapshot('plant')[0]).toMatchObject({ container: { size: { amount: 1, unit: 'gallon' }, material: 'fabric' } });
   });
 
   it('leaves the old version untouched when a migration fails', async () => {

@@ -14,6 +14,8 @@ import {
 import { drawsDown, giveBack, withDraw, type DrawInput } from './draw';
 import type { PlanContext } from './planners';
 import {
+  CONTAINER_MATERIALS,
+  CONTAINER_UNITS,
   REMOVAL_REASONS,
   type Area,
   type Change,
@@ -52,19 +54,29 @@ function livePlant(plants: Plant[], id: string): Plant {
 
 /** What is kept of a container: trimmed, with nothing empty in it. In a container with no details is `{}`. */
 function cleanContainer(container: PlantContainer): PlantContainer {
-  const size = container.size?.trim();
-  const material = container.material?.trim();
-  const texture = container.texture?.trim();
-  const { ph, sheltered } = container;
+  const { size, material, ph, sheltered } = container;
+  if (size !== undefined) {
+    if (!(Number.isInteger(size.amount) && size.amount >= 1 && size.amount <= MAX_CONTAINER_SIZE)) {
+      throw new Error(`A container size is a whole number from 1 to ${MAX_CONTAINER_SIZE}`);
+    }
+    if (!CONTAINER_UNITS.includes(size.unit)) throw new Error('That is not a unit for a container');
+  }
+  if (material !== undefined && !CONTAINER_MATERIALS.includes(material)) throw new Error('That is not a container material');
   if (ph !== undefined && !(Number.isFinite(ph) && ph >= 0 && ph <= 14)) throw new Error('pH is a number from 0 to 14');
+  const note = container.note?.trim();
+  const texture = container.texture?.trim();
   return {
-    ...(size && { size }),
+    ...(size && { size: { amount: size.amount, unit: size.unit } }),
     ...(material && { material }),
+    ...(note && { note }),
     ...(sheltered !== undefined && { sheltered }),
     ...(ph !== undefined && { ph }),
     ...(texture && { texture }),
   };
 }
+
+/** The biggest container size: 1000 of any unit is far past any pot. */
+const MAX_CONTAINER_SIZE = 1000;
 
 function checkFields(areas: Area[], { areaId, name, stage, layer }: Omit<NewPlant, 'guideId' | 'container'>) {
   if (!name.trim()) throw new Error('A Plant needs a name');
