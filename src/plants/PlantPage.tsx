@@ -16,6 +16,9 @@ import LogCare, { type Logged } from './LogCare';
 import { CARE_LABELS, everyText, KIND_LABELS, plantingText, retiredGuideById, seasonText, spacingText, STAGE_LABELS, words, type GuideView } from './guides';
 import { useGrowing } from './GrowingFields';
 import { useGuides } from './useGuides';
+import { pairsIn } from '../areas/neighbours';
+import { latestTest } from '../db/soilPlanners';
+import { PhBar } from './FitCheck';
 import { NotFoundRedirect } from '../components/NotFoundNotice';
 import { quietNotFound } from '../components/notFound';
 import { BackLink } from '../components/BackLink';
@@ -184,6 +187,7 @@ function PlantDetail({ plant }: { plant: Plant }) {
       <History plant={plant} entries={log} onUndo={ids => save(() => store.undoLog(ids))} onDismiss={id => save(() => store.dismissShortfall(id))} />
 
       {area && <WhereItGrows plant={plant} area={area} areas={areas} />}
+      {area && guide && <NeighboursAndSoil guide={guide} area={area} areas={areas} />}
       {guide ? <GuideFacts guide={guide} layer={layer} /> : <MissingGuide id={plant.guideId} />}
 
       <section className="space-y-2">
@@ -294,6 +298,43 @@ function History({
           </li>
         ))}
       </ul>
+    </section>
+  );
+}
+
+/** Who grows well or badly beside this Plant, in its Area, and its pH range against the Area's latest Soil Test (issue #82). */
+function NeighboursAndSoil({ guide, area, areas }: { guide: GuideView; area: Area; areas: readonly Area[] }) {
+  const { guideOf } = useGuides();
+  const inArea = useRecords('plant').filter(p => p.areaId === area.id);
+  const test = latestTest(useRecords('soilTest'), area, areas)?.test;
+  const pairs = pairsIn(inArea, guideOf).filter(p => p.guides.some(g => g.id === guide.id));
+  const other = (pair: (typeof pairs)[number]) => pair.guides.find(g => g.id !== guide.id)!;
+  const good = pairs.filter(p => p.kind === 'good');
+  const bad = pairs.filter(p => p.kind === 'bad');
+  return (
+    <section className="card space-y-3 p-4" aria-label="Neighbours and soil">
+      <h2 className="text-lg font-semibold text-white">Neighbours and soil</h2>
+      <div className="grid grid-cols-2 gap-2 text-sm">
+        <div>
+          <h3 className="mb-1 text-xs uppercase text-garden-300">Pairs well</h3>
+          {good.map(p => (
+            <p key={p.key} className="text-emerald-200">
+              {other(p).name}
+            </p>
+          ))}
+          {good.length === 0 && <p className="text-garden-400">None here</p>}
+        </div>
+        <div>
+          <h3 className="mb-1 text-xs uppercase text-garden-300">Clashes</h3>
+          {bad.map(p => (
+            <p key={p.key} className={area.dismissedPairs.includes(p.key) ? 'text-garden-400 line-through' : 'text-red-200'}>
+              {other(p).name}
+            </p>
+          ))}
+          {bad.length === 0 && <p className="text-garden-400">None here</p>}
+        </div>
+      </div>
+      <PhBar guide={guide} ph={test?.ph} from={test ? `${area.name}'s latest soil test (${test.date})` : undefined} />
     </section>
   );
 }

@@ -8,7 +8,10 @@ import Failure from '../supplies/Failure';
 import { useSave } from '../supplies/useSave';
 import { everyText, KIND_LABELS, seasonText, STAGE_LABELS, words, zoneFit, type GuideView } from './guides';
 import { useGrowing } from './GrowingFields';
+import FitCheck from './FitCheck';
 import { useGuides } from './useGuides';
+import { meets, phFit } from '../areas/neighbours';
+import { latestTest } from '../db/soilPlanners';
 import type { Recurrence, Stage, TaskKind } from '../db/records';
 import { BackButton, BackLink } from '../components/BackLink';
 
@@ -20,6 +23,8 @@ export default function AddPlantPage() {
   const [garden] = useRecords('garden');
   const { search, guideOf } = useGuides();
   const areas = useRecords('area');
+  const allPlants = useRecords('plant');
+  const soilTests = useRecords('soilTest');
   const [query, setQuery] = useState('');
   // A Custom guide's own page can send you here with it already chosen.
   const [guide, setGuide] = useState<GuideView | undefined>(() => guideOf(params.get('guide') ?? ''));
@@ -120,6 +125,29 @@ export default function AddPlantPage() {
   }
 
   const tasks = Object.entries(guide.tasks) as [TaskKind, Recurrence][];
+
+  // How the guide fits the Area chosen: its neighbours, and its pH range against the latest Soil Test (issue #82).
+  const chosen = areas.find(a => a.id === areaId);
+  const fitFor = (area: (typeof areas)[number]) => {
+    const here = allPlants.filter(p => p.areaId === area.id);
+    const test = latestTest(soilTests, area, areas)?.test;
+    return { meetings: meets(guide, here, guideOf), ph: test?.ph, test };
+  };
+  const fitHere = chosen && fitFor(chosen);
+  const clash = fitHere?.meetings.some(m => m.kind === 'bad') ?? false;
+  const phOff = fitHere ? phFit(guide, fitHere.ph) === 'off' : false;
+  const concern = clash || phOff;
+  const betterAreas = chosen
+    ? areas
+        .filter(a => a.id !== chosen.id)
+        .filter(a => {
+          const other = fitFor(a);
+          const fits = phFit(guide, other.ph);
+          return !other.meetings.some(m => m.kind === 'bad') && fits !== 'off' && (fits === 'ok' || other.meetings.some(m => m.kind === 'good'));
+        })
+        .map(a => ({ id: a.id, name: a.name }))
+    : [];
+  const guildOffer = !!fitHere && chosen?.kind !== 'guild' && fitHere.meetings.some(m => m.kind === 'good');
   const fit = garden ? zoneFit(guide, garden) : 'unknown';
 
   return (
@@ -151,7 +179,7 @@ export default function AddPlantPage() {
           {garden.hardinessZone}, so it may need protection or may not thrive.
         </p>
       )}
-      {guide.advisory && (
+      {guide.advisory && !chosen && (
         <section className="card-sm space-y-1 p-3 text-sm text-garden-100">
           <h2 className="font-semibold text-white">Before you add it</h2>
           <p>{guide.advisory}</p>
@@ -193,6 +221,32 @@ export default function AddPlantPage() {
           ))}
         </select>
       </div>
+      {chosen && fitHere && (
+        <FitCheck
+          guide={guide}
+          areaName={chosen.name}
+          meetings={fitHere.meetings}
+          ph={fitHere.ph}
+          phFrom={fitHere.test ? `${chosen.name}'s latest soil test (${fitHere.test.date})` : undefined}
+          betterAreas={betterAreas}
+          guildOffer={guildOffer}
+          concern={concern}
+          onPickArea={setAreaId}
+          onMakeGuild={() =>
+            void save(() =>
+              store.updateArea(chosen.id, {
+                name: chosen.name,
+                kind: 'guild',
+                sheltered: chosen.sheltered,
+                heated: chosen.heated,
+                ...(chosen.permacultureZone !== undefined && { permacultureZone: chosen.permacultureZone }),
+                ...(chosen.parentAreaId && { parentAreaId: chosen.parentAreaId }),
+                ...(chosen.soil && { soil: chosen.soil }),
+              }),
+            )
+          }
+        />
+      )}
       <section className="text-sm text-garden-200">
         <h2 className="font-semibold text-white">Tasks it starts with</h2>
         <ul className="list-disc pl-5">
@@ -205,7 +259,7 @@ export default function AddPlantPage() {
       </section>
       <Failure message={failure} />
       <button type="submit" className="btn-primary w-full" disabled={saving || !areaId || !name.trim()}>
-        Add Plant
+        {concern ? 'Add anyway' : 'Add Plant'}
       </button>
     </form>
   );
