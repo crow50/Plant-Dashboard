@@ -71,10 +71,21 @@ sources:
     url: https://ask.ifas.ufl.edu/publication/ST086/pdf
     accessed: 2026-12-24
     note: 15–20 ft height/spread, shade tolerance, wet-soil tolerance, few pests or diseases
+  - name: "University of Missouri Extension, Growing and Marketing Pawpaw in Missouri (AF1021; introductory page read)"
+    url: https://extension.missouri.edu/publications/af1021
+    accessed: 2026-12-26
+    tier: high
+
+companions:
+  - guideId: pecan
+    reason: "Missouri Extension: pawpaw can be interplanted between pecan trees at their 60 ft spacing in an alley-cropping system. Overstory shade lowers pawpaw fruit over time. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["University of Missouri Extension, Growing and Marketing Pawpaw in Missouri (AF1021; introductory page read)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 2
 revisedOn: 2026-12-24

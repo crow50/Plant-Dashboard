@@ -1,0 +1,80 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-uf-ifas-gardening-solutions-basil": {
+      "prov:label": "UF/IFAS Gardening Solutions, Basil",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-florida-plant-disease-management-guide-sweet-basil-pp113": {
+      "prov:label": "UF/IFAS, Florida Plant Disease Management Guide, Sweet Basil (PP113)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-florida-vegetable-gardening-guide-vh021": {
+      "prov:label": "UF/IFAS, Florida Vegetable Gardening Guide (VH021)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-clemson-hgic-basil": {
+      "prov:label": "Clemson HGIC, Basil",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-aspca-animal-poison-control-toxic-and-non-toxic-plants-basil": {
+      "prov:label": "ASPCA Animal Poison Control, Toxic and Non-toxic Plants, Basil",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-nc-state-extension-gardener-plant-toolbox-ocimum-basilicum": {
+      "prov:label": "NC State Extension Gardener Plant Toolbox, Ocimum basilicum",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife": {
+      "prov:label": "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-penn-state-extension-herbs-make-good-plant-partners-and-companions-updated-2026-04-22": {
+      "prov:label": "Penn State Extension, Herbs Make Good Plant Partners and Companions (updated 2026-04-22)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-virginia-cooperative-extension-companion-planting-in-gardening-spes-620p-2026-01-08": {
+      "prov:label": "Virginia Cooperative Extension, Companion Planting in Gardening, SPES-620P (2026-01-08)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:claim-good-heat-set-tomato": {
+      "prov:label": "good neighbour: heat-set-tomato",
+      "plantdash:evidence": "documented",
+      "plantdash:weight": ""
+    },
+    "plantdash:claim-good-sweet-pepper": {
+      "prov:label": "good neighbour: sweet-pepper",
+      "plantdash:evidence": "documented",
+      "plantdash:weight": ""
+    }
+  },
+  "activity": {
+    "plantdash:extract-sweet-basil": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id1": {
+      "prov:activity": "plantdash:extract-sweet-basil",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id2": {
+      "prov:entity": "plantdash:claim-good-heat-set-tomato",
+      "prov:activity": "plantdash:extract-sweet-basil"
+    },
+    "_:id3": {
+      "prov:entity": "plantdash:claim-good-sweet-pepper",
+      "prov:activity": "plantdash:extract-sweet-basil"
+    }
+  }
+}

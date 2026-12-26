@@ -84,10 +84,62 @@ sources:
     url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/dill
     accessed: 2026-12-24
     note: essential oil dermatitis with prolonged contact
+  - name: "Penn State Extension, Herb Garden Plants: Dill (updated 2026-04-22)"
+    url: https://extension.psu.edu/herb-garden-plants-dill
+    accessed: 2026-12-26
+    tier: high
+  - name: "NC State Extension Gardener Plant Toolbox, Anethum graveolens (dill)"
+    url: https://plants.ces.ncsu.edu/plants/anethum-graveolens/common-name/dill/
+    accessed: 2026-12-26
+    tier: high
+
+companions:
+  - guideId: short-day-onion
+    reason: "Penn State: dill is said to grow well with onions. NC State does not name onions. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Penn State Extension, Herb Garden Plants: Dill (updated 2026-04-22)"]
+otherNeighbours:
+  - name: carrot
+    role: bad
+    reason: "Penn State: not with carrots. NC State: planted too close to a carrot crop, it can reduce yield. Two extension sources."
+    evidence: documented
+    weight: 1
+    sources: ["Penn State Extension, Herb Garden Plants: Dill (updated 2026-04-22)", "NC State Extension Gardener Plant Toolbox, Anethum graveolens (dill)"]
+  - name: cucumber
+    role: good
+    reason: "Penn State: grows well with cucumber. NC State: a good companion for cucumber. Two extension sources."
+    evidence: documented
+    weight: 1
+    sources: ["Penn State Extension, Herb Garden Plants: Dill (updated 2026-04-22)", "NC State Extension Gardener Plant Toolbox, Anethum graveolens (dill)"]
+  - name: cabbage
+    role: good
+    reason: "Penn State: grows well with cabbage. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Penn State Extension, Herb Garden Plants: Dill (updated 2026-04-22)"]
+  - name: lettuce
+    role: good
+    reason: "Penn State: grows well with lettuce. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Penn State Extension, Herb Garden Plants: Dill (updated 2026-04-22)"]
+  - name: corn
+    role: good
+    reason: "Penn State: grows well with corn. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Penn State Extension, Herb Garden Plants: Dill (updated 2026-04-22)"]
+  - name: broccoli
+    role: good
+    reason: "NC State: a good companion for broccoli. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["NC State Extension Gardener Plant Toolbox, Anethum graveolens (dill)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 2
 revisedOn: 2026-12-24

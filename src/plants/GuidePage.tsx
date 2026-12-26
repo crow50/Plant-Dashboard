@@ -233,6 +233,10 @@ function Feeding({ guide }: { guide: BuiltInGuide }) {
   );
 }
 
+/** How well a neighbour is known, in words: weak evidence is flagged, not hidden (issue #82, pass 2). */
+const evidenceLabel = (evidence: 'documented' | 'folk' | 'weak') =>
+  evidence === 'documented' ? 'documented' : evidence === 'weak' ? 'weak evidence, flagged' : 'folk advice';
+
 function Companions({ guide }: { guide: BuiltInGuide }) {
   const lists = [
     ['Grows well with', guide.companions],
@@ -247,12 +251,24 @@ function Companions({ guide }: { guide: BuiltInGuide }) {
             {neighbours?.map(n => (
               <li key={n.guideId}>
                 <span className="font-medium text-garden-100">{guideById(n.guideId)?.name ?? n.guideId}</span>: {n.reason}{' '}
-                <span className="text-garden-300">({n.evidence === 'documented' ? 'documented' : 'folk advice'})</span>
+                <span className="text-garden-300">({evidenceLabel(n.evidence)})</span>
               </li>
             ))}
           </ul>
         </Part>
       ))}
+      {guide.otherNeighbours?.length ? (
+        <Part title="Other neighbours">
+          <ul className="list-disc pl-5">
+            {guide.otherNeighbours.map(n => (
+              <li key={`${n.role}-${n.name}`}>
+                <span className="font-medium text-garden-100">{n.name}</span> ({n.role === 'good' ? 'grows well with' : 'keep apart from'}): {n.reason}{' '}
+                <span className="text-garden-300">({evidenceLabel(n.evidence)})</span>
+              </li>
+            ))}
+          </ul>
+        </Part>
+      ) : null}
       {guide.neighbourNote && <p className="text-sm text-garden-200">{guide.neighbourNote}</p>}
     </Signed>
   );
