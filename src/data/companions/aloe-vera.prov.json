@@ -1,0 +1,152 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-nc-state-extension-gardener-plant-toolbox-aloe-vera": {
+      "prov:label": "NC State Extension Gardener Plant Toolbox, Aloe vera",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-university-of-north-florida-botanical-garden-aloe-vera": {
+      "prov:label": "University of North Florida Botanical Garden, Aloe vera",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-extension-charlotte-county-aloe-growing-r-mitchell-2025": {
+      "prov:label": "UF/IFAS Extension Charlotte County, aloe growing (R. Mitchell, 2025)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-gardening-solutions-soap-aloe": {
+      "prov:label": "UF/IFAS Gardening Solutions, Soap aloe",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-extension-charlotte-county-suds-in-the-garden-r-mitchell-2022": {
+      "prov:label": "UF/IFAS Extension Charlotte County, Suds in the garden (R. Mitchell, 2022)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-nih-national-center-for-complementary-and-integrative-health-aloe-vera": {
+      "prov:label": "NIH National Center for Complementary and Integrative Health, Aloe vera",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-wikipedia-aloe-vera": {
+      "prov:label": "Wikipedia, Aloe vera",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-wikipedia-aloe-maculata": {
+      "prov:label": "Wikipedia, Aloe maculata",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-university-of-arizona-cooperative-extension-aloe-vera-backyard-gardener-2024": {
+      "prov:label": "University of Arizona Cooperative Extension, Aloe Vera (Backyard Gardener, 2024)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-aspca-animal-poison-control-toxic-and-non-toxic-plants-barbados-aloe": {
+      "prov:label": "ASPCA Animal Poison Control, Toxic and Non-toxic Plants, Barbados Aloe",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-blog-companion-lists-aloe-read-in-search-results-2026-12-26": {
+      "prov:label": "Blog companion lists (aloe; read in search results, 2026-12-26)",
+      "plantdash:tier": "low"
+    },
+    "plantdash:claim-good-prickly-pear": {
+      "prov:label": "good neighbour: prickly-pear",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-bad-carrot": {
+      "prov:label": "bad neighbour: carrot",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-bad-bush-beans": {
+      "prov:label": "bad neighbour: bush beans",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-bad-cucumber": {
+      "prov:label": "bad neighbour: cucumber",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-bad-lettuce": {
+      "prov:label": "bad neighbour: lettuce",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    }
+  },
+  "activity": {
+    "plantdash:extract-aloe-vera": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id1": {
+      "prov:activity": "plantdash:extract-aloe-vera",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id2": {
+      "prov:entity": "plantdash:claim-good-prickly-pear",
+      "prov:activity": "plantdash:extract-aloe-vera"
+    },
+    "_:id4": {
+      "prov:entity": "plantdash:claim-bad-carrot",
+      "prov:activity": "plantdash:extract-aloe-vera"
+    },
+    "_:id6": {
+      "prov:entity": "plantdash:claim-bad-bush-beans",
+      "prov:activity": "plantdash:extract-aloe-vera"
+    },
+    "_:id8": {
+      "prov:entity": "plantdash:claim-bad-cucumber",
+      "prov:activity": "plantdash:extract-aloe-vera"
+    },
+    "_:id10": {
+      "prov:entity": "plantdash:claim-bad-lettuce",
+      "prov:activity": "plantdash:extract-aloe-vera"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id3": {
+      "prov:generatedEntity": "plantdash:claim-good-prickly-pear",
+      "prov:usedEntity": "plantdash:src-blog-companion-lists-aloe-read-in-search-results-2026-12-26"
+    },
+    "_:id5": {
+      "prov:generatedEntity": "plantdash:claim-bad-carrot",
+      "prov:usedEntity": "plantdash:src-blog-companion-lists-aloe-read-in-search-results-2026-12-26"
+    },
+    "_:id7": {
+      "prov:generatedEntity": "plantdash:claim-bad-bush-beans",
+      "prov:usedEntity": "plantdash:src-blog-companion-lists-aloe-read-in-search-results-2026-12-26"
+    },
+    "_:id9": {
+      "prov:generatedEntity": "plantdash:claim-bad-cucumber",
+      "prov:usedEntity": "plantdash:src-blog-companion-lists-aloe-read-in-search-results-2026-12-26"
+    },
+    "_:id11": {
+      "prov:generatedEntity": "plantdash:claim-bad-lettuce",
+      "prov:usedEntity": "plantdash:src-blog-companion-lists-aloe-read-in-search-results-2026-12-26"
+    }
+  }
+}

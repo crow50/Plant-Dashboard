@@ -58,10 +58,38 @@ sources:
     url: https://blogs.ifas.ufl.edu/escambiaco/2017/06/27/african-blue-basil-pollinator-favorite/
     accessed: 2026-12-24
     note: exceptional pollinator activity in frost-free months
+  - name: "Penn State Extension, Herbs Make Good Plant Partners and Companions (updated 2026-04-22)"
+    url: https://extension.psu.edu/herbs-make-good-plant-partners-and-companions
+    accessed: 2026-12-26
+    tier: high
+    note: "general basil advice, not this cultivar"
+  - name: "Gardenia.net companion guide (commercial; read in search results, 2026-12-26)"
+    url: https://www.gardenia.net/guide/companion-plants-for-basil
+    accessed: 2026-12-26
+    tier: low
+
+companions:
+  - guideId: heat-set-tomato
+    reason: "Penn State: basil masks tomatoes from thrips and reduces hornworm egg-laying. The advice is for basil in general; the cultivar is disputed. Weak."
+    evidence: weak
+    weight: 1.0
+    sources: ["Penn State Extension, Herbs Make Good Plant Partners and Companions (updated 2026-04-22)"]
+  - guideId: sweet-pepper
+    reason: "Gardenia.net (commercial): peppers are a reasonable neighbour; pepper benefits are unproven. Weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Gardenia.net companion guide (commercial; read in search results, 2026-12-26)"]
+otherNeighbours:
+  - name: radish
+    role: good
+    reason: "Gardenia.net (commercial): a useful seasonal neighbour. Weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Gardenia.net companion guide (commercial; read in search results, 2026-12-26)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 2
 revisedOn: 2026-12-24

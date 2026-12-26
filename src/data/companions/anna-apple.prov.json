@@ -1,0 +1,68 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-uf-ifas-gardening-solutions-fruit-trees-overview": {
+      "prov:label": "UF/IFAS Gardening Solutions, Fruit Trees overview",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-mg368-and-mg073-low-chill-apple-pollination-search-results-not-read-in-full": {
+      "prov:label": "UF/IFAS MG368 and MG073, low-chill apple pollination (search results, not read in full)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:claim-good-dorsett-golden-apple": {
+      "prov:label": "good neighbour: Dorsett Golden apple",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1.0",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-tropicsweet-apple": {
+      "prov:label": "good neighbour: TropicSweet apple",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1.0",
+        "type": "xsd:double"
+      }
+    }
+  },
+  "activity": {
+    "plantdash:extract-anna-apple": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id1": {
+      "prov:activity": "plantdash:extract-anna-apple",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id2": {
+      "prov:entity": "plantdash:claim-good-dorsett-golden-apple",
+      "prov:activity": "plantdash:extract-anna-apple"
+    },
+    "_:id4": {
+      "prov:entity": "plantdash:claim-good-tropicsweet-apple",
+      "prov:activity": "plantdash:extract-anna-apple"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id3": {
+      "prov:generatedEntity": "plantdash:claim-good-dorsett-golden-apple",
+      "prov:usedEntity": "plantdash:src-uf-ifas-mg368-and-mg073-low-chill-apple-pollination-search-results-not-read-in-full"
+    },
+    "_:id5": {
+      "prov:generatedEntity": "plantdash:claim-good-tropicsweet-apple",
+      "prov:usedEntity": "plantdash:src-uf-ifas-mg368-and-mg073-low-chill-apple-pollination-search-results-not-read-in-full"
+    }
+  }
+}

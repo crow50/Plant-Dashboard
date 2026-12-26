@@ -53,10 +53,42 @@ sources:
     url: https://plants.ces.ncsu.edu/plants/laurus-nobilis/
     accessed: 2026-12-26
     note: zones 8–10, evergreen culinary herb, well-drained soil
+  - name: "Monrovia plant catalogue companion lists (nursery; read in search results, 2026-12-26)"
+    url: https://monrovia.com/sweet-bay.html
+    accessed: 2026-12-26
+    tier: middle
+    note: "nursery catalogue"
+
+companions:
+  - guideId: pomegranate
+    reason: "Monrovia catalogue lists pomegranate as a companion. Nursery list, weak."
+    evidence: weak
+    weight: 0.5
+    sources: ["Monrovia plant catalogue companion lists (nursery; read in search results, 2026-12-26)"]
+  - guideId: culinary-rosemary
+    reason: "Monrovia catalogue lists rosemary as a companion. Nursery list, weak."
+    evidence: weak
+    weight: 0.5
+    sources: ["Monrovia plant catalogue companion lists (nursery; read in search results, 2026-12-26)"]
+  - guideId: spanish-lavender
+    reason: "Monrovia catalogue lists lavender as a companion. Nursery list, weak."
+    evidence: weak
+    weight: 0.5
+    sources: ["Monrovia plant catalogue companion lists (nursery; read in search results, 2026-12-26)"]
+  - guideId: arbequina-olive
+    reason: "Monrovia catalogue lists olive as a companion. Nursery list, weak."
+    evidence: weak
+    weight: 0.5
+    sources: ["Monrovia plant catalogue companion lists (nursery; read in search results, 2026-12-26)"]
+  - guideId: meyer-lemon
+    reason: "Monrovia catalogue lists Meyer lemon as a companion. Nursery list, weak."
+    evidence: weak
+    weight: 0.5
+    sources: ["Monrovia plant catalogue companion lists (nursery; read in search results, 2026-12-26)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 2
+revision: 3
 revisedOn: 2026-12-26
