@@ -13,3 +13,17 @@ Sources: UF/IFAS Gardening Solutions, Tropical edibles context (https://gardenin
 | Planting window | `cutting Mar–Jun (9a–9b); seed Mar–May (9a–9b)` | warm-season stem cuttings |
 
 Shaky points / open checks: Needs dedicated UF/IFAS species sheet link during PR review.
+
+## Fact-check batch 2 re-check (2026-12-26)
+
+Records each claim, what the sources read said, and what changed. Revision: revision 2 (values changed).
+
+| Claim | What the sources say | Result | Action |
+|---|---|---|---|
+| Zones 9b to 11b | NC State: 9a to 11b | Consistent | Kept 9b |
+| People and pets: none-found | NC State shows no poison or pet tag; ASPCA has no entry | Not contradicted | Kept |
+| Source: general vegetables page | The cited UF/IFAS page is a vegetables index, not about this plant | Weak source | NC State added |
+
+## Not checked
+
+- No UF/IFAS page on cranberry hibiscus was found; spacing 36 in has no source.

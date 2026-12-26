@@ -13,3 +13,14 @@ Sources: UF/IFAS Extension Orange County, Easy Herbs for Central Florida (2020) 
 | Planting window | `cutting Mar–May (9a–9b)` | spring stem cuttings (UF/IFAS Orange Co.) |
 
 Shaky points / open checks: Frost-sensitive; keep backup cutting indoors in winter.
+
+## Fact-check batch 2 re-check (2026-12-26)
+
+Records each claim, what the sources read said, and what changed. Revision: revision 3 (values changed).
+
+| Claim | What the sources say | Result | Action |
+|---|---|---|---|
+| Pets: toxic | ASPCA Spanish Thyme (Coleus ampoinicus, sic): toxic to dogs, cats and horses; essential oils; vomiting, diarrhoea, depression, anorexia | Confirmed | Kept |
+| Zones 9b to 11b | NC State: 9a to 11b | Consistent | Kept 9b |
+| Spacing 24 in | NC State: width 1 to 3 ft | Consistent | Kept |
+| People: none-found | NC State shows no poison tag | Not contradicted | Kept |

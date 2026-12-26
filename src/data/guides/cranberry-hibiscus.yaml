@@ -42,10 +42,14 @@ sources:
     url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/
     accessed: 2026-12-26
     note: Florida warm-season edible garden context
+  - name: "NC State Extension Gardener Plant Toolbox, Hibiscus acetosella"
+    url: https://plants.ces.ncsu.edu/plants/hibiscus-acetosella/
+    accessed: 2026-12-26
+    note: "zones 9a to 11b; height 3 to 5 ft, width 1 to 2.5 ft; no poison tags"
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 2
 revisedOn: 2026-12-26

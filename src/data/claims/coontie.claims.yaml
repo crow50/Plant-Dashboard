@@ -1,0 +1,33 @@
+# Claims behind the coontie guide (issue #106), recorded 2026-12-26 from the fact-check batch 2.
+# Only values a source was read for are recorded. `quote` stays empty.
+guide: coontie
+region: { state: FL, zone: 9b }
+
+sources:
+  - id: ncsu-zamia
+    name: "NC State Extension Gardener Plant Toolbox, Zamia integrifolia"
+    url: https://plants.ces.ncsu.edu/plants/zamia-integrifolia/
+    publisher: NC State Extension
+    tier: other-extension
+    region: { state: NC }
+    accessed: 2026-12-26
+  - id: aspca-coontie
+    name: "ASPCA Animal Poison Control, Coontie Palm"
+    url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/coontie-palm
+    publisher: ASPCA
+    tier: garden-or-database
+    region: { state: US }
+    accessed: 2026-12-26
+
+objects:
+  - { id: zones.min, kind: category, path: zones.min }
+  - { id: zones.max, kind: category, path: zones.max }
+  - { id: toxicity.people.status, kind: category, path: toxicity.people.status }
+  - { id: toxicity.pets.status, kind: category, path: toxicity.pets.status }
+
+claims:
+  - { source: ncsu-zamia, object: zones.min, value: 8a, evidence: "Listed zones 8a to 11b" }
+  - { source: ncsu-zamia, object: zones.max, value: 11b, evidence: "Listed zones 8a to 11b" }
+  - { source: ncsu-zamia, object: toxicity.people.status, value: reported, evidence: "Poisonous to humans, severity medium" }
+  - { source: ncsu-zamia, object: toxicity.pets.status, value: reported, evidence: "Problem for cats, dogs and horses" }
+  - { source: aspca-coontie, object: toxicity.pets.status, value: reported, evidence: "Toxic to dogs, cats and horses; cycasin; 1 to 2 seeds can be fatal" }

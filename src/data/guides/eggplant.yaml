@@ -37,14 +37,32 @@ risks:
   - issueId: nematodes
 
 toxicity:
-  people: { status: none-found }
-  pets: { status: none-found }
+  people:
+    status: reported
+    note: >-
+      The fruit is the food, but UF/IFAS says the leaves and flowers are poisonous like other nightshades, and NC State
+      rates the plant a high poison severity (alkaloids including solanine in the flowers, leaves, stems and roots).
+      Do not eat the green parts. Confirm the plant's identity.
+  pets:
+    status: reported
+    animals: [dogs, cats, horses]
+    note: >-
+      NC State lists eggplant as a problem for cats, dogs and horses (solanine in the leaves, stems and flowers).
+      Keep pets away from the plants.
 
 sources:
   - name: UF/IFAS Gardening Solutions, Vegetables
     url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/
     accessed: 2026-12-26
     note: Florida warm-season vegetable context
+  - name: "UF/IFAS Gardening Solutions, Eggplant"
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/eggplant/
+    accessed: 2026-12-26
+    note: "like other nightshades its leaves and flowers are poisonous"
+  - name: "NC State Extension Gardener Plant Toolbox, Solanum melongena"
+    url: https://plants.ces.ncsu.edu/plants/solanum-melongena/
+    accessed: 2026-12-26
+    note: "poisonous to humans (high); problem for cats, dogs, horses and children; zones 9a to 12b"
   - name: "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"
     url: https://mail.growables.org/informationVeg/documents/CompanionGuideUF.pdf
     accessed: 2026-12-26
@@ -170,5 +188,5 @@ reviews:
   core: null
   feeding: null
   companions: null
-revision: 3
+revision: 4
 revisedOn: 2026-12-26
