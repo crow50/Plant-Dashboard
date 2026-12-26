@@ -1,0 +1,73 @@
+# Chicken of the woods (Laetiporus sulphureus / L. cincinnatus), tuned to Florida 9b.
+# A fungus, not a plant: it is started by inoculating a substrate, not by planting.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Chicken of the woods
+lifecycle: perennial
+lifecycleNote: >-
+  Saprotrophic/weakly parasitic hardwood polypore (not a plant). Slow-establishing on inoculated
+  logs; produces vibrant orange-and-yellow bracket shelves in warm seasons once established.
+layer: fungus
+uses: [vegetable]
+description: >-
+  Distinctive bright orange-yellow shelf polypore (Laetiporus sulphureus / L. cincinnatus) prized
+  for its tender, shredded-chicken texture when cooked. Slow to fruit on inoculated hardwood logs
+  compared to oyster mushrooms, making it a long-term outdoor project for shaded oak logs.
+careNotes: >-
+  Use clean, appropriate hardwood logs (oak is traditional). AVOID eucalyptus, hemlock, or yew
+  logs/hosts, which are linked to higher rates of adverse reactions. Keep inoculated logs in deep
+  shade with steady moisture and patience—log colonization can take significantly longer than
+  oysters before first fruiting.
+advisory: >-
+  COOK THOROUGHLY AND TEST A SMALL PORTION: even correctly identified, well-cooked Laetiporus
+  causes stomach upset or swollen lips in some people. Verify tiny pores underneath (NEVER gills,
+  which rules out the toxic jack-o'-lantern mushroom). Avoid fruiting bodies grown on eucalyptus,
+  hemlock, or yew.
+sun: full-shade
+zones: { min: 5a, max: 10b }
+plantingWindows:
+  - zones: { min: 8a, max: 9b }
+    method: inoculate
+    substrate: logs
+    months: { from: 12, to: 3 }
+tasks:
+  water: { everyDays: 7 }
+  harvest: { everyDays: 14, window: { from: 5, to: 10 } }
+  inspect: { everyDays: 30 }
+harvest:
+  parts:
+    - part: tender outer shelf edges
+      when: Warm months while shelves are soft, succulent, and moist (before turning dry, chalky, or buggy).
+      how: Slice off only the tender outer 1–2 inches; verify a pore surface underneath (never gills) and cook thoroughly.
+      afterHarvest: continues
+      amountUnit: oz
+toxicity:
+  people:
+    status: reported
+    note: >-
+      Even properly identified and thoroughly cooked chicken of the woods (Laetiporus spp.) can
+      cause gastrointestinal upset or swollen lips in some individuals (Missouri Dept. of
+      Conservation notes, ~10% reaction rate reported in foraging guides). Specimens on eucalyptus,
+      hemlock, or yew carry higher risk. Always confirm identity (pores, never gills) and try a
+      small cooked portion first.
+  pets:
+    status: none-found
+    animals: [dogs, cats]
+sources:
+  - name: "Health Starts in the Kitchen, Chicken of the Woods Safety & ID (2026)"
+    url: https://healthstartsinthekitchen.com/chicken-of-the-woods-is-safe-to-eat/
+    accessed: 2026-12-26
+    note: pore vs gill check (rules out jack-o'-lantern), cook thoroughly, possible GI upset/swollen lips
+  - name: "Foragers Log, Chicken of the Woods Field Guide (2025)"
+    url: https://foragerslog.co.uk/field-guide/chicken-of-the-woods
+    accessed: 2026-12-26
+    note: GI upset even when cooked (~10% reported), avoid eucalyptus, hemlock, or yew hosts
+  - name: "UF/IFAS Extension Volusia County, Funtime w/ Fungi! (2023)"
+    url: https://blogs.ifas.ufl.edu/volusiaco/2023/11/21/funtime-w-fungi/
+    accessed: 2026-12-26
+    note: Florida wild look-alike safety warning
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

@@ -1,0 +1,61 @@
+# Beech / buna-shimeji mushroom (Hypsizygus tessellatus), tuned to Florida 9b (INDOORS ONLY).
+# A fungus, not a plant: it is started by inoculating a substrate, not by planting.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Beech mushroom (shimeji)
+lifecycle: perennial
+lifecycleNote: >-
+  Saprotrophic wood-decay fungus (not a plant). Indoors only in Florida: requires the coldest
+  steady fruiting temperatures of common gourmet mushrooms (54–61°F).
+layer: fungus
+uses: [vegetable]
+description: >-
+  Compact, crisp-textured clusters (Hypsizygus tessellatus, buna-shimeji / brown beech) prized in
+  East Asian cooking for nutty flavor once cooked. Strictly an indoor, climate-controlled crop in
+  Florida because it needs steady cool fruiting temperatures.
+careNotes: >-
+  Commonly grown in bottles or bags of supplemented hardwood sawdust. Incubate at 68–75°F for
+  30–40 days until fully colonized. Move to cold fruiting at 54–61°F (12–16°C) with 80–85%
+  relative humidity. Myco Labs notes it fruits colder than any other common gourmet culture they
+  carry.
+advisory: >-
+  INDOORS ONLY in Florida: requires sustained 54–61°F fruiting temperatures. Cook thoroughly—raw
+  beech mushrooms taste bitter and can be hard on digestion. Always confirm identity.
+sun: full-shade
+zones: { min: 5a, max: 7b }
+plantingWindows:
+  - zones: { min: 8a, max: 9b }
+    method: inoculate
+    substrate: sawdust-blocks
+    months: { from: 1, to: 12 }
+tasks:
+  water: { everyDays: 2 }
+  harvest: { everyDays: 5 }
+  inspect: { everyDays: 7 }
+harvest:
+  parts:
+    - part: fruiting bodies (dense clusters)
+      when: Indoors at 54–61°F while caps are still firm, rounded, and tightly clustered.
+      how: Slice cleanly above the substrate; cook thoroughly to remove raw bitterness.
+      afterHarvest: continues
+      amountUnit: oz
+toxicity:
+  people:
+    status: none-found
+  pets:
+    status: none-found
+    animals: [dogs, cats]
+sources:
+  - name: "Mushroom Growing Tips, Japanese Bottle Cultivation (Hypsizygus tessellatus)"
+    url: https://mushroomgrowingtips.com/japan
+    accessed: 2026-12-26
+    note: incubate 68–75°F 30–40 days, fruit 54–61°F (12–16°C), 80–85% RH
+  - name: "Myco Labs, Mushroom Genetics"
+    url: https://www.mycolabs.com/mushroom-genetics?pi=3
+    accessed: 2026-12-26
+    note: brown beech / buna-shimeji; fruits colder than any other common variety carried
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

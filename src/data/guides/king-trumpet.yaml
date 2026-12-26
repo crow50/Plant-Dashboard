@@ -1,0 +1,65 @@
+# King trumpet mushroom (Pleurotus eryngii), tuned to Florida 9b (INDOORS ONLY).
+# A fungus, not a plant: it is started by inoculating a substrate, not by planting.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: King trumpet mushroom
+lifecycle: perennial
+lifecycleNote: >-
+  Saprotrophic fungus (not a plant), also called king oyster. Indoors only in Florida Zone 9b:
+  needs steady cool fruiting temperatures and tighter CO₂/humidity control than outdoor oysters.
+layer: fungus
+uses: [vegetable]
+description: >-
+  Thick-stemmed, meaty gourmet mushroom (Pleurotus eryngii) with small tan caps and mild,
+  umami-rich flavor. Requires steady cool fruiting temps (50–69°F) and controlled indoor
+  environments—unsuitable for reliable outdoor fruiting in warm Florida climates.
+careNotes: >-
+  Fruit indoors in a humidity-controlled chamber or tent. Suppliers report 50–65°F (MidAm),
+  55–69°F (Myco Labs), and 60–70°F (Bountiful Gardener), needing a cool drop to initiate pinning.
+  Expect 10–20 days from pinning to harvest and roughly 1–2.5 lb per mature block. Higher CO₂
+  encourages thick stems; gentle airflow prevents long, spindly aborting clusters.
+advisory: >-
+  INDOORS ONLY in Florida: sustained warmth stalls pinning and ruins cap quality. Always confirm
+  mushroom identity before eating.
+sun: full-shade
+zones: { min: 5a, max: 8b }
+plantingWindows:
+  - zones: { min: 8a, max: 9b }
+    method: inoculate
+    substrate: sawdust-blocks
+    months: { from: 1, to: 12 }
+tasks:
+  water: { everyDays: 2 }
+  harvest: { everyDays: 5 }
+  inspect: { everyDays: 7 }
+harvest:
+  parts:
+    - part: fruiting bodies (thick stems and small caps)
+      when: Indoors at 50–69°F when thick white stems are firm and small tan caps begin to flatten.
+      how: Slice cleanly at the substrate surface; cook thoroughly (sears like scallops).
+      afterHarvest: continues
+      amountUnit: oz
+toxicity:
+  people:
+    status: none-found
+  pets:
+    status: none-found
+    animals: [dogs, cats]
+sources:
+  - name: "MidAm Mushrooms, Mushroom Varieties"
+    url: https://www.midammushrooms.com/varieties
+    accessed: 2026-12-26
+    note: 50–65°F, 10–20 days, 1–2.5 lb yield, tighter environmental control needed
+  - name: "Myco Labs, Mushroom Genetics"
+    url: https://www.mycolabs.com/mushroom-genetics?pi=3
+    accessed: 2026-12-26
+    note: 55–69°F fruiting, thick white stems and small tan caps
+  - name: "Bountiful Gardener, Edible Mushrooms That Grow on Wood"
+    url: https://www.bountifulgardener.com/edible-mushrooms-that-grow-on-wood/
+    accessed: 2026-12-26
+    note: 60–70°F fruiting; cool drop triggers pinning
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

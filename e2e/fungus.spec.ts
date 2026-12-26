@@ -12,12 +12,31 @@ test.beforeEach(async ({ page }) => {
   await page.getByRole('link', { name: 'Add a Plant' }).click();
 });
 
-test('the four mushroom guides are found by their layer, marked unreviewed, and listed as Fungus', async ({ page }) => {
+test('the mushroom guides are found by their layer, marked unreviewed, and listed as Fungus', async ({ page }) => {
   await page.getByLabel('Search Plant Guides').fill('fungus');
   const picker = page.getByRole('list', { name: 'Plant Guides' });
-  await expect(picker.getByRole('button')).toHaveCount(4);
-  for (const name of ['Shiitake mushroom', 'Oyster mushroom', "Lion's mane mushroom", 'Wine cap mushroom']) {
-    const row = picker.getByRole('button', { name: new RegExp(`^${name}`) });
+  // The four from #215 and the twelve from PR #220.
+  const names = [
+    'Shiitake mushroom',
+    'Oyster mushroom',
+    "Lion's mane mushroom",
+    'Wine cap mushroom',
+    'Almond agaricus',
+    'Beech mushroom (shimeji)',
+    'Blue oyster mushroom',
+    'Chestnut mushroom',
+    'Chicken of the woods',
+    "Elm oyster ('Popham')",
+    'Golden oyster mushroom',
+    'Italian oyster mushroom',
+    'King trumpet mushroom',
+    'Pink oyster mushroom',
+    'Pioppino mushroom',
+    'Snow oyster mushroom',
+  ];
+  await expect(picker.getByRole('button')).toHaveCount(names.length);
+  for (const name of names) {
+    const row = picker.getByRole('button', { name: new RegExp(`^${name.replace(/[()]/g, '\\$&')}`) });
     await expect(row).toContainText('Fungus');
     await expect(row).toContainText('Not reviewed');
   }
