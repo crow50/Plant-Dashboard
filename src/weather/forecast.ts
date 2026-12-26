@@ -8,8 +8,13 @@ export interface Day {
   rainIn: number;
   /** Chance of rain, percent, for days ahead. */
   rainChance?: number;
-  /** The day's lowest temperature, degrees Fahrenheit. */
-  lowF: number;
+}
+
+export interface Hour {
+  /** Local date and hour at the Garden, YYYY-MM-DDTHH:00. */
+  time: string;
+  /** Degrees Fahrenheit. */
+  tempF: number;
 }
 
 export interface Forecast {
@@ -17,6 +22,7 @@ export interface Forecast {
   lat: number;
   lon: number;
   days: Day[];
+  hours: Hour[];
 }
 
 const answer = v.object({
@@ -24,7 +30,10 @@ const answer = v.object({
     time: v.array(v.string()),
     precipitation_sum: v.array(v.nullable(v.number())),
     precipitation_probability_max: v.optional(v.array(v.nullable(v.number()))),
-    temperature_2m_min: v.array(v.nullable(v.number())),
+  }),
+  hourly: v.object({
+    time: v.array(v.string()),
+    temperature_2m: v.array(v.nullable(v.number())),
   }),
 });
 
@@ -35,7 +44,8 @@ export function forecastUrl(lat: number, lon: number) {
   const query = new URLSearchParams({
     latitude: String(lat),
     longitude: String(lon),
-    daily: 'precipitation_sum,precipitation_probability_max,temperature_2m_min',
+    daily: 'precipitation_sum,precipitation_probability_max',
+    hourly: 'temperature_2m',
     past_days: '2',
     forecast_days: '7',
     temperature_unit: 'fahrenheit',
@@ -45,16 +55,20 @@ export function forecastUrl(lat: number, lon: number) {
   return `${URL_BASE}?${query}`;
 }
 
-/** What Open-Meteo answered, as days. A day with no figure is left out rather than guessed. */
-export function parseForecast(body: unknown): Day[] {
-  const { daily } = v.parse(answer, body);
-  return daily.time.flatMap((date, i): Day[] => {
+/** What Open-Meteo answered, as days and hours. A day or an hour with no figure is left out rather than guessed. */
+export function parseForecast(body: unknown): Pick<Forecast, 'days' | 'hours'> {
+  const { daily, hourly } = v.parse(answer, body);
+  const days = daily.time.flatMap((date, i): Day[] => {
     const rain = daily.precipitation_sum[i];
-    const low = daily.temperature_2m_min[i];
-    if (rain === null || rain === undefined || low === null || low === undefined) return [];
+    if (rain === null || rain === undefined) return [];
     const chance = daily.precipitation_probability_max?.[i];
-    return [{ date, rainIn: rain, lowF: low, ...(typeof chance === 'number' && { rainChance: chance }) }];
+    return [{ date, rainIn: rain, ...(typeof chance === 'number' && { rainChance: chance }) }];
   });
+  const hours = hourly.time.flatMap((time, i): Hour[] => {
+    const tempF = hourly.temperature_2m[i];
+    return typeof tempF === 'number' ? [{ time, tempF }] : [];
+  });
+  return { days, hours };
 }
 
 // Two parts of Today ask for the same forecast at once; one request answers both (issue #179).
@@ -67,7 +81,7 @@ export function fetchForecast(lat: number, lon: number, now: Date = new Date()):
   const request = (async () => {
     const response = await fetch(forecastUrl(lat, lon), { signal: AbortSignal.timeout(TIMEOUT_MS) });
     if (!response.ok) throw new Error(`Open-Meteo answered ${response.status}`);
-    return { fetchedAt: now.toISOString(), lat, lon, days: parseForecast(await response.json()) };
+    return { fetchedAt: now.toISOString(), lat, lon, ...parseForecast(await response.json()) };
   })().finally(() => inFlight.delete(key));
   inFlight.set(key, request);
   return request;
@@ -93,7 +107,8 @@ export function loadCached(lat: number, lon: number): Forecast | null {
   try {
     const cached = JSON.parse(localStorage.getItem(KEY) ?? 'null') as Forecast | null;
     if (!cached || Math.abs(cached.lat - lat) > 0.01 || Math.abs(cached.lon - lon) > 0.01) return null;
-    return Array.isArray(cached.days) && typeof cached.fetchedAt === 'string' ? cached : null;
+    // A forecast cached before hours were fetched cannot judge a night, so it is fetched again.
+    return Array.isArray(cached.days) && Array.isArray(cached.hours) && typeof cached.fetchedAt === 'string' ? cached : null;
   } catch {
     return null;
   }

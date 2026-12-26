@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { hourly } from './setup';
 
 // Issue #79: the rain offer from a stood-in Open-Meteo, counted as watering, undone.
 function iso(offset: number) {
@@ -11,11 +12,11 @@ test('rain that fell can be counted as watering, undone, and dismissed for good'
     route.fulfill({
       headers: { 'access-control-allow-origin': '*' },
       json: {
+        hourly: hourly(() => undefined),
         daily: {
           time: [-2, -1, 0, 1].map(iso),
           precipitation_sum: [0, 0.6, 0, 0.1],
           precipitation_probability_max: [0, 100, 10, 70],
-          temperature_2m_min: [60, 58, 57, 55],
         },
       },
     }),

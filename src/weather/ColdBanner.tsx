@@ -8,18 +8,18 @@ import type { Forecast } from './forecast';
 
 
 /** One collapsible banner above the Area: the cold nights ahead and the Plants at risk (issue #80). Advisory only. */
-export default function ColdBanner({ forecast, today }: { forecast: Forecast; today: string }) {
+export default function ColdBanner({ forecast, now }: { forecast: Forecast; now: Date }) {
   const plants = useRecords('plant');
   const { guideOf } = useGuides();
   const limitOf = (plant: { guideId: string }) => guideOf(plant.guideId)?.minTempF;
   const areas = useRecords('area');
   const [dismissed, setDismissed] = useState(loadDismissed);
   const [open, setOpen] = useState(false);
-  const { alerts, noLimit } = coldAlerts(forecast.days, today, plants, areas, limitOf);
+  const { tonight, alerts, noLimit } = coldAlerts(forecast.hours, now, plants, areas, limitOf);
   const shown = alerts.filter(a => !isHidden(a, dismissed));
   if (shown.length === 0) return null;
 
-  const nightName = (date: string) => (date === today ? 'tonight' : date === addDays(today, 1) ? 'tomorrow night' : format(parseISO(date), 'EEEE'));
+  const nightName = (date: string) => (date === tonight ? 'tonight' : date === addDays(tonight, 1) ? 'tomorrow night' : format(parseISO(date), 'EEEE'));
   const [worst] = shown;
   const count = new Set(shown.flatMap(a => a.byArea.flatMap(g => g.plants.map(p => p.plant.id)))).size;
 
@@ -56,7 +56,7 @@ export default function ColdBanner({ forecast, today }: { forecast: Forecast; to
                   </ul>
                 </div>
               ))}
-              <button type="button" className="btn-secondary" onClick={() => setDismissed(dismissNight(alert.date, alert.level, today))}>
+              <button type="button" className="btn-secondary" onClick={() => setDismissed(dismissNight(alert.date, alert.level, tonight))}>
                 Got it
               </button>
             </div>
