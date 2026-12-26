@@ -69,10 +69,29 @@ sources:
     url: https://ask.ifas.ufl.edu/publication/pp349
     accessed: 2026-12-24
     note: Colletotrichum anthracnose prevalence in Florida's wet humid summers
+  - name: "Indian Journal of Agricultural Sciences 2020, legume and cereal intercrops in young pomegranate, Rajasthan (seen in search results)"
+    url: https://epubs.icar.org.in/index.php/IJAgS/article/download/105946/41517/339363
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed; intercrops helped pomegranate height, girth and canopy; wheat with groundnut gave the best system productivity; measured yield and water use, not pests"
+
+otherNeighbours:
+  - name: "groundnut"
+    role: good
+    reason: "Rajasthan trial (seen in search results): young pomegranate intercropped with wheat then groundnut had better growth than sole plantings and the best system productivity. Dry-climate trial, not read, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Indian Journal of Agricultural Sciences 2020, legume and cereal intercrops in young pomegranate, Rajasthan (seen in search results)"]
+  - name: "wheat"
+    role: good
+    reason: "Rajasthan trial (seen in search results): young pomegranate intercropped with wheat then groundnut had better growth than sole plantings. Dry-climate trial, not read, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Indian Journal of Agricultural Sciences 2020, legume and cereal intercrops in young pomegranate, Rajasthan (seen in search results)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
-revisedOn: 2026-12-24
+revision: 2
+revisedOn: 2026-12-26
