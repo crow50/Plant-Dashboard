@@ -1,0 +1,430 @@
+{
+  "rounds": 3,
+  "converged": true,
+  "sources": [
+    {
+      "id": "gs0",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 2
+    },
+    {
+      "id": "tamu1",
+      "tier": 0.8,
+      "regionFit": 0.4,
+      "prior": 0.32,
+      "reliability": 1,
+      "weight": 0.32,
+      "counted": 4
+    },
+    {
+      "id": "ncsu2",
+      "tier": 0.8,
+      "regionFit": 0.4,
+      "prior": 0.32,
+      "reliability": 0.333465,
+      "weight": 0.106709,
+      "counted": 6
+    },
+    {
+      "id": "aspca4",
+      "tier": 0.7,
+      "regionFit": 0.4,
+      "prior": 0.28,
+      "reliability": 1,
+      "weight": 0.28,
+      "counted": 2
+    }
+  ],
+  "objects": [
+    {
+      "id": "zones.min",
+      "kind": "category",
+      "guideValue": "8a",
+      "merged": [],
+      "pick": "7a",
+      "support": 0.749926,
+      "spread": 2,
+      "voters": [
+        {
+          "source": "ncsu2",
+          "value": "8a",
+          "weight": 0.106709,
+          "agrees": false
+        },
+        {
+          "source": "tamu1",
+          "value": "7a",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "differs-from-guide"
+      ]
+    },
+    {
+      "id": "zones.max",
+      "kind": "category",
+      "guideValue": "10b",
+      "merged": [],
+      "pick": "10b",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu2",
+          "value": "10b",
+          "weight": 0.106709,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "sun",
+      "kind": "category",
+      "guideValue": "full-sun",
+      "merged": [],
+      "pick": "full-sun",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "gs0",
+          "value": "full-sun",
+          "weight": 1,
+          "agrees": true
+        },
+        {
+          "source": "tamu1",
+          "value": "full-sun",
+          "weight": 0.32,
+          "agrees": true
+        },
+        {
+          "source": "ncsu2",
+          "value": "full-sun",
+          "weight": 0.106709,
+          "agrees": true
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "soilPh.min",
+      "kind": "number",
+      "guideValue": 6,
+      "merged": [],
+      "pick": 6,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "tamu1",
+          "value": 6,
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "soilPh.max",
+      "kind": "number",
+      "guideValue": 7,
+      "merged": [],
+      "pick": 7,
+      "support": 0.749926,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "tamu1",
+          "value": 7,
+          "weight": 0.32,
+          "agrees": true
+        },
+        {
+          "source": "ncsu2",
+          "value": 6,
+          "weight": 0.106709,
+          "agrees": false
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "spacing",
+      "kind": "number",
+      "guideValue": 36,
+      "merged": [],
+      "pick": 54,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ncsu2",
+          "value": 54,
+          "weight": 0.106709,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source",
+        "differs-from-guide"
+      ]
+    },
+    {
+      "id": "tasks.water.everyDays",
+      "kind": "number",
+      "guideValue": 10,
+      "merged": [],
+      "pick": 10,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "tamu1",
+          "value": 10,
+          "weight": 0.32,
+          "agrees": true
+        },
+        {
+          "source": "gs0",
+          "value": 10,
+          "weight": 1,
+          "agrees": true
+        },
+        {
+          "source": "ncsu2",
+          "value": 10,
+          "weight": 0.106709,
+          "agrees": true
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "tasks.feed.everyDays",
+      "kind": "number",
+      "guideValue": 365,
+      "merged": [],
+      "pick": 365,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "tamu1",
+          "value": 365,
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "toxicity.people.status",
+      "kind": "category",
+      "guideValue": "none-found",
+      "merged": [],
+      "pick": "none-found",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "aspca4",
+          "value": "none-found",
+          "weight": 0.28,
+          "agrees": true
+        },
+        {
+          "source": "ncsu2",
+          "value": "none-found",
+          "weight": 0.106709,
+          "agrees": true
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "toxicity.pets.status",
+      "kind": "category",
+      "guideValue": "none-found",
+      "merged": [],
+      "pick": "none-found",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "aspca4",
+          "value": "none-found",
+          "weight": 0.28,
+          "agrees": true
+        },
+        {
+          "source": "ncsu2",
+          "value": "none-found",
+          "weight": 0.106709,
+          "agrees": true
+        }
+      ],
+      "flags": []
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "gs0",
+        "name": "UF/IFAS Gardening Solutions, Rosemary",
+        "url": "https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/rosemary/",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-21"
+      },
+      {
+        "id": "tamu1",
+        "name": "Texas A&M AgriLife Extension, Easy Gardening Rosemary (EHT-039)",
+        "url": "https://aggie-horticulture.tamu.edu/wp-content/uploads/sites/10/2013/09/EHT039.pdf",
+        "publisher": "Texas A&M AgriLife",
+        "tier": "other-extension",
+        "region": {
+          "state": "TX"
+        },
+        "accessed": "2026-12-21"
+      },
+      {
+        "id": "ncsu2",
+        "name": "NC State Extension Gardener Plant Toolbox, Salvia rosmarinus",
+        "url": "https://plants.ces.ncsu.edu/plants/rosmarinus-officinalis/",
+        "publisher": "NC State Extension",
+        "tier": "other-extension",
+        "region": {
+          "state": "NC"
+        },
+        "accessed": "2026-12-21"
+      },
+      {
+        "id": "aspca4",
+        "name": "ASPCA Animal Poison Control, Toxic and Non-toxic Plants, Rosemary",
+        "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/rosemary",
+        "publisher": "ASPCA",
+        "tier": "garden-or-database",
+        "region": {
+          "state": "US"
+        },
+        "accessed": "2026-12-26"
+      }
+    ],
+    "claims": [
+      {
+        "source": "ncsu2",
+        "object": "zones.min",
+        "value": "8a"
+      },
+      {
+        "source": "tamu1",
+        "object": "zones.min",
+        "value": "7a",
+        "note": "\"zone 7 and warmer\""
+      },
+      {
+        "source": "ncsu2",
+        "object": "zones.max",
+        "value": "10b"
+      },
+      {
+        "source": "gs0",
+        "object": "sun",
+        "value": "full-sun"
+      },
+      {
+        "source": "tamu1",
+        "object": "sun",
+        "value": "full-sun"
+      },
+      {
+        "source": "ncsu2",
+        "object": "sun",
+        "value": "full-sun"
+      },
+      {
+        "source": "tamu1",
+        "object": "soilPh.min",
+        "value": 6
+      },
+      {
+        "source": "tamu1",
+        "object": "soilPh.max",
+        "value": 7
+      },
+      {
+        "source": "ncsu2",
+        "object": "soilPh.max",
+        "value": 6,
+        "note": "\"acidic, below 6.0\""
+      },
+      {
+        "source": "ncsu2",
+        "object": "spacing",
+        "value": 54,
+        "note": "\"3 to 6 ft spacing\", midpoint"
+      },
+      {
+        "source": "tamu1",
+        "object": "tasks.water.everyDays",
+        "value": 10,
+        "note": "every 1 to 2 weeks"
+      },
+      {
+        "source": "gs0",
+        "object": "tasks.water.everyDays",
+        "value": 10,
+        "note": "every 1 to 2 weeks"
+      },
+      {
+        "source": "ncsu2",
+        "object": "tasks.water.everyDays",
+        "value": 10,
+        "note": "every 1 to 2 weeks"
+      },
+      {
+        "source": "tamu1",
+        "object": "tasks.feed.everyDays",
+        "value": 365,
+        "note": "once in early spring"
+      },
+      {
+        "source": "aspca4",
+        "object": "toxicity.people.status",
+        "value": "none-found"
+      },
+      {
+        "source": "ncsu2",
+        "object": "toxicity.people.status",
+        "value": "none-found"
+      },
+      {
+        "source": "aspca4",
+        "object": "toxicity.pets.status",
+        "value": "none-found"
+      },
+      {
+        "source": "ncsu2",
+        "object": "toxicity.pets.status",
+        "value": "none-found"
+      }
+    ]
+  }
+}

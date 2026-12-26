@@ -1,0 +1,932 @@
+{
+  "actedOnBehalfOf": {
+    "_:id1": {
+      "prov:delegate": "plantdash:drafting-agent",
+      "prov:responsible": "plantdash:owner"
+    }
+  },
+  "activity": {
+    "plantdash:extraction-src-medlineplus-papaya": {
+      "prov:endTime": "2026-12-26T00:00:00+00:00",
+      "prov:type": "plantdash:Extraction"
+    },
+    "plantdash:extraction-src-texas-a-m-agrilife-extension-papaya-fact-sheet": {
+      "prov:endTime": "2026-12-18T00:00:00+00:00",
+      "prov:type": "plantdash:Extraction"
+    },
+    "plantdash:extraction-src-uf-ifas-gardening-solutions-papaya": {
+      "prov:endTime": "2026-12-18T00:00:00+00:00",
+      "prov:type": "plantdash:Extraction"
+    },
+    "plantdash:extraction-src-uf-ifas-papaya-growing-in-the-florida-home-landscape-mg054": {
+      "prov:endTime": "2026-12-18T00:00:00+00:00",
+      "prov:type": "plantdash:Extraction"
+    },
+    "plantdash:extraction-src-university-of-hawaii-commodity-fact-sheet-pa-3-a-papaya-1989": {
+      "prov:endTime": "2026-12-18T00:00:00+00:00",
+      "prov:type": "plantdash:Extraction"
+    },
+    "plantdash:retrieval-src-medlineplus-papaya": {
+      "prov:endTime": "2026-12-26T00:00:00+00:00",
+      "prov:type": "plantdash:Retrieval"
+    },
+    "plantdash:retrieval-src-texas-a-m-agrilife-extension-papaya-fact-sheet": {
+      "prov:endTime": "2026-12-18T00:00:00+00:00",
+      "prov:type": "plantdash:Retrieval"
+    },
+    "plantdash:retrieval-src-uf-ifas-gardening-solutions-papaya": {
+      "prov:endTime": "2026-12-18T00:00:00+00:00",
+      "prov:type": "plantdash:Retrieval"
+    },
+    "plantdash:retrieval-src-uf-ifas-papaya-growing-in-the-florida-home-landscape-mg054": {
+      "prov:endTime": "2026-12-18T00:00:00+00:00",
+      "prov:type": "plantdash:Retrieval"
+    },
+    "plantdash:retrieval-src-university-of-hawaii-commodity-fact-sheet-pa-3-a-papaya-1989": {
+      "prov:endTime": "2026-12-18T00:00:00+00:00",
+      "prov:type": "plantdash:Retrieval"
+    },
+    "plantdash:review-feeding": {
+      "prov:endTime": "2026-12-19T00:00:00+00:00",
+      "prov:type": "plantdash:Review"
+    },
+    "plantdash:truth-finding-run": {
+      "plantdash:algorithm": "CRH-style weighted median and vote, shrinkage toward priors",
+      "plantdash:converged": true,
+      "plantdash:rounds": {
+        "$": "2",
+        "type": "xsd:int"
+      },
+      "plantdash:settings": "{\"domains\": [{\"host\": \"ifas.ufl.edu\", \"publisher\": \"UF/IFAS Extension\", \"region\": \"FL\", \"tier\": \"region-extension\"}, {\"host\": \"ces.ncsu.edu\", \"publisher\": \"NC State Extension\", \"region\": \"NC\", \"tier\": \"other-extension\"}, {\"host\": \"clemson.edu\", \"publisher\": \"Clemson HGIC\", \"region\": \"SC\", \"tier\": \"other-extension\"}, {\"host\": \"uga.edu\", \"publisher\": \"UGA Extension\", \"region\": \"GA\", \"tier\": \"other-extension\"}, {\"host\": \"psu.edu\", \"publisher\": \"Penn State Extension\", \"region\": \"PA\", \"tier\": \"other-extension\"}, {\"host\": \"umn.edu\", \"publisher\": \"University of Minnesota Extension\", \"region\": \"MN\", \"tier\": \"other-extension\"}, {\"host\": \"arizona.edu\", \"publisher\": \"University of Arizona Extension\", \"region\": \"AZ\", \"tier\": \"other-extension\"}, {\"host\": \"tamu.edu\", \"publisher\": \"Texas A&M AgriLife\", \"region\": \"TX\", \"tier\": \"other-extension\"}, {\"host\": \"oregonstate.edu\", \"publisher\": \"Oregon State University\", \"region\": \"OR\", \"tier\": \"other-extension\"}, {\"host\": \"msstate.edu\", \"publisher\": \"Mississippi State Extension\", \"region\": \"MS\", \"tier\": \"other-extension\"}, {\"host\": \"ext.vt.edu\", \"publisher\": \"Virginia Cooperative Extension\", \"region\": \"VA\", \"tier\": \"other-extension\"}, {\"host\": \"aspca.org\", \"publisher\": \"ASPCA\", \"region\": \"US\", \"tier\": \"garden-or-database\"}, {\"host\": \"nih.gov\", \"publisher\": \"US National Institutes of Health\", \"region\": \"US\", \"tier\": \"garden-or-database\"}, {\"host\": \"usda.gov\", \"publisher\": \"USDA\", \"region\": \"US\", \"tier\": \"garden-or-database\"}, {\"host\": \"doi.org\", \"publisher\": \"Peer-reviewed\", \"region\": \"INT\", \"tier\": \"region-extension\"}, {\"host\": \"mdpi.com\", \"publisher\": \"Peer-reviewed\", \"region\": \"INT\", \"tier\": \"region-extension\"}], \"guideTiers\": {\"high\": \"other-extension\", \"low\": \"other\", \"middle\": \"nursery-or-grower\"}, \"loop\": {\"confidenceK\": 3, \"epsilon\": 0.001, \"maxRounds\": 20}, \"neighbours\": {\"FL\": [\"GA\", \"AL\"]}, \"regionFit\": {\"elsewhere\": 0.4, \"neighbouring\": 0.7, \"same\": 1.0}, \"thresholds\": {\"lowSupport\": 0.6, \"numberTolerance\": 0.05}, \"tiers\": {\"garden-or-database\": 0.7, \"nursery-or-grower\": 0.5, \"other\": 0.3, \"other-extension\": 0.8, \"region-extension\": 1.0}}",
+      "prov:type": "plantdash:TruthFindingRun"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "plantdash:description": "Claude Code session that read the sources and recorded the claims, acting for the owner",
+      "prov:type": "prov:SoftwareAgent"
+    },
+    "plantdash:owner": {
+      "prov:type": "prov:Person"
+    },
+    "plantdash:truth-finding-script": {
+      "plantdash:algorithm": "CRH-style weighted median and vote, shrinkage toward priors",
+      "plantdash:version": "0.1.0",
+      "prov:type": "prov:SoftwareAgent"
+    }
+  },
+  "entity": {
+    "plantdash:claim-ctahr3--soilPh-max": {
+      "plantdash:field": "soilPh.max",
+      "plantdash:note": "prefers 6.0 to 7.0",
+      "plantdash:value": "7",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ctahr3--soilPh-min": {
+      "plantdash:field": "soilPh.min",
+      "plantdash:note": "prefers 6.0 to 7.0",
+      "plantdash:value": "6",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ctahr3--spacing": {
+      "plantdash:field": "spacing",
+      "plantdash:note": "5 to 7 ft, commercial",
+      "plantdash:value": "72",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ctahr3--tasks-feed-everyDays": {
+      "plantdash:field": "tasks.feed.everyDays",
+      "plantdash:note": "monthly",
+      "plantdash:value": "30",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-gs1--minTempF": {
+      "plantdash:field": "minTempF",
+      "plantdash:value": "31",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-gs1--zones-max": {
+      "plantdash:field": "zones.max",
+      "plantdash:value": "\"11b\"",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-gs1--zones-min": {
+      "plantdash:field": "zones.min",
+      "plantdash:value": "\"9b\"",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ifas0--maxRate-amount": {
+      "plantdash:field": "maxRate.amount",
+      "plantdash:value": "2",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ifas0--minTempF": {
+      "plantdash:field": "minTempF",
+      "plantdash:value": "31",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ifas0--soilPh-max": {
+      "plantdash:field": "soilPh.max",
+      "plantdash:value": "8",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ifas0--soilPh-min": {
+      "plantdash:field": "soilPh.min",
+      "plantdash:value": "4.5",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ifas0--spacing": {
+      "plantdash:field": "spacing",
+      "plantdash:note": "midpoint of 7 to 12 ft",
+      "plantdash:value": "114",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ifas0--tasks-feed-everyDays": {
+      "plantdash:field": "tasks.feed.everyDays",
+      "plantdash:note": "every 2 weeks while young",
+      "plantdash:value": "14",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ifas0--tasks-water-everyDays": {
+      "plantdash:field": "tasks.water.everyDays",
+      "plantdash:note": "every 3 to 4 days, on loam",
+      "plantdash:value": "3.5",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-medline4--toxicity-people-status": {
+      "plantdash:field": "toxicity.people.status",
+      "plantdash:value": "\"reported\"",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-tamu2--spacing": {
+      "plantdash:field": "spacing",
+      "plantdash:note": "midpoint of 8 to 10 ft",
+      "plantdash:value": "108",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-tamu2--tasks-feed-everyDays": {
+      "plantdash:field": "tasks.feed.everyDays",
+      "plantdash:note": "monthly",
+      "plantdash:value": "30",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:resolved-maxRate-amount": {
+      "plantdash:field": "maxRate.amount",
+      "plantdash:flags": "single-source",
+      "plantdash:spread": {
+        "$": "0",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "2",
+      "plantdash:voterWeights": "{\"ifas0\": 1}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-minTempF": {
+      "plantdash:field": "minTempF",
+      "plantdash:flags": "",
+      "plantdash:spread": {
+        "$": "0",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "31",
+      "plantdash:voterWeights": "{\"gs1\": 1, \"ifas0\": 1}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-soilPh-max": {
+      "plantdash:field": "soilPh.max",
+      "plantdash:flags": "",
+      "plantdash:spread": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "0.949263",
+        "type": "xsd:double"
+      },
+      "plantdash:value": "8",
+      "plantdash:voterWeights": "{\"ifas0\": 1, \"ctahr3\": 0.053449}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-soilPh-min": {
+      "plantdash:field": "soilPh.min",
+      "plantdash:flags": "",
+      "plantdash:spread": {
+        "$": "1.5",
+        "type": "xsd:double"
+      },
+      "plantdash:support": {
+        "$": "0.949263",
+        "type": "xsd:double"
+      },
+      "plantdash:value": "4.5",
+      "plantdash:voterWeights": "{\"ifas0\": 1, \"ctahr3\": 0.053449}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-spacing": {
+      "plantdash:field": "spacing",
+      "plantdash:flags": "differs-from-guide",
+      "plantdash:spread": {
+        "$": "42",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "0.788659",
+        "type": "xsd:double"
+      },
+      "plantdash:value": "114",
+      "plantdash:voterWeights": "{\"ifas0\": 1, \"tamu2\": 0.214526, \"ctahr3\": 0.053449}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-tasks-feed-everyDays": {
+      "plantdash:field": "tasks.feed.everyDays",
+      "plantdash:flags": "",
+      "plantdash:spread": {
+        "$": "16",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "0.788659",
+        "type": "xsd:double"
+      },
+      "plantdash:value": "14",
+      "plantdash:voterWeights": "{\"ifas0\": 1, \"tamu2\": 0.214526, \"ctahr3\": 0.053449}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-tasks-water-everyDays": {
+      "plantdash:field": "tasks.water.everyDays",
+      "plantdash:flags": "single-source,differs-from-guide",
+      "plantdash:spread": {
+        "$": "0",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "3.5",
+      "plantdash:voterWeights": "{\"ifas0\": 1}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-toxicity-people-status": {
+      "plantdash:field": "toxicity.people.status",
+      "plantdash:flags": "single-source",
+      "plantdash:spread": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "\"reported\"",
+      "plantdash:voterWeights": "{\"medline4\": 0.12}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-zones-max": {
+      "plantdash:field": "zones.max",
+      "plantdash:flags": "single-source",
+      "plantdash:spread": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "\"11b\"",
+      "plantdash:voterWeights": "{\"gs1\": 1}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-zones-min": {
+      "plantdash:field": "zones.min",
+      "plantdash:flags": "single-source",
+      "plantdash:spread": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "\"9b\"",
+      "plantdash:voterWeights": "{\"gs1\": 1}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:source-weight-ctahr3": {
+      "plantdash:prior": {
+        "$": "0.12",
+        "type": "xsd:double"
+      },
+      "plantdash:reliability": {
+        "$": "0.445411",
+        "type": "xsd:double"
+      },
+      "plantdash:weight": {
+        "$": "0.053449",
+        "type": "xsd:double"
+      },
+      "prov:type": "plantdash:SourceWeight"
+    },
+    "plantdash:source-weight-gs1": {
+      "plantdash:prior": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:reliability": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "prov:type": "plantdash:SourceWeight"
+    },
+    "plantdash:source-weight-ifas0": {
+      "plantdash:prior": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:reliability": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "prov:type": "plantdash:SourceWeight"
+    },
+    "plantdash:source-weight-medline4": {
+      "plantdash:prior": {
+        "$": "0.12",
+        "type": "xsd:double"
+      },
+      "plantdash:reliability": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:weight": {
+        "$": "0.12",
+        "type": "xsd:double"
+      },
+      "prov:type": "plantdash:SourceWeight"
+    },
+    "plantdash:source-weight-tamu2": {
+      "plantdash:prior": {
+        "$": "0.32",
+        "type": "xsd:double"
+      },
+      "plantdash:reliability": {
+        "$": "0.670393",
+        "type": "xsd:double"
+      },
+      "plantdash:weight": {
+        "$": "0.214526",
+        "type": "xsd:double"
+      },
+      "prov:type": "plantdash:SourceWeight"
+    },
+    "plantdash:src-medlineplus-papaya": {
+      "plantdash:region": "INT",
+      "plantdash:tier": "other",
+      "prov:label": "MedlinePlus, Papaya",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "",
+      "schema:url": "https://medlineplus.gov/druginfo/natural/488.html"
+    },
+    "plantdash:src-texas-a-m-agrilife-extension-papaya-fact-sheet": {
+      "plantdash:region": "TX",
+      "plantdash:tier": "other-extension",
+      "prov:label": "Texas A&M AgriLife Extension, Papaya fact sheet",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "Texas A&M AgriLife",
+      "schema:url": "https://aggie-horticulture.tamu.edu/fruit-nut/fact-sheets/papaya"
+    },
+    "plantdash:src-uf-ifas-gardening-solutions-papaya": {
+      "plantdash:region": "FL",
+      "plantdash:tier": "region-extension",
+      "prov:label": "UF/IFAS Gardening Solutions, Papaya",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "UF/IFAS Extension",
+      "schema:url": "https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/papaya.html"
+    },
+    "plantdash:src-uf-ifas-papaya-growing-in-the-florida-home-landscape-mg054": {
+      "plantdash:region": "FL",
+      "plantdash:tier": "region-extension",
+      "prov:label": "UF/IFAS, Papaya Growing in the Florida Home Landscape (MG054)",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "UF/IFAS Extension",
+      "schema:url": "https://ask.ifas.ufl.edu/publication/MG054"
+    },
+    "plantdash:src-university-of-hawaii-commodity-fact-sheet-pa-3-a-papaya-1989": {
+      "plantdash:region": "INT",
+      "plantdash:tier": "other",
+      "prov:label": "University of Hawaii, Commodity Fact Sheet PA-3(A) Papaya (1989)",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "",
+      "schema:url": "https://scholarspace.manoa.hawaii.edu/server/api/core/bitstreams/4a132e8c-b164-4b53-afeb-6e7626ea5110/content"
+    },
+    "plantdash:stamp-feeding": {
+      "plantdash:by": "crow50",
+      "plantdash:revision": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:section": "feeding",
+      "prov:type": "plantdash:ReviewStamp"
+    }
+  },
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "schema": "https://schema.org/"
+  },
+  "used": {
+    "_:id11": {
+      "prov:activity": "plantdash:retrieval-src-university-of-hawaii-commodity-fact-sheet-pa-3-a-papaya-1989",
+      "prov:entity": "plantdash:src-university-of-hawaii-commodity-fact-sheet-pa-3-a-papaya-1989",
+      "prov:type": "plantdash:read"
+    },
+    "_:id12": {
+      "prov:activity": "plantdash:extraction-src-university-of-hawaii-commodity-fact-sheet-pa-3-a-papaya-1989",
+      "prov:entity": "plantdash:src-university-of-hawaii-commodity-fact-sheet-pa-3-a-papaya-1989"
+    },
+    "_:id14": {
+      "prov:activity": "plantdash:retrieval-src-medlineplus-papaya",
+      "prov:entity": "plantdash:src-medlineplus-papaya",
+      "prov:type": "plantdash:read"
+    },
+    "_:id15": {
+      "prov:activity": "plantdash:extraction-src-medlineplus-papaya",
+      "prov:entity": "plantdash:src-medlineplus-papaya"
+    },
+    "_:id2": {
+      "prov:activity": "plantdash:retrieval-src-uf-ifas-papaya-growing-in-the-florida-home-landscape-mg054",
+      "prov:entity": "plantdash:src-uf-ifas-papaya-growing-in-the-florida-home-landscape-mg054",
+      "prov:type": "plantdash:read"
+    },
+    "_:id3": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-papaya-growing-in-the-florida-home-landscape-mg054",
+      "prov:entity": "plantdash:src-uf-ifas-papaya-growing-in-the-florida-home-landscape-mg054"
+    },
+    "_:id5": {
+      "prov:activity": "plantdash:retrieval-src-uf-ifas-gardening-solutions-papaya",
+      "prov:entity": "plantdash:src-uf-ifas-gardening-solutions-papaya",
+      "prov:type": "plantdash:read"
+    },
+    "_:id52": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-gs1--minTempF"
+    },
+    "_:id53": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ifas0--minTempF"
+    },
+    "_:id54": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-gs1--zones-min"
+    },
+    "_:id55": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-gs1--zones-max"
+    },
+    "_:id56": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ifas0--soilPh-min"
+    },
+    "_:id57": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ctahr3--soilPh-min"
+    },
+    "_:id58": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ifas0--soilPh-max"
+    },
+    "_:id59": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ctahr3--soilPh-max"
+    },
+    "_:id6": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-gardening-solutions-papaya",
+      "prov:entity": "plantdash:src-uf-ifas-gardening-solutions-papaya"
+    },
+    "_:id60": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ifas0--spacing"
+    },
+    "_:id61": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-tamu2--spacing"
+    },
+    "_:id62": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ctahr3--spacing"
+    },
+    "_:id63": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ifas0--tasks-water-everyDays"
+    },
+    "_:id64": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ifas0--tasks-feed-everyDays"
+    },
+    "_:id65": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-tamu2--tasks-feed-everyDays"
+    },
+    "_:id66": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ctahr3--tasks-feed-everyDays"
+    },
+    "_:id67": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ifas0--maxRate-amount"
+    },
+    "_:id68": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-medline4--toxicity-people-status"
+    },
+    "_:id8": {
+      "prov:activity": "plantdash:retrieval-src-texas-a-m-agrilife-extension-papaya-fact-sheet",
+      "prov:entity": "plantdash:src-texas-a-m-agrilife-extension-papaya-fact-sheet",
+      "prov:type": "plantdash:read"
+    },
+    "_:id9": {
+      "prov:activity": "plantdash:extraction-src-texas-a-m-agrilife-extension-papaya-fact-sheet",
+      "prov:entity": "plantdash:src-texas-a-m-agrilife-extension-papaya-fact-sheet"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id10": {
+      "prov:activity": "plantdash:extraction-src-texas-a-m-agrilife-extension-papaya-fact-sheet",
+      "prov:agent": "plantdash:drafting-agent"
+    },
+    "_:id112": {
+      "prov:activity": "plantdash:review-feeding",
+      "prov:agent": "plantdash:owner"
+    },
+    "_:id13": {
+      "prov:activity": "plantdash:extraction-src-university-of-hawaii-commodity-fact-sheet-pa-3-a-papaya-1989",
+      "prov:agent": "plantdash:drafting-agent"
+    },
+    "_:id16": {
+      "prov:activity": "plantdash:extraction-src-medlineplus-papaya",
+      "prov:agent": "plantdash:drafting-agent"
+    },
+    "_:id4": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-papaya-growing-in-the-florida-home-landscape-mg054",
+      "prov:agent": "plantdash:drafting-agent"
+    },
+    "_:id51": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:agent": "plantdash:truth-finding-script"
+    },
+    "_:id7": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-gardening-solutions-papaya",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasAttributedTo": {
+    "_:id101": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-maxRate-amount"
+    },
+    "_:id104": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-toxicity-people-status"
+    },
+    "_:id113": {
+      "prov:agent": "plantdash:owner",
+      "prov:entity": "plantdash:stamp-feeding"
+    },
+    "_:id70": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-minTempF"
+    },
+    "_:id74": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-zones-min"
+    },
+    "_:id77": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-zones-max"
+    },
+    "_:id80": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-soilPh-min"
+    },
+    "_:id84": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-soilPh-max"
+    },
+    "_:id88": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-spacing"
+    },
+    "_:id93": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-tasks-water-everyDays"
+    },
+    "_:id96": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-tasks-feed-everyDays"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id102": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-maxRate-amount",
+      "prov:usedEntity": "plantdash:claim-ifas0--maxRate-amount"
+    },
+    "_:id105": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-toxicity-people-status",
+      "prov:usedEntity": "plantdash:claim-medline4--toxicity-people-status"
+    },
+    "_:id17": {
+      "prov:generatedEntity": "plantdash:claim-gs1--minTempF",
+      "prov:usedEntity": "plantdash:src-uf-ifas-gardening-solutions-papaya"
+    },
+    "_:id19": {
+      "prov:generatedEntity": "plantdash:claim-ifas0--minTempF",
+      "prov:usedEntity": "plantdash:src-uf-ifas-papaya-growing-in-the-florida-home-landscape-mg054"
+    },
+    "_:id21": {
+      "prov:generatedEntity": "plantdash:claim-gs1--zones-min",
+      "prov:usedEntity": "plantdash:src-uf-ifas-gardening-solutions-papaya"
+    },
+    "_:id23": {
+      "prov:generatedEntity": "plantdash:claim-gs1--zones-max",
+      "prov:usedEntity": "plantdash:src-uf-ifas-gardening-solutions-papaya"
+    },
+    "_:id25": {
+      "prov:generatedEntity": "plantdash:claim-ifas0--soilPh-min",
+      "prov:usedEntity": "plantdash:src-uf-ifas-papaya-growing-in-the-florida-home-landscape-mg054"
+    },
+    "_:id27": {
+      "prov:generatedEntity": "plantdash:claim-ctahr3--soilPh-min",
+      "prov:usedEntity": "plantdash:src-university-of-hawaii-commodity-fact-sheet-pa-3-a-papaya-1989"
+    },
+    "_:id29": {
+      "prov:generatedEntity": "plantdash:claim-ifas0--soilPh-max",
+      "prov:usedEntity": "plantdash:src-uf-ifas-papaya-growing-in-the-florida-home-landscape-mg054"
+    },
+    "_:id31": {
+      "prov:generatedEntity": "plantdash:claim-ctahr3--soilPh-max",
+      "prov:usedEntity": "plantdash:src-university-of-hawaii-commodity-fact-sheet-pa-3-a-papaya-1989"
+    },
+    "_:id33": {
+      "prov:generatedEntity": "plantdash:claim-ifas0--spacing",
+      "prov:usedEntity": "plantdash:src-uf-ifas-papaya-growing-in-the-florida-home-landscape-mg054"
+    },
+    "_:id35": {
+      "prov:generatedEntity": "plantdash:claim-tamu2--spacing",
+      "prov:usedEntity": "plantdash:src-texas-a-m-agrilife-extension-papaya-fact-sheet"
+    },
+    "_:id37": {
+      "prov:generatedEntity": "plantdash:claim-ctahr3--spacing",
+      "prov:usedEntity": "plantdash:src-university-of-hawaii-commodity-fact-sheet-pa-3-a-papaya-1989"
+    },
+    "_:id39": {
+      "prov:generatedEntity": "plantdash:claim-ifas0--tasks-water-everyDays",
+      "prov:usedEntity": "plantdash:src-uf-ifas-papaya-growing-in-the-florida-home-landscape-mg054"
+    },
+    "_:id41": {
+      "prov:generatedEntity": "plantdash:claim-ifas0--tasks-feed-everyDays",
+      "prov:usedEntity": "plantdash:src-uf-ifas-papaya-growing-in-the-florida-home-landscape-mg054"
+    },
+    "_:id43": {
+      "prov:generatedEntity": "plantdash:claim-tamu2--tasks-feed-everyDays",
+      "prov:usedEntity": "plantdash:src-texas-a-m-agrilife-extension-papaya-fact-sheet"
+    },
+    "_:id45": {
+      "prov:generatedEntity": "plantdash:claim-ctahr3--tasks-feed-everyDays",
+      "prov:usedEntity": "plantdash:src-university-of-hawaii-commodity-fact-sheet-pa-3-a-papaya-1989"
+    },
+    "_:id47": {
+      "prov:generatedEntity": "plantdash:claim-ifas0--maxRate-amount",
+      "prov:usedEntity": "plantdash:src-uf-ifas-papaya-growing-in-the-florida-home-landscape-mg054"
+    },
+    "_:id49": {
+      "prov:generatedEntity": "plantdash:claim-medline4--toxicity-people-status",
+      "prov:usedEntity": "plantdash:src-medlineplus-papaya"
+    },
+    "_:id71": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-minTempF",
+      "prov:usedEntity": "plantdash:claim-gs1--minTempF"
+    },
+    "_:id72": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-minTempF",
+      "prov:usedEntity": "plantdash:claim-ifas0--minTempF"
+    },
+    "_:id75": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-zones-min",
+      "prov:usedEntity": "plantdash:claim-gs1--zones-min"
+    },
+    "_:id78": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-zones-max",
+      "prov:usedEntity": "plantdash:claim-gs1--zones-max"
+    },
+    "_:id81": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-soilPh-min",
+      "prov:usedEntity": "plantdash:claim-ifas0--soilPh-min"
+    },
+    "_:id82": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-soilPh-min",
+      "prov:usedEntity": "plantdash:claim-ctahr3--soilPh-min"
+    },
+    "_:id85": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-soilPh-max",
+      "prov:usedEntity": "plantdash:claim-ifas0--soilPh-max"
+    },
+    "_:id86": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-soilPh-max",
+      "prov:usedEntity": "plantdash:claim-ctahr3--soilPh-max"
+    },
+    "_:id89": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-spacing",
+      "prov:usedEntity": "plantdash:claim-ifas0--spacing"
+    },
+    "_:id90": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-spacing",
+      "prov:usedEntity": "plantdash:claim-tamu2--spacing"
+    },
+    "_:id91": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-spacing",
+      "prov:usedEntity": "plantdash:claim-ctahr3--spacing"
+    },
+    "_:id94": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-tasks-water-everyDays",
+      "prov:usedEntity": "plantdash:claim-ifas0--tasks-water-everyDays"
+    },
+    "_:id97": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-tasks-feed-everyDays",
+      "prov:usedEntity": "plantdash:claim-ifas0--tasks-feed-everyDays"
+    },
+    "_:id98": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-tasks-feed-everyDays",
+      "prov:usedEntity": "plantdash:claim-tamu2--tasks-feed-everyDays"
+    },
+    "_:id99": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-tasks-feed-everyDays",
+      "prov:usedEntity": "plantdash:claim-ctahr3--tasks-feed-everyDays"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id100": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-maxRate-amount"
+    },
+    "_:id103": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-toxicity-people-status"
+    },
+    "_:id106": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:source-weight-ifas0"
+    },
+    "_:id107": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:source-weight-gs1"
+    },
+    "_:id108": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:source-weight-tamu2"
+    },
+    "_:id109": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:source-weight-ctahr3"
+    },
+    "_:id110": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:source-weight-medline4"
+    },
+    "_:id111": {
+      "prov:activity": "plantdash:review-feeding",
+      "prov:entity": "plantdash:stamp-feeding"
+    },
+    "_:id18": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-gardening-solutions-papaya",
+      "prov:entity": "plantdash:claim-gs1--minTempF"
+    },
+    "_:id20": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-papaya-growing-in-the-florida-home-landscape-mg054",
+      "prov:entity": "plantdash:claim-ifas0--minTempF"
+    },
+    "_:id22": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-gardening-solutions-papaya",
+      "prov:entity": "plantdash:claim-gs1--zones-min"
+    },
+    "_:id24": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-gardening-solutions-papaya",
+      "prov:entity": "plantdash:claim-gs1--zones-max"
+    },
+    "_:id26": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-papaya-growing-in-the-florida-home-landscape-mg054",
+      "prov:entity": "plantdash:claim-ifas0--soilPh-min"
+    },
+    "_:id28": {
+      "prov:activity": "plantdash:extraction-src-university-of-hawaii-commodity-fact-sheet-pa-3-a-papaya-1989",
+      "prov:entity": "plantdash:claim-ctahr3--soilPh-min"
+    },
+    "_:id30": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-papaya-growing-in-the-florida-home-landscape-mg054",
+      "prov:entity": "plantdash:claim-ifas0--soilPh-max"
+    },
+    "_:id32": {
+      "prov:activity": "plantdash:extraction-src-university-of-hawaii-commodity-fact-sheet-pa-3-a-papaya-1989",
+      "prov:entity": "plantdash:claim-ctahr3--soilPh-max"
+    },
+    "_:id34": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-papaya-growing-in-the-florida-home-landscape-mg054",
+      "prov:entity": "plantdash:claim-ifas0--spacing"
+    },
+    "_:id36": {
+      "prov:activity": "plantdash:extraction-src-texas-a-m-agrilife-extension-papaya-fact-sheet",
+      "prov:entity": "plantdash:claim-tamu2--spacing"
+    },
+    "_:id38": {
+      "prov:activity": "plantdash:extraction-src-university-of-hawaii-commodity-fact-sheet-pa-3-a-papaya-1989",
+      "prov:entity": "plantdash:claim-ctahr3--spacing"
+    },
+    "_:id40": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-papaya-growing-in-the-florida-home-landscape-mg054",
+      "prov:entity": "plantdash:claim-ifas0--tasks-water-everyDays"
+    },
+    "_:id42": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-papaya-growing-in-the-florida-home-landscape-mg054",
+      "prov:entity": "plantdash:claim-ifas0--tasks-feed-everyDays"
+    },
+    "_:id44": {
+      "prov:activity": "plantdash:extraction-src-texas-a-m-agrilife-extension-papaya-fact-sheet",
+      "prov:entity": "plantdash:claim-tamu2--tasks-feed-everyDays"
+    },
+    "_:id46": {
+      "prov:activity": "plantdash:extraction-src-university-of-hawaii-commodity-fact-sheet-pa-3-a-papaya-1989",
+      "prov:entity": "plantdash:claim-ctahr3--tasks-feed-everyDays"
+    },
+    "_:id48": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-papaya-growing-in-the-florida-home-landscape-mg054",
+      "prov:entity": "plantdash:claim-ifas0--maxRate-amount"
+    },
+    "_:id50": {
+      "prov:activity": "plantdash:extraction-src-medlineplus-papaya",
+      "prov:entity": "plantdash:claim-medline4--toxicity-people-status"
+    },
+    "_:id69": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-minTempF"
+    },
+    "_:id73": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-zones-min"
+    },
+    "_:id76": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-zones-max"
+    },
+    "_:id79": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-soilPh-min"
+    },
+    "_:id83": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-soilPh-max"
+    },
+    "_:id87": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-spacing"
+    },
+    "_:id92": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-tasks-water-everyDays"
+    },
+    "_:id95": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-tasks-feed-everyDays"
+    }
+  }
+}

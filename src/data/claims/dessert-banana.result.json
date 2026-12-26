@@ -1,0 +1,568 @@
+{
+  "rounds": 3,
+  "converged": true,
+  "sources": [
+    {
+      "id": "ifas0",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 0.432285,
+      "weight": 0.432285,
+      "counted": 7
+    },
+    {
+      "id": "gs2",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 4
+    },
+    {
+      "id": "s3",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 1
+    },
+    {
+      "id": "tamu4",
+      "tier": 0.8,
+      "regionFit": 0.4,
+      "prior": 0.32,
+      "reliability": 0.59449,
+      "weight": 0.190237,
+      "counted": 3
+    },
+    {
+      "id": "ctahr5",
+      "tier": 0.3,
+      "regionFit": 0.4,
+      "prior": 0.12,
+      "reliability": 0.462909,
+      "weight": 0.055549,
+      "counted": 4
+    },
+    {
+      "id": "aspca6",
+      "tier": 0.7,
+      "regionFit": 0.4,
+      "prior": 0.28,
+      "reliability": 1,
+      "weight": 0.28,
+      "counted": 2
+    },
+    {
+      "id": "ncsu7",
+      "tier": 0.8,
+      "regionFit": 0.4,
+      "prior": 0.32,
+      "reliability": 1,
+      "weight": 0.32,
+      "counted": 2
+    }
+  ],
+  "objects": [
+    {
+      "id": "soilPh.min",
+      "kind": "number",
+      "guideValue": 5.5,
+      "merged": [],
+      "pick": 5.5,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ifas0",
+          "value": 5.5,
+          "weight": 0.432285,
+          "agrees": true
+        },
+        {
+          "source": "ctahr5",
+          "value": 5.5,
+          "weight": 0.055549,
+          "agrees": true
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "soilPh.max",
+      "kind": "number",
+      "guideValue": 7,
+      "merged": [],
+      "pick": 7,
+      "support": 0.886131,
+      "spread": 0.5,
+      "voters": [
+        {
+          "source": "ifas0",
+          "value": 7,
+          "weight": 0.432285,
+          "agrees": true
+        },
+        {
+          "source": "ctahr5",
+          "value": 6.5,
+          "weight": 0.055549,
+          "agrees": false
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "sun",
+      "kind": "category",
+      "guideValue": "full-sun",
+      "merged": [],
+      "pick": "full-sun",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ifas0",
+          "value": "full-sun",
+          "weight": 0.432285,
+          "agrees": true
+        },
+        {
+          "source": "gs2",
+          "value": "full-sun",
+          "weight": 1,
+          "agrees": true
+        },
+        {
+          "source": "tamu4",
+          "value": "full-sun",
+          "weight": 0.190237,
+          "agrees": true
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "spacing",
+      "kind": "number",
+      "guideValue": 120,
+      "merged": [],
+      "pick": 120,
+      "support": 0.637522,
+      "spread": 12,
+      "voters": [
+        {
+          "source": "ctahr5",
+          "value": 108,
+          "weight": 0.055549,
+          "agrees": false
+        },
+        {
+          "source": "tamu4",
+          "value": 108,
+          "weight": 0.190237,
+          "agrees": false
+        },
+        {
+          "source": "ifas0",
+          "value": 120,
+          "weight": 0.432285,
+          "agrees": true
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "minTempF",
+      "kind": "number",
+      "guideValue": 32,
+      "merged": [],
+      "pick": 32,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ifas0",
+          "value": 32,
+          "weight": 0.432285,
+          "agrees": true
+        },
+        {
+          "source": "tamu4",
+          "value": 32,
+          "weight": 0.190237,
+          "agrees": true
+        },
+        {
+          "source": "gs2",
+          "value": 32,
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "plantingWindows.0.months",
+      "kind": "months",
+      "guideValue": [
+        3,
+        4,
+        5
+      ],
+      "merged": [],
+      "pick": [
+        3,
+        4,
+        5
+      ],
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ifas0",
+          "value": [
+            3,
+            4,
+            5
+          ],
+          "weight": 0.432285,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "tasks.feed.everyDays",
+      "kind": "number",
+      "guideValue": 60,
+      "merged": [],
+      "pick": 60,
+      "support": 0.977672,
+      "spread": 60,
+      "voters": [
+        {
+          "source": "ifas0",
+          "value": 60,
+          "weight": 0.432285,
+          "agrees": true
+        },
+        {
+          "source": "gs2",
+          "value": 60,
+          "weight": 1,
+          "agrees": true
+        },
+        {
+          "source": "s3",
+          "value": 60,
+          "weight": 1,
+          "agrees": true
+        },
+        {
+          "source": "ctahr5",
+          "value": 120,
+          "weight": 0.055549,
+          "agrees": false
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "maxRate.amount",
+      "kind": "number",
+      "guideValue": 4,
+      "merged": [],
+      "pick": 5,
+      "support": 0.698185,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ifas0",
+          "value": 4,
+          "weight": 0.432285,
+          "agrees": false
+        },
+        {
+          "source": "gs2",
+          "value": 5,
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "differs-from-guide"
+      ]
+    },
+    {
+      "id": "toxicity.people.status",
+      "kind": "category",
+      "guideValue": "none-found",
+      "merged": [],
+      "pick": "none-found",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "aspca6",
+          "value": "none-found",
+          "weight": 0.28,
+          "agrees": true
+        },
+        {
+          "source": "ncsu7",
+          "value": "none-found",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "toxicity.pets.status",
+      "kind": "category",
+      "guideValue": "none-found",
+      "merged": [],
+      "pick": "none-found",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "aspca6",
+          "value": "none-found",
+          "weight": 0.28,
+          "agrees": true
+        },
+        {
+          "source": "ncsu7",
+          "value": "none-found",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": []
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "ifas0",
+        "name": "UF/IFAS, Banana Growing in the Florida Home Landscape (MG040)",
+        "url": "https://ask.ifas.ufl.edu/publication/MG040",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-18"
+      },
+      {
+        "id": "gs2",
+        "name": "UF/IFAS Gardening Solutions, Bananas",
+        "url": "https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/bananas/",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-18"
+      },
+      {
+        "id": "s3",
+        "name": "UF/IFAS Northwest District Extension, bananas after a freeze",
+        "url": "https://nwdistrict.ifas.ufl.edu/hort/?p=13163",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-18"
+      },
+      {
+        "id": "tamu4",
+        "name": "Texas A&M AgriLife Extension, Banana fact sheet",
+        "url": "https://aggie-horticulture.tamu.edu/fruit-nut/fact-sheets/banana",
+        "publisher": "Texas A&M AgriLife",
+        "tier": "other-extension",
+        "region": {
+          "state": "TX"
+        },
+        "accessed": "2026-12-18"
+      },
+      {
+        "id": "ctahr5",
+        "name": "University of Hawaii CTAHR, Banana general information",
+        "url": "https://cms.ctahr.hawaii.edu/ckm/Home/Crops/Fruits-and-Nuts/Banana/Banana-General-Information",
+        "tier": "other",
+        "region": {
+          "state": "INT"
+        },
+        "accessed": "2026-12-18"
+      },
+      {
+        "id": "aspca6",
+        "name": "ASPCA Animal Poison Control, Toxic and Non-toxic Plants, Edible Banana",
+        "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/edible-banana",
+        "publisher": "ASPCA",
+        "tier": "garden-or-database",
+        "region": {
+          "state": "US"
+        },
+        "accessed": "2026-12-26"
+      },
+      {
+        "id": "ncsu7",
+        "name": "NC State Extension Gardener Plant Toolbox, Musa acuminata",
+        "url": "https://plants.ces.ncsu.edu/plants/musa-acuminata/",
+        "publisher": "NC State Extension",
+        "tier": "other-extension",
+        "region": {
+          "state": "NC"
+        },
+        "accessed": "2026-12-26"
+      }
+    ],
+    "claims": [
+      {
+        "source": "ifas0",
+        "object": "soilPh.min",
+        "value": 5.5
+      },
+      {
+        "source": "ctahr5",
+        "object": "soilPh.min",
+        "value": 5.5
+      },
+      {
+        "source": "ifas0",
+        "object": "soilPh.max",
+        "value": 7
+      },
+      {
+        "source": "ctahr5",
+        "object": "soilPh.max",
+        "value": 6.5
+      },
+      {
+        "source": "ifas0",
+        "object": "sun",
+        "value": "full-sun"
+      },
+      {
+        "source": "gs2",
+        "object": "sun",
+        "value": "full-sun"
+      },
+      {
+        "source": "tamu4",
+        "object": "sun",
+        "value": "full-sun"
+      },
+      {
+        "source": "ctahr5",
+        "object": "spacing",
+        "value": 108,
+        "note": "midpoint of 8 to 10 ft"
+      },
+      {
+        "source": "tamu4",
+        "object": "spacing",
+        "value": 108,
+        "note": "midpoint of 8 to 10 ft"
+      },
+      {
+        "source": "ifas0",
+        "object": "spacing",
+        "value": 120,
+        "note": "dwarf 8 ft, tall 12 ft or more; midpoint"
+      },
+      {
+        "source": "ifas0",
+        "object": "minTempF",
+        "value": 32
+      },
+      {
+        "source": "tamu4",
+        "object": "minTempF",
+        "value": 32,
+        "note": "leaves hurt at 32 F"
+      },
+      {
+        "source": "gs2",
+        "object": "minTempF",
+        "value": 32
+      },
+      {
+        "source": "ifas0",
+        "object": "plantingWindows.0.months",
+        "value": [
+          3,
+          4,
+          5
+        ],
+        "note": "written for South Florida"
+      },
+      {
+        "source": "ifas0",
+        "object": "tasks.feed.everyDays",
+        "value": 60,
+        "note": "every 2 months"
+      },
+      {
+        "source": "gs2",
+        "object": "tasks.feed.everyDays",
+        "value": 60,
+        "note": "every 2 months"
+      },
+      {
+        "source": "s3",
+        "object": "tasks.feed.everyDays",
+        "value": 60,
+        "note": "every 2 months"
+      },
+      {
+        "source": "ctahr5",
+        "object": "tasks.feed.everyDays",
+        "value": 120,
+        "note": "every 4 months"
+      },
+      {
+        "source": "ifas0",
+        "object": "maxRate.amount",
+        "value": 4,
+        "note": "3 to 4 lb; top taken"
+      },
+      {
+        "source": "gs2",
+        "object": "maxRate.amount",
+        "value": 5,
+        "note": "up to 5 lb"
+      },
+      {
+        "source": "aspca6",
+        "object": "toxicity.people.status",
+        "value": "none-found"
+      },
+      {
+        "source": "ncsu7",
+        "object": "toxicity.people.status",
+        "value": "none-found"
+      },
+      {
+        "source": "aspca6",
+        "object": "toxicity.pets.status",
+        "value": "none-found"
+      },
+      {
+        "source": "ncsu7",
+        "object": "toxicity.pets.status",
+        "value": "none-found"
+      }
+    ]
+  }
+}

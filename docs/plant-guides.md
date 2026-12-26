@@ -112,7 +112,8 @@ claims:                        # field (its path in the guide): what each source
 
 Address, date read and `derivedFrom` come from the guide. Tier and region come from the web address, by the
 `domains` table in `truth.config.yaml`; a source can override them (`{ name: ..., tier: ..., region: { state: FL } }`).
-A list of months is written `[12, 1, 2]`. Record only what a source that was read says.
+A list of months is written `[12, 1, 2]`, and a figure worked out from a
+phrase as `{ value: 108, note: "midpoint of 8 to 10 ft" }`. Record only what a source that was read says.
 
 **Neighbour claims** are not copied into claims files. `src/guides/truth/neighbours.ts` scores them straight from the
 guides' `companions`, `badNeighbours` and `otherNeighbours` (issue #82), one question per pair of guides. Nothing from

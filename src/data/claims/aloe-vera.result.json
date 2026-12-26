@@ -1,0 +1,305 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "ncsu0",
+      "tier": 0.8,
+      "regionFit": 0.4,
+      "prior": 0.32,
+      "reliability": 1,
+      "weight": 0.32,
+      "counted": 3
+    },
+    {
+      "id": "unf1",
+      "tier": 0.3,
+      "regionFit": 0.4,
+      "prior": 0.12,
+      "reliability": 0.600173,
+      "weight": 0.072021,
+      "counted": 2
+    },
+    {
+      "id": "nccih5",
+      "tier": 0.7,
+      "regionFit": 0.4,
+      "prior": 0.28,
+      "reliability": 1,
+      "weight": 0.28,
+      "counted": 0
+    },
+    {
+      "id": "ua8",
+      "tier": 0.8,
+      "regionFit": 0.4,
+      "prior": 0.32,
+      "reliability": 1,
+      "weight": 0.32,
+      "counted": 1
+    },
+    {
+      "id": "aspca9",
+      "tier": 0.7,
+      "regionFit": 0.4,
+      "prior": 0.28,
+      "reliability": 1,
+      "weight": 0.28,
+      "counted": 1
+    }
+  ],
+  "objects": [
+    {
+      "id": "minTempF",
+      "kind": "number",
+      "guideValue": 32,
+      "merged": [],
+      "pick": 32,
+      "support": 0.89885,
+      "spread": 7,
+      "voters": [
+        {
+          "source": "ncsu0",
+          "value": 32,
+          "weight": 0.32,
+          "agrees": true
+        },
+        {
+          "source": "ua8",
+          "value": 32,
+          "weight": 0.32,
+          "agrees": true
+        },
+        {
+          "source": "unf1",
+          "value": 25,
+          "weight": 0.072021,
+          "agrees": false
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "sun",
+      "kind": "category",
+      "guideValue": "full-sun",
+      "merged": [],
+      "pick": "full-sun",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu0",
+          "value": "full-sun",
+          "weight": 0.32,
+          "agrees": true
+        },
+        {
+          "source": "unf1",
+          "value": "full-sun",
+          "weight": 0.072021,
+          "agrees": true
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "spacing",
+      "kind": "number",
+      "guideValue": 24,
+      "merged": [],
+      "pick": 24,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ncsu0",
+          "value": 24,
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "tasks.feed.everyDays",
+      "kind": "number",
+      "guideValue": 365,
+      "merged": [],
+      "pick": 365,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ua8",
+          "value": 365,
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "toxicity.people.status",
+      "kind": "category",
+      "guideValue": "reported",
+      "merged": [],
+      "pick": "reported",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "nccih5",
+          "value": "reported",
+          "weight": 0.28,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "toxicity.pets.status",
+      "kind": "category",
+      "guideValue": "reported",
+      "merged": [],
+      "pick": "reported",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "aspca9",
+          "value": "reported",
+          "weight": 0.28,
+          "agrees": true
+        },
+        {
+          "source": "ncsu0",
+          "value": "reported",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": []
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "ncsu0",
+        "name": "NC State Extension Gardener Plant Toolbox, Aloe vera",
+        "url": "https://plants.ces.ncsu.edu/plants/aloe-vera/",
+        "publisher": "NC State Extension",
+        "tier": "other-extension",
+        "region": {
+          "state": "NC"
+        },
+        "accessed": "2026-12-19"
+      },
+      {
+        "id": "unf1",
+        "name": "University of North Florida Botanical Garden, Aloe vera",
+        "url": "https://www.unf.edu/botanical-garden/plants/aloe-vera.html",
+        "tier": "other",
+        "region": {
+          "state": "INT"
+        },
+        "accessed": "2026-12-19"
+      },
+      {
+        "id": "nccih5",
+        "name": "NIH National Center for Complementary and Integrative Health, Aloe vera",
+        "url": "https://www.nccih.nih.gov/health/aloe-vera",
+        "publisher": "US National Institutes of Health",
+        "tier": "garden-or-database",
+        "region": {
+          "state": "US"
+        },
+        "accessed": "2026-12-19"
+      },
+      {
+        "id": "ua8",
+        "name": "University of Arizona Cooperative Extension, Aloe Vera (Backyard Gardener, 2024)",
+        "url": "https://extension.arizona.edu/sites/extension.arizona.edu/files/attachment/AloeVera.pdf",
+        "publisher": "University of Arizona Extension",
+        "tier": "other-extension",
+        "region": {
+          "state": "AZ"
+        },
+        "accessed": "2026-12-19"
+      },
+      {
+        "id": "aspca9",
+        "name": "ASPCA Animal Poison Control, Toxic and Non-toxic Plants, Barbados Aloe",
+        "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/barbados-aloe",
+        "publisher": "ASPCA",
+        "tier": "garden-or-database",
+        "region": {
+          "state": "US"
+        },
+        "accessed": "2026-12-26"
+      }
+    ],
+    "claims": [
+      {
+        "source": "ncsu0",
+        "object": "minTempF",
+        "value": 32,
+        "note": "\"frost hurts leaves\""
+      },
+      {
+        "source": "ua8",
+        "object": "minTempF",
+        "value": 32,
+        "note": "no chance of freezing"
+      },
+      {
+        "source": "unf1",
+        "object": "minTempF",
+        "value": 25,
+        "note": "\"survives the mid 20s\" in Jacksonville"
+      },
+      {
+        "source": "ncsu0",
+        "object": "sun",
+        "value": "full-sun"
+      },
+      {
+        "source": "unf1",
+        "object": "sun",
+        "value": "full-sun"
+      },
+      {
+        "source": "ncsu0",
+        "object": "spacing",
+        "value": 24
+      },
+      {
+        "source": "ua8",
+        "object": "tasks.feed.everyDays",
+        "value": 365,
+        "note": "one light spring feed"
+      },
+      {
+        "source": "nccih5",
+        "object": "toxicity.people.status",
+        "value": "reported"
+      },
+      {
+        "source": "aspca9",
+        "object": "toxicity.pets.status",
+        "value": "reported"
+      },
+      {
+        "source": "ncsu0",
+        "object": "toxicity.pets.status",
+        "value": "reported"
+      }
+    ]
+  }
+}
