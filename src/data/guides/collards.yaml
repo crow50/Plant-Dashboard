@@ -63,6 +63,22 @@ sources:
     accessed: 2026-12-26
     tier: high
     note: "peer-reviewed; abstract read via Crossref: greenhouse trial, sage and thyme beside Brussels sprouts cut diamondback moth egg-laying"
+  - name: "Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)"
+    url: https://extension.oregonstate.edu/sites/default/files/documents/12846/companion-herbs-flowers.pdf
+    accessed: 2026-12-26
+    tier: high
+    note: "one-page extension list of what each herb or flower enhances and repels; read 2026-12-26"
+  - name: "Penn State Extension, Herbs Make Good Plant Partners and Companions (updated 2026-04-22)"
+    url: https://extension.psu.edu/herbs-make-good-plant-partners-and-companions
+    accessed: 2026-12-26
+    tier: high
+    note: "table of herb and vegetable partners with the pest effect; read 2026-12-26"
+  - name: "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"
+    url: https://mail.growables.org/informationVeg/documents/CompanionGuideUF.pdf
+    accessed: 2026-12-26
+    tier: high
+    derivedFrom: "Texas Agricultural Extension Service, herb companion chart (data courtesy, as credited in the UF/IFAS Manatee chart; not read at source)"
+    note: "county extension charts; the herb chart is credited to the Texas Agricultural Extension Service, so herb rows are a copy and count once with it"
 
 companions:
   - guideId: short-day-onion
@@ -81,15 +97,15 @@ companions:
     weight: 1
     sources: ["Henderson County Master Gardeners (Texas A&M AgriLife Extension), Plant library: Collard greens"]
   - guideId: common-thyme
-    reason: "A greenhouse trial (Dover 1986, restated by UMN Extension) found thyme beside Brussels sprouts cut diamondback moth egg-laying. Tested on Brussels sprouts, the same species (Brassica oleracea), not on collards. One study, so weak."
-    evidence: weak
+    reason: "Oregon State Extension and Penn State Extension: thyme helps cole crops (it deters cabbageworm, cabbage looper or cabbage moth egg-laying); UF/IFAS Manatee chart (derived from Texas AgriLife) lists thyme and the cabbage family as good companions; a greenhouse trial (Dover 1986) found thyme cut diamondback moth egg-laying on Brussels sprouts. Collards and kale are cole crops, though no source names them. Three extension sources."
+    evidence: documented
     weight: 1
-    sources: ["University of Minnesota Extension, Companion planting in home gardens", "Dover 1986, The effect of labiate herbs and white clover on Plutella xylostella oviposition (Entomologia Experimentalis et Applicata 42: 243-247)"]
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)", "Penn State Extension, Herbs Make Good Plant Partners and Companions (updated 2026-04-22)", "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)", "Dover 1986, The effect of labiate herbs and white clover on Plutella xylostella oviposition (Entomologia Experimentalis et Applicata 42: 243-247)"]
   - guideId: garden-sage
-    reason: "A greenhouse trial (Dover 1986, restated by UMN Extension) found sage beside Brussels sprouts cut diamondback moth egg-laying. Tested on Brussels sprouts, the same species (Brassica oleracea), not on collards. One study, so weak."
-    evidence: weak
+    reason: "Oregon State Extension and Penn State Extension: sage helps cole crops (it deters cabbageworm, cabbage looper or cabbage moth egg-laying); UF/IFAS Manatee chart (derived from Texas AgriLife) lists sage and the cabbage family as good companions; a greenhouse trial (Dover 1986) found sage cut diamondback moth egg-laying on Brussels sprouts. Collards and kale are cole crops, though no source names them. Three extension sources."
+    evidence: documented
     weight: 1
-    sources: ["University of Minnesota Extension, Companion planting in home gardens", "Dover 1986, The effect of labiate herbs and white clover on Plutella xylostella oviposition (Entomologia Experimentalis et Applicata 42: 243-247)"]
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)", "Penn State Extension, Herbs Make Good Plant Partners and Companions (updated 2026-04-22)", "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)", "Dover 1986, The effect of labiate herbs and white clover on Plutella xylostella oviposition (Entomologia Experimentalis et Applicata 42: 243-247)"]
 badNeighbours:
   - guideId: strawberry
     reason: "Henderson County Master Gardeners (Texas A&M AgriLife Extension): avoid planting collards near strawberries, which may attract pests that also attack collards. One source, so weak."
@@ -120,5 +136,5 @@ reviews:
   core: null
   feeding: null
   companions: null
-revision: 2
+revision: 3
 revisedOn: 2026-12-26

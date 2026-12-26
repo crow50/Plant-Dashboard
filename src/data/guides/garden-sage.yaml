@@ -44,10 +44,73 @@ sources:
     url: https://sfyl.ifas.ufl.edu/lawn-and-garden/spring-herbs/
     accessed: 2026-12-26
     note: well-drained soil, organic matter, Florida herb culture
+  - name: "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"
+    url: https://mail.growables.org/informationVeg/documents/CompanionGuideUF.pdf
+    accessed: 2026-12-26
+    tier: high
+    derivedFrom: "Texas Agricultural Extension Service, herb companion chart (data courtesy, as credited in the UF/IFAS Manatee chart; not read at source)"
+    note: "county extension charts; the herb chart is credited to the Texas Agricultural Extension Service, so herb rows are a copy and count once with it"
+  - name: "Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)"
+    url: https://extension.oregonstate.edu/sites/default/files/documents/12846/companion-herbs-flowers.pdf
+    accessed: 2026-12-26
+    tier: high
+    note: "one-page extension list of what each herb or flower enhances and repels; read 2026-12-26"
+  - name: "Penn State Extension, Herbs Make Good Plant Partners and Companions (updated 2026-04-22)"
+    url: https://extension.psu.edu/herbs-make-good-plant-partners-and-companions
+    accessed: 2026-12-26
+    tier: high
+    note: "table of herb and vegetable partners with the pest effect; read 2026-12-26"
+  - name: "Dover 1986, The effect of labiate herbs and white clover on Plutella xylostella oviposition (Entomologia Experimentalis et Applicata 42: 243-247)"
+    url: https://doi.org/10.1111/j.1570-7458.1986.tb01029.x
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed; abstract read via Crossref: greenhouse trial, sage and thyme beside Brussels sprouts cut diamondback moth egg-laying"
+
+companions:
+  - guideId: collards
+    reason: "Oregon State Extension and Penn State Extension: sage helps cole crops, deterring cabbage looper and cabbageworm egg-laying; UF/IFAS Manatee chart: sage and cabbage are good companions; a greenhouse trial (Dover 1986) found sage cut diamondback moth egg-laying on Brussels sprouts. Collards are a cole crop. Three extension sources."
+    evidence: documented
+    weight: 1
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)", "Penn State Extension, Herbs Make Good Plant Partners and Companions (updated 2026-04-22)", "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)", "Dover 1986, The effect of labiate herbs and white clover on Plutella xylostella oviposition (Entomologia Experimentalis et Applicata 42: 243-247)"]
+  - guideId: kale
+    reason: "Oregon State Extension and Penn State Extension: sage helps cole crops, deterring cabbage looper and cabbageworm egg-laying; UF/IFAS Manatee chart: sage and cabbage are good companions. Kale is a cole crop; none of the sources names kale. Three extension sources."
+    evidence: documented
+    weight: 1
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)", "Penn State Extension, Herbs Make Good Plant Partners and Companions (updated 2026-04-22)", "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - guideId: culinary-rosemary
+    reason: "UF/IFAS Manatee herb chart: rosemary and sage are listed as good companions of each other (derived from Texas AgriLife). One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+otherNeighbours:
+  - name: "carrot"
+    role: good
+    reason: "Oregon State Extension: sage enhances carrots and repels carrot rust fly. UF/IFAS Manatee chart: sage and carrots are good companions. Two extension sources."
+    evidence: documented
+    weight: 1
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)", "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - name: "peas"
+    role: good
+    reason: "Oregon State Extension: sage enhances peas. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)"]
+  - name: "beans"
+    role: good
+    reason: "Oregon State Extension: sage enhances beans. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)"]
+  - name: "cucumber"
+    role: bad
+    reason: "UF/IFAS Manatee herb chart lists cucumber as a bad companion for sage (derived from Texas AgriLife). No other source found, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 2
 revisedOn: 2026-12-26
