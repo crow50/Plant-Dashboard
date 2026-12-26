@@ -92,6 +92,16 @@ risks:
     note: Most likely where oaks once grew.
   - issueId: nematodes
 
+toxicity:
+  people:
+    status: reported
+    note: >-
+      Undernourished children who ate a lot of unripe lychee fruit have been linked to outbreaks of
+      dangerously low blood sugar and brain illness, so eat only ripe fruit. A 2015 letter proposes
+      a plant toxin related to the one in ackee as the likely cause. It is a proposal, not a proven
+      cause.
+  pets: { status: none-found }
+
 sources:
   - name: UF/IFAS, Lychee Growing in the Florida Home Landscape (MG051)
     url: https://ask.ifas.ufl.edu/publication/MG051
@@ -109,10 +119,14 @@ sources:
     url: https://ucanr.edu/county/cooperative-extension-ventura-county/lychee
     accessed: 2026-12-18
     note: chill hours, frost protection while young, mature cold limit
+  - name: "Spencer, Palmer and Mazumder, Emerging Infectious Diseases 21(5), 2015: Probable toxic cause for suspected lychee-linked viral encephalitis"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4412228
+    accessed: 2026-12-26
+    note: unripe fruit eaten heavily by undernourished children and low blood sugar; proposed cause, not proven
 
 reviews:
-  core: { by: crow50, on: 2026-12-18, revision: 1 }
+  core: null
   feeding: { by: crow50, on: 2026-12-18, revision: 1 }
   companions: null
-revision: 1
-revisedOn: 2026-12-18
+revision: 2
+revisedOn: 2026-12-26

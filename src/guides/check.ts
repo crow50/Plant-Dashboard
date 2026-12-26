@@ -111,10 +111,11 @@ export function checkGuides(
     }
   }
 
-  // A warning until every guide has it, then an error (issue #128).
-  const warnings = data.guides
-    .filter((guide) => !guide.toxicity)
-    .map((guide) => `${guide.id}.yaml: toxicity: missing`);
+  // Every built-in guide records toxicity for people and pets (issue #128): a warning while some had none,
+  // an error now that all do.
+  for (const guide of data.guides) {
+    if (!guide.toxicity) errors.push(`${guide.id}.yaml: toxicity: missing`);
+  }
 
-  return { errors, warnings, data };
+  return { errors, warnings: [] as string[], data };
 }

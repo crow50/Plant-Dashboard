@@ -25,8 +25,7 @@ careNotes: >-
 advisory: >-
   Use gel only from a plant you know is aloe vera, on the skin, and test a small patch first. Soap
   aloe and other ornamental aloes are for looks: soap aloe's sap foams and can irritate skin. Under
-  the skin of every aloe leaf is a bitter yellow latex that acts as a strong laxative; keep it out
-  of the gel and do not eat the leaf. The leaves are harmful to cats, dogs and horses. Frost
+  the skin of every aloe leaf is a bitter yellow latex (see Toxicity). Frost
   damages the leaves, so cover the plant in a hard freeze.
 
 sun: full-sun
@@ -62,6 +61,19 @@ risks:
     note: From overwatering, a pot that is too big or a saucer left full.
   - issueId: mealybugs
   - issueId: scale-insects
+
+toxicity:
+  people:
+    status: reported
+    note: >-
+      Under the skin of every aloe leaf is a bitter yellow latex that acts as a strong laxative.
+      Keep it out of the gel and do not eat the leaf.
+  pets:
+    status: reported
+    animals: [dogs, cats, horses]
+    note: >-
+      Listed as toxic to dogs, cats and horses (saponins and anthraquinones): vomiting (not in
+      horses), lethargy and diarrhoea. Keep pets from chewing the leaves.
 
 sources:
   - name: NC State Extension Gardener Plant Toolbox, Aloe vera
@@ -100,10 +112,14 @@ sources:
     url: https://extension.arizona.edu/sites/extension.arizona.edu/files/attachment/AloeVera.pdf
     accessed: 2026-12-19
     note: potting mix, spring feed, pups, harvesting a leaf
+  - name: ASPCA Animal Poison Control, Toxic and Non-toxic Plants, Barbados Aloe
+    url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/barbados-aloe
+    accessed: 2026-12-26
+    note: toxic to dogs, cats and horses; saponins, anthraquinones; vomiting (not horses), lethargy, diarrhoea
 
 reviews:
-  core: { by: crow50, on: 2026-12-20, revision: 1 }
+  core: null
   feeding: { by: crow50, on: 2026-12-20, revision: 1 }
   companions: null
-revision: 1
-revisedOn: 2026-12-19
+revision: 2
+revisedOn: 2026-12-26

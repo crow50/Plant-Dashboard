@@ -25,6 +25,7 @@ critical spring temperatures. UF/IFAS HS216 (freeze protection) would not load t
 | Two or more southern highbush varieties that bloom together | MG359, GS | none | Same |
 | Crops 10 years or more | UGA (10 to 15 years or longer) | none | Same |
 | Risks: root rot, stem blight, gray mold, iron chlorosis, birds, spotted wing drosophila | MG359 lists all of these | MG359 also lists flower thrips, chilli thrips and rust on 'Jewel' | Optionally add flower thrips (needs a new entry in issues.yaml) |
+| Toxicity: people and pets | NC State (Dec 26): the berries are edible, no toxicity statement, no pet tags | ASPCA had no blueberry entry when read Dec 22 (not re-read) | none-found for both |
 
 Proposed revision 2: dormant watering every 7 days; post-harvest trim "several inches up to a
 third"; feed spread widths 2, 3 and 4 ft by year. Stamps stay null until EJ signs off.

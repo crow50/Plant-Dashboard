@@ -88,6 +88,10 @@ risks:
     note: Net the bush as the fruit colours.
   - issueId: spotted-wing-drosophila
 
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
 sources:
   - name: UF/IFAS, Blueberry Gardener's Guide (CIR1192/MG359)
     url: https://ask.ifas.ufl.edu/publication/MG359
@@ -131,8 +135,8 @@ sources:
     note: little feeding needed in spring
 
 reviews:
-  core: { by: crow50, on: 2026-12-18, revision: 2 }
+  core: null
   feeding: { by: crow50, on: 2026-12-18, revision: 2 }
   companions: null
-revision: 2
-revisedOn: 2026-12-18
+revision: 3
+revisedOn: 2026-12-26

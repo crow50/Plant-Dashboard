@@ -78,6 +78,12 @@ risks:
   - issueId: aphids
   - issueId: root-rot
 
+toxicity:
+  people: { status: none-found }
+  pets:
+    status: none-found
+    animals: [dogs, cats]
+
 sources:
   - name: UF/IFAS Gardening Solutions, Basil
     url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/basil/
@@ -95,10 +101,18 @@ sources:
     url: https://hgic.clemson.edu/factsheet/basil/
     accessed: 2026-12-20
     note: soil pH, spacing, feeding, pinching, harvest, pests, resistant varieties
+  - name: ASPCA Animal Poison Control, Toxic and Non-toxic Plants, Basil
+    url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/basil
+    accessed: 2026-12-26
+    note: non-toxic to dogs and cats; horses not listed
+  - name: NC State Extension Gardener Plant Toolbox, Ocimum basilicum
+    url: https://plants.ces.ncsu.edu/plants/ocimum-basilicum/
+    accessed: 2026-12-26
+    note: tagged non-toxic for cats and dogs; no horse tag; leaves and flowers used as flavoring
 
 reviews:
-  core: { by: crow50, on: 2026-12-20, revision: 1 }
+  core: null
   feeding: { by: crow50, on: 2026-12-20, revision: 1 }
   companions: null
-revision: 1
-revisedOn: 2026-12-20
+revision: 2
+revisedOn: 2026-12-26

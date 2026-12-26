@@ -99,6 +99,15 @@ risks:
     note: Hard to manage; grow in a container where they are known.
   - issueId: anthracnose
 
+toxicity:
+  people:
+    status: reported
+    note: >-
+      Unripe papaya fruit and sap contain latex that can irritate skin and cause allergic
+      reactions. Eaten, unripe fruit is possibly unsafe (it contains papain and can damage the
+      gullet), especially in pregnancy. Eat only ripe fruit, and take care with a latex allergy.
+  pets: { status: none-found }
+
 sources:
   - name: UF/IFAS, Papaya Growing in the Florida Home Landscape (MG054)
     url: https://ask.ifas.ufl.edu/publication/MG054
@@ -116,10 +125,14 @@ sources:
     url: https://scholarspace.manoa.hawaii.edu/server/api/core/bitstreams/4a132e8c-b164-4b53-afeb-6e7626ea5110/content
     accessed: 2026-12-18
     note: soil pH, sexes, harvest at colour break
+  - name: MedlinePlus, Papaya
+    url: https://medlineplus.gov/druginfo/natural/488.html
+    accessed: 2026-12-26
+    note: latex in unripe fruit, skin irritation and allergy, pregnancy, latex allergy
 
 reviews:
-  core: { by: crow50, on: 2026-12-19, revision: 1 }
+  core: null
   feeding: { by: crow50, on: 2026-12-19, revision: 1 }
   companions: null
-revision: 1
-revisedOn: 2026-12-18
+revision: 2
+revisedOn: 2026-12-26

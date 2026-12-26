@@ -104,6 +104,12 @@ risks:
   - issueId: root-rot
     note: In soil that stays wet after summer rain.
 
+toxicity:
+  people: { status: none-found }
+  pets:
+    status: none-found
+    animals: [dogs, cats, horses]
+
 sources:
   - name: UF/IFAS, Banana Growing in the Florida Home Landscape (MG040)
     url: https://ask.ifas.ufl.edu/publication/MG040
@@ -129,10 +135,18 @@ sources:
     url: https://cms.ctahr.hawaii.edu/ckm/Home/Crops/Fruits-and-Nuts/Banana/Banana-General-Information
     accessed: 2026-12-18
     note: soil pH, spacing, suckers per clump, fruit storage temperature
+  - name: ASPCA Animal Poison Control, Toxic and Non-toxic Plants, Edible Banana
+    url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/edible-banana
+    accessed: 2026-12-26
+    note: "non-toxic to dogs, cats and horses; toxic principles: none"
+  - name: NC State Extension Gardener Plant Toolbox, Musa acuminata
+    url: https://plants.ces.ncsu.edu/plants/musa-acuminata/
+    accessed: 2026-12-26
+    note: tagged non-toxic for cats, dogs and horses; fruit edible
 
 reviews:
-  core: { by: crow50, on: 2026-12-18, revision: 1 }
+  core: null
   feeding: { by: crow50, on: 2026-12-18, revision: 1 }
   companions: null
-revision: 1
-revisedOn: 2026-12-18
+revision: 2
+revisedOn: 2026-12-26

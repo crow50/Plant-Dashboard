@@ -24,6 +24,7 @@ and Leon County AgriLife restates TAMU.
 | Risks: fusarium wilt, sigatoka, weevils, nematodes | MG040, GS | TAMU: few problems in Texas | Same |
 | Varieties: Goldfinger (FHIA-01), Mona Lisa (FHIA-02), Mysore resist Panama disease | UF/IFAS TREC cultivar list | GS and NW suggest Ice Cream, Apple, Lady Finger for central Florida; MG040 says Apple and Lady Finger need Panama-free ground; no source rates cold recovery by variety | Resistant three first, Ice Cream as an option |
 | Layer: understory | none (a judgment by height) | It is botanically a herb | Understory |
+| Toxicity: people and pets | ASPCA (Dec 26): non-toxic to dogs, cats and horses. NC State: tagged non-toxic for all three; the fruit is edible | none | none-found for both; pets cover dogs, cats and horses |
 
 Shaky points: planting months and fruiting are written for South Florida; feeding cap differs
 between UF pages; watering interval is a conversion; leaving browned leaves rests on one source.

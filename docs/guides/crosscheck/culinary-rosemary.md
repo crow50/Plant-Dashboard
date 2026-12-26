@@ -19,6 +19,7 @@ could be reached; SG164 is about the native Florida rosemary instead.
 | Buy plants; seed sprouts poorly; cuttings root in about 8 weeks | GS, TAMU, NCSU | none | Same |
 | Prune after flowering; takes hard pruning | NCSU, TAMU | none | Same |
 | Risks: root rot, powdery mildew, mites, mealybugs, scale | TAMU, NCSU | none | Same |
+| Toxicity: people and pets | ASPCA (Dec 26): non-toxic to dogs, cats and horses. NC State: tagged non-toxic for all three; used as a flavoring | none | none-found for both; pets cover dogs, cats and horses |
 
 Shaky points: no full UF fact sheet; no source gives a damaging temperature, so the guide sets
 no cold alert; soil pH sources disagree; feeding rests on one source.
