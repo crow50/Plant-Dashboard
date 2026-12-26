@@ -7,6 +7,7 @@ import Toxicity from '../guides/Toxicity';
 import Failure from '../supplies/Failure';
 import { useSave } from '../supplies/useSave';
 import { everyText, KIND_LABELS, STAGE_LABELS, words, zoneFit, type GuideView } from './guides';
+import { useGrowing } from './GrowingFields';
 import { useGuides } from './useGuides';
 import type { Stage, TaskKind } from '../db/records';
 import { BackButton, BackLink } from '../components/BackLink';
@@ -25,6 +26,7 @@ export default function AddPlantPage() {
   const [name, setName] = useState(guide?.name ?? '');
   const [areaId, setAreaId] = useState(params.get('area') ?? '');
   const [stage, setStage] = useState<Stage>('vegetative');
+  const growing = useGrowing();
   const { save, saving, failure } = useSave();
   const choices = orderAreas(areas).flatMap(({ area, children }) => [area, ...children]);
 
@@ -126,7 +128,7 @@ export default function AddPlantPage() {
       onSubmit={event => {
         event.preventDefault();
         void save(async () => {
-          const plant = await store.addPlant({ guideId: guide.id, areaId, name, stage }, guide.tasks);
+          const plant = await store.addPlant({ guideId: guide.id, areaId, name, stage, container: growing.container }, guide.tasks);
           navigate(`/plants/${plant.id}`, { replace: true });
         });
       }}
@@ -178,6 +180,7 @@ export default function AddPlantPage() {
           ))}
         </select>
       </div>
+      {growing.fields}
       <div>
         <label htmlFor="plant-stage" className="label">
           Stage

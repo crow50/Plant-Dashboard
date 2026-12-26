@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { plantLabel } from '../areas/areas';
 import type { Plant } from '../db/records';
 import { STAGE_LABELS } from './guides';
 import { useGuides } from './useGuides';
@@ -15,7 +16,7 @@ export default function PlantList({ plants }: { plants: readonly Plant[] }) {
         <li key={plant.id}>
           <Link to={`/plants/${plant.id}`} className="card-sm flex items-center justify-between gap-3 p-3 text-white">
             <span>
-              <span className="block font-medium">{plant.name}</span>
+              <span className="block font-medium">{plantLabel(plant)}</span>
               <span className="text-sm text-garden-300">{guideOf(plant.guideId)?.name ?? 'Retired guide'}</span>
             </span>
             <span className="badge bg-garden-700 text-garden-100">

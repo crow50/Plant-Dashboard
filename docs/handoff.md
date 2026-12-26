@@ -18,7 +18,7 @@ A deployed, working app the owner can use on an Android phone, for a combined pe
 
 - **Delivery**: installable PWA for Android; no native app. Free hosting only (no paid Cloudflare). No push notifications in v1.
 - **Storage**: stored shape decided in the data model ticket (map #36): eight stores, stored Tasks, fresh start with no `localStorage` migration. IndexedDB, with an export/import file as a safety net. Google Drive app-data sync later. Single user now; sharing a Garden is deferred until there is a backend. Give every record a stable ID and `updatedAt`, and the Garden its own ID.
-- **Areas** replace the fixed location-type list. An Area has a kind, an optional Permaculture Zone (0-5) and soil, and inherits the Garden's Hardiness Zone. Soil, pH and nutrient tests live on the Area. A pot is its own container Area.
+- **Areas** replace the fixed location-type list. An Area has a kind, an optional Permaculture Zone (0-5) and soil, and inherits the Garden's Hardiness Zone. Soil, pH and nutrient tests live on the Area. A pot is not an Area: a Plant grown in one has a Container (size, material, optionally its own rain and soil), see CONTEXT.md.
 - **Greenhouse** is no longer a page or object; it can be an Area kind. The Garden Center is a low-priority storefront (affiliate links).
 - **Plant** is always the thing in the Garden. **Plant Guide** is the read-only built-in reference; **Custom Plant Guide** is the owner's own. Delete (mistakes) is different from Removal (keeps history).
 - **Schedule** is a list of **Tasks** (recurring or one-off). Completing a Task writes a **Log Entry** and creates the next Task from the real date. Rain counts as a watering.

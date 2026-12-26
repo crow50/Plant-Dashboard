@@ -21,6 +21,37 @@ export interface Migration {
   data?: (snapshot: Snapshot) => Snapshot;
 }
 
+/**
+ * Version 2 (issue #203): a container is how a Plant is grown, not a kind of Area. Each Plant in a container
+ * Area takes the Area's size and material; the Area becomes a plain place of kind "other", keeping its
+ * name, zone, shelter and soil. Written against the shapes of version 1, which it reads loosely.
+ */
+function containersToPlants(snapshot: Snapshot): Snapshot {
+  type OldArea = { id: string; kind: string; containerSize?: string; containerMaterial?: string };
+  const old = snapshot.area as unknown as OldArea[];
+  const containers = new Map(old.filter(a => a.kind === 'container').map(a => [a.id, a]));
+  if (containers.size === 0) return snapshot;
+  return {
+    ...snapshot,
+    area: snapshot.area.map(area => {
+      if (!containers.has(area.id)) return area;
+      const { containerSize: _size, containerMaterial: _material, ...rest } = area as unknown as Record<string, unknown>;
+      return { ...rest, kind: 'other' } as unknown as (typeof snapshot.area)[number];
+    }),
+    plant: snapshot.plant.map(plant => {
+      const area = containers.get(plant.areaId);
+      if (!area || plant.container) return plant;
+      return {
+        ...plant,
+        container: {
+          ...(area.containerSize && { size: area.containerSize }),
+          ...(area.containerMaterial && { material: area.containerMaterial }),
+        },
+      };
+    }),
+  };
+}
+
 export const MIGRATIONS: readonly Migration[] = [
   {
     version: 1,
@@ -46,6 +77,10 @@ export const MIGRATIONS: readonly Migration[] = [
         }
       }
     },
+  },
+  {
+    version: 2,
+    data: containersToPlants,
   },
 ];
 

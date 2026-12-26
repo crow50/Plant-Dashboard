@@ -11,7 +11,8 @@ const area = (name: string, kind: AreaKind, permacultureZone: number): NewArea =
 });
 
 const windowsill = area('Kitchen windowsill', 'indoorShelf', 0);
-const pots = area('Patio pots', 'container', 1);
+// A place with pots on it: the pots are the Plants' own (issue #203).
+const pots = area('Patio pots', 'other', 1);
 const herbs = area('Herb bed', 'bed', 1);
 const beds = area('Raised beds', 'bed', 1);
 

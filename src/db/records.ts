@@ -27,10 +27,12 @@ export interface Garden extends StoredRecord {
 export const LOCATION_SOURCES = ['zip', 'device', 'manual'] as const;
 export type LocationSource = (typeof LOCATION_SOURCES)[number];
 
-/** One fixed, app-owned list (issue #56). A kind only presets Sheltered and Heated and shows container fields. */
+/**
+ * One fixed, app-owned list (issue #56). A kind only presets Sheltered and Heated. Areas are places: how a
+ * Plant is grown, in a pot or in the ground, is the Plant's own (issue #203).
+ */
 export const AREA_KINDS = [
   'bed',
-  'container',
   'indoorShelf',
   'greenhouse',
   'guild',
@@ -57,9 +59,6 @@ export interface Area extends StoredRecord {
   heated: boolean;
   /** One level of nesting: the parent has no parent of its own. */
   parentAreaId?: string;
-  /** Only on a Container. */
-  containerSize?: string;
-  containerMaterial?: string;
   soil?: SoilOverrides;
   /** Companion and bad-neighbour warnings the owner dismissed here. Filled in by the Guild slice. */
   dismissedPairs: string[];
@@ -82,6 +81,23 @@ export type Layer = (typeof LAYERS)[number];
 export const REMOVAL_REASONS = ['died', 'finished', 'moved', 'other'] as const;
 export type RemovalReason = (typeof REMOVAL_REASONS)[number];
 
+/**
+ * How a Plant grown in a pot or other container is kept (issue #203). A Plant in the ground has none.
+ * Anything it sets (rain reaching it, its soil) is read before the Area's own; anything it leaves out
+ * comes from the Area.
+ */
+export interface PlantContainer {
+  /** In the owner's words: "1 gallon", "12 inch". */
+  size?: string;
+  /** "Fabric", "Terracotta". */
+  material?: string;
+  /** The pot is under cover or not, whatever the Area says: rain does not reach it. */
+  sheltered?: boolean;
+  /** The potting mix's own soil, over the Area's. */
+  ph?: number;
+  texture?: string;
+}
+
 /** One thing the owner grows: a tree, or a patch of the same thing (issue #72). Always something they have. */
 export interface Plant extends StoredRecord {
   /** The Plant Guide it was added from: a built-in guide's id, later a Custom Plant Guide's. */
@@ -97,6 +113,8 @@ export interface Plant extends StoredRecord {
   /** Set when it left the Garden; the Plant and its Log Entries are kept. */
   removedOn?: string;
   removalReason?: RemovalReason;
+  /** Set when it is grown in a container; none means in the ground. */
+  container?: PlantContainer;
 }
 
 /** How a Task repeats (issue #44). The Plant Guide supplies the default per kind; a Plant can override it. */

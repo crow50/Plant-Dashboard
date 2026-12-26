@@ -1,7 +1,10 @@
 import 'fake-indexeddb/auto';
 import { openDB, type IDBPDatabase } from 'idb';
 import { describe, it, expect, afterEach, vi } from 'vitest';
-import { MIGRATIONS, type Migration } from './migrations';
+import { latestVersion, MIGRATIONS, type Migration } from './migrations';
+
+/** One past the newest step the app ships, so these tests do not move when a step is added. */
+const NEXT = latestVersion(MIGRATIONS) + 1;
 import {
   openGardenStore,
   UpdateRequiredError,
@@ -95,7 +98,7 @@ describe('the Garden store', () => {
 
   it('never opens a database written by a newer version of the app', async () => {
     const name = freshName();
-    (await openDB(name, 2)).close();
+    (await openDB(name, NEXT)).close();
 
     await expect(openGardenStore({ name })).rejects.toBeInstanceOf(UpdateRequiredError);
   });
@@ -108,7 +111,7 @@ describe('the Garden store', () => {
     expect(store.getStatus()).toBe('ready');
 
     // Would stay blocked, and time out, if the store kept its connection open.
-    (await openDB(name, 2)).close();
+    (await openDB(name, NEXT)).close();
 
     expect(store.getStatus()).toBe('update-required');
     expect(notified).toBe(1);
@@ -121,7 +124,7 @@ describe('the Garden store', () => {
     await first.createGarden(backForty);
     first.close();
     const rename: Migration = {
-      version: 2,
+      version: NEXT,
       data: s => ({ ...s, garden: s.garden.map(g => ({ ...g, name: 'Renamed' })) }),
     };
 
@@ -130,13 +133,31 @@ describe('the Garden store', () => {
     expect(second.getSnapshot('garden')).toMatchObject([{ name: 'Renamed' }]);
   });
 
+  it('moves containers from Areas to Plants when a version 1 database upgrades (issue #203)', async () => {
+    const name = freshName();
+    // A database as version 1 of the app left it: a container Area with a Plant in it.
+    const first = await open(name, { migrations: [MIGRATIONS[0]] });
+    first.close();
+    const stamp = { createdAt: '2026-01-01T00:00:00.000Z', updatedAt: '2026-01-01T00:00:00.000Z' };
+    const raw = await openDB(name, 1);
+    await raw.put('area', { id: 'pots', ...stamp, name: 'Patio pots', kind: 'container', containerSize: '1 gallon', containerMaterial: 'fabric', sheltered: false, heated: false, dismissedPairs: [] });
+    await raw.put('plant', { id: 'aloe', ...stamp, guideId: 'aloe-vera', areaId: 'pots', name: 'Aloe vera', stage: 'vegetative', addedOn: '2026-01-01' });
+    raw.close();
+
+    const upgraded = await open(name);
+
+    expect(upgraded.getSnapshot('area')[0]).toMatchObject({ name: 'Patio pots', kind: 'other' });
+    expect(upgraded.getSnapshot('area')[0]).not.toHaveProperty('containerSize');
+    expect(upgraded.getSnapshot('plant')[0]).toMatchObject({ container: { size: '1 gallon', material: 'fabric' } });
+  });
+
   it('leaves the old version untouched when a migration fails', async () => {
     const name = freshName();
     const first = await open(name);
     const created = await first.createGarden(backForty);
     first.close();
     const broken: Migration = {
-      version: 2,
+      version: NEXT,
       data: () => {
         throw new Error('bad step');
       },

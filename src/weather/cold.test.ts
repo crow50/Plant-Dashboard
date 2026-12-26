@@ -51,6 +51,17 @@ describe('coldAlerts', () => {
     expect(noLimit).toBe(0);
   });
 
+  it("reads a Plant's container before its Area: a pot under cover is left out, a pot in a greenhouse is not", () => {
+    const days = [night('2026-01-10', 20)];
+    const plants = [
+      plant('banana', 'bed', { id: 'covered', container: { sheltered: true } }),
+      plant('banana', 'roof', { id: 'open', container: { sheltered: false } }),
+      plant('banana', 'roof', { id: 'roofed' }),
+    ];
+    const { alerts } = coldAlerts(days, today, plants, [area('bed'), area('roof', { sheltered: true })], limitOf);
+    expect(alerts[0].byArea.flatMap(g => g.plants.map(p => p.plant.id))).toEqual(['open']);
+  });
+
   it('counts a Plant with no limit, and never alerts for it', () => {
     const { alerts, noLimit } = coldAlerts([night('2026-01-10', 10)], today, [plant('mystery'), plant('banana')], [area('bed')], limitOf);
     expect(noLimit).toBe(1);
@@ -58,7 +69,7 @@ describe('coldAlerts', () => {
   });
 
   it('groups Plants by Area', () => {
-    const { alerts } = coldAlerts([night('2026-01-10', 20)], today, [plant('banana', 'a'), plant('aloe', 'b'), plant('banana', 'a', { id: 'b2' })], [area('a'), area('b', { kind: 'container' })], limitOf);
+    const { alerts } = coldAlerts([night('2026-01-10', 20)], today, [plant('banana', 'a'), plant('aloe', 'b'), plant('banana', 'a', { id: 'b2' })], [area('a'), area('b')], limitOf);
     expect(alerts[0].byArea.map(g => [g.area.id, g.plants.length])).toEqual([['a', 2], ['b', 1]]);
   });
 });

@@ -178,16 +178,12 @@ describe('creating an Area', () => {
     expect(putArea(planCreateArea([], bed, ctx))).not.toHaveProperty('permacultureZone');
   });
 
-  it('keeps container size and material on a Container only', () => {
-    const container = { name: 'Patio pots', kind: 'container', sheltered: false, heated: false } as const;
-    const fields = { containerSize: '5 gal', containerMaterial: 'terracotta' };
-
-    const kept = putArea(planCreateArea([], { ...container, ...fields }, ctx));
-    const dropped = putArea(planCreateArea([], { ...bed, ...fields }, ctx));
-
-    expect(kept).toMatchObject(fields);
-    expect(dropped).not.toHaveProperty('containerSize');
-    expect(dropped).not.toHaveProperty('containerMaterial');
+  it('has no container fields: a pot belongs to a Plant, not an Area (issue #203)', () => {
+    const stray = { ...bed, containerSize: '5 gal', containerMaterial: 'terracotta' } as typeof bed;
+    const made = putArea(planCreateArea([], stray, ctx));
+    expect(made).not.toHaveProperty('containerSize');
+    expect(made).not.toHaveProperty('containerMaterial');
+    expect(() => planCreateArea([], { ...bed, kind: 'container' as never }, ctx)).toThrow('kind of Area');
   });
 });
 

@@ -114,12 +114,6 @@ export function AreaPage() {
           <dd>{area.sheltered ? 'Yes' : 'No'}</dd>
           <dt>Heated</dt>
           <dd>{area.heated ? 'Yes' : 'No'}</dd>
-          {area.kind === 'container' && (
-            <>
-              <dt>Container</dt>
-              <dd>{[area.containerSize, area.containerMaterial].filter(Boolean).join(', ') || 'Not set'}</dd>
-            </>
-          )}
           {soil.ph !== undefined && (
             <>
               <dt>Soil pH</dt>

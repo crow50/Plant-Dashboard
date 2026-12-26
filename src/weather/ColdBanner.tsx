@@ -45,12 +45,12 @@ export default function ColdBanner({ forecast, today }: { forecast: Forecast; to
                 <div key={area.id}>
                   <p className="text-garden-100">
                     {area.name}
-                    {area.kind === 'container' && ' (pots can be moved inside)'}
                   </p>
                   <ul className="list-disc pl-5">
                     {group.map(({ plant, limitF }) => (
                       <li key={plant.id}>
-                        {plant.name} is damaged below about {limitF}°F
+                        {plant.name}
+                        {plant.container && ' (in a container: it can be moved inside)'} is damaged below about {limitF}°F
                       </li>
                     ))}
                   </ul>
