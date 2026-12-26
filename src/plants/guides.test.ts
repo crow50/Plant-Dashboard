@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { everyText, guideById, searchGuides, zoneFit } from './guides';
+import { everyText, spacingText, guideById, searchGuides, zoneFit } from './guides';
 
 describe('guide lookup', () => {
   it('finds a built-in guide by id and by words in its name', () => {
@@ -31,5 +31,40 @@ describe('everyText', () => {
     expect(everyText(14)).toBe('every 2 weeks');
     expect(everyText(365)).toBe('once a year');
     expect(everyText(10)).toBe('every 10 days');
+  });
+
+  it('uses the largest unit it comes to evenly (issue #189)', () => {
+    expect(everyText(3)).toBe('every 3 days');
+    expect(everyText(21)).toBe('every 3 weeks');
+    expect(everyText(56)).toBe('every 8 weeks');
+    expect(everyText(30)).toBe('every month');
+    expect(everyText(60)).toBe('every 2 months');
+    expect(everyText(90)).toBe('every 3 months');
+    expect(everyText(120)).toBe('every 4 months');
+    expect(everyText(180)).toBe('every 6 months');
+    expect(everyText(210)).toBe('every 7 months');
+    expect(everyText(730)).toBe('every 2 years');
+    expect(everyText(1095)).toBe('every 3 years');
+  });
+
+  it('leaves an interval that is not a whole unit in days', () => {
+    expect(everyText(45)).toBe('every 45 days');
+    expect(everyText(100)).toBe('every 100 days');
+    expect(everyText(400)).toBe('every 400 days');
+    expect(everyText(59)).toBe('every 59 days');
+  });
+});
+
+describe('spacingText', () => {
+  it('reads inches below 3 feet and feet from there up', () => {
+    expect(spacingText(8)).toBe('8 in');
+    expect(spacingText(13)).toBe('13 in');
+    expect(spacingText(30)).toBe('30 in');
+    expect(spacingText(36)).toBe('3 ft');
+    expect(spacingText(48)).toBe('4 ft');
+    expect(spacingText(54)).toBe('4 ft 6 in');
+    expect(spacingText(96)).toBe('8 ft');
+    expect(spacingText(480)).toBe('40 ft');
+    expect(spacingText(40.5)).toBe('3 ft 4.5 in');
   });
 });
