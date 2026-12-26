@@ -13,3 +13,18 @@ Sources: UF/IFAS Extension Miami-Dade, Fruit Trees (https://sfyl.ifas.ufl.edu/mi
 | Planting window | `transplant Dec–Feb (8a–9b)` | dormant winter bare-root/transplant window |
 
 Shaky points / open checks: Slow-growing native; dioecious pollination requirement.
+
+## Batch 1 re-check (2026-12-26)
+
+Records each claim, what the sources read said, and what changed. Revision: revision 1 (unchanged).
+
+| Claim | What the sources say | Result | Action |
+|---|---|---|---|
+| Zones 5a to 9b | UF/IFAS Miami-Dade (fruit trees table): no zones | Not confirmed | Left as drafted. UF ENH390 is said to give 4b to 9b and NC State 4a to 9b (search snippets, not read); the 5a minimum is unsupported. |
+| Spacing 240 in | UF/IFAS Miami-Dade: size 50 ft, no spacing | Not confirmed | Left as drafted; no read source gives a planting distance. |
+| Full sun | UF/IFAS Miami-Dade: 'Full sun' | Confirmed | None. |
+| None-found, people and pets | UF/IFAS Miami-Dade: no toxicity statement | Consistent | None-found kept; one source only. |
+
+## Not checked
+
+- ST231 (the UF/IFAS persimmon PDF) could not be read as text on 2026-12-26; it is the likely source for zones and was not checked.

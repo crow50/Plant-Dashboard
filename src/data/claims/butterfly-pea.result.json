@@ -1,0 +1,46 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "hk-atlas",
+      "tier": 0.3,
+      "regionFit": 0.4,
+      "prior": 0.12,
+      "reliability": 1,
+      "weight": 0.12,
+      "counted": 0
+    },
+    {
+      "id": "gs-butterfly-pea",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "toxicity.people.status",
+      "kind": "category",
+      "guideValue": "reported",
+      "merged": [],
+      "pick": "reported",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "hk-atlas",
+          "value": "reported",
+          "weight": 0.12,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    }
+  ]
+}

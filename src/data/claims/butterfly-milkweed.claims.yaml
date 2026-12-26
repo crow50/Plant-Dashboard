@@ -1,0 +1,19 @@
+# Claims behind the butterfly-milkweed guide (issue #106), recorded 2026-12-26 from the fact-check batch 1.
+# Only values a source was read for are recorded. `quote` stays empty.
+guide: butterfly-milkweed
+region: { state: FL, zone: 9b }
+
+sources:
+  - id: aspca-milkweed
+    name: "ASPCA Animal Poison Control, Milkweed"
+    url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/milkweed
+    publisher: ASPCA
+    tier: garden-or-database
+    region: { state: US }
+    accessed: 2026-12-26
+
+objects:
+  - { id: toxicity.pets.status, kind: category, path: toxicity.pets.status }
+
+claims:
+  - { source: aspca-milkweed, object: toxicity.pets.status, value: reported, evidence: "Toxic to dogs, cats and horses (Asclepias species)" }

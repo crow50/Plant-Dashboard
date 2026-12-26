@@ -1,0 +1,50 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "fsanz",
+      "tier": 0.3,
+      "regionFit": 0.4,
+      "prior": 0.12,
+      "reliability": 1,
+      "weight": 0.12,
+      "counted": 1
+    },
+    {
+      "id": "extoxnet",
+      "tier": 0.8,
+      "regionFit": 0.4,
+      "prior": 0.32,
+      "reliability": 1,
+      "weight": 0.32,
+      "counted": 1
+    }
+  ],
+  "objects": [
+    {
+      "id": "toxicity.people.status",
+      "kind": "category",
+      "guideValue": "reported",
+      "merged": [],
+      "pick": "reported",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "fsanz",
+          "value": "reported",
+          "weight": 0.12,
+          "agrees": true
+        },
+        {
+          "source": "extoxnet",
+          "value": "reported",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": []
+    }
+  ]
+}

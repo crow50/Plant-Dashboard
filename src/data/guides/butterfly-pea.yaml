@@ -29,10 +29,18 @@ tasks:
   inspect: { everyDays: 30 }
 
 toxicity:
-  people: { status: none-found }
+  people:
+    status: reported
+    note: >-
+      The seeds and roots are poisonous and can cause nausea, vomiting and diarrhoea. The flowers,
+      leaves, young shoots and tender pods are edible. Confirm the plant's identity.
   pets: { status: none-found }
 
 sources:
+  - name: "Hospital Authority Toxicology Reference Laboratory, Atlas of Poisonous Plants in Hong Kong: Clitoria ternatea"
+    url: https://www3.ha.org.hk/toxicplant/en/clitoria_ternatea.html
+    accessed: 2026-12-26
+    note: poisonous parts are roots and seeds; nausea, vomiting and diarrhoea; no statement on pets
   - name: UF/IFAS Gardening Solutions, Butterfly Pea
     url: https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/butterfly-pea/
     accessed: 2026-12-26
@@ -42,5 +50,5 @@ reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 2
 revisedOn: 2026-12-26

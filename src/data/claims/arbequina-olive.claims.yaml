@@ -1,0 +1,17 @@
+# Claims behind the arbequina-olive guide (issue #106), recorded 2026-12-26 from the fact-check batch 1.
+# Only values a source was read for are recorded. `quote` stays empty.
+guide: arbequina-olive
+region: { state: FL, zone: 9b }
+
+sources:
+  - id: gs-olive
+    name: "UF/IFAS Gardening Solutions, Olives"
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/olives/
+    publisher: UF/IFAS Extension
+    tier: region-extension
+    region: { state: FL }
+    accessed: 2026-12-26
+
+objects: []
+
+claims: []

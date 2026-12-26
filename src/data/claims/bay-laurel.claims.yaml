@@ -1,0 +1,32 @@
+# Claims behind the bay-laurel guide (issue #106), recorded 2026-12-26 from the fact-check batch 1.
+# Only values a source was read for are recorded. `quote` stays empty.
+guide: bay-laurel
+region: { state: FL, zone: 9b }
+
+sources:
+  - id: ncsu-laurus
+    name: "NC State Extension Gardener Plant Toolbox, Laurus nobilis"
+    url: https://plants.ces.ncsu.edu/plants/laurus-nobilis/
+    publisher: NC State Extension
+    tier: other-extension
+    region: { state: NC }
+    accessed: 2026-12-26
+  - id: aspca-bay
+    name: "ASPCA Animal Poison Control, Bay Laurel"
+    url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/bay-laurel
+    publisher: ASPCA
+    tier: garden-or-database
+    region: { state: US }
+    accessed: 2026-12-26
+
+objects:
+  - { id: zones.min, kind: category, path: zones.min }
+  - { id: zones.max, kind: category, path: zones.max }
+  - { id: toxicity.people.status, kind: category, path: toxicity.people.status }
+  - { id: toxicity.pets.status, kind: category, path: toxicity.pets.status }
+
+claims:
+  - { source: ncsu-laurus, object: zones.min, value: 8b, evidence: "Listed zones 8b, 9a, 9b, 10a, 10b" }
+  - { source: ncsu-laurus, object: zones.max, value: 10b, evidence: "Listed zones 8b to 10b" }
+  - { source: ncsu-laurus, object: toxicity.people.status, value: reported, evidence: "Poisonous to humans, low severity (vomiting, diarrhoea)" }
+  - { source: aspca-bay, object: toxicity.pets.status, value: reported, evidence: "Toxic to dogs, cats and horses (eugenol)" }

@@ -10,7 +10,7 @@ description: >-
 careNotes: >-
   Plant hardwood stem cuttings in spring after frost in full sun and well-drained sandy soil. Minimal inputs once established; harvest before hard freezes.
 advisory: >-
-  CRITICAL: Raw cassava roots and leaves contain cyanogenic glycosides—always peel thoroughly and cook completely before eating. Keep raw peels and foliage away from pets.
+  CRITICAL: Raw cassava roots and leaves contain cyanogenic glycosides. Peel the roots, then soak, grate and ferment them or soak and dry them; cooking alone removes only part of the glycosides. Keep raw peels and foliage away from pets.
 
 sun: full-sun
 soilPh: { min: 5.5, max: 6.5 }
@@ -35,7 +35,7 @@ toxicity:
   people:
     status: reported
     note: >-
-      Raw cassava roots and leaves contain cyanogenic glycosides. Always peel completely and cook thoroughly before eating; never consume raw, and confirm the plant's identity.
+      Raw cassava roots and leaves contain cyanogenic glycosides. Peel the roots and detoxify them by soaking, grating and fermenting, or soaking and drying, before eating; cooking alone removes only 10 to 75 percent. Never consume raw, and confirm the plant's identity.
   pets:
     status: reported
     animals: [dogs, cats, horses]
@@ -43,14 +43,22 @@ toxicity:
       Raw cassava roots, peels, and leaves contain cyanogenic glycosides harmful to pets. Keep raw trimmings out of reach and confirm the plant's identity.
 
 sources:
-  - name: UF/IFAS Ask IFAS IN1378, Asian Vegetables Nematodes
+  - name: "Food Standards Australia New Zealand, Cassava and bamboo shoots (updated 2025-10-02)"
+    url: https://www.foodstandards.gov.au/consumer/prevention-of-foodborne-illness/cassava
+    accessed: 2026-12-26
+    note: cooking methods remove 10 to 75% of cyanogenic glycosides and none is reliable alone; soaking, grating and fermenting, or soaking and drying, work better
+  - name: "EXTOXNET, Natural toxicants: cassava (Oregon State / University of Idaho, 1997)"
+    url: https://extoxnet.orst.edu/faqs/natural/ex3.htm
+    accessed: 2026-12-26
+    note: cyanogenic glycosides reduced by peeling, washing, then cooking and/or fermenting; 1997 document
+  - name: "UF/IFAS Ask IFAS IN1378, Asian Vegetables Nematodes (not readable 2026-12-26, redirect loop; kept only for the Manihot esculenta identification)"
     url: https://ask.ifas.ufl.edu/publication/IN1378
     accessed: 2026-12-26
-    note: documents Manihot esculenta in Florida
+    note: documents Manihot esculenta in Florida; the toxicity text was not checked
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 2
 revisedOn: 2026-12-26

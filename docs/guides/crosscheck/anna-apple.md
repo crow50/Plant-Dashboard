@@ -13,3 +13,16 @@ Sources: UF/IFAS Gardening Solutions, Fruit Trees overview (https://gardeningsol
 | Planting window | `transplant Dec–Feb (8a–9b)` | dormant winter bare-root/transplant window |
 
 Shaky points / open checks: Needs a dedicated UF/IFAS cultivar-specific fact sheet link during PR review.
+
+## Batch 1 re-check (2026-12-26)
+
+Records each claim, what the sources read said, and what changed. Revision: revision 1 (unchanged).
+
+| Claim | What the sources say | Result | Action |
+|---|---|---|---|
+| Zones 8a to 9b; spacing 180 in | UF/IFAS Gardening Solutions fruit index: no apple data (the apple page was not fetched) | Not confirmed | Left as drafted; no read source gives zones or spacing. |
+| Pets reported: cyanogenic glycosides in seeds, stems and wilted leaves | None read | Not confirmed | Left as drafted. The apple page, and ASPCA's apple entry if any, still need reading. |
+
+## Not checked
+
+- The UF/IFAS apple page was not fetched in batch 1.
