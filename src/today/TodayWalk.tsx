@@ -141,7 +141,7 @@ function Walk({ today }: { today: string }) {
 
   return (
     <div
-      className="space-y-3"
+      className="space-y-2"
       onTouchStart={e => setTouch({ x: e.touches[0].clientX, y: e.touches[0].clientY })}
       onTouchEnd={e => {
         if (!touch) return;
@@ -175,7 +175,7 @@ function Walk({ today }: { today: string }) {
       )}
 
       {order.length > 1 && (
-        <nav aria-label="Areas to walk" className="flex items-center justify-center gap-2">
+        <nav aria-label="Areas to walk" className="flex flex-wrap items-center justify-center">
           {order.map((id, i) => {
             const name = areas.find(a => a.id === id)?.name ?? 'Area';
             const open = due.some(d => d.area.id === id);
@@ -186,8 +186,11 @@ function Walk({ today }: { today: string }) {
                 aria-label={name}
                 aria-current={i === at ? 'step' : undefined}
                 onClick={() => go(i)}
-                className={`h-3 w-3 rounded-full border border-garden-400 ${i === at ? 'bg-white' : open ? 'bg-garden-500' : 'bg-garden-800'}`}
-              />
+                // A small dot to look at, a 44 px target to touch (issue #186).
+                className="flex h-11 min-w-11 items-center justify-center"
+              >
+                <span className={`block h-3 w-3 rounded-full border border-garden-400 ${i === at ? 'bg-white' : open ? 'bg-garden-500' : 'bg-garden-800'}`} />
+              </button>
             );
           })}
         </nav>

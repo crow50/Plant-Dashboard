@@ -136,7 +136,7 @@ export default function AddPlantPage() {
       <BackButton onClick={() => setGuide(undefined)}>Choose another guide</BackButton>
       <h1 className="text-2xl font-semibold text-white">Add {guide.name}</h1>
       {!guide.custom && (
-        <Link to={`/guides/new?copy=${guide.id}`} className="text-sm text-garden-300 underline">
+        <Link to={`/guides/new?copy=${guide.id}`} className="inline-flex min-h-11 items-center text-sm text-garden-300 underline">
           Copy this guide to change it
         </Link>
       )}
