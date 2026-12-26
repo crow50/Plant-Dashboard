@@ -1,0 +1,144 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-uf-ifas-extension-pasco-county-spice-up-your-life-chives-2024": {
+      "prov:label": "UF/IFAS Extension Pasco County, Spice Up Your Life: Chives (2024)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-extension-monroe-county-chives-2021": {
+      "prov:label": "UF/IFAS Extension Monroe County, Chives (2021)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-aspca-animal-poison-control-people-foods-to-avoid-feeding-your-pets": {
+      "prov:label": "ASPCA Animal Poison Control, People Foods to Avoid Feeding Your Pets",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers": {
+      "prov:label": "Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife": {
+      "prov:label": "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-baillie-royal-entomological-society-the-application-of-companion-planting-for-the-protection-of-garden-plants-presentation": {
+      "prov:label": "Baillie (Royal Entomological Society), The application of companion planting for the protection of garden plants (presentation)",
+      "plantdash:tier": "middle"
+    },
+    "plantdash:src-texas-agricultural-extension-service-herb-companion-chart-data-courtesy-as-credited-in-the-uf-ifas-manatee-chart-not-read-at-source": {
+      "prov:label": "Texas Agricultural Extension Service, herb companion chart (data courtesy, as credited in the UF/IFAS Manatee chart; not read at source)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:claim-good-heat-set-tomato": {
+      "prov:label": "good neighbour: heat-set-tomato",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-collards": {
+      "prov:label": "good neighbour: collards",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-kale": {
+      "prov:label": "good neighbour: kale",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-carrot": {
+      "prov:label": "good neighbour: carrot",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-cabbage": {
+      "prov:label": "good neighbour: cabbage",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.5",
+        "type": "xsd:double"
+      }
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id1": {
+      "prov:generatedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife",
+      "prov:usedEntity": "plantdash:src-texas-agricultural-extension-service-herb-companion-chart-data-courtesy-as-credited-in-the-uf-ifas-manatee-chart-not-read-at-source"
+    },
+    "_:id4": {
+      "prov:generatedEntity": "plantdash:claim-good-heat-set-tomato",
+      "prov:usedEntity": "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers"
+    },
+    "_:id6": {
+      "prov:generatedEntity": "plantdash:claim-good-collards",
+      "prov:usedEntity": "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers"
+    },
+    "_:id8": {
+      "prov:generatedEntity": "plantdash:claim-good-kale",
+      "prov:usedEntity": "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers"
+    },
+    "_:id10": {
+      "prov:generatedEntity": "plantdash:claim-good-carrot",
+      "prov:usedEntity": "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers"
+    },
+    "_:id11": {
+      "prov:generatedEntity": "plantdash:claim-good-carrot",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id13": {
+      "prov:generatedEntity": "plantdash:claim-good-cabbage",
+      "prov:usedEntity": "plantdash:src-baillie-royal-entomological-society-the-application-of-companion-planting-for-the-protection-of-garden-plants-presentation"
+    }
+  },
+  "activity": {
+    "plantdash:extract-garlic-chives": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id2": {
+      "prov:activity": "plantdash:extract-garlic-chives",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id3": {
+      "prov:entity": "plantdash:claim-good-heat-set-tomato",
+      "prov:activity": "plantdash:extract-garlic-chives"
+    },
+    "_:id5": {
+      "prov:entity": "plantdash:claim-good-collards",
+      "prov:activity": "plantdash:extract-garlic-chives"
+    },
+    "_:id7": {
+      "prov:entity": "plantdash:claim-good-kale",
+      "prov:activity": "plantdash:extract-garlic-chives"
+    },
+    "_:id9": {
+      "prov:entity": "plantdash:claim-good-carrot",
+      "prov:activity": "plantdash:extract-garlic-chives"
+    },
+    "_:id12": {
+      "prov:entity": "plantdash:claim-good-cabbage",
+      "prov:activity": "plantdash:extract-garlic-chives"
+    }
+  }
+}

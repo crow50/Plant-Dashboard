@@ -1,0 +1,232 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-uf-ifas-ask-ifas-in1378-asian-vegetables-nematodes": {
+      "prov:label": "UF/IFAS Ask IFAS IN1378, Asian Vegetables Nematodes",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-morningchores-blog-growing-galangal-companion-planting-list": {
+      "prov:label": "MorningChores (blog), Growing galangal: companion planting list",
+      "plantdash:tier": "low"
+    },
+    "plantdash:src-gardener-s-path-blog-how-to-plant-and-grow-galangal": {
+      "prov:label": "Gardener's Path (blog), How to plant and grow galangal",
+      "plantdash:tier": "low"
+    },
+    "plantdash:claim-good-lemongrass": {
+      "prov:label": "good neighbour: lemongrass",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-ginger": {
+      "prov:label": "good neighbour: ginger",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-spearmint": {
+      "prov:label": "good neighbour: spearmint",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-bad-heat-set-tomato": {
+      "prov:label": "bad neighbour: heat-set-tomato",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-bad-eggplant": {
+      "prov:label": "bad neighbour: eggplant",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-bad-sweet-pepper": {
+      "prov:label": "bad neighbour: sweet-pepper",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-bad-datil-pepper": {
+      "prov:label": "bad neighbour: datil-pepper",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-cilantro": {
+      "prov:label": "good neighbour: cilantro",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-bad-cucumber": {
+      "prov:label": "bad neighbour: cucumber",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-bad-melon": {
+      "prov:label": "bad neighbour: melon",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    }
+  },
+  "activity": {
+    "plantdash:extract-galangal": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id1": {
+      "prov:activity": "plantdash:extract-galangal",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id2": {
+      "prov:entity": "plantdash:claim-good-lemongrass",
+      "prov:activity": "plantdash:extract-galangal"
+    },
+    "_:id5": {
+      "prov:entity": "plantdash:claim-good-ginger",
+      "prov:activity": "plantdash:extract-galangal"
+    },
+    "_:id8": {
+      "prov:entity": "plantdash:claim-good-spearmint",
+      "prov:activity": "plantdash:extract-galangal"
+    },
+    "_:id11": {
+      "prov:entity": "plantdash:claim-bad-heat-set-tomato",
+      "prov:activity": "plantdash:extract-galangal"
+    },
+    "_:id14": {
+      "prov:entity": "plantdash:claim-bad-eggplant",
+      "prov:activity": "plantdash:extract-galangal"
+    },
+    "_:id17": {
+      "prov:entity": "plantdash:claim-bad-sweet-pepper",
+      "prov:activity": "plantdash:extract-galangal"
+    },
+    "_:id20": {
+      "prov:entity": "plantdash:claim-bad-datil-pepper",
+      "prov:activity": "plantdash:extract-galangal"
+    },
+    "_:id23": {
+      "prov:entity": "plantdash:claim-good-cilantro",
+      "prov:activity": "plantdash:extract-galangal"
+    },
+    "_:id26": {
+      "prov:entity": "plantdash:claim-bad-cucumber",
+      "prov:activity": "plantdash:extract-galangal"
+    },
+    "_:id28": {
+      "prov:entity": "plantdash:claim-bad-melon",
+      "prov:activity": "plantdash:extract-galangal"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id3": {
+      "prov:generatedEntity": "plantdash:claim-good-lemongrass",
+      "prov:usedEntity": "plantdash:src-morningchores-blog-growing-galangal-companion-planting-list"
+    },
+    "_:id4": {
+      "prov:generatedEntity": "plantdash:claim-good-lemongrass",
+      "prov:usedEntity": "plantdash:src-gardener-s-path-blog-how-to-plant-and-grow-galangal"
+    },
+    "_:id6": {
+      "prov:generatedEntity": "plantdash:claim-good-ginger",
+      "prov:usedEntity": "plantdash:src-morningchores-blog-growing-galangal-companion-planting-list"
+    },
+    "_:id7": {
+      "prov:generatedEntity": "plantdash:claim-good-ginger",
+      "prov:usedEntity": "plantdash:src-gardener-s-path-blog-how-to-plant-and-grow-galangal"
+    },
+    "_:id9": {
+      "prov:generatedEntity": "plantdash:claim-good-spearmint",
+      "prov:usedEntity": "plantdash:src-morningchores-blog-growing-galangal-companion-planting-list"
+    },
+    "_:id10": {
+      "prov:generatedEntity": "plantdash:claim-good-spearmint",
+      "prov:usedEntity": "plantdash:src-gardener-s-path-blog-how-to-plant-and-grow-galangal"
+    },
+    "_:id12": {
+      "prov:generatedEntity": "plantdash:claim-bad-heat-set-tomato",
+      "prov:usedEntity": "plantdash:src-morningchores-blog-growing-galangal-companion-planting-list"
+    },
+    "_:id13": {
+      "prov:generatedEntity": "plantdash:claim-bad-heat-set-tomato",
+      "prov:usedEntity": "plantdash:src-gardener-s-path-blog-how-to-plant-and-grow-galangal"
+    },
+    "_:id15": {
+      "prov:generatedEntity": "plantdash:claim-bad-eggplant",
+      "prov:usedEntity": "plantdash:src-morningchores-blog-growing-galangal-companion-planting-list"
+    },
+    "_:id16": {
+      "prov:generatedEntity": "plantdash:claim-bad-eggplant",
+      "prov:usedEntity": "plantdash:src-gardener-s-path-blog-how-to-plant-and-grow-galangal"
+    },
+    "_:id18": {
+      "prov:generatedEntity": "plantdash:claim-bad-sweet-pepper",
+      "prov:usedEntity": "plantdash:src-morningchores-blog-growing-galangal-companion-planting-list"
+    },
+    "_:id19": {
+      "prov:generatedEntity": "plantdash:claim-bad-sweet-pepper",
+      "prov:usedEntity": "plantdash:src-gardener-s-path-blog-how-to-plant-and-grow-galangal"
+    },
+    "_:id21": {
+      "prov:generatedEntity": "plantdash:claim-bad-datil-pepper",
+      "prov:usedEntity": "plantdash:src-morningchores-blog-growing-galangal-companion-planting-list"
+    },
+    "_:id22": {
+      "prov:generatedEntity": "plantdash:claim-bad-datil-pepper",
+      "prov:usedEntity": "plantdash:src-gardener-s-path-blog-how-to-plant-and-grow-galangal"
+    },
+    "_:id24": {
+      "prov:generatedEntity": "plantdash:claim-good-cilantro",
+      "prov:usedEntity": "plantdash:src-morningchores-blog-growing-galangal-companion-planting-list"
+    },
+    "_:id25": {
+      "prov:generatedEntity": "plantdash:claim-good-cilantro",
+      "prov:usedEntity": "plantdash:src-gardener-s-path-blog-how-to-plant-and-grow-galangal"
+    },
+    "_:id27": {
+      "prov:generatedEntity": "plantdash:claim-bad-cucumber",
+      "prov:usedEntity": "plantdash:src-morningchores-blog-growing-galangal-companion-planting-list"
+    },
+    "_:id29": {
+      "prov:generatedEntity": "plantdash:claim-bad-melon",
+      "prov:usedEntity": "plantdash:src-gardener-s-path-blog-how-to-plant-and-grow-galangal"
+    }
+  }
+}

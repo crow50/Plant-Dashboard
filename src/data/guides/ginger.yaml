@@ -77,10 +77,69 @@ sources:
     url: https://blogs.ifas.ufl.edu/marionco/2023/09/01/growing-turmeric-ginger-in-florida-part-1-of-2/
     accessed: 2026-12-24
     note: selecting firm, plump seed rhizomes free of dark or mushy spots
+  - name: "Rymbai et al. 2021, Ginger-based intercropping systems for enhancing productivity and income, a farmers' participatory approach (Indian Journal of Agricultural Sciences 91(7): 956-960)"
+    url: https://epubs.icar.org.in/index.php/IJAgS/article/download/115024/44833/337524
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed, Meghalaya; ginger with soybean, maize, French bean, groundnut and pumpkin; read in part"
+  - name: "Nigerian 2024 study, ginger and pigeon pea intercrop (land equivalent ratio above 1.2; seen in search results)"
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed per the search summary; the paper itself was not found or read"
+  - name: "Kerala trials of ginger under coconut shade (20 and 40 percent shade gave higher dry ginger yield; seen in search results)"
+    url: https://core.ac.uk/works/165817570
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed per the search summaries; not read in full"
+  - name: "MorningChores (blog), Growing galangal: companion planting list"
+    url: https://morningchores.com/growing-galangal/
+    accessed: 2026-12-26
+    tier: low
+    note: "blog; plant with lemongrass, ginger, mint, cilantro, sweet woodruff; do not plant with tomatoes, eggplant, peppers, cucumber; read 2026-12-26"
+  - name: "Gardener's Path (blog), How to plant and grow galangal"
+    url: https://gardenerspath.com/plants/herbs/grow-galangal/
+    accessed: 2026-12-26
+    tier: low
+    note: "blog; companions cilantro, ginger, lemongrass, mint, red clover, sweet woodruff; avoid eggplant, melons, peppers, tomatoes; read 2026-12-26"
+  - name: "Blomme et al. 2020, Sensitivity and tolerance of different annual crops to different levels of banana shade and dry season weather (Frontiers in Sustainable Food Systems 4: 545926)"
+    url: https://doi.org/10.3389/fsufs.2020.545926
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed, open access; abstract read via Crossref: field trials in South Kivu, DR Congo"
+
+companions:
+  - guideId: pigeon-pea
+    reason: "A 2024 Nigerian study (seen in a search summary, not read) found ginger with pigeon pea out-yielded either alone (land equivalent ratio above 1.2), the pigeon pea giving partial shade. One study, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Nigerian 2024 study, ginger and pigeon pea intercrop (land equivalent ratio above 1.2; seen in search results)"]
+  - guideId: dessert-banana
+    reason: "DR Congo field trials (Blomme 2020, see the banana guide): ginger grew well under moderate to dense banana shade. One trial, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Blomme et al. 2020, Sensitivity and tolerance of different annual crops to different levels of banana shade and dry season weather (Frontiers in Sustainable Food Systems 4: 545926)"]
+  - guideId: galangal
+    reason: "Two gardening blogs list ginger and galangal as good companions (same family, same needs). Blogs only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["MorningChores (blog), Growing galangal: companion planting list", "Gardener's Path (blog), How to plant and grow galangal"]
+otherNeighbours:
+  - name: "coconut palm"
+    role: good
+    reason: "Kerala trials: ginger under coconut at 20 to 40 percent shade gave the higher dry ginger yield. Search summaries only, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Kerala trials of ginger under coconut shade (20 and 40 percent shade gave higher dry ginger yield; seen in search results)"]
+  - name: "soybean"
+    role: good
+    reason: "Meghalaya farm trial: ginger with soybean gave a rhizome weight level with sole ginger. Neutral to good; one trial, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Rymbai et al. 2021, Ginger-based intercropping systems for enhancing productivity and income, a farmers' participatory approach (Indian Journal of Agricultural Sciences 91(7): 956-960)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
-revisedOn: 2026-12-24
+revision: 2
+revisedOn: 2026-12-26

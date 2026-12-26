@@ -104,18 +104,23 @@ sources:
     accessed: 2026-12-26
     tier: middle
     note: "organic standards charity; says rosemary repels cabbage flies and aromatic plants are reported to repel carrot root fly, and that sources differ on rosemary and sage with brassicas; read in search results"
+  - name: "Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)"
+    url: https://extension.oregonstate.edu/sites/default/files/documents/12846/companion-herbs-flowers.pdf
+    accessed: 2026-12-26
+    tier: high
+    note: "one-page extension list of what each herb or flower enhances and repels; read 2026-12-26"
 
 companions:
   - guideId: collards
-    reason: "UF/IFAS Manatee chart: rosemary is a good companion for the cabbage family and repels cabbage moth. Soil Association: rosemary repels cabbage fly, though sources differ. Chart rows are derived from Texas AgriLife; the second source is lower tier, so weak."
-    evidence: weak
+    reason: "Oregon State Extension: rosemary enhances cole crops and repels cabbage maggot. UF/IFAS Manatee chart (derived from Texas AgriLife): rosemary and the cabbage family are good companions and rosemary repels cabbage moth. The Soil Association adds that rosemary repels cabbage fly, though sources differ. Collards are a cole crop; no source names them. Two extension sources."
+    evidence: documented
     weight: 1
-    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)", "Soil Association, Companion planting (information sheet)"]
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)", "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
   - guideId: kale
-    reason: "UF/IFAS Manatee chart: rosemary is a good companion for the cabbage family and repels cabbage moth. Soil Association: rosemary repels cabbage fly, though sources differ. Chart rows are derived from Texas AgriLife; the second source is lower tier, so weak."
-    evidence: weak
+    reason: "Oregon State Extension: rosemary enhances cole crops and repels cabbage maggot. UF/IFAS Manatee chart (derived from Texas AgriLife): rosemary and the cabbage family are good companions and rosemary repels cabbage moth. The Soil Association adds that rosemary repels cabbage fly, though sources differ. Kale is a cole crop; no source names it. Two extension sources."
+    evidence: documented
     weight: 1
-    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)", "Soil Association, Companion planting (information sheet)"]
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)", "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
   - guideId: garden-sage
     reason: "UF/IFAS Manatee herb chart: rosemary and sage are listed as good companions of each other. Derived from Texas AgriLife; one source, so weak."
     evidence: weak
@@ -139,14 +144,14 @@ companions:
 otherNeighbours:
   - name: "carrot"
     role: good
-    reason: "UF/IFAS Manatee chart: rosemary is a good companion for carrots and repels carrot fly. Soil Association: aromatic plants are reported to repel carrot fly. Chart derived from Texas AgriLife; second source lower tier, so weak."
-    evidence: weak
+    reason: "Oregon State Extension: rosemary enhances carrots. UF/IFAS Manatee chart (derived from Texas AgriLife): rosemary and carrots are good companions and rosemary repels carrot fly. Two extension sources; the rosemary root system can compete."
+    evidence: documented
     weight: 1
-    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)", "Soil Association, Companion planting (information sheet)"]
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)", "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
 
 reviews:
   core: null
   feeding: { by: crow50, on: 2026-12-21, revision: 1 }
   companions: null
-revision: 3
+revision: 4
 revisedOn: 2026-12-26
