@@ -1,0 +1,139 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "ncsu-so",
+      "tier": 0.8,
+      "regionFit": 0.4,
+      "prior": 0.32,
+      "reliability": 1,
+      "weight": 0.32,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "zones.min",
+      "kind": "category",
+      "guideValue": "4a",
+      "merged": [],
+      "pick": "4a",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu-so",
+          "value": "4a",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "zones.max",
+      "kind": "category",
+      "guideValue": "9b",
+      "merged": [],
+      "pick": "8b",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu-so",
+          "value": "8b",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source",
+        "differs-from-guide"
+      ]
+    },
+    {
+      "id": "toxicity.people.status",
+      "kind": "category",
+      "guideValue": "none-found",
+      "merged": [],
+      "pick": "none-found",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu-so",
+          "value": "none-found",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "toxicity.pets.status",
+      "kind": "category",
+      "guideValue": "none-found",
+      "merged": [],
+      "pick": "none-found",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu-so",
+          "value": "none-found",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "ncsu-so",
+        "name": "NC State Extension Gardener Plant Toolbox, Salvia officinalis",
+        "url": "https://plants.ces.ncsu.edu/plants/salvia-officinalis/",
+        "publisher": "NC State Extension",
+        "tier": "other-extension",
+        "region": {
+          "state": "NC"
+        },
+        "accessed": "2026-12-26"
+      }
+    ],
+    "claims": [
+      {
+        "source": "ncsu-so",
+        "object": "zones.min",
+        "value": "4a",
+        "evidence": "Listed zones 4a to 8b"
+      },
+      {
+        "source": "ncsu-so",
+        "object": "zones.max",
+        "value": "8b",
+        "evidence": "Listed zones 4a to 8b"
+      },
+      {
+        "source": "ncsu-so",
+        "object": "toxicity.people.status",
+        "value": "none-found",
+        "evidence": "No poison tag"
+      },
+      {
+        "source": "ncsu-so",
+        "object": "toxicity.pets.status",
+        "value": "none-found",
+        "evidence": "No pet tag"
+      }
+    ]
+  }
+}

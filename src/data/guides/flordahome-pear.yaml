@@ -40,6 +40,14 @@ sources:
     url: https://sfyl.ifas.ufl.edu/miami-dade/landscapes--gardening/fruit-trees/
     accessed: 2026-12-26
     note: low-chill pear care; over-use of fertilizer increases fire blight risk
+  - name: "UF/IFAS, Growing Pears in Florida (HS1393)"
+    url: https://edis.ifas.ufl.edu/publication/HS1393/pdf
+    accessed: 2026-12-26
+    note: "low chill and disease resistance decide success; Flordahome best on Pyrus calleryana rootstock"
+  - name: "NC State Extension Gardener Plant Toolbox, Pyrus communis"
+    url: https://plants.ces.ncsu.edu/plants/pyrus-communis/
+    accessed: 2026-12-26
+    note: "common pear: zones 4a to 8b, planting space 12 to 24 ft; no poison tags"
   - name: "Mississippi State University Extension, Mayhaw Diseases (P2916)"
     url: https://extension.msstate.edu/sites/default/files/publications/P2916_web.pdf
     accessed: 2026-12-26
@@ -63,5 +71,5 @@ reviews:
   core: null
   feeding: null
   companions: null
-revision: 2
+revision: 3
 revisedOn: 2026-12-26

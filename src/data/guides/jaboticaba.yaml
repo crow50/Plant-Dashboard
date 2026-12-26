@@ -13,8 +13,8 @@ advisory: >-
   Needs slightly acidic soil; alkaline sites require micronutrient care. Protect young trees during Zone 9b freezes.
 
 sun: full-sun
-soilPh: { min: 5.5, max: 6.5 }
-spacing: 144 # inches
+soilPh: { min: 5.0, max: 6.0 }
+spacing: 120 # inches
 zones: { min: 9b, max: 11b }
 
 plantingWindows:
@@ -40,10 +40,14 @@ sources:
     url: https://ask.ifas.ufl.edu/publication/MG373
     accessed: 2026-12-26
     note: size <20 ft, slightly acid soil, no drought tolerance, variable multiple crops
+  - name: "UF/IFAS, Jaboticaba (Plinia cauliflora) growing in Florida (HS1519)"
+    url: https://edis.ifas.ufl.edu/publication/HS1519/pdf
+    accessed: 2026-12-26
+    note: "zones 9a to 11; space about 10 ft; soil pH 5 to 6; mulch and acidify calcareous soil"
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 2
 revisedOn: 2026-12-26

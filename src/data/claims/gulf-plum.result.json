@@ -1,0 +1,162 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "aspca-plum",
+      "tier": 0.7,
+      "regionFit": 0.4,
+      "prior": 0.28,
+      "reliability": 1,
+      "weight": 0.28,
+      "counted": 0
+    },
+    {
+      "id": "ifas-hs250",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "spacing",
+      "kind": "number",
+      "unit": "inches",
+      "guideValue": 180,
+      "merged": [],
+      "pick": 192,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ifas-hs250",
+          "value": 192,
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source",
+        "differs-from-guide"
+      ]
+    },
+    {
+      "id": "soilPh.min",
+      "kind": "number",
+      "unit": "pH",
+      "guideValue": 5.5,
+      "merged": [],
+      "pick": 5.5,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ifas-hs250",
+          "value": 5.5,
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "soilPh.max",
+      "kind": "number",
+      "unit": "pH",
+      "guideValue": 6.5,
+      "merged": [],
+      "pick": 6.5,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ifas-hs250",
+          "value": 6.5,
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "toxicity.pets.status",
+      "kind": "category",
+      "guideValue": "reported",
+      "merged": [],
+      "pick": "reported",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "aspca-plum",
+          "value": "reported",
+          "weight": 0.28,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "aspca-plum",
+        "name": "ASPCA Animal Poison Control, Plum",
+        "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/plum",
+        "publisher": "ASPCA",
+        "tier": "garden-or-database",
+        "region": {
+          "state": "US"
+        },
+        "accessed": "2026-12-26"
+      },
+      {
+        "id": "ifas-hs250",
+        "name": "UF/IFAS, Low-Chill Plums for Florida (HS250)",
+        "url": "https://edis.ifas.ufl.edu/publication/HS250/pdf",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-26"
+      }
+    ],
+    "claims": [
+      {
+        "source": "aspca-plum",
+        "object": "toxicity.pets.status",
+        "value": "reported",
+        "evidence": "Plum (Prunus domestica): toxic to dogs, cats and horses"
+      },
+      {
+        "source": "ifas-hs250",
+        "object": "soilPh.min",
+        "value": 5.5,
+        "evidence": "Plums grow well at soil pH 5.5 to 6.5"
+      },
+      {
+        "source": "ifas-hs250",
+        "object": "soilPh.max",
+        "value": 6.5,
+        "evidence": "Plums grow well at soil pH 5.5 to 6.5"
+      },
+      {
+        "source": "ifas-hs250",
+        "object": "spacing",
+        "value": 192,
+        "evidence": "145 to 201 trees per acre, about 17 to 15 ft; midpoint recorded"
+      }
+    ]
+  }
+}

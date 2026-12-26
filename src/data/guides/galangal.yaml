@@ -41,6 +41,10 @@ sources:
     url: https://ask.ifas.ufl.edu/publication/IN1378
     accessed: 2026-12-26
     note: documents Alpinia galanga among Florida Asian root crops
+  - name: "UF/IFAS, Ginger, Galangal, and Turmeric Production in Florida (EP638)"
+    url: https://edis.ifas.ufl.edu/publication/EP638/pdf
+    accessed: 2026-12-26
+    note: "25 to 40 percent shade in summer; 1.5 ft spacing along rows; too much shade limits rhizomes"
   - name: "MorningChores (blog), Growing galangal: companion planting list"
     url: https://morningchores.com/growing-galangal/
     accessed: 2026-12-26
@@ -113,5 +117,5 @@ reviews:
   core: null
   feeding: null
   companions: null
-revision: 2
+revision: 3
 revisedOn: 2026-12-26

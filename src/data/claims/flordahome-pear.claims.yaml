@@ -1,0 +1,34 @@
+# Claims behind the flordahome-pear guide (issue #106), recorded 2026-12-26 from the fact-check batch 3.
+# Only values a source was read for are recorded. `quote` stays empty.
+guide: flordahome-pear
+region: { state: FL, zone: 9b }
+
+sources:
+  - id: ncsu-pc
+    name: "NC State Extension Gardener Plant Toolbox, Pyrus communis"
+    url: https://plants.ces.ncsu.edu/plants/pyrus-communis/
+    publisher: NC State Extension
+    tier: other-extension
+    region: { state: NC }
+    accessed: 2026-12-26
+  - id: ifas-hs1393
+    name: "UF/IFAS, Growing Pears in Florida (HS1393)"
+    url: https://edis.ifas.ufl.edu/publication/HS1393/pdf
+    publisher: UF/IFAS Extension
+    tier: region-extension
+    region: { state: FL }
+    accessed: 2026-12-26
+
+objects:
+  - { id: zones.min, kind: category, path: zones.min }
+  - { id: zones.max, kind: category, path: zones.max }
+  - { id: spacing, kind: number, unit: inches, path: spacing }
+  - { id: toxicity.people.status, kind: category, path: toxicity.people.status }
+  - { id: toxicity.pets.status, kind: category, path: toxicity.pets.status }
+
+claims:
+  - { source: ncsu-pc, object: zones.min, value: 4a, evidence: "Listed zones 4a to 8b (common pear, a cold-hardy species)" }
+  - { source: ncsu-pc, object: zones.max, value: 8b, evidence: "Listed zones 4a to 8b" }
+  - { source: ncsu-pc, object: spacing, value: 216, evidence: "Planting space 12 to 24 ft; midpoint recorded" }
+  - { source: ncsu-pc, object: toxicity.people.status, value: none-found, evidence: "No poison tag" }
+  - { source: ncsu-pc, object: toxicity.pets.status, value: none-found, evidence: "No pet tag" }
