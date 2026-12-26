@@ -39,10 +39,42 @@ sources:
     url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/okra/
     accessed: 2026-12-26
     note: cites sunn hemp (Crotalaria juncea) for root-knot nematode suppression
+  - name: "UF/IFAS, Questions and Answers for Using Sunn Hemp (AG443; read from the local PDF text)"
+    url: https://ask.ifas.ufl.edu/publication/AG443
+    accessed: 2026-12-26
+    tier: high
+    note: "Q10: sunn hemp intercropped in aisles or row middles in carambola, coffee, citrus, papaya and pineapple systems; figure 3 shows it with carambola"
+  - name: "Vincent et al. 2017, Sunn hemp intercrop and mulch increases papaya growth (Scientia Horticulturae 218: 304-315; cited by AG443, not read)"
+    url: https://doi.org/10.1016/j.scienta.2017.02.042
+    accessed: 2026-12-26
+    tier: high
+    note: "research on papaya; the AG443 papaya claim restates it, so the two count as one source"
+
+companions:
+  - guideId: carambola
+    reason: "UF/IFAS: sunn hemp has been used as an intercrop in carambola systems, grown in aisles or row middles. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS, Questions and Answers for Using Sunn Hemp (AG443; read from the local PDF text)"]
+  - guideId: pineapple
+    reason: "UF/IFAS: sunn hemp has been used as an intercrop in pineapple systems. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS, Questions and Answers for Using Sunn Hemp (AG443; read from the local PDF text)"]
+  - guideId: solo-papaya
+    reason: "UF/IFAS: sunn hemp intercropped with papaya, which AG443 cites to Vincent et al. 2017. The papaya claim restates that study, so it is one source and weak; the study itself is not read."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS, Questions and Answers for Using Sunn Hemp (AG443; read from the local PDF text)", "Vincent et al. 2017, Sunn hemp intercrop and mulch increases papaya growth (Scientia Horticulturae 218: 304-315; cited by AG443, not read)"]
+  - guideId: large-fruited-papaya
+    reason: "UF/IFAS: sunn hemp intercropped with papaya, which AG443 cites to Vincent et al. 2017. The papaya claim restates that study, so it is one source and weak; the study itself is not read."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS, Questions and Answers for Using Sunn Hemp (AG443; read from the local PDF text)", "Vincent et al. 2017, Sunn hemp intercrop and mulch increases papaya growth (Scientia Horticulturae 218: 304-315; cited by AG443, not read)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 2
 revisedOn: 2026-12-26

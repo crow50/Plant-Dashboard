@@ -1,0 +1,172 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-uf-ifas-gcrec-university-of-florida-strawberry-cultivars": {
+      "prov:label": "UF/IFAS GCREC, University of Florida Strawberry Cultivars",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-gcrec-uf-ifas-strawberry-varieties-2026": {
+      "prov:label": "UF/IFAS GCREC, UF/IFAS Strawberry Varieties (2026)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-aspca-animal-poison-control-strawberry": {
+      "prov:label": "ASPCA Animal Poison Control, Strawberry",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-rows-credited-to-texas-agrilife": {
+      "prov:label": "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb rows credited to Texas AgriLife)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:claim-good-short-day-onion": {
+      "prov:label": "good neighbour: short-day-onion",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-nasturtium": {
+      "prov:label": "good neighbour: nasturtium",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-bush-beans": {
+      "prov:label": "good neighbour: bush beans",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-lettuce": {
+      "prov:label": "good neighbour: lettuce",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-radish": {
+      "prov:label": "good neighbour: radish",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-spinach": {
+      "prov:label": "good neighbour: spinach",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-bad-cabbage": {
+      "prov:label": "bad neighbour: cabbage",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-bad-potato": {
+      "prov:label": "bad neighbour: potato",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    }
+  },
+  "activity": {
+    "plantdash:extract-strawberry": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id1": {
+      "prov:activity": "plantdash:extract-strawberry",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id2": {
+      "prov:entity": "plantdash:claim-good-short-day-onion",
+      "prov:activity": "plantdash:extract-strawberry"
+    },
+    "_:id4": {
+      "prov:entity": "plantdash:claim-good-nasturtium",
+      "prov:activity": "plantdash:extract-strawberry"
+    },
+    "_:id6": {
+      "prov:entity": "plantdash:claim-good-bush-beans",
+      "prov:activity": "plantdash:extract-strawberry"
+    },
+    "_:id8": {
+      "prov:entity": "plantdash:claim-good-lettuce",
+      "prov:activity": "plantdash:extract-strawberry"
+    },
+    "_:id10": {
+      "prov:entity": "plantdash:claim-good-radish",
+      "prov:activity": "plantdash:extract-strawberry"
+    },
+    "_:id12": {
+      "prov:entity": "plantdash:claim-good-spinach",
+      "prov:activity": "plantdash:extract-strawberry"
+    },
+    "_:id14": {
+      "prov:entity": "plantdash:claim-bad-cabbage",
+      "prov:activity": "plantdash:extract-strawberry"
+    },
+    "_:id16": {
+      "prov:entity": "plantdash:claim-bad-potato",
+      "prov:activity": "plantdash:extract-strawberry"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id3": {
+      "prov:generatedEntity": "plantdash:claim-good-short-day-onion",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-rows-credited-to-texas-agrilife"
+    },
+    "_:id5": {
+      "prov:generatedEntity": "plantdash:claim-good-nasturtium",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-rows-credited-to-texas-agrilife"
+    },
+    "_:id7": {
+      "prov:generatedEntity": "plantdash:claim-good-bush-beans",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-rows-credited-to-texas-agrilife"
+    },
+    "_:id9": {
+      "prov:generatedEntity": "plantdash:claim-good-lettuce",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-rows-credited-to-texas-agrilife"
+    },
+    "_:id11": {
+      "prov:generatedEntity": "plantdash:claim-good-radish",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-rows-credited-to-texas-agrilife"
+    },
+    "_:id13": {
+      "prov:generatedEntity": "plantdash:claim-good-spinach",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-rows-credited-to-texas-agrilife"
+    },
+    "_:id15": {
+      "prov:generatedEntity": "plantdash:claim-bad-cabbage",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-rows-credited-to-texas-agrilife"
+    },
+    "_:id17": {
+      "prov:generatedEntity": "plantdash:claim-bad-potato",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-rows-credited-to-texas-agrilife"
+    }
+  }
+}

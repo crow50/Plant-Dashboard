@@ -1,0 +1,112 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-uf-ifas-gardening-solutions-okra-cover-crop-mention": {
+      "prov:label": "UF/IFAS Gardening Solutions, Okra (cover crop mention)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-questions-and-answers-for-using-sunn-hemp-ag443-read-from-the-local-pdf-text": {
+      "prov:label": "UF/IFAS, Questions and Answers for Using Sunn Hemp (AG443; read from the local PDF text)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-vincent-et-al-2017-sunn-hemp-intercrop-and-mulch-increases-papaya-growth-scientia-horticulturae-218-304-315-cited-by-ag443-not-read": {
+      "prov:label": "Vincent et al. 2017, Sunn hemp intercrop and mulch increases papaya growth (Scientia Horticulturae 218: 304-315; cited by AG443, not read)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:claim-good-carambola": {
+      "prov:label": "good neighbour: carambola",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-pineapple": {
+      "prov:label": "good neighbour: pineapple",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-solo-papaya": {
+      "prov:label": "good neighbour: solo-papaya",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-large-fruited-papaya": {
+      "prov:label": "good neighbour: large-fruited-papaya",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    }
+  },
+  "activity": {
+    "plantdash:extract-sunn-hemp": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id1": {
+      "prov:activity": "plantdash:extract-sunn-hemp",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id2": {
+      "prov:entity": "plantdash:claim-good-carambola",
+      "prov:activity": "plantdash:extract-sunn-hemp"
+    },
+    "_:id4": {
+      "prov:entity": "plantdash:claim-good-pineapple",
+      "prov:activity": "plantdash:extract-sunn-hemp"
+    },
+    "_:id6": {
+      "prov:entity": "plantdash:claim-good-solo-papaya",
+      "prov:activity": "plantdash:extract-sunn-hemp"
+    },
+    "_:id9": {
+      "prov:entity": "plantdash:claim-good-large-fruited-papaya",
+      "prov:activity": "plantdash:extract-sunn-hemp"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id3": {
+      "prov:generatedEntity": "plantdash:claim-good-carambola",
+      "prov:usedEntity": "plantdash:src-uf-ifas-questions-and-answers-for-using-sunn-hemp-ag443-read-from-the-local-pdf-text"
+    },
+    "_:id5": {
+      "prov:generatedEntity": "plantdash:claim-good-pineapple",
+      "prov:usedEntity": "plantdash:src-uf-ifas-questions-and-answers-for-using-sunn-hemp-ag443-read-from-the-local-pdf-text"
+    },
+    "_:id7": {
+      "prov:generatedEntity": "plantdash:claim-good-solo-papaya",
+      "prov:usedEntity": "plantdash:src-uf-ifas-questions-and-answers-for-using-sunn-hemp-ag443-read-from-the-local-pdf-text"
+    },
+    "_:id8": {
+      "prov:generatedEntity": "plantdash:claim-good-solo-papaya",
+      "prov:usedEntity": "plantdash:src-vincent-et-al-2017-sunn-hemp-intercrop-and-mulch-increases-papaya-growth-scientia-horticulturae-218-304-315-cited-by-ag443-not-read"
+    },
+    "_:id10": {
+      "prov:generatedEntity": "plantdash:claim-good-large-fruited-papaya",
+      "prov:usedEntity": "plantdash:src-uf-ifas-questions-and-answers-for-using-sunn-hemp-ag443-read-from-the-local-pdf-text"
+    },
+    "_:id11": {
+      "prov:generatedEntity": "plantdash:claim-good-large-fruited-papaya",
+      "prov:usedEntity": "plantdash:src-vincent-et-al-2017-sunn-hemp-intercrop-and-mulch-increases-papaya-growth-scientia-horticulturae-218-304-315-cited-by-ag443-not-read"
+    }
+  }
+}

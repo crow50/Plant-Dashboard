@@ -85,10 +85,63 @@ sources:
     url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/strawberry
     accessed: 2026-12-24
     note: Fragaria spp. listing for dogs, cats, and horses (no toxicity reported)
+  - name: "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb rows credited to Texas AgriLife)"
+    url: https://mail.growables.org/informationVeg/documents/CompanionGuideUF.pdf
+    accessed: 2026-12-26
+    tier: high
+
+companions:
+  - guideId: short-day-onion
+    reason: "Onion is a good companion for strawberry in the UF/IFAS Manatee chart. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb rows credited to Texas AgriLife)"]
+  - guideId: nasturtium
+    reason: "Nasturtium is a good companion for strawberry in the UF/IFAS Manatee chart. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb rows credited to Texas AgriLife)"]
+otherNeighbours:
+  - name: bush beans
+    role: good
+    reason: "Good companion in the UF/IFAS Manatee chart. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb rows credited to Texas AgriLife)"]
+  - name: lettuce
+    role: good
+    reason: "Good companion in the UF/IFAS Manatee chart. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb rows credited to Texas AgriLife)"]
+  - name: radish
+    role: good
+    reason: "Good companion in the UF/IFAS Manatee chart. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb rows credited to Texas AgriLife)"]
+  - name: spinach
+    role: good
+    reason: "Good companion in the UF/IFAS Manatee chart. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb rows credited to Texas AgriLife)"]
+  - name: cabbage
+    role: bad
+    reason: "Listed as a bad companion for strawberry in the UF/IFAS Manatee chart. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb rows credited to Texas AgriLife)"]
+  - name: potato
+    role: bad
+    reason: "Listed as a bad companion for strawberry in the UF/IFAS Manatee chart. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb rows credited to Texas AgriLife)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 2
 revisedOn: 2026-12-24
