@@ -133,7 +133,7 @@ function Walk({ today }: { today: string }) {
     return (
       <div className="space-y-2">
         <p className="text-garden-200">Add Plants to your Areas and their Tasks appear here.</p>
-        <Link to="/garden" className="btn-secondary inline-block">
+        <Link to="/garden" className="btn-secondary">
           Go to Garden
         </Link>
       </div>
@@ -201,7 +201,7 @@ function Walk({ today }: { today: string }) {
         <section className="space-y-3">
           <div className="flex items-center justify-between gap-2">
             {/* Outline icons at the bottom bar's size and weight, centred; the label is the accessible name. */}
-            <button type="button" className="btn-secondary flex min-w-11 items-center justify-center" disabled={at === 0} onClick={() => go(at - 1)} aria-label="Previous Area">
+            <button type="button" className="btn-secondary min-w-11" disabled={at === 0} onClick={() => go(at - 1)} aria-label="Previous Area">
               <ChevronLeft size={20} aria-hidden />
             </button>
             <div className="text-center">
@@ -211,7 +211,7 @@ function Walk({ today }: { today: string }) {
                 Area {at + 1} of {order.length}
               </p>
             </div>
-            <button type="button" className="btn-secondary flex min-w-11 items-center justify-center" disabled={at === last} onClick={() => go(at + 1)} aria-label="Next Area">
+            <button type="button" className="btn-secondary min-w-11" disabled={at === last} onClick={() => go(at + 1)} aria-label="Next Area">
               <ChevronRight size={20} aria-hidden />
             </button>
           </div>

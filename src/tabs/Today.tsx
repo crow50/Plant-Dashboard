@@ -16,7 +16,7 @@ export default function Today() {
       {garden && !garden.hardinessZone && (
         <div className="card space-y-2 p-3">
           <p className="text-garden-100">Your Garden has no Hardiness Zone yet.</p>
-          <Link to="/garden" state={{ editGarden: true }} className="btn-primary inline-block">
+          <Link to="/garden" state={{ editGarden: true }} className="btn-primary">
             Set your zone
           </Link>
         </div>

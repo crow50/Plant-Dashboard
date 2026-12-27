@@ -132,7 +132,7 @@ export default function ImportBackup({ label = 'Import a backup' }: { label?: st
           onChange={event => void choose(event.target)}
         />
         <label
-          className="btn-secondary block w-full cursor-pointer text-center peer-focus-visible:ring-2 peer-focus-visible:ring-garden-300 peer-disabled:opacity-50"
+          className="btn-secondary flex w-full cursor-pointer peer-focus-visible:ring-2 peer-focus-visible:ring-garden-300 peer-disabled:opacity-50"
           htmlFor="import-backup"
         >
           {label}

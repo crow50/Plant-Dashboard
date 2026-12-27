@@ -67,7 +67,7 @@ function BuiltInGuidePage({ guide }: { guide: BuiltInGuide }) {
       <header className="space-y-2">
         <h1 className="text-2xl font-semibold text-white">{guide.name}</h1>
         <p className="text-sm text-garden-300">{guide.uses.map(words).join(' · ')}</p>
-        <Link to={`/plants/new?guide=${guide.id}`} className="btn-secondary inline-block">
+        <Link to={`/plants/new?guide=${guide.id}`} className="btn-secondary">
           Add a Plant
         </Link>
       </header>
