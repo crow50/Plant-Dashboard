@@ -41,6 +41,10 @@ sources:
     url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/garlic
     accessed: 2026-12-26
     note: N-propyl disulfide toxicity in dogs, cats, horses
+  - name: "NC State Extension Gardener Plant Toolbox, Allium sativum"
+    url: https://plants.ces.ncsu.edu/plants/allium-sativum/
+    accessed: 2026-12-26
+    note: "zones 4a to 9b; poisonous to humans (low); contact dermatitis; problem for cats, dogs and horses"
   - name: "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"
     url: https://mail.growables.org/informationVeg/documents/CompanionGuideUF.pdf
     accessed: 2026-12-26
@@ -119,5 +123,5 @@ reviews:
   core: null
   feeding: null
   companions: null
-revision: 2
+revision: 3
 revisedOn: 2026-12-26

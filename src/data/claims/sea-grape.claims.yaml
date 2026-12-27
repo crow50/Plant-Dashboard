@@ -1,0 +1,21 @@
+# Claims behind the sea-grape guide (issue #106), recorded 2026-12-26 from the fact-check batch 6.
+# Only values a source was read for are recorded. `quote` stays empty.
+guide: sea-grape
+region: { state: FL, zone: 9b }
+
+sources:
+  - id: ifas-sg
+    name: "UF/IFAS Gardening Solutions, Seagrape"
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/trees-and-shrubs/trees/seagrape/
+    publisher: UF/IFAS Extension
+    tier: region-extension
+    region: { state: FL }
+    accessed: 2026-12-26
+
+objects:
+  - { id: zones.min, kind: category, path: zones.min }
+  - { id: zones.max, kind: category, path: zones.max }
+
+claims:
+  - { source: ifas-sg, object: zones.min, value: 9a, evidence: "Natural range covers Central and South Florida coasts, USDA zones 9a to 11" }
+  - { source: ifas-sg, object: zones.max, value: "11", evidence: "USDA zones 9a to 11" }

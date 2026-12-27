@@ -1,0 +1,25 @@
+# Claims behind the sunn-hemp guide (issue #106), recorded 2026-12-26 from the fact-check batch 6.
+# Only values a source was read for are recorded. `quote` stays empty.
+guide: sunn-hemp
+region: { state: FL, zone: 9b }
+
+sources:
+  - id: ncsu-cj
+    name: "NC State Extension Gardener Plant Toolbox, Crotalaria juncea"
+    url: https://plants.ces.ncsu.edu/plants/crotalaria-juncea/
+    publisher: NC State Extension
+    tier: other-extension
+    region: { state: NC }
+    accessed: 2026-12-26
+
+objects:
+  - { id: zones.min, kind: category, path: zones.min }
+  - { id: zones.max, kind: category, path: zones.max }
+  - { id: spacing, kind: number, unit: inches, path: spacing }
+  - { id: toxicity.people.status, kind: category, path: toxicity.people.status }
+
+claims:
+  - { source: ncsu-cj, object: zones.min, value: 6a, evidence: "Listed zones 6a to 10b" }
+  - { source: ncsu-cj, object: zones.max, value: 10b, evidence: "Listed zones 6a to 10b" }
+  - { source: ncsu-cj, object: spacing, value: 6, evidence: "Planting space less than 12 inches" }
+  - { source: ncsu-cj, object: toxicity.people.status, value: reported, evidence: "Poisonous to humans, severity medium: large numbers of seeds can damage the liver, lungs, heart and nervous system; pyrrolizidine alkaloids" }

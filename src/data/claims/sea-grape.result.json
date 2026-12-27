@@ -1,0 +1,87 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "ifas-sg",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "zones.min",
+      "kind": "category",
+      "guideValue": "9a",
+      "merged": [],
+      "pick": "9a",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ifas-sg",
+          "value": "9a",
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "zones.max",
+      "kind": "category",
+      "guideValue": "11b",
+      "merged": [],
+      "pick": "11",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ifas-sg",
+          "value": "11",
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source",
+        "differs-from-guide"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "ifas-sg",
+        "name": "UF/IFAS Gardening Solutions, Seagrape",
+        "url": "https://gardeningsolutions.ifas.ufl.edu/plants/trees-and-shrubs/trees/seagrape/",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-26"
+      }
+    ],
+    "claims": [
+      {
+        "source": "ifas-sg",
+        "object": "zones.min",
+        "value": "9a",
+        "evidence": "Natural range covers Central and South Florida coasts, USDA zones 9a to 11"
+      },
+      {
+        "source": "ifas-sg",
+        "object": "zones.max",
+        "value": "11",
+        "evidence": "USDA zones 9a to 11"
+      }
+    ]
+  }
+}
