@@ -48,17 +48,11 @@ test.describe('on a phone', () => {
   });
 
   test('a guide opens on its description and a grid of facts, with its sections folded', async ({ page }) => {
-    const errors: string[] = [];
-    page.on('pageerror', e => errors.push(e.message));
     await page.goto('/');
     await page.getByRole('button', { name: 'Skip for now' }).click();
     await expect(page.getByRole('link', { name: 'Garden', exact: true })).toBeVisible(); // the garden is saved before we leave
     await page.goto('/guides/lychee');
-    try {
-      await expect(page.getByRole('heading', { level: 1, name: 'Lychee' })).toBeVisible();
-    } catch (error) {
-      throw new Error(`${error}\nTMPDIAG errors: ${errors.join(' | ')}\nTMPDIAG url: ${page.url()}\nTMPDIAG body: ${(await page.locator('body').innerText()).slice(0, 600)}`);
-    }
+    await expect(page.getByRole('heading', { level: 1, name: 'Lychee' })).toBeVisible();
 
     const grid = (await page.locator('dl').first().boundingBox())!;
     const text = (await page.getByText(/^An evergreen tree with clusters/).boundingBox())!;
