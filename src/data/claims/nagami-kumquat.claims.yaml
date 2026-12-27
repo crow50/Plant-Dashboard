@@ -1,0 +1,30 @@
+# Claims behind the nagami-kumquat guide (issue #106), recorded 2026-12-26 from the fact-check batch 5.
+# Only values a source was read for are recorded. `quote` stays empty.
+guide: nagami-kumquat
+region: { state: FL, zone: 9b }
+
+sources:
+  - id: ifas-citrus
+    name: "UF/IFAS Gardening Solutions, Citrus"
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/citrus/
+    publisher: UF/IFAS Extension
+    tier: region-extension
+    region: { state: FL }
+    accessed: 2026-12-26
+  - id: ifas-gulf
+    name: "UF/IFAS Extension Gulf County, Kumquat (2016)"
+    url: https://blogs.ifas.ufl.edu/gulfco/2016/07/05/the-forgotten-fruit-and-the-forgotten-coast/
+    publisher: UF/IFAS Extension
+    tier: region-extension
+    region: { state: FL }
+    accessed: 2026-12-26
+
+objects:
+  - { id: spacing, kind: number, unit: inches, path: spacing }
+  - { id: soilPh.min, kind: number, unit: pH, path: soilPh.min }
+  - { id: soilPh.max, kind: number, unit: pH, path: soilPh.max }
+
+claims:
+  - { source: ifas-citrus, object: spacing, value: 180, evidence: "Spacing should be a minimum of 15 feet between trees" }
+  - { source: ifas-gulf, object: soilPh.min, value: 6.0, evidence: "Maintain soil pH between 6.0 and 6.5" }
+  - { source: ifas-gulf, object: soilPh.max, value: 6.5, evidence: "Maintain soil pH between 6.0 and 6.5" }

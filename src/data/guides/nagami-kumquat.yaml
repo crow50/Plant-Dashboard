@@ -13,7 +13,7 @@ advisory: >-
   Check #71 note regarding citrus/HLB pressure in Florida. Citrus oils/seeds can irritate pets.
 
 sun: full-sun
-soilPh: { min: 6.0, max: 7.0 }
+soilPh: { min: 6.0, max: 6.5 }
 spacing: 180 # inches
 zones: { min: 8b, max: 11b }
 
@@ -86,5 +86,5 @@ reviews:
   core: null
   feeding: null
   companions: null
-revision: 2
+revision: 3
 revisedOn: 2026-12-26
