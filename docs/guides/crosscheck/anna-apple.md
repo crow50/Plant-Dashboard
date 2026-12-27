@@ -26,3 +26,19 @@ Records each claim, what the sources read said, and what changed. Revision: revi
 ## Not checked
 
 - The UF/IFAS apple page was not fetched in batch 1.
+
+## Fact-check batch 7 re-check (2026-12-27)
+
+Records each claim, what the sources read said, and what changed.
+
+| Claim | What the sources say | Result | Action |
+|---|---|---|---|
+| Chill hours: "Sub-200–300" in description | HS764 (= MG368, read 2026-12-27): 'Anna' has a chilling requirement of 250 to 300 hours | Corrected | Description changed to 250–300. |
+| Pollinizer: Dorsett Golden | HS764: 'Anna', 'Dorsett Golden' and 'TropicSweet' pollinize each other | Confirmed | Kept; the two neighbour entries now cite the read page. |
+| Zones 8a to 9b; spacing 180 in | HS764: no zones or spacing (it gives "Ocala and northward") | Not confirmed | Left as drafted. |
+| Pets reported (cyanogenic glycosides) | ASPCA apple (read 2026-12-27): "Toxic to Dogs, Toxic to Cats, Toxic to Horses"; cyanogenic glycosides | Confirmed | Kept; recorded as a claim. The ASPCA entry is Malus sylvestris, not M. domestica; noted. |
+| People none-found | No read source covers apple toxicity to people | Not confirmed | Left as drafted. |
+
+## Not checked
+
+- The Gardening Solutions fruit overview and the Nassau blog: not readable this pass (the Nassau URL returns a 404 page).

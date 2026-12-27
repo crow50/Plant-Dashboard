@@ -27,3 +27,19 @@ Records each claim, what the sources read said, and what changed. Revision: revi
 ## Not checked
 
 - Replace the UF citations for the PA note with a read source (MSK or drugs.com). Two extension-level sources are still needed.
+
+## Fact-check batch 7 re-check (2026-12-27)
+
+Records each claim, what the sources read said, and what changed.
+
+| Claim | What the sources say | Result | Action |
+|---|---|---|---|
+| People reported: pyrrolizidine alkaloids | ASPCA borage: toxic principles tannins and mucilage, no PA; UF Fall Herbs and Minnesota: no toxicity statement | Not confirmed by the read sources | Left as drafted. A source that names PA is still needed. |
+| Pets none-found | ASPCA borage (read 2026-12-27): "Toxic to Dogs, Toxic to Cats, Toxic to Horses" | Corrected | Pets set to reported for dogs, cats and horses; note added. |
+| Zones 3a to 10b; spacing 18 in | UF Fall Herbs: no zones or spacing for borage | Not confirmed | Left as drafted. |
+| Minnesota pollinator trial | Read 2026-12-27: preliminary; 3 plots of 4 day-neutral varieties; two seasons; no statistics | Consistent with the note | Kept. |
+| Strawberry yield (Griffiths-Lee 2020) | The DOI page returned 403 this pass, so the paper was not re-read | Not re-checked | Kept; flagged. |
+
+## Not checked
+
+- Griffiths-Lee 2020 (Ecological Entomology): HTTP 403 on the publisher page this pass.

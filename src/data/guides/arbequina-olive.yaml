@@ -40,6 +40,10 @@ sources:
     url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/olives/
     accessed: 2026-12-26
     note: "'Arbequina' from Spain most commonly tried cultivar in Florida"
+  - name: "UF/IFAS, Olives for Your Florida Landscape (ENH1254; read as PDF text)"
+    url: https://ask.ifas.ufl.edu/publication/EP515/pdf
+    accessed: 2026-12-27
+    note: "green fruit may be damaged at about 28 F; olives grow where winter temperatures do not drop below 12 F; Arbequina self-incompatible (cited in references)"
   - name: "Monrovia plant catalogue companion lists (nursery; read in search results, 2026-12-26)"
     url: https://www.monrovia.com/plant-catalog/plants/5474/arbequina-fruiting-olive/
     accessed: 2026-12-26
@@ -77,5 +81,5 @@ reviews:
   core: null
   feeding: null
   companions: null
-revision: 2
-revisedOn: 2026-12-26
+revision: 3
+revisedOn: 2026-12-27

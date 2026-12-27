@@ -1,8 +1,21 @@
-# Claims behind the american-persimmon guide (issue #106), from docs/guides/crosscheck/american-persimmon.md.
-# Only what a source that was read says is recorded.
+# Claims behind the american-persimmon guide (issue #106), recorded 2026-12-27 from the fact-check batch 7.
+# Only values a source was read for are recorded. `quote` stays empty.
 guide: american-persimmon
 region: { state: FL, zone: 9b }
+
 sources:
-  ext0: "UF/IFAS Extension Miami-Dade, Fruit Trees"
+  - id: uf-enh390
+    name: "UF/IFAS, Common Persimmon, Diospyros virginiana (ENH390; read as PDF text)"
+    url: https://ask.ifas.ufl.edu/publication/ST231/pdf
+    publisher: UF/IFAS Extension
+    tier: region-extension
+    region: { state: FL }
+    accessed: 2026-12-27
+
+objects:
+  - { id: zones.min, kind: category, path: zones.min }
+  - { id: zones.max, kind: category, path: zones.max }
+
 claims:
-  sun: { ext0: "full-sun" }
+  - { source: uf-enh390, object: zones.min, value: 4b, evidence: "Fact box: USDA hardiness zones 4B through 9B (the introduction says 4 through 8a)" }
+  - { source: uf-enh390, object: zones.max, value: 9b, evidence: "Fact box: USDA hardiness zones 4B through 9B" }

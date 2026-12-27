@@ -33,7 +33,11 @@ toxicity:
     status: reported
     note: >-
       Contains trace pyrrolizidine alkaloids; limit to occasional garnish use rather than heavy internal consumption, and wear gloves if bristles irritate skin.
-  pets: { status: none-found }
+  pets:
+    status: reported
+    animals: [dogs, cats, horses]
+    note: >-
+      Toxic to dogs, cats and horses. Tannins and mucilage can cause vomiting, diarrhea and skin irritation (ASPCA).
 
 sources:
   - name: UF/IFAS Extension, Fall Herbs
@@ -59,6 +63,10 @@ sources:
     accessed: 2026-12-26
     tier: low
     note: "companion sentence: tomatoes, cabbage, strawberries and squash (read 2026-12-26, pass 1)"
+  - name: "ASPCA Animal Poison Control, Borage (toxic and non-toxic plants)"
+    url: https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/borage
+    accessed: 2026-12-27
+    note: "toxic to dogs, cats and horses; toxic principles tannins and mucilage; clinical signs vomiting, diarrhea, dermatitis"
 
 companions:
   - guideId: strawberry
@@ -95,5 +103,5 @@ reviews:
   core: null
   feeding: null
   companions: null
-revision: 2
-revisedOn: 2026-12-26
+revision: 3
+revisedOn: 2026-12-27

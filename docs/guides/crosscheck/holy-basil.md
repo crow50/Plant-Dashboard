@@ -25,3 +25,18 @@ Records each claim, what the sources read said, and what changed. Revision: revi
 ## Not checked
 
 - Every field value: no source read states it for holy basil.
+
+## Fact-check batch 7 re-check (2026-12-27)
+
+Records each claim, what the sources read said, and what changed.
+
+| Claim | What the sources say | Result | Action |
+|---|---|---|---|
+| People none-found | FHI 2023 risk assessment (read 2026-12-27 as PDF text): reproductive toxicity "the most critical adverse effect"; precaution for pregnant women and people wanting to become parents; avoid during lactation and for children. MSD Manual: "probably safe" for most people, but "might not be safe" when pregnant | Corrected | People set to reported, with a note that cites the risk assessment. |
+| Pets none-found | ASPCA holy basil URL: list template, no entry. No read source covers holy basil in dogs or cats (the ASPCA sweet-basil entry is a different species, not used) | Not confirmed | Left as drafted. |
+| Grows 3 ft, loves heat, reseeds freely | UF Orange County blog (read 2026-12-27): "a sturdy three foot high bush that loves heat and reseeds freely" | Confirmed | Kept. |
+| Zones 9b to 11b; spacing 24 in | UF blog: neither stated | Not confirmed | Left as drafted. |
+
+## Not checked
+
+- Companion claims (basil with tomato, pepper): not re-read this pass.

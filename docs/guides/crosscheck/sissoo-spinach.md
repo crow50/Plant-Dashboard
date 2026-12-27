@@ -25,3 +25,18 @@ Records each claim, what the sources read said, and what changed. Revision: revi
 ## Not checked
 
 - Every field value: no source read states it for Alternanthera sissoo.
+
+## Fact-check batch 7 re-check (2026-12-27)
+
+Records each claim, what the sources read said, and what changed.
+
+| Claim | What the sources say | Result | Action |
+|---|---|---|---|
+| Identity: "Sissoo spinach (Brazilian spinach)" | The guide's source (Manatee Garden Bench PDF, January 2025) is over the 10 MB fetch limit and was not read. UF Gardening Solutions "Tropical Spinaches" covers Gynura species only. A UC ANR search result names Brazilian spinach as Alternanthera sissoo; the UC page returned 403 and was not read | Open | No claims recorded: the read page is about another genus. Flagged for EJ: which plant this guide is. |
+| Zones 9b to 11b | Gardening Solutions (Gynura species): "grow best in zones 9-11" | Different plant | Not recorded. |
+| Spacing 18 in | Gardening Solutions (Gynura species): "18 to 24 inches apart" | Different plant | Not recorded. |
+| Cold kills the plant | Gardening Solutions (Gynura species): "Cold temperatures will kill these tender plants." | Different plant | Not recorded. |
+
+## Not checked
+
+- The Garden Bench newsletter (the guide's own source): not readable by the fetch tool.

@@ -25,3 +25,18 @@ Records each claim, what the sources read said, and what changed. Revision: revi
 ## Not checked
 
 - Every field value: no source read states it.
+
+## Fact-check batch 7 re-check (2026-12-27)
+
+Records each claim, what the sources read said, and what changed.
+
+| Claim | What the sources say | Result | Action |
+|---|---|---|---|
+| Invasive status: "predicted to be invasive and not recommended by IFAS" (2021 review) | Known only second-hand (a Little River Cooperative page). ENH1354 (EP618, UF/IFAS Edible Ornamental Landscaping Guide for North-Central Florida, read as PDF text 2026-12-27) has no moringa entry in its text | Not confirmed | Not written into the guide. Open for EJ: check the UF/IFAS listing for moringa before any sign-off. |
+| Zones 9a to 11b; spacing 120 in | No read UF page gives moringa zones or spacing (the Miami-Dade fruit-trees table has no moringa); vendor pages (8 ft; one plant per 5 ft) are not read sources | Not confirmed | Left as drafted. |
+| Frost kills top growth, resprouts | Not in a read UF page | Not checked | Left as drafted. |
+| Companion and bad-neighbour list | Search results only (South Africa, Nigeria, Zimbabwe, groundnut, allelopathy studies) | Not read | Left, weak. |
+
+## Not checked
+
+- The moringa intercropping studies: search results only; the full texts were not read.

@@ -6,12 +6,12 @@
     }
   },
   "activity": {
-    "plantdash:extraction-src-uf-ifas-extension-miami-dade-fruit-trees": {
-      "prov:endTime": "2026-12-26T00:00:00+00:00",
+    "plantdash:extraction-src-uf-ifas-common-persimmon-diospyros-virginiana-enh390-read-as-pdf-text": {
+      "prov:endTime": "2026-12-27T00:00:00+00:00",
       "prov:type": "plantdash:Extraction"
     },
-    "plantdash:retrieval-src-uf-ifas-extension-miami-dade-fruit-trees": {
-      "prov:endTime": "2026-12-26T00:00:00+00:00",
+    "plantdash:retrieval-src-uf-ifas-common-persimmon-diospyros-virginiana-enh390-read-as-pdf-text": {
+      "prov:endTime": "2026-12-27T00:00:00+00:00",
       "prov:type": "plantdash:Retrieval"
     },
     "plantdash:truth-finding-run": {
@@ -40,13 +40,20 @@
     }
   },
   "entity": {
-    "plantdash:claim-ext0--sun": {
-      "plantdash:field": "sun",
-      "plantdash:value": "\"full-sun\"",
+    "plantdash:claim-uf-enh390--zones-max": {
+      "plantdash:evidence": "Fact box: USDA hardiness zones 4B through 9B",
+      "plantdash:field": "zones.max",
+      "plantdash:value": "\"9b\"",
       "prov:type": "plantdash:Claim"
     },
-    "plantdash:resolved-sun": {
-      "plantdash:field": "sun",
+    "plantdash:claim-uf-enh390--zones-min": {
+      "plantdash:evidence": "Fact box: USDA hardiness zones 4B through 9B (the introduction says 4 through 8a)",
+      "plantdash:field": "zones.min",
+      "plantdash:value": "\"4b\"",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:resolved-zones-max": {
+      "plantdash:field": "zones.max",
       "plantdash:flags": "single-source",
       "plantdash:spread": {
         "$": "1",
@@ -56,11 +63,26 @@
         "$": "1",
         "type": "xsd:int"
       },
-      "plantdash:value": "\"full-sun\"",
-      "plantdash:voterWeights": "{\"ext0\": 1}",
+      "plantdash:value": "\"9b\"",
+      "plantdash:voterWeights": "{\"uf-enh390\": 1}",
       "prov:type": "plantdash:ResolvedValue"
     },
-    "plantdash:source-weight-ext0": {
+    "plantdash:resolved-zones-min": {
+      "plantdash:field": "zones.min",
+      "plantdash:flags": "single-source",
+      "plantdash:spread": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "\"4b\"",
+      "plantdash:voterWeights": "{\"uf-enh390\": 1}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:source-weight-uf-enh390": {
       "plantdash:prior": {
         "$": "1",
         "type": "xsd:int"
@@ -75,13 +97,13 @@
       },
       "prov:type": "plantdash:SourceWeight"
     },
-    "plantdash:src-uf-ifas-extension-miami-dade-fruit-trees": {
+    "plantdash:src-uf-ifas-common-persimmon-diospyros-virginiana-enh390-read-as-pdf-text": {
       "plantdash:region": "FL",
       "plantdash:tier": "region-extension",
-      "prov:label": "UF/IFAS Extension Miami-Dade, Fruit Trees",
+      "prov:label": "UF/IFAS, Common Persimmon, Diospyros virginiana (ENH390; read as PDF text)",
       "prov:type": "schema:WebPage",
       "schema:publisher": "UF/IFAS Extension",
-      "schema:url": "https://sfyl.ifas.ufl.edu/miami-dade/landscapes--gardening/fruit-trees/"
+      "schema:url": "https://ask.ifas.ufl.edu/publication/ST231/pdf"
     }
   },
   "prefix": {
@@ -89,59 +111,84 @@
     "schema": "https://schema.org/"
   },
   "used": {
+    "_:id10": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-uf-enh390--zones-min"
+    },
+    "_:id11": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-uf-enh390--zones-max"
+    },
     "_:id2": {
-      "prov:activity": "plantdash:retrieval-src-uf-ifas-extension-miami-dade-fruit-trees",
-      "prov:entity": "plantdash:src-uf-ifas-extension-miami-dade-fruit-trees",
+      "prov:activity": "plantdash:retrieval-src-uf-ifas-common-persimmon-diospyros-virginiana-enh390-read-as-pdf-text",
+      "prov:entity": "plantdash:src-uf-ifas-common-persimmon-diospyros-virginiana-enh390-read-as-pdf-text",
       "prov:type": "plantdash:read"
     },
     "_:id3": {
-      "prov:activity": "plantdash:extraction-src-uf-ifas-extension-miami-dade-fruit-trees",
-      "prov:entity": "plantdash:src-uf-ifas-extension-miami-dade-fruit-trees"
-    },
-    "_:id8": {
-      "prov:activity": "plantdash:truth-finding-run",
-      "prov:entity": "plantdash:claim-ext0--sun"
+      "prov:activity": "plantdash:extraction-src-uf-ifas-common-persimmon-diospyros-virginiana-enh390-read-as-pdf-text",
+      "prov:entity": "plantdash:src-uf-ifas-common-persimmon-diospyros-virginiana-enh390-read-as-pdf-text"
     }
   },
   "wasAssociatedWith": {
     "_:id4": {
-      "prov:activity": "plantdash:extraction-src-uf-ifas-extension-miami-dade-fruit-trees",
+      "prov:activity": "plantdash:extraction-src-uf-ifas-common-persimmon-diospyros-virginiana-enh390-read-as-pdf-text",
       "prov:agent": "plantdash:drafting-agent"
     },
-    "_:id7": {
+    "_:id9": {
       "prov:activity": "plantdash:truth-finding-run",
       "prov:agent": "plantdash:truth-finding-script"
     }
   },
   "wasAttributedTo": {
-    "_:id10": {
+    "_:id13": {
       "prov:agent": "plantdash:truth-finding-script",
-      "prov:entity": "plantdash:resolved-sun"
+      "prov:entity": "plantdash:resolved-zones-min"
+    },
+    "_:id16": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-zones-max"
     }
   },
   "wasDerivedFrom": {
-    "_:id11": {
+    "_:id14": {
       "prov:activity": "plantdash:truth-finding-run",
-      "prov:generatedEntity": "plantdash:resolved-sun",
-      "prov:usedEntity": "plantdash:claim-ext0--sun"
+      "prov:generatedEntity": "plantdash:resolved-zones-min",
+      "prov:usedEntity": "plantdash:claim-uf-enh390--zones-min"
+    },
+    "_:id17": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-zones-max",
+      "prov:usedEntity": "plantdash:claim-uf-enh390--zones-max"
     },
     "_:id5": {
-      "prov:generatedEntity": "plantdash:claim-ext0--sun",
-      "prov:usedEntity": "plantdash:src-uf-ifas-extension-miami-dade-fruit-trees"
+      "prov:generatedEntity": "plantdash:claim-uf-enh390--zones-min",
+      "prov:usedEntity": "plantdash:src-uf-ifas-common-persimmon-diospyros-virginiana-enh390-read-as-pdf-text"
+    },
+    "_:id7": {
+      "prov:generatedEntity": "plantdash:claim-uf-enh390--zones-max",
+      "prov:usedEntity": "plantdash:src-uf-ifas-common-persimmon-diospyros-virginiana-enh390-read-as-pdf-text"
     }
   },
   "wasGeneratedBy": {
     "_:id12": {
       "prov:activity": "plantdash:truth-finding-run",
-      "prov:entity": "plantdash:source-weight-ext0"
+      "prov:entity": "plantdash:resolved-zones-min"
+    },
+    "_:id15": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-zones-max"
+    },
+    "_:id18": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:source-weight-uf-enh390"
     },
     "_:id6": {
-      "prov:activity": "plantdash:extraction-src-uf-ifas-extension-miami-dade-fruit-trees",
-      "prov:entity": "plantdash:claim-ext0--sun"
+      "prov:activity": "plantdash:extraction-src-uf-ifas-common-persimmon-diospyros-virginiana-enh390-read-as-pdf-text",
+      "prov:entity": "plantdash:claim-uf-enh390--zones-min"
     },
-    "_:id9": {
-      "prov:activity": "plantdash:truth-finding-run",
-      "prov:entity": "plantdash:resolved-sun"
+    "_:id8": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-common-persimmon-diospyros-virginiana-enh390-read-as-pdf-text",
+      "prov:entity": "plantdash:claim-uf-enh390--zones-max"
     }
   }
 }
