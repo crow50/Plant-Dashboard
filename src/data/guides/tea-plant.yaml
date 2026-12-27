@@ -15,7 +15,7 @@ advisory: >-
 sun: partial-shade
 soilPh: { min: 5.0, max: 6.0 }
 spacing: 48 # inches
-zones: { min: 7a, max: 9b }
+zones: { min: 6a, max: 9b }
 
 plantingWindows:
   - zones: { min: 8a, max: 9b }
@@ -44,7 +44,7 @@ sources:
   - name: NC State Extension, Camellia sinensis
     url: https://plants.ces.ncsu.edu/plants/camellia-sinensis/
     accessed: 2026-12-26
-    note: cultural overview and acidic partial-shade habitat
+    note: "cultural overview; USDA zones 6a to 9b listed; soil acid (below 6.0); full sun or partial shade (read 2026-12-27)"
   - name: "Intercropping cover crops for a vital ecosystem service: a review of the biocontrol of insect pests in tea agroecosystems (PMC10304037)"
     url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10304037
     accessed: 2026-12-26
@@ -86,5 +86,5 @@ reviews:
   core: null
   feeding: null
   companions: null
-revision: 2
-revisedOn: 2026-12-26
+revision: 3
+revisedOn: 2026-12-27

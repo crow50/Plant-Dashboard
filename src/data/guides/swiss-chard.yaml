@@ -8,7 +8,7 @@ uses: [vegetable, ornamental]
 description: >-
   Colorful, cut-and-come-again cool-season green lasting longer into spring than standard spinach.
 careNotes: >-
-  Direct-sow or transplant Oct–Feb in full sun to light afternoon shade in rich well-drained soil.
+  Direct-sow or transplant Sep–May in full sun to light afternoon shade in rich well-drained soil.
 advisory: >-
   Contains oxalates like spinach; rotate with other crops in nematode-prone sandy beds.
 
@@ -20,10 +20,10 @@ zones: { min: 6a, max: 10b }
 plantingWindows:
   - zones: { min: 9a, max: 9b }
     method: seed
-    months: { from: 10, to: 2 }
+    months: { from: 9, to: 5 }
   - zones: { min: 9a, max: 9b }
     method: transplant
-    months: { from: 10, to: 2 }
+    months: { from: 9, to: 5 }
 
 tasks:
   water: { everyDays: 4 }
@@ -44,6 +44,14 @@ sources:
     url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/
     accessed: 2026-12-26
     note: Florida cool-season greens context
+  - name: "UF/IFAS Gardening Solutions, Swiss Chard (read 2026-12-27)"
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/swiss-chard/
+    accessed: 2026-12-27
+    note: "North and Central Florida: plant from September to May; South Florida September to March; spacing 6 to 12 inches apart in rows"
+  - name: "UF/IFAS Florida Fresh, Swiss Chard (plant details, modified 2020)"
+    url: https://floridafresh.ifas.ufl.edu/PlantDetails/Details/37
+    accessed: 2026-12-27
+    note: "planting dates Sept-May (N. FL), Sept-May (C. FL), Sept-Mar (S. FL); plant spacing 6-12 inches"
   - name: "Epic Gardening (blog), 15 Companion Plants to Grow with Chard"
     url: https://www.epicgardening.com/chard-companion-plants/
     accessed: 2026-12-26
@@ -162,5 +170,5 @@ reviews:
   core: null
   feeding: null
   companions: null
-revision: 2
-revisedOn: 2026-12-26
+revision: 3
+revisedOn: 2026-12-27

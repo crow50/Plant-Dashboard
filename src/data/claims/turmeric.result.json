@@ -1,0 +1,61 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "uf-gardening-solutions",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "spacing",
+      "kind": "number",
+      "unit": "inches",
+      "guideValue": 15,
+      "merged": [],
+      "pick": 15,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "uf-gardening-solutions",
+          "value": 15,
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "uf-gardening-solutions",
+        "name": "UF/IFAS Gardening Solutions, Turmeric (read 2026-12-27)",
+        "url": "https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/turmeric/",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-27"
+      }
+    ],
+    "claims": [
+      {
+        "source": "uf-gardening-solutions",
+        "object": "spacing",
+        "value": 15,
+        "evidence": "Space them 15 inches in the row and 15 inches between the row"
+      }
+    ]
+  }
+}

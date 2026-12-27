@@ -1,0 +1,21 @@
+# Claims behind the tea-plant guide (issue #106), recorded 2026-12-27 from the fact-check batch 8.
+# Only values a source was read for are recorded. `quote` stays empty.
+guide: tea-plant
+region: { state: FL, zone: 9b }
+
+sources:
+  - id: ncsu-camellia
+    name: "NC State Extension Gardener Plant Toolbox, Camellia sinensis"
+    url: https://plants.ces.ncsu.edu/plants/camellia-sinensis/
+    publisher: NC State Extension
+    tier: other-extension
+    region: { state: NC }
+    accessed: 2026-12-27
+
+objects:
+  - { id: zones.min, kind: category, path: zones.min }
+  - { id: zones.max, kind: category, path: zones.max }
+
+claims:
+  - { source: ncsu-camellia, object: zones.min, value: 6a, evidence: "USDA Plant Hardiness Zone: 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b; var. sinensis hardy into USDA Zone 6" }
+  - { source: ncsu-camellia, object: zones.max, value: 9b, evidence: "USDA Plant Hardiness Zone: 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b" }

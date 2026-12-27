@@ -1,0 +1,60 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "uf-hs727",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "lifecycle",
+      "kind": "category",
+      "guideValue": "annual",
+      "merged": [],
+      "pick": "annual",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "uf-hs727",
+          "value": "annual",
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "uf-hs727",
+        "name": "UF/IFAS, Chapter 11 Legume Production (HS727 / CV125)",
+        "url": "https://ask.ifas.ufl.edu/publication/CV125/pdf",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-27"
+      }
+    ],
+    "claims": [
+      {
+        "source": "uf-hs727",
+        "object": "lifecycle",
+        "value": "annual",
+        "evidence": "Cultivar table: Winged bean, goa bean listed with life cycle Annual"
+      }
+    ]
+  }
+}
