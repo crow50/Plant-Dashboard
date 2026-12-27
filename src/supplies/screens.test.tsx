@@ -10,6 +10,7 @@ import { openGardenStore, type GardenStore } from '../db/store';
 // The service worker's registration module only exists inside a build.
 vi.mock('../pwa/update', () => ({
   updateReady: { useValue: () => false },
+  reloading: { useValue: () => 'idle' },
   reloadIntoNewest: async () => {},
 }));
 
