@@ -2,7 +2,7 @@
 # Category: Herbs
 # Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
 name: Culantro
-lifecycle: perennial
+lifecycle: biennial
 layer: herbaceous
 uses: [herb]
 description: >-
@@ -39,6 +39,10 @@ sources:
     url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/culantro/
     accessed: 2026-12-26
     note: shade preference, 3-wk germination, moist well-drained soil, outer-leaf harvest
+  - name: "UF/IFAS Nassau County, Fact sheet: Culantro (2017; updated 2022)"
+    url: https://blogs.ifas.ufl.edu/nassauco/2017/05/28/fact-sheet-culantro
+    accessed: 2026-12-27
+    note: "biennial herb; thrives in well-watered shade; a summer substitute for cilantro; no zones or spacing"
   - name: "Waman, Bohra, Maheswarappa, Jerard and Sumitha, Culantro (Eryngium foetidum) as an intercrop in arecanut, Andaman Islands (read in search results)"
     url: https://epubs.icar.org.in/index.php/IJAgS/article/download/107357/49070/347816
     accessed: 2026-12-26
@@ -57,5 +61,5 @@ reviews:
   core: null
   feeding: null
   companions: null
-revision: 2
-revisedOn: 2026-12-26
+revision: 3
+revisedOn: 2026-12-27

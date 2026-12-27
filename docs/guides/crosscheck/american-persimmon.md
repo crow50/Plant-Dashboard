@@ -28,3 +28,19 @@ Records each claim, what the sources read said, and what changed. Revision: revi
 ## Not checked
 
 - ST231 (the UF/IFAS persimmon PDF) could not be read as text on 2026-12-26; it is the likely source for zones and was not checked.
+
+## Fact-check batch 7 re-check (2026-12-27)
+
+Records each claim, what the sources read said, and what changed.
+
+| Claim | What the sources say | Result | Action |
+|---|---|---|---|
+| Zones 5a to 9b | ENH390 (UF/IFAS, read as PDF text 2026-12-27): fact box "USDA hardiness zones: 4B through 9B"; its introduction says "4 through 8a" | Corrected | Minimum changed to 4b (revision 2). The sheet disagrees with itself; the fact box is taken. |
+| Spacing 240 in | ENH390: no spacing; Miami-Dade table: none | Not confirmed | Left as drafted. |
+| Toxicity, people and pets: none-found | ENH390: no toxicity statement; ASPCA persimmon URL returns the list template with no entry | Not confirmed | Left as drafted. |
+| ENH390 added as a source | Read 2026-12-27 | Source | Added to the guide's sources. |
+
+## Not checked
+
+- Spacing 240 in: no read source gives a planting distance.
+- Toxicity: no read source covers persimmon.

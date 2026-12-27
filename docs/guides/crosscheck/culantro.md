@@ -26,3 +26,19 @@ Records each claim, what the sources read said, and what changed. Revision: revi
 ## Not checked
 
 - Zones, spacing and the none-found toxicity values have no source read.
+
+## Fact-check batch 7 re-check (2026-12-27)
+
+Records each claim, what the sources read said, and what changed.
+
+| Claim | What the sources say | Result | Action |
+|---|---|---|---|
+| Lifecycle: perennial | Gardening Solutions and Nassau County blog (both read 2026-12-27): "biennial herb" | Corrected | Changed to biennial (revision 3). Wikipedia says perennial; it is not a read source for this guide. |
+| Sun: full-shade | Gardening Solutions: "does best in a shady area"; Nassau: "thrives under well-watered, shady conditions" | Partly confirmed | Kept full-shade; the sources say shade, not full shade. Flagged for EJ. |
+| Germination about 3 weeks | Gardening Solutions: "about three weeks for seeds to germinate" | Confirmed | Kept. |
+| Zones 9b to 11b; spacing 8 in | Neither page gives zones or spacing | Not confirmed | Left as drafted. |
+| Toxicity none-found | Neither page gives a toxicity statement | Not confirmed | Left as drafted. |
+
+## Not checked
+
+- Areca-palm intercrop (Andaman trial): search result only, not re-read this pass.

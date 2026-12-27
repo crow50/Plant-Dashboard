@@ -3,7 +3,7 @@
   "converged": true,
   "sources": [
     {
-      "id": "ext0",
+      "id": "uf-enh390",
       "tier": 1,
       "regionFit": 1,
       "prior": 1,
@@ -14,17 +14,37 @@
   ],
   "objects": [
     {
-      "id": "sun",
+      "id": "zones.min",
       "kind": "category",
-      "guideValue": "full-sun",
+      "guideValue": "4b",
       "merged": [],
-      "pick": "full-sun",
+      "pick": "4b",
       "support": 1,
       "spread": 1,
       "voters": [
         {
-          "source": "ext0",
-          "value": "full-sun",
+          "source": "uf-enh390",
+          "value": "4b",
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "zones.max",
+      "kind": "category",
+      "guideValue": "9b",
+      "merged": [],
+      "pick": "9b",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "uf-enh390",
+          "value": "9b",
           "weight": 1,
           "agrees": true
         }
@@ -37,22 +57,29 @@
   "input": {
     "sources": [
       {
-        "id": "ext0",
-        "name": "UF/IFAS Extension Miami-Dade, Fruit Trees",
-        "url": "https://sfyl.ifas.ufl.edu/miami-dade/landscapes--gardening/fruit-trees/",
+        "id": "uf-enh390",
+        "name": "UF/IFAS, Common Persimmon, Diospyros virginiana (ENH390; read as PDF text)",
+        "url": "https://ask.ifas.ufl.edu/publication/ST231/pdf",
         "publisher": "UF/IFAS Extension",
         "tier": "region-extension",
         "region": {
           "state": "FL"
         },
-        "accessed": "2026-12-26"
+        "accessed": "2026-12-27"
       }
     ],
     "claims": [
       {
-        "source": "ext0",
-        "object": "sun",
-        "value": "full-sun"
+        "source": "uf-enh390",
+        "object": "zones.min",
+        "value": "4b",
+        "evidence": "Fact box: USDA hardiness zones 4B through 9B (the introduction says 4 through 8a)"
+      },
+      {
+        "source": "uf-enh390",
+        "object": "zones.max",
+        "value": "9b",
+        "evidence": "Fact box: USDA hardiness zones 4B through 9B"
       }
     ]
   }

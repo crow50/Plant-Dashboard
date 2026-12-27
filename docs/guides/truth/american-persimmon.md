@@ -3,21 +3,28 @@
 Made by `npm run truth -- american-persimmon` from `src/data/claims/american-persimmon.claims.yaml` and `src/data/claims/truth.config.yaml`. Do not edit it by hand: run it again.
 It tells the reviewer where the sources disagree. It never sets a stamp, and a flagged field does not block one (issue #106).
 
-1 fields, 1 flagged. Settled after 2 rounds.
+2 fields, 2 flagged. Settled after 2 rounds.
 
 ## Fields
 
 | Field | Guide | Pick | Support | Agree | Differ | Flags |
 |---|---|---|---|---|---|---|
-| sun | full-sun | full-sun | 100% | ext0 |  | only one source |
+| zones.min | 4b | 4b | 100% | uf-enh390 |  | only one source |
+| zones.max | 9b | 9b | 100% | uf-enh390 |  | only one source |
 
 ## Flagged fields, for the reviewer first
 
-### sun
+### zones.min
 
-Guide: full-sun. Pick: full-sun. only one source.
+Guide: 4b. Pick: 4b. only one source.
 
-- **UF/IFAS Extension Miami-Dade, Fruit Trees** says full-sun, weight 1.
+- **UF/IFAS, Common Persimmon, Diospyros virginiana (ENH390; read as PDF text)** says 4b, weight 1. Fact box: USDA hardiness zones 4B through 9B (the introduction says 4 through 8a).
+
+### zones.max
+
+Guide: 9b. Pick: 9b. only one source.
+
+- **UF/IFAS, Common Persimmon, Diospyros virginiana (ENH390; read as PDF text)** says 9b, weight 1. Fact box: USDA hardiness zones 4B through 9B.
 
 ## Sources after the run
 
@@ -25,7 +32,7 @@ A source that keeps landing away from the picks loses weight; one that speaks to
 
 | Source | Tier | Region fit | Prior | Reliability | Weight | Fields counted |
 |---|---|---|---|---|---|---|
-| UF/IFAS Extension Miami-Dade, Fruit Trees | 1 | 1 | 1 | 1 | 1 | 0 |
+| UF/IFAS, Common Persimmon, Diospyros virginiana (ENH390; read as PDF text) | 1 | 1 | 1 | 1 | 1 | 0 |
 
 ## How to read it
 

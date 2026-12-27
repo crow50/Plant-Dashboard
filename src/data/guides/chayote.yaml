@@ -40,10 +40,14 @@ sources:
     url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/chayote/
     accessed: 2026-12-26
     note: "entire-fruit planting, 'Florida Green'/'Monticello White', trellis, fertilization, 2–3 yr peak"
+  - name: "UF/IFAS, Chayote, A Potential Vegetable Crop for Florida (HS1454; read as PDF text)"
+    url: https://ask.ifas.ufl.edu/publication/HS1454/pdf
+    accessed: 2026-12-27
+    note: "frost-sensitive perennial; fruit planted in hills 12 feet apart with the shoot end sloping down; trellis about 6 feet; no zone numbers"
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
-revisedOn: 2026-12-26
+revision: 2
+revisedOn: 2026-12-27

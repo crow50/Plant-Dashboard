@@ -1,0 +1,19 @@
+# Claims behind the borage guide (issue #106), recorded 2026-12-27 from the fact-check batch 7.
+# Only values a source was read for are recorded. `quote` stays empty.
+guide: borage
+region: { state: FL, zone: 9b }
+
+sources:
+  - id: aspca-borage
+    name: "ASPCA Animal Poison Control, Borage (toxic and non-toxic plants)"
+    url: https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/borage
+    publisher: ASPCA
+    tier: garden-or-database
+    region: { state: US }
+    accessed: 2026-12-27
+
+objects:
+  - { id: toxicity.pets.status, kind: category, path: toxicity.pets.status }
+
+claims:
+  - { source: aspca-borage, object: toxicity.pets.status, value: reported, evidence: "Toxic to Dogs, Toxic to Cats, Toxic to Horses; toxic principles tannins and mucilage; clinical signs vomiting, diarrhea, dermatitis" }

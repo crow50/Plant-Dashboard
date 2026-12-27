@@ -1,0 +1,90 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "uf-gardening-solutions",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 1
+    },
+    {
+      "id": "uf-nassau-blog",
+      "tier": 0.3,
+      "regionFit": 1,
+      "prior": 0.3,
+      "reliability": 1,
+      "weight": 0.3,
+      "counted": 1
+    }
+  ],
+  "objects": [
+    {
+      "id": "lifecycle",
+      "kind": "category",
+      "guideValue": "biennial",
+      "merged": [],
+      "pick": "biennial",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "uf-gardening-solutions",
+          "value": "biennial",
+          "weight": 1,
+          "agrees": true
+        },
+        {
+          "source": "uf-nassau-blog",
+          "value": "biennial",
+          "weight": 0.3,
+          "agrees": true
+        }
+      ],
+      "flags": []
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "uf-gardening-solutions",
+        "name": "UF/IFAS Gardening Solutions, Culantro",
+        "url": "https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/culantro/",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-27"
+      },
+      {
+        "id": "uf-nassau-blog",
+        "name": "UF/IFAS Nassau County, Fact sheet: Culantro (2017; updated 2022)",
+        "url": "https://blogs.ifas.ufl.edu/nassauco/2017/05/28/fact-sheet-culantro",
+        "publisher": "UF/IFAS Extension Nassau County (blog)",
+        "tier": "other",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-27"
+      }
+    ],
+    "claims": [
+      {
+        "source": "uf-gardening-solutions",
+        "object": "lifecycle",
+        "value": "biennial",
+        "evidence": "Culantro is a biennial herb commonly grown in the Caribbean and Central America"
+      },
+      {
+        "source": "uf-nassau-blog",
+        "object": "lifecycle",
+        "value": "biennial",
+        "evidence": "Culantro is a biennial herb grown throughout the Caribbean and Central America"
+      }
+    ]
+  }
+}

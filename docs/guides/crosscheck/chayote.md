@@ -28,3 +28,20 @@ Records each claim, what the sources read said, and what changed. Revision: revi
 ## Not checked
 
 - HS1454 (UF/IFAS chayote publication) needs a read to check zones and spacing.
+
+## Fact-check batch 7 re-check (2026-12-27)
+
+Records each claim, what the sources read said, and what changed.
+
+| Claim | What the sources say | Result | Action |
+|---|---|---|---|
+| Zones 9a to 11b | HS1454 (read as PDF text 2026-12-27) and Gardening Solutions: no zone numbers | Not confirmed | Left as drafted. |
+| Spacing 72 in | HS1454: fruit planted "in hills spaced 12 feet apart"; Gardening Solutions: none | Different measure | Left as drafted. Hill spacing is not plant spacing; flagged for EJ. |
+| Perennial | HS1454: "chayote grows as a perennial plant" | Confirmed | Kept. |
+| Planting window seed Feb to Apr (9a to 9b) | Gardening Solutions: "Sow chayote in the early spring anywhere in the state"; HS1454: early spring in north and central Florida | Consistent | Kept. |
+| Frost: cover fruit in north Florida | Gardening Solutions: covering the fruit completely protects the bud from cool weather in North Florida | Consistent | Kept. |
+| Toxicity none-found | ASPCA chayote URL: list template, no entry | Not confirmed | Left as drafted. |
+
+## Not checked
+
+- HS1454 gives no zones, so the 9a to 11b range has no read support.
