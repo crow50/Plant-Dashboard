@@ -1,7 +1,11 @@
 // What truth finding wants looked at before a section is signed off (issue #106). It never blocks a stamp.
+// Each flagged fact carries a small marker; tapping it opens why, and what each source said, right under the fact.
+import { TriangleAlert } from 'lucide-react';
+import { useId, useState } from 'react';
 import { guideChecks } from 'virtual:guide-checks';
 import type { Check, ReviewSection } from '../guides/truth/review';
 import { guideById, words } from './guides';
+import { checksFor, placed, type Shown } from './sourceChecks';
 
 const LABELS: Record<string, string> = {
   spacing: 'Spacing (inches)',
@@ -44,35 +48,89 @@ function why({ flags, field, guide, pick, said }: Check): string {
   return parts.filter(Boolean).join(' ');
 }
 
-export default function SourceCheck({ guideId, section }: { guideId: string; section: ReviewSection }) {
-  const review = guideChecks[guideId];
-  const checks = review?.checks[section] ?? [];
-  if (checks.length === 0) {
-    // Companions are compared from the guides themselves; the rest only where claims were recorded.
-    if (section === 'companions') return null;
-    return (
-      <p className="text-sm text-garden-300">
-        {review?.compared ? 'Source check: nothing flagged here.' : 'Source check: no claims recorded for this guide yet.'}
-      </p>
-    );
-  }
+function Detail({ check }: { check: Check }) {
   return (
-    <section className="space-y-2 rounded-lg border border-amber-400/60 p-3 text-sm text-garden-100" aria-label="Source check">
-      <h3 className="font-semibold text-amber-200">Source check: {checks.length} to look at</h3>
-      <ul className="space-y-2">
+    <span className="block">
+      <span className="block font-medium">{words(label(check.field))}</span>
+      <span className="block">{why(check)}</span>
+      {check.said.map(s => (
+        <span key={s.name} className="block text-garden-300">
+          {s.name}: {s.value}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/** A small marker beside a flagged fact, which opens its own detail right under it. Nothing when the fact has no flag. */
+export function Flag({ guideId, slot }: { guideId: string; slot: string }) {
+  const checks = checksFor(guideId, slot);
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  if (checks.length === 0) return null;
+  return (
+    <>
+      <FlagButton checks={checks} open={open} panelId={id} onToggle={() => setOpen(now => !now)} />
+      {open && <FlagPanel id={id} checks={checks} />}
+    </>
+  );
+}
+
+/** Flags no fact on the page shows, each with its own label, so none is lost. */
+export function OtherFlags({ guideId, section, shown }: { guideId: string; section: ReviewSection; shown: Shown }) {
+  const checks = (guideChecks[guideId]?.checks[section] ?? []).filter(c => !placed(c.field, shown));
+  if (checks.length === 0) return null;
+  return (
+    <div className="space-y-1 text-sm text-garden-200">
+      <p className="font-medium text-garden-100">Also flagged</p>
+      <ul className="space-y-1">
         {checks.map(c => (
           <li key={c.field}>
-            <span className="font-medium">{words(label(c.field))}</span>
-            <span className="block">{why(c)}</span>
-            {c.said.map(s => (
-              <span key={s.name} className="block text-garden-300">
-                {s.name}: {s.value}
-              </span>
-            ))}
+            {words(label(c.field))}
+            <Marker checks={[c]} />
           </li>
         ))}
       </ul>
-      <p className="text-garden-300">A flag does not stop you signing off.</p>
-    </section>
+    </div>
+  );
+}
+
+/** Flags no fact on the page shows get a marker too, with the detail under their line. */
+function Marker({ checks }: { checks: Check[] }) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  return (
+    <>
+      <FlagButton checks={checks} open={open} panelId={id} onToggle={() => setOpen(now => !now)} />
+      {open && <FlagPanel id={id} checks={checks} />}
+    </>
+  );
+}
+
+/** The marker. The picture is small; the touch target is 44 px, drawn over the line's own height so a row does not grow. */
+export function FlagButton({ checks, open, panelId, onToggle }: { checks: Check[]; open: boolean; panelId: string; onToggle: () => void }) {
+  const names = checks.map(c => words(label(c.field))).join(', ');
+  return (
+    <button
+      type="button"
+      className="-my-3.5 ml-1 inline-flex h-11 w-11 items-center justify-center rounded-lg align-middle text-amber-200"
+      aria-label={`Source check: ${names}`}
+      aria-expanded={open}
+      aria-controls={panelId}
+      onClick={onToggle}
+    >
+      <TriangleAlert size={16} aria-hidden />
+    </button>
+  );
+}
+
+/** Why a fact is flagged, and what each source said. */
+export function FlagPanel({ id, checks, className = '' }: { id: string; checks: Check[]; className?: string }) {
+  return (
+    <span id={id} className={`mt-2 block space-y-2 rounded-lg border border-amber-400/60 p-2 text-sm font-normal text-garden-100 ${className}`}>
+      {checks.map(c => (
+        <Detail key={c.field} check={c} />
+      ))}
+    </span>
   );
 }

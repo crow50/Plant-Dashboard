@@ -166,9 +166,12 @@ export function stampText(guide: GuideView, section: Section): string {
   return s ? `Reviewed by ${s.by} on ${format(parseISO(s.on), 'PP')}` : 'Not reviewed yet';
 }
 
+/** How many of a built-in guide's sections a person has reviewed. */
+export const reviewedCount = (guide: BuiltInGuide) => SECTIONS.filter(section => guide.reviews[section]).length;
+
 /** How far a built-in guide's sign-off has got (issue #221). */
 export function signOff(guide: BuiltInGuide): 'none' | 'part' | 'all' {
-  const signed = SECTIONS.filter(section => guide.reviews[section]).length;
+  const signed = reviewedCount(guide);
   return signed === 0 ? 'none' : signed === SECTIONS.length ? 'all' : 'part';
 }
 

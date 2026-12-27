@@ -24,6 +24,11 @@
   * {
     @apply box-border;
   }
+  /* Chrome's own clear x in a search field is tiny and blue. SearchInput draws the app's own. */
+  input[type='search']::-webkit-search-cancel-button {
+    appearance: none;
+    display: none;
+  }
 }
 
 @layer components {

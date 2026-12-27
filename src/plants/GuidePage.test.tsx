@@ -26,6 +26,17 @@ describe('the Guides screen', () => {
     expect(rows()).toHaveLength(plantGuides.length);
   });
 
+  it('says how far a guide is reviewed in one line, and nothing at all when none is', () => {
+    at('/guides');
+    const card = (name: string) => rows().find(row => row.textContent?.startsWith(name))!;
+    expect(card('African blue basil').textContent).not.toMatch(/Reviewed|not yet|signed off/);
+    const partly = plantGuides.find(g => signOff(g) === 'part')!;
+    expect(card(partly.name).textContent).toMatch(/Reviewed [12] of 3 sections/);
+    expect(screen.queryAllByText(/: not yet/)).toHaveLength(0);
+    // The filters stay.
+    expect(screen.getByRole('button', { name: /^Partly signed off/ })).toBeTruthy();
+  });
+
   it('narrows by sign-off state and by search', () => {
     at('/guides');
     fireEvent.click(screen.getByRole('button', { name: /^Partly signed off/ }));
@@ -59,13 +70,62 @@ describe('the Guides screen', () => {
     }
   }, 60_000);
 
-  it('shows the source check beside the section it concerns, and says when nothing was compared', () => {
+  it('puts a small marker beside each flagged fact, and a tap opens its source detail', () => {
     at('/guides/lychee');
     const facts = screen.getByRole('region', { name: 'Facts' });
-    expect(within(facts).getByRole('region', { name: 'Source check' }).textContent).toContain('Soil pH, highest');
-    expect(within(facts).getByRole('region', { name: 'Source check' }).textContent).toContain('A flag does not stop you signing off.');
+    const marker = within(facts).getByRole('button', { name: /^Source check: .*Soil pH, highest/ });
+    expect(marker.getAttribute('aria-expanded')).toBe('false');
+    expect(within(facts).queryByText(/The guide says/)).toBeNull();
+    fireEvent.click(marker);
+    expect(marker.getAttribute('aria-expanded')).toBe('true');
+    const detail = document.getElementById(marker.getAttribute('aria-controls')!)!;
+    expect(detail.textContent).toContain('Soil pH, highest');
+    fireEvent.click(marker);
+    expect(document.getElementById(marker.getAttribute('aria-controls')!)).toBeNull();
+    // The marker sits in the Soil pH tile, not in a boxed panel.
+    expect(marker.closest('div')?.textContent).toContain('Soil pH');
+    expect(screen.queryByRole('region', { name: 'Source check' })).toBeNull();
+  });
+
+  it('says in the section\'s one review line how many flags there are, and that they never stop a sign-off', () => {
+    at('/guides/lychee');
+    expect(screen.getByRole('region', { name: 'Facts' }).textContent).toMatch(/Facts: .*\d+ source flags? to look at; a flag does not stop you signing off\./);
     cleanup();
     at('/guides/blackberry');
-    expect(within(screen.getByRole('region', { name: 'Companions' })).getByRole('region', { name: 'Source check' }).textContent).toContain('do not agree');
+    const companions = screen.getByRole('region', { name: 'Companions' });
+    expect(within(companions).getAllByRole('button', { name: /^Source check: Neighbour: / }).length).toBeGreaterThan(0);
+    expect(companions.textContent).toMatch(/Companions: .*source flags? to look at/);
+  });
+
+  it('reads description first, then the key facts, then the sections that fold', () => {
+    const guide = plantGuides.find(g => g.id === 'african-blue-basil')!;
+    at(`/guides/${guide.id}`);
+    const text = document.body.textContent ?? '';
+    expect(text.indexOf(guide.description!.slice(0, 40))).toBeGreaterThan(-1);
+    expect(text.indexOf(guide.description!.slice(0, 40))).toBeLessThan(text.indexOf('Hardiness Zones'));
+    expect(text.indexOf('Hardiness Zones')).toBeLessThan(text.indexOf('Care and schedule'));
+    const folds = [...document.querySelectorAll('details')].map(d => [d.querySelector('summary')!.textContent!.trim(), d.open] as const);
+    expect(folds.map(([title]) => title)).toEqual(expect.arrayContaining(['Care and schedule', 'Toxicity', 'Feeding', 'Companions', 'Sources']));
+    for (const [title, open] of folds) expect(open, title).toBe(title === 'Care and schedule');
+    // Each section is signed off in one line at its end.
+    for (const title of ['Facts', 'Feeding', 'Companions']) {
+      const paragraphs = [...screen.getByRole('region', { name: title }).querySelectorAll('p')];
+      expect(paragraphs[paragraphs.length - 1].textContent, title).toMatch(new RegExp(`^${title}: (Not reviewed yet|Reviewed by)`));
+    }
+  });
+
+  it('does not send a reader to the raw guide file, and does not point a reviewer at one either', () => {
+    for (const id of ['lychee', 'african-blue-basil']) {
+      at(`/guides/${id}`);
+      expect(document.querySelector('a[href*=".yaml"]'), id).toBeNull();
+      expect(document.body.textContent).not.toMatch(/\.yaml|guide file/i);
+      cleanup();
+    }
+  });
+
+  it('leaves a fact out of the grid when the guide has none, rather than saying Not set', () => {
+    at('/guides/african-blue-basil');
+    const grid = document.querySelector('dl')!;
+    expect(grid.textContent).not.toContain('Not set');
   });
 });
