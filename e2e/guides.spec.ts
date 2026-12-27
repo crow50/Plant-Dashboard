@@ -39,6 +39,7 @@ test.describe('on a phone', () => {
   test('the list says how far a guide is reviewed in one line, and says nothing when none is', async ({ page }) => {
     await page.goto('/');
     await page.getByRole('button', { name: 'Skip for now' }).click();
+    await expect(page.getByRole('link', { name: 'Garden', exact: true })).toBeVisible(); // the garden is saved before we leave
     await page.goto('/guides');
     const list = page.getByRole('list', { name: 'Plant Guides' });
     await expect(list.getByRole('link', { name: /^Aloe vera/ })).toContainText('Reviewed 1 of 3 sections');
@@ -47,10 +48,17 @@ test.describe('on a phone', () => {
   });
 
   test('a guide opens on its description and a grid of facts, with its sections folded', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', e => errors.push(e.message));
     await page.goto('/');
     await page.getByRole('button', { name: 'Skip for now' }).click();
+    await expect(page.getByRole('link', { name: 'Garden', exact: true })).toBeVisible(); // the garden is saved before we leave
     await page.goto('/guides/lychee');
-    await expect(page.getByRole('heading', { level: 1, name: 'Lychee' })).toBeVisible();
+    try {
+      await expect(page.getByRole('heading', { level: 1, name: 'Lychee' })).toBeVisible();
+    } catch (error) {
+      throw new Error(`${error}\nTMPDIAG errors: ${errors.join(' | ')}\nTMPDIAG url: ${page.url()}\nTMPDIAG body: ${(await page.locator('body').innerText()).slice(0, 600)}`);
+    }
 
     const grid = (await page.locator('dl').first().boundingBox())!;
     const text = (await page.getByText(/^An evergreen tree with clusters/).boundingBox())!;
