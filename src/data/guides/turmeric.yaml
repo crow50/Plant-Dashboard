@@ -14,7 +14,7 @@ advisory: >-
 
 sun: partial-shade
 soilPh: { min: 6.0, max: 6.5 }
-spacing: 12 # inches
+spacing: 15 # inches
 zones: { min: 8b, max: 11b }
 
 plantingWindows:
@@ -40,6 +40,10 @@ sources:
     url: https://blogs.ifas.ufl.edu/marionco/2023/09/01/growing-turmeric-ginger-in-florida-part-1-of-2/
     accessed: 2026-12-26
     note: selecting firm plump rhizomes for Florida
+  - name: "UF/IFAS Gardening Solutions, Turmeric (read 2026-12-27)"
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/turmeric/
+    accessed: 2026-12-27
+    note: "space 15 inches in the row and 15 inches between rows; partial to full shade; early spring is the best time to plant; dies back in winter freezes"
   - name: "Indian turmeric intercrop trials (turmeric with maize: yield down 9 to 25 percent; turmeric with pigeonpea 10:2: close to sole turmeric; coconut and banana systems in Kerala; seen in search results)"
     url: https://core.ac.uk/download/236021234.pdf
     accessed: 2026-12-26
@@ -90,5 +94,5 @@ reviews:
   core: null
   feeding: null
   companions: null
-revision: 2
-revisedOn: 2026-12-26
+revision: 3
+revisedOn: 2026-12-27

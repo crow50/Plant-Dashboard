@@ -1,0 +1,29 @@
+# Claims behind the yard-long-bean guide (issue #106), recorded 2026-12-27 from the fact-check batch 8.
+# Only values a source was read for are recorded. `quote` stays empty.
+guide: yard-long-bean
+region: { state: FL, zone: 9b }
+
+sources:
+  - id: uf-hs1268
+    name: "UF/IFAS, Long Bean—an Asian Vegetable Emerging in Florida (HS1268)"
+    url: https://ask.ifas.ufl.edu/publication/HS1268/pdf
+    publisher: UF/IFAS Extension
+    tier: region-extension
+    region: { state: FL }
+    accessed: 2026-12-27
+  - id: uf-hs727
+    name: "UF/IFAS, Chapter 11 Legume Production (HS727 / CV125)"
+    url: https://ask.ifas.ufl.edu/publication/CV125/pdf
+    publisher: UF/IFAS Extension
+    tier: region-extension
+    region: { state: FL }
+    accessed: 2026-12-27
+
+objects:
+  - { id: spacing, kind: number, unit: inches, path: spacing }
+  - { id: lifecycle, kind: category, path: lifecycle }
+
+claims:
+  - { source: uf-hs1268, object: spacing, value: 36, evidence: "Raised beds with plants spaced 3 feet apart and beds spaced 6 feet apart" }
+  - { source: uf-hs1268, object: lifecycle, value: annual, evidence: "Described as a vigorous annual climbing vine crop" }
+  - { source: uf-hs727, object: lifecycle, value: annual, evidence: "Cultivar table: Long bean (dark- and light-green color) and Yard-long bean listed with life cycle Annual" }

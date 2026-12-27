@@ -14,7 +14,7 @@ advisory: >-
 
 sun: full-sun
 soilPh: { min: 6.0, max: 6.8 }
-spacing: 12 # inches
+spacing: 36 # inches
 zones: { min: 8a, max: 11b }
 
 plantingWindows:
@@ -41,6 +41,10 @@ sources:
     url: https://ask.ifas.ufl.edu/publication/CV125
     accessed: 2026-12-26
     note: lists southernpea/yard-long bean (Vigna unguiculata) in FL
+  - name: "UF/IFAS, Long Bean—an Asian Vegetable Emerging in Florida (HS1268; read 2026-12-27)"
+    url: https://ask.ifas.ufl.edu/publication/HS1268/pdf
+    accessed: 2026-12-27
+    note: "Vigna unguiculata subsp. sesquipedalis, a vigorous annual climbing vine; raised beds with plants 3 feet apart and beds 6 feet apart; spring March to July and fall late July to mid-November in north Florida"
   - name: "Thai study, yard-long bean intercropped with marigold against sucking insect pests (seen in search results)"
     url: https://ph02.tci-thaijo.org/index.php/SciTechAsia/article/download/131196/98467/345861
     accessed: 2026-12-26
@@ -112,5 +116,5 @@ reviews:
   core: null
   feeding: null
   companions: null
-revision: 2
-revisedOn: 2026-12-26
+revision: 3
+revisedOn: 2026-12-27
