@@ -1,0 +1,108 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-uf-ifas-extension-manatee-county-the-garden-bench-tropical-spinach-jan-2025": {
+      "prov:label": "UF/IFAS Extension Manatee County, The Garden Bench \u2014 Tropical Spinach (Jan 2025)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-extension-sarasota-county-low-maintenance-landscaping-shrubs-2024": {
+      "prov:label": "UF/IFAS Extension Sarasota County, Low-Maintenance Landscaping: Shrubs (2024)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-gustiar-et-al-2025-intercropping-of-leafy-vegetables-and-cnidoscolus-aconitifolius-with-different-canopy-sizes-in-tropical-climates-tropical-and-subtropical-agroecosystems": {
+      "prov:label": "Gustiar et al. 2025, Intercropping of leafy vegetables and Cnidoscolus aconitifolius with different canopy sizes in tropical climates (Tropical and Subtropical Agroecosystems)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-ashs-2015-and-2016-conference-abstracts-chaya-intercropped-with-roselle-in-quintana-roo-read-in-search-results-pages-now-unavailable": {
+      "prov:label": "ASHS 2015 and 2016 conference abstracts, chaya intercropped with roselle in Quintana Roo (read in search results; pages now unavailable)",
+      "plantdash:tier": "middle"
+    },
+    "plantdash:claim-bad-roselle": {
+      "prov:label": "bad neighbour: roselle",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.5",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-bad-lettuce": {
+      "prov:label": "bad neighbour: lettuce",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-bad-mustard-greens": {
+      "prov:label": "bad neighbour: mustard greens",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-bad-water-spinach": {
+      "prov:label": "bad neighbour: water spinach",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    }
+  },
+  "activity": {
+    "plantdash:extract-chaya": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id1": {
+      "prov:activity": "plantdash:extract-chaya",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id2": {
+      "prov:entity": "plantdash:claim-bad-roselle",
+      "prov:activity": "plantdash:extract-chaya"
+    },
+    "_:id4": {
+      "prov:entity": "plantdash:claim-bad-lettuce",
+      "prov:activity": "plantdash:extract-chaya"
+    },
+    "_:id6": {
+      "prov:entity": "plantdash:claim-bad-mustard-greens",
+      "prov:activity": "plantdash:extract-chaya"
+    },
+    "_:id8": {
+      "prov:entity": "plantdash:claim-bad-water-spinach",
+      "prov:activity": "plantdash:extract-chaya"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id3": {
+      "prov:generatedEntity": "plantdash:claim-bad-roselle",
+      "prov:usedEntity": "plantdash:src-ashs-2015-and-2016-conference-abstracts-chaya-intercropped-with-roselle-in-quintana-roo-read-in-search-results-pages-now-unavailable"
+    },
+    "_:id5": {
+      "prov:generatedEntity": "plantdash:claim-bad-lettuce",
+      "prov:usedEntity": "plantdash:src-gustiar-et-al-2025-intercropping-of-leafy-vegetables-and-cnidoscolus-aconitifolius-with-different-canopy-sizes-in-tropical-climates-tropical-and-subtropical-agroecosystems"
+    },
+    "_:id7": {
+      "prov:generatedEntity": "plantdash:claim-bad-mustard-greens",
+      "prov:usedEntity": "plantdash:src-gustiar-et-al-2025-intercropping-of-leafy-vegetables-and-cnidoscolus-aconitifolius-with-different-canopy-sizes-in-tropical-climates-tropical-and-subtropical-agroecosystems"
+    },
+    "_:id9": {
+      "prov:generatedEntity": "plantdash:claim-bad-water-spinach",
+      "prov:usedEntity": "plantdash:src-gustiar-et-al-2025-intercropping-of-leafy-vegetables-and-cnidoscolus-aconitifolius-with-different-canopy-sizes-in-tropical-climates-tropical-and-subtropical-agroecosystems"
+    }
+  }
+}

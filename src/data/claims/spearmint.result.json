@@ -1,0 +1,130 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "ncsu2",
+      "tier": 0.8,
+      "regionFit": 0.4,
+      "prior": 0.32,
+      "reliability": 1,
+      "weight": 0.32,
+      "counted": 0
+    },
+    {
+      "id": "aspca5",
+      "tier": 0.7,
+      "regionFit": 0.4,
+      "prior": 0.28,
+      "reliability": 1,
+      "weight": 0.28,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "soilPh.min",
+      "kind": "number",
+      "guideValue": 6,
+      "merged": [],
+      "pick": 6,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ncsu2",
+          "value": 6,
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "soilPh.max",
+      "kind": "number",
+      "guideValue": 7,
+      "merged": [],
+      "pick": 8,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ncsu2",
+          "value": 8,
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source",
+        "differs-from-guide"
+      ]
+    },
+    {
+      "id": "toxicity.pets.status",
+      "kind": "category",
+      "guideValue": "reported",
+      "merged": [],
+      "pick": "reported",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "aspca5",
+          "value": "reported",
+          "weight": 0.28,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "ncsu2",
+        "name": "NC State Extension Gardener Plant Toolbox, Mentha spicata",
+        "url": "https://plants.ces.ncsu.edu/plants/mentha-spicata",
+        "publisher": "NC State Extension",
+        "tier": "other-extension",
+        "region": {
+          "state": "NC"
+        },
+        "accessed": "2026-12-22"
+      },
+      {
+        "id": "aspca5",
+        "name": "ASPCA Animal Poison Control, Toxic and Non-toxic Plants, Mint",
+        "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/mint",
+        "publisher": "ASPCA",
+        "tier": "garden-or-database",
+        "region": {
+          "state": "US"
+        },
+        "accessed": "2026-12-22"
+      }
+    ],
+    "claims": [
+      {
+        "source": "ncsu2",
+        "object": "soilPh.min",
+        "value": 6
+      },
+      {
+        "source": "ncsu2",
+        "object": "soilPh.max",
+        "value": 8
+      },
+      {
+        "source": "aspca5",
+        "object": "toxicity.pets.status",
+        "value": "reported"
+      }
+    ]
+  }
+}

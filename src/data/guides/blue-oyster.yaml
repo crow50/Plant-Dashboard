@@ -1,0 +1,69 @@
+# Blue oyster mushroom (Pleurotus ostreatus var. columbinus), tuned to Florida 9b.
+# A fungus, not a plant: it is started by inoculating a substrate, not by planting.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Blue oyster mushroom
+lifecycle: perennial
+lifecycleNote: >-
+  Saprotrophic wood-decay fungus (not a plant). One of the most forgiving oysters for Florida's
+  cool season (fall through spring).
+layer: fungus
+uses: [vegetable]
+description: >-
+  Cobalt-blue capped oyster (Pleurotus ostreatus var. columbinus) with dense, meaty flesh and
+  classic mild oyster flavor. Thrives outdoors in Florida Zone 9b during cool fall, winter, and
+  early spring months.
+careNotes: >-
+  Match your strain to Florida's mild winters: warm/standard blue oyster strains fruit well at
+  50–80°F (typical supplier sweet spots: 55–75°F or 60–70°F), while cold-weather strains fruit
+  down to 35–50°F. Expect 7–14 days from pinning to harvest (roughly 3 weeks total kit cycle) and
+  2–3 lb per mature block. Shade and steady humidity prevent dry, cracked caps.
+advisory: >-
+  Confirm mushroom identity before eating anything grown outdoors—wild look-alikes exist in
+  Florida (UF/IFAS PP384).
+sun: full-shade
+zones: { min: 5a, max: 10b }
+plantingWindows:
+  - zones: { min: 8a, max: 9b }
+    method: inoculate
+    substrate: sawdust-blocks
+    months: { from: 10, to: 4 }
+tasks:
+  water: { everyDays: 3, window: { from: 10, to: 4 } }
+  harvest: { everyDays: 4, window: { from: 10, to: 4 } }
+  inspect: { everyDays: 14 }
+harvest:
+  parts:
+    - part: fruiting bodies (caps and stems)
+      when: Cool season (50–75°F), while deep blue-gray caps are still plump with slightly inrolled edges.
+      how: Twist or cut the cluster cleanly at the base; cook thoroughly before eating.
+      afterHarvest: continues
+      amountUnit: oz
+toxicity:
+  people:
+    status: none-found
+  pets:
+    status: none-found
+    animals: [dogs, cats]
+sources:
+  - name: "MushroomGrowLab, Oyster Mushroom Species Guide"
+    url: https://mushroomgrowlab.com/species/oyster/
+    accessed: 2026-12-26
+    note: 50–80°F warm strain, 35–50°F cold strain, ~3 weeks, cobalt caps, forgiving
+  - name: "MidAm Mushrooms, Oyster Varieties"
+    url: https://www.midammushrooms.com/varieties
+    accessed: 2026-12-26
+    note: 55–75°F fruiting, 7–14 days, 2–3 lb yield
+  - name: "Redwood Mushroom Supply, Introduction to Fruiting"
+    url: https://www.redwoodmushroomsupply.com/blogs/news/introduction-to-fruiting
+    accessed: 2026-12-26
+    note: 60–70°F fruiting sweet spot
+  - name: "UF/IFAS Ask IFAS, Oyster Mushrooms of Florida (PP384)"
+    url: https://ask.ifas.ufl.edu/publication/PP384
+    accessed: 2026-12-26
+    note: Florida wild oyster context and look-alike safety warning
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

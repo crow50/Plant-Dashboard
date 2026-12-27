@@ -1,0 +1,248 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-uf-ifas-banana-growing-in-the-florida-home-landscape-mg040": {
+      "prov:label": "UF/IFAS, Banana Growing in the Florida Home Landscape (MG040)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-trec-and-miami-dade-extension-banana-cultivars-for-florida-crane-et-al": {
+      "prov:label": "UF/IFAS TREC and Miami-Dade Extension, Banana cultivars for Florida (Crane et al.)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-gardening-solutions-bananas": {
+      "prov:label": "UF/IFAS Gardening Solutions, Bananas",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-northwest-district-extension-bananas-after-a-freeze": {
+      "prov:label": "UF/IFAS Northwest District Extension, bananas after a freeze",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-texas-a-m-agrilife-extension-banana-fact-sheet": {
+      "prov:label": "Texas A&M AgriLife Extension, Banana fact sheet",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-university-of-hawaii-ctahr-banana-general-information": {
+      "prov:label": "University of Hawaii CTAHR, Banana general information",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-aspca-animal-poison-control-toxic-and-non-toxic-plants-edible-banana": {
+      "prov:label": "ASPCA Animal Poison Control, Toxic and Non-toxic Plants, Edible Banana",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-nc-state-extension-gardener-plant-toolbox-musa-acuminata": {
+      "prov:label": "NC State Extension Gardener Plant Toolbox, Musa acuminata",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-seenivasan-manoranjitham-auxilia-and-soorianathasundaram-2013-management-of-nematodes-in-banana-through-bio-rationale-approaches-pest-management-in-horticultural-ecosystems-19-1-38": {
+      "prov:label": "Seenivasan, Manoranjitham, Auxilia and Soorianathasundaram 2013, Management of nematodes in banana through bio-rationale approaches (Pest Management in Horticultural Ecosystems 19(1): 38)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-seenivasan-2017-management-of-radopholus-similis-and-helicotylenchus-multicinctus-in-ratoon-banana-grown-under-high-density-planting-systems-international-journal-of-fruit-science-17": {
+      "prov:label": "Seenivasan 2017, Management of Radopholus similis and Helicotylenchus multicinctus in ratoon banana grown under high density planting systems (International Journal of Fruit Science 17)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-blomme-et-al-2020-sensitivity-and-tolerance-of-different-annual-crops-to-different-levels-of-banana-shade-and-dry-season-weather-frontiers-in-sustainable-food-systems-4-545926": {
+      "prov:label": "Blomme et al. 2020, Sensitivity and tolerance of different annual crops to different levels of banana shade and dry season weather (Frontiers in Sustainable Food Systems 4: 545926)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-achievements-of-banana-musa-sp-based-intercropping-systems-in-improving-crop-sustainability-horticulturae-10-9-956-2024": {
+      "prov:label": "Achievements of Banana (Musa sp.)-Based Intercropping Systems in Improving Crop Sustainability (Horticulturae 10(9): 956, 2024)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:claim-good-sweet-potato": {
+      "prov:label": "good neighbour: sweet-potato",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-ginger": {
+      "prov:label": "good neighbour: ginger",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-eggplant": {
+      "prov:label": "good neighbour: eggplant",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-datil-pepper": {
+      "prov:label": "good neighbour: datil-pepper",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-sunn-hemp": {
+      "prov:label": "good neighbour: sunn-hemp",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-pigeon-pea": {
+      "prov:label": "good neighbour: pigeon-pea",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-bad-cassava": {
+      "prov:label": "bad neighbour: cassava",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-marigold": {
+      "prov:label": "good neighbour: marigold",
+      "plantdash:evidence": "documented",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-coffee": {
+      "prov:label": "good neighbour: coffee",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-yam": {
+      "prov:label": "good neighbour: yam",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    }
+  },
+  "activity": {
+    "plantdash:extract-dessert-banana": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id1": {
+      "prov:activity": "plantdash:extract-dessert-banana",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id2": {
+      "prov:entity": "plantdash:claim-good-sweet-potato",
+      "prov:activity": "plantdash:extract-dessert-banana"
+    },
+    "_:id5": {
+      "prov:entity": "plantdash:claim-good-ginger",
+      "prov:activity": "plantdash:extract-dessert-banana"
+    },
+    "_:id7": {
+      "prov:entity": "plantdash:claim-good-eggplant",
+      "prov:activity": "plantdash:extract-dessert-banana"
+    },
+    "_:id9": {
+      "prov:entity": "plantdash:claim-good-datil-pepper",
+      "prov:activity": "plantdash:extract-dessert-banana"
+    },
+    "_:id11": {
+      "prov:entity": "plantdash:claim-good-sunn-hemp",
+      "prov:activity": "plantdash:extract-dessert-banana"
+    },
+    "_:id14": {
+      "prov:entity": "plantdash:claim-good-pigeon-pea",
+      "prov:activity": "plantdash:extract-dessert-banana"
+    },
+    "_:id16": {
+      "prov:entity": "plantdash:claim-bad-cassava",
+      "prov:activity": "plantdash:extract-dessert-banana"
+    },
+    "_:id18": {
+      "prov:entity": "plantdash:claim-good-marigold",
+      "prov:activity": "plantdash:extract-dessert-banana"
+    },
+    "_:id21": {
+      "prov:entity": "plantdash:claim-good-coffee",
+      "prov:activity": "plantdash:extract-dessert-banana"
+    },
+    "_:id23": {
+      "prov:entity": "plantdash:claim-good-yam",
+      "prov:activity": "plantdash:extract-dessert-banana"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id3": {
+      "prov:generatedEntity": "plantdash:claim-good-sweet-potato",
+      "prov:usedEntity": "plantdash:src-blomme-et-al-2020-sensitivity-and-tolerance-of-different-annual-crops-to-different-levels-of-banana-shade-and-dry-season-weather-frontiers-in-sustainable-food-systems-4-545926"
+    },
+    "_:id4": {
+      "prov:generatedEntity": "plantdash:claim-good-sweet-potato",
+      "prov:usedEntity": "plantdash:src-achievements-of-banana-musa-sp-based-intercropping-systems-in-improving-crop-sustainability-horticulturae-10-9-956-2024"
+    },
+    "_:id6": {
+      "prov:generatedEntity": "plantdash:claim-good-ginger",
+      "prov:usedEntity": "plantdash:src-blomme-et-al-2020-sensitivity-and-tolerance-of-different-annual-crops-to-different-levels-of-banana-shade-and-dry-season-weather-frontiers-in-sustainable-food-systems-4-545926"
+    },
+    "_:id8": {
+      "prov:generatedEntity": "plantdash:claim-good-eggplant",
+      "prov:usedEntity": "plantdash:src-blomme-et-al-2020-sensitivity-and-tolerance-of-different-annual-crops-to-different-levels-of-banana-shade-and-dry-season-weather-frontiers-in-sustainable-food-systems-4-545926"
+    },
+    "_:id10": {
+      "prov:generatedEntity": "plantdash:claim-good-datil-pepper",
+      "prov:usedEntity": "plantdash:src-blomme-et-al-2020-sensitivity-and-tolerance-of-different-annual-crops-to-different-levels-of-banana-shade-and-dry-season-weather-frontiers-in-sustainable-food-systems-4-545926"
+    },
+    "_:id12": {
+      "prov:generatedEntity": "plantdash:claim-good-sunn-hemp",
+      "prov:usedEntity": "plantdash:src-blomme-et-al-2020-sensitivity-and-tolerance-of-different-annual-crops-to-different-levels-of-banana-shade-and-dry-season-weather-frontiers-in-sustainable-food-systems-4-545926"
+    },
+    "_:id13": {
+      "prov:generatedEntity": "plantdash:claim-good-sunn-hemp",
+      "prov:usedEntity": "plantdash:src-achievements-of-banana-musa-sp-based-intercropping-systems-in-improving-crop-sustainability-horticulturae-10-9-956-2024"
+    },
+    "_:id15": {
+      "prov:generatedEntity": "plantdash:claim-good-pigeon-pea",
+      "prov:usedEntity": "plantdash:src-achievements-of-banana-musa-sp-based-intercropping-systems-in-improving-crop-sustainability-horticulturae-10-9-956-2024"
+    },
+    "_:id17": {
+      "prov:generatedEntity": "plantdash:claim-bad-cassava",
+      "prov:usedEntity": "plantdash:src-blomme-et-al-2020-sensitivity-and-tolerance-of-different-annual-crops-to-different-levels-of-banana-shade-and-dry-season-weather-frontiers-in-sustainable-food-systems-4-545926"
+    },
+    "_:id19": {
+      "prov:generatedEntity": "plantdash:claim-good-marigold",
+      "prov:usedEntity": "plantdash:src-seenivasan-manoranjitham-auxilia-and-soorianathasundaram-2013-management-of-nematodes-in-banana-through-bio-rationale-approaches-pest-management-in-horticultural-ecosystems-19-1-38"
+    },
+    "_:id20": {
+      "prov:generatedEntity": "plantdash:claim-good-marigold",
+      "prov:usedEntity": "plantdash:src-seenivasan-2017-management-of-radopholus-similis-and-helicotylenchus-multicinctus-in-ratoon-banana-grown-under-high-density-planting-systems-international-journal-of-fruit-science-17"
+    },
+    "_:id22": {
+      "prov:generatedEntity": "plantdash:claim-good-coffee",
+      "prov:usedEntity": "plantdash:src-achievements-of-banana-musa-sp-based-intercropping-systems-in-improving-crop-sustainability-horticulturae-10-9-956-2024"
+    },
+    "_:id24": {
+      "prov:generatedEntity": "plantdash:claim-good-yam",
+      "prov:usedEntity": "plantdash:src-blomme-et-al-2020-sensitivity-and-tolerance-of-different-annual-crops-to-different-levels-of-banana-shade-and-dry-season-weather-frontiers-in-sustainable-food-systems-4-545926"
+    }
+  }
+}

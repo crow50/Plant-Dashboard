@@ -127,7 +127,7 @@ function validate({ objects, sources, claims }: Input): Claim[] {
   const fields = new Map(objects.map(o => [o.id, o]));
   if (fields.size !== objects.length) throw new Error('Two fields share an id');
   for (const s of sources) {
-    if (s.derivedFrom && !ids.has(s.derivedFrom)) throw new Error(`${s.id} is derived from ${s.derivedFrom}, which is not a source`);
+    if (s.derivedFrom && !ids.has(s.derivedFrom) && !s.derivedFrom.startsWith(EXTERNAL)) throw new Error(`${s.id} is derived from ${s.derivedFrom}, which is not a source`);
     const seen = new Set([s.id]);
     for (let next = s.derivedFrom; next; next = sources.find(x => x.id === next)?.derivedFrom) {
       if (seen.has(next)) throw new Error(`${s.id} is derived from itself`);
@@ -158,6 +158,15 @@ function validate({ objects, sources, claims }: Input): Claim[] {
     return claim;
   });
 }
+
+/** Marks an original that was not itself read: two sources restating it are still one vote. */
+export const EXTERNAL = 'external:';
+
+const externalOrigin = (sources: Source[], id: string): string | undefined => {
+  let next = sources.find(s => s.id === id)?.derivedFrom;
+  while (next && !next.startsWith(EXTERNAL)) next = sources.find(s => s.id === next)?.derivedFrom;
+  return next;
+};
 
 /** Does `source` restate `other`, directly or through a chain? */
 function restates(sources: Source[], source: string, other: string): boolean {
@@ -224,8 +233,12 @@ export function discover(input: Input): Result {
   const votings: Voting[] = objects.map(field => {
     const ofField = claims.filter(c => c.object === field.id);
     const merged: Voting['merged'] = [];
-    const voters = ofField.flatMap(c => {
-      const original = ofField.find(o => o.source !== c.source && restates(sources, c.source, o.source));
+    const voters = ofField.flatMap((c, i) => {
+      const origin = externalOrigin(sources, c.source);
+      const original =
+        ofField.find(o => o.source !== c.source && restates(sources, c.source, o.source)) ??
+        // Of several copies of one unread original, the first stands for them all.
+        (origin ? ofField.slice(0, i).find(o => externalOrigin(sources, o.source) === origin) : undefined);
       if (original) {
         merged.push({ source: c.source, into: original.source });
         return [];

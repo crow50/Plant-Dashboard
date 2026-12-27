@@ -1,0 +1,543 @@
+{
+  "actedOnBehalfOf": {
+    "_:id1": {
+      "prov:delegate": "plantdash:drafting-agent",
+      "prov:responsible": "plantdash:owner"
+    }
+  },
+  "activity": {
+    "plantdash:extraction-src-henderson-county-master-gardeners-texas-a-m-agrilife-extension-collard-greens": {
+      "prov:endTime": "2026-12-26T00:00:00+00:00",
+      "prov:type": "plantdash:Extraction"
+    },
+    "plantdash:extraction-src-nc-state-extension-gardener-plant-toolbox-brassica-oleracea": {
+      "prov:endTime": "2026-12-26T00:00:00+00:00",
+      "prov:type": "plantdash:Extraction"
+    },
+    "plantdash:extraction-src-uf-ifas-gardening-solutions-collards": {
+      "prov:endTime": "2026-12-26T00:00:00+00:00",
+      "prov:type": "plantdash:Extraction"
+    },
+    "plantdash:retrieval-src-henderson-county-master-gardeners-texas-a-m-agrilife-extension-collard-greens": {
+      "prov:endTime": "2026-12-26T00:00:00+00:00",
+      "prov:type": "plantdash:Retrieval"
+    },
+    "plantdash:retrieval-src-nc-state-extension-gardener-plant-toolbox-brassica-oleracea": {
+      "prov:endTime": "2026-12-26T00:00:00+00:00",
+      "prov:type": "plantdash:Retrieval"
+    },
+    "plantdash:retrieval-src-uf-ifas-gardening-solutions-collards": {
+      "prov:endTime": "2026-12-26T00:00:00+00:00",
+      "prov:type": "plantdash:Retrieval"
+    },
+    "plantdash:truth-finding-run": {
+      "plantdash:algorithm": "CRH-style weighted median and vote, shrinkage toward priors",
+      "plantdash:converged": true,
+      "plantdash:rounds": {
+        "$": "2",
+        "type": "xsd:int"
+      },
+      "plantdash:settings": "{\"domains\": [{\"host\": \"ifas.ufl.edu\", \"publisher\": \"UF/IFAS Extension\", \"region\": \"FL\", \"tier\": \"region-extension\"}, {\"host\": \"ces.ncsu.edu\", \"publisher\": \"NC State Extension\", \"region\": \"NC\", \"tier\": \"other-extension\"}, {\"host\": \"clemson.edu\", \"publisher\": \"Clemson HGIC\", \"region\": \"SC\", \"tier\": \"other-extension\"}, {\"host\": \"uga.edu\", \"publisher\": \"UGA Extension\", \"region\": \"GA\", \"tier\": \"other-extension\"}, {\"host\": \"psu.edu\", \"publisher\": \"Penn State Extension\", \"region\": \"PA\", \"tier\": \"other-extension\"}, {\"host\": \"umn.edu\", \"publisher\": \"University of Minnesota Extension\", \"region\": \"MN\", \"tier\": \"other-extension\"}, {\"host\": \"arizona.edu\", \"publisher\": \"University of Arizona Extension\", \"region\": \"AZ\", \"tier\": \"other-extension\"}, {\"host\": \"tamu.edu\", \"publisher\": \"Texas A&M AgriLife\", \"region\": \"TX\", \"tier\": \"other-extension\"}, {\"host\": \"oregonstate.edu\", \"publisher\": \"Oregon State University\", \"region\": \"OR\", \"tier\": \"other-extension\"}, {\"host\": \"msstate.edu\", \"publisher\": \"Mississippi State Extension\", \"region\": \"MS\", \"tier\": \"other-extension\"}, {\"host\": \"ext.vt.edu\", \"publisher\": \"Virginia Cooperative Extension\", \"region\": \"VA\", \"tier\": \"other-extension\"}, {\"host\": \"aspca.org\", \"publisher\": \"ASPCA\", \"region\": \"US\", \"tier\": \"garden-or-database\"}, {\"host\": \"nih.gov\", \"publisher\": \"US National Institutes of Health\", \"region\": \"US\", \"tier\": \"garden-or-database\"}, {\"host\": \"usda.gov\", \"publisher\": \"USDA\", \"region\": \"US\", \"tier\": \"garden-or-database\"}, {\"host\": \"doi.org\", \"publisher\": \"Peer-reviewed\", \"region\": \"INT\", \"tier\": \"region-extension\"}, {\"host\": \"mdpi.com\", \"publisher\": \"Peer-reviewed\", \"region\": \"INT\", \"tier\": \"region-extension\"}], \"guideTiers\": {\"high\": \"other-extension\", \"low\": \"other\", \"middle\": \"nursery-or-grower\"}, \"loop\": {\"confidenceK\": 3, \"epsilon\": 0.001, \"maxRounds\": 20}, \"neighbours\": {\"FL\": [\"GA\", \"AL\"]}, \"regionFit\": {\"elsewhere\": 0.4, \"neighbouring\": 0.7, \"same\": 1.0}, \"thresholds\": {\"lowSupport\": 0.6, \"numberTolerance\": 0.05}, \"tiers\": {\"garden-or-database\": 0.7, \"nursery-or-grower\": 0.5, \"other\": 0.3, \"other-extension\": 0.8, \"region-extension\": 1.0}}",
+      "prov:type": "plantdash:TruthFindingRun"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "plantdash:description": "Claude Code session that read the sources and recorded the claims, acting for the owner",
+      "prov:type": "prov:SoftwareAgent"
+    },
+    "plantdash:owner": {
+      "prov:type": "prov:Person"
+    },
+    "plantdash:truth-finding-script": {
+      "plantdash:algorithm": "CRH-style weighted median and vote, shrinkage toward priors",
+      "plantdash:version": "0.1.0",
+      "prov:type": "prov:SoftwareAgent"
+    }
+  },
+  "entity": {
+    "plantdash:claim-ifas-collards--spacing": {
+      "plantdash:evidence": "Space plants 12 to 24 inches apart; midpoint recorded",
+      "plantdash:field": "spacing",
+      "plantdash:value": "18",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ncsu-bo--spacing": {
+      "plantdash:evidence": "Planting space 12 in to 3 ft; midpoint recorded",
+      "plantdash:field": "spacing",
+      "plantdash:value": "24",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ncsu-bo--toxicity-people-status": {
+      "plantdash:evidence": "No poisonous-to-humans tag",
+      "plantdash:field": "toxicity.people.status",
+      "plantdash:value": "\"none-found\"",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ncsu-bo--toxicity-pets-status": {
+      "plantdash:evidence": "No problem-for-dogs, cats or horses tag",
+      "plantdash:field": "toxicity.pets.status",
+      "plantdash:value": "\"none-found\"",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ncsu-bo--zones-max": {
+      "plantdash:evidence": "Listed zones 6a to 9b",
+      "plantdash:field": "zones.max",
+      "plantdash:value": "\"9b\"",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ncsu-bo--zones-min": {
+      "plantdash:evidence": "Listed zones 6a to 9b (the page covers North Carolina)",
+      "plantdash:field": "zones.min",
+      "plantdash:value": "\"6a\"",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-tamu-hend--soilPh-max": {
+      "plantdash:evidence": "pH between 6.0 and 7.5",
+      "plantdash:field": "soilPh.max",
+      "plantdash:value": "7.5",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-tamu-hend--soilPh-min": {
+      "plantdash:evidence": "pH between 6.0 and 7.5",
+      "plantdash:field": "soilPh.min",
+      "plantdash:value": "6",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:resolved-soilPh-max": {
+      "plantdash:field": "soilPh.max",
+      "plantdash:flags": "single-source,differs-from-guide",
+      "plantdash:spread": {
+        "$": "0",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "7.5",
+      "plantdash:voterWeights": "{\"tamu-hend\": 0.32}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-soilPh-min": {
+      "plantdash:field": "soilPh.min",
+      "plantdash:flags": "single-source",
+      "plantdash:spread": {
+        "$": "0",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "6",
+      "plantdash:voterWeights": "{\"tamu-hend\": 0.32}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-spacing": {
+      "plantdash:field": "spacing",
+      "plantdash:flags": "",
+      "plantdash:spread": {
+        "$": "6",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "0.806444",
+        "type": "xsd:double"
+      },
+      "plantdash:value": "18",
+      "plantdash:voterWeights": "{\"ifas-collards\": 1, \"ncsu-bo\": 0.240012}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-toxicity-people-status": {
+      "plantdash:field": "toxicity.people.status",
+      "plantdash:flags": "single-source",
+      "plantdash:spread": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "\"none-found\"",
+      "plantdash:voterWeights": "{\"ncsu-bo\": 0.240012}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-toxicity-pets-status": {
+      "plantdash:field": "toxicity.pets.status",
+      "plantdash:flags": "single-source",
+      "plantdash:spread": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "\"none-found\"",
+      "plantdash:voterWeights": "{\"ncsu-bo\": 0.240012}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-zones-max": {
+      "plantdash:field": "zones.max",
+      "plantdash:flags": "single-source,differs-from-guide",
+      "plantdash:spread": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "\"9b\"",
+      "plantdash:voterWeights": "{\"ncsu-bo\": 0.240012}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-zones-min": {
+      "plantdash:field": "zones.min",
+      "plantdash:flags": "single-source",
+      "plantdash:spread": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "\"6a\"",
+      "plantdash:voterWeights": "{\"ncsu-bo\": 0.240012}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:source-weight-ifas-collards": {
+      "plantdash:prior": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:reliability": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "prov:type": "plantdash:SourceWeight"
+    },
+    "plantdash:source-weight-ncsu-bo": {
+      "plantdash:prior": {
+        "$": "0.32",
+        "type": "xsd:double"
+      },
+      "plantdash:reliability": {
+        "$": "0.750036",
+        "type": "xsd:double"
+      },
+      "plantdash:weight": {
+        "$": "0.240012",
+        "type": "xsd:double"
+      },
+      "prov:type": "plantdash:SourceWeight"
+    },
+    "plantdash:source-weight-tamu-hend": {
+      "plantdash:prior": {
+        "$": "0.32",
+        "type": "xsd:double"
+      },
+      "plantdash:reliability": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:weight": {
+        "$": "0.32",
+        "type": "xsd:double"
+      },
+      "prov:type": "plantdash:SourceWeight"
+    },
+    "plantdash:src-henderson-county-master-gardeners-texas-a-m-agrilife-extension-collard-greens": {
+      "plantdash:region": "TX",
+      "plantdash:tier": "other-extension",
+      "prov:label": "Henderson County Master Gardeners (Texas A&M AgriLife Extension), Collard greens",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "Texas A&M AgriLife",
+      "schema:url": "https://txmg.org/hendersonmg/plant-library/collard-greens/"
+    },
+    "plantdash:src-nc-state-extension-gardener-plant-toolbox-brassica-oleracea": {
+      "plantdash:region": "NC",
+      "plantdash:tier": "other-extension",
+      "prov:label": "NC State Extension Gardener Plant Toolbox, Brassica oleracea",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "NC State Extension",
+      "schema:url": "https://plants.ces.ncsu.edu/plants/brassica-oleracea/"
+    },
+    "plantdash:src-uf-ifas-gardening-solutions-collards": {
+      "plantdash:region": "FL",
+      "plantdash:tier": "region-extension",
+      "prov:label": "UF/IFAS Gardening Solutions, Collards",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "UF/IFAS Extension",
+      "schema:url": "https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/collards/"
+    }
+  },
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "schema": "https://schema.org/"
+  },
+  "used": {
+    "_:id2": {
+      "prov:activity": "plantdash:retrieval-src-uf-ifas-gardening-solutions-collards",
+      "prov:entity": "plantdash:src-uf-ifas-gardening-solutions-collards",
+      "prov:type": "plantdash:read"
+    },
+    "_:id28": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ncsu-bo--zones-min"
+    },
+    "_:id29": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ncsu-bo--zones-max"
+    },
+    "_:id3": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-gardening-solutions-collards",
+      "prov:entity": "plantdash:src-uf-ifas-gardening-solutions-collards"
+    },
+    "_:id30": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ifas-collards--spacing"
+    },
+    "_:id31": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ncsu-bo--spacing"
+    },
+    "_:id32": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-tamu-hend--soilPh-min"
+    },
+    "_:id33": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-tamu-hend--soilPh-max"
+    },
+    "_:id34": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ncsu-bo--toxicity-people-status"
+    },
+    "_:id35": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ncsu-bo--toxicity-pets-status"
+    },
+    "_:id5": {
+      "prov:activity": "plantdash:retrieval-src-nc-state-extension-gardener-plant-toolbox-brassica-oleracea",
+      "prov:entity": "plantdash:src-nc-state-extension-gardener-plant-toolbox-brassica-oleracea",
+      "prov:type": "plantdash:read"
+    },
+    "_:id6": {
+      "prov:activity": "plantdash:extraction-src-nc-state-extension-gardener-plant-toolbox-brassica-oleracea",
+      "prov:entity": "plantdash:src-nc-state-extension-gardener-plant-toolbox-brassica-oleracea"
+    },
+    "_:id8": {
+      "prov:activity": "plantdash:retrieval-src-henderson-county-master-gardeners-texas-a-m-agrilife-extension-collard-greens",
+      "prov:entity": "plantdash:src-henderson-county-master-gardeners-texas-a-m-agrilife-extension-collard-greens",
+      "prov:type": "plantdash:read"
+    },
+    "_:id9": {
+      "prov:activity": "plantdash:extraction-src-henderson-county-master-gardeners-texas-a-m-agrilife-extension-collard-greens",
+      "prov:entity": "plantdash:src-henderson-county-master-gardeners-texas-a-m-agrilife-extension-collard-greens"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id10": {
+      "prov:activity": "plantdash:extraction-src-henderson-county-master-gardeners-texas-a-m-agrilife-extension-collard-greens",
+      "prov:agent": "plantdash:drafting-agent"
+    },
+    "_:id27": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:agent": "plantdash:truth-finding-script"
+    },
+    "_:id4": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-gardening-solutions-collards",
+      "prov:agent": "plantdash:drafting-agent"
+    },
+    "_:id7": {
+      "prov:activity": "plantdash:extraction-src-nc-state-extension-gardener-plant-toolbox-brassica-oleracea",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasAttributedTo": {
+    "_:id37": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-zones-min"
+    },
+    "_:id40": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-zones-max"
+    },
+    "_:id43": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-spacing"
+    },
+    "_:id47": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-soilPh-min"
+    },
+    "_:id50": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-soilPh-max"
+    },
+    "_:id53": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-toxicity-people-status"
+    },
+    "_:id56": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-toxicity-pets-status"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id11": {
+      "prov:generatedEntity": "plantdash:claim-ncsu-bo--zones-min",
+      "prov:usedEntity": "plantdash:src-nc-state-extension-gardener-plant-toolbox-brassica-oleracea"
+    },
+    "_:id13": {
+      "prov:generatedEntity": "plantdash:claim-ncsu-bo--zones-max",
+      "prov:usedEntity": "plantdash:src-nc-state-extension-gardener-plant-toolbox-brassica-oleracea"
+    },
+    "_:id15": {
+      "prov:generatedEntity": "plantdash:claim-ifas-collards--spacing",
+      "prov:usedEntity": "plantdash:src-uf-ifas-gardening-solutions-collards"
+    },
+    "_:id17": {
+      "prov:generatedEntity": "plantdash:claim-ncsu-bo--spacing",
+      "prov:usedEntity": "plantdash:src-nc-state-extension-gardener-plant-toolbox-brassica-oleracea"
+    },
+    "_:id19": {
+      "prov:generatedEntity": "plantdash:claim-tamu-hend--soilPh-min",
+      "prov:usedEntity": "plantdash:src-henderson-county-master-gardeners-texas-a-m-agrilife-extension-collard-greens"
+    },
+    "_:id21": {
+      "prov:generatedEntity": "plantdash:claim-tamu-hend--soilPh-max",
+      "prov:usedEntity": "plantdash:src-henderson-county-master-gardeners-texas-a-m-agrilife-extension-collard-greens"
+    },
+    "_:id23": {
+      "prov:generatedEntity": "plantdash:claim-ncsu-bo--toxicity-people-status",
+      "prov:usedEntity": "plantdash:src-nc-state-extension-gardener-plant-toolbox-brassica-oleracea"
+    },
+    "_:id25": {
+      "prov:generatedEntity": "plantdash:claim-ncsu-bo--toxicity-pets-status",
+      "prov:usedEntity": "plantdash:src-nc-state-extension-gardener-plant-toolbox-brassica-oleracea"
+    },
+    "_:id38": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-zones-min",
+      "prov:usedEntity": "plantdash:claim-ncsu-bo--zones-min"
+    },
+    "_:id41": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-zones-max",
+      "prov:usedEntity": "plantdash:claim-ncsu-bo--zones-max"
+    },
+    "_:id44": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-spacing",
+      "prov:usedEntity": "plantdash:claim-ifas-collards--spacing"
+    },
+    "_:id45": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-spacing",
+      "prov:usedEntity": "plantdash:claim-ncsu-bo--spacing"
+    },
+    "_:id48": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-soilPh-min",
+      "prov:usedEntity": "plantdash:claim-tamu-hend--soilPh-min"
+    },
+    "_:id51": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-soilPh-max",
+      "prov:usedEntity": "plantdash:claim-tamu-hend--soilPh-max"
+    },
+    "_:id54": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-toxicity-people-status",
+      "prov:usedEntity": "plantdash:claim-ncsu-bo--toxicity-people-status"
+    },
+    "_:id57": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-toxicity-pets-status",
+      "prov:usedEntity": "plantdash:claim-ncsu-bo--toxicity-pets-status"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id12": {
+      "prov:activity": "plantdash:extraction-src-nc-state-extension-gardener-plant-toolbox-brassica-oleracea",
+      "prov:entity": "plantdash:claim-ncsu-bo--zones-min"
+    },
+    "_:id14": {
+      "prov:activity": "plantdash:extraction-src-nc-state-extension-gardener-plant-toolbox-brassica-oleracea",
+      "prov:entity": "plantdash:claim-ncsu-bo--zones-max"
+    },
+    "_:id16": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-gardening-solutions-collards",
+      "prov:entity": "plantdash:claim-ifas-collards--spacing"
+    },
+    "_:id18": {
+      "prov:activity": "plantdash:extraction-src-nc-state-extension-gardener-plant-toolbox-brassica-oleracea",
+      "prov:entity": "plantdash:claim-ncsu-bo--spacing"
+    },
+    "_:id20": {
+      "prov:activity": "plantdash:extraction-src-henderson-county-master-gardeners-texas-a-m-agrilife-extension-collard-greens",
+      "prov:entity": "plantdash:claim-tamu-hend--soilPh-min"
+    },
+    "_:id22": {
+      "prov:activity": "plantdash:extraction-src-henderson-county-master-gardeners-texas-a-m-agrilife-extension-collard-greens",
+      "prov:entity": "plantdash:claim-tamu-hend--soilPh-max"
+    },
+    "_:id24": {
+      "prov:activity": "plantdash:extraction-src-nc-state-extension-gardener-plant-toolbox-brassica-oleracea",
+      "prov:entity": "plantdash:claim-ncsu-bo--toxicity-people-status"
+    },
+    "_:id26": {
+      "prov:activity": "plantdash:extraction-src-nc-state-extension-gardener-plant-toolbox-brassica-oleracea",
+      "prov:entity": "plantdash:claim-ncsu-bo--toxicity-pets-status"
+    },
+    "_:id36": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-zones-min"
+    },
+    "_:id39": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-zones-max"
+    },
+    "_:id42": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-spacing"
+    },
+    "_:id46": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-soilPh-min"
+    },
+    "_:id49": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-soilPh-max"
+    },
+    "_:id52": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-toxicity-people-status"
+    },
+    "_:id55": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-toxicity-pets-status"
+    },
+    "_:id58": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:source-weight-ifas-collards"
+    },
+    "_:id59": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:source-weight-ncsu-bo"
+    },
+    "_:id60": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:source-weight-tamu-hend"
+    }
+  }
+}

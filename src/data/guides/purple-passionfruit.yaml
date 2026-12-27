@@ -81,10 +81,46 @@ sources:
     url: https://ask.ifas.ufl.edu/publication/HS1527
     accessed: 2026-12-24
     note: taxonomy (P. edulis f. edulis vs flavicarpa vs P. incarnata), climacteric ripening
+  - name: "Embrapa Cerrados bulletin and Australian Journal of Crop Science 2019, cover crops and legume intercrops in passion fruit orchards (seen in search results)"
+    url: https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/559908/1/bolpd55.pdf
+    accessed: 2026-12-26
+    tier: high
+    note: "Embrapa: four legume cover crops in yellow passion fruit interrows; root-knot nematodes appeared mainly under Crotalaria spectabilis without a yield penalty. AJCS 2019: sunn hemp, pigeon pea and jack bean intercropped in an irrigated orchard; jack bean supplied over 40 percent of the plants' nitrogen"
+
+companions:
+  - guideId: sunn-hemp
+    reason: "Australian Journal of Crop Science 2019 (seen in search results): sunn hemp, pigeon pea and jack bean intercropped in an irrigated passion fruit orchard added nitrogen (jack bean over 40 percent). One study, not read, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Embrapa Cerrados bulletin and Australian Journal of Crop Science 2019, cover crops and legume intercrops in passion fruit orchards (seen in search results)"]
+  - guideId: pigeon-pea
+    reason: "Australian Journal of Crop Science 2019 (seen in search results): pigeon pea intercropped in an irrigated passion fruit orchard added nitrogen. One study, not read, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Embrapa Cerrados bulletin and Australian Journal of Crop Science 2019, cover crops and legume intercrops in passion fruit orchards (seen in search results)"]
+otherNeighbours:
+  - name: "jack bean"
+    role: good
+    reason: "Australian Journal of Crop Science 2019 (seen in search results): jack bean intercropped in a passion fruit orchard supplied over 40 percent of the plants' nitrogen and is recommended for irrigated orchards. One study, not read, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Embrapa Cerrados bulletin and Australian Journal of Crop Science 2019, cover crops and legume intercrops in passion fruit orchards (seen in search results)"]
+  - name: "tropical kudzu"
+    role: good
+    reason: "A SciELO organic polyculture trial in Acre, Brazil (seen in search results): tropical kudzu as a cover crop with 3 m espalier spacing raised passion fruit yield about 72 percent over 4 m spacing. Kudzu is invasive in the US. Not read, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Embrapa Cerrados bulletin and Australian Journal of Crop Science 2019, cover crops and legume intercrops in passion fruit orchards (seen in search results)"]
+  - name: "Crotalaria spectabilis"
+    role: bad
+    reason: "Embrapa bulletin (seen in search results): root-knot nematodes appeared mainly where Crotalaria spectabilis grew in passion fruit interrows, though yield did not suffer. Showy rattlebox is also toxic and invasive. Not read, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Embrapa Cerrados bulletin and Australian Journal of Crop Science 2019, cover crops and legume intercrops in passion fruit orchards (seen in search results)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
-revisedOn: 2026-12-24
+revision: 2
+revisedOn: 2026-12-26

@@ -1,0 +1,115 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "ifas-ts",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "zones.min",
+      "kind": "category",
+      "guideValue": "9b",
+      "merged": [],
+      "pick": "9",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ifas-ts",
+          "value": "9",
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source",
+        "differs-from-guide"
+      ]
+    },
+    {
+      "id": "zones.max",
+      "kind": "category",
+      "guideValue": "11b",
+      "merged": [],
+      "pick": "11",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ifas-ts",
+          "value": "11",
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source",
+        "differs-from-guide"
+      ]
+    },
+    {
+      "id": "spacing",
+      "kind": "number",
+      "unit": "inches",
+      "guideValue": 21,
+      "merged": [],
+      "pick": 21,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ifas-ts",
+          "value": 21,
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "ifas-ts",
+        "name": "UF/IFAS Gardening Solutions, Tropical Spinaches",
+        "url": "https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/tropical-spinaches/",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-26"
+      }
+    ],
+    "claims": [
+      {
+        "source": "ifas-ts",
+        "object": "zones.min",
+        "value": "9",
+        "evidence": "Okinawa and longevity spinach grow best in zones 9 to 11"
+      },
+      {
+        "source": "ifas-ts",
+        "object": "zones.max",
+        "value": "11",
+        "evidence": "Okinawa and longevity spinach grow best in zones 9 to 11"
+      },
+      {
+        "source": "ifas-ts",
+        "object": "spacing",
+        "value": 21,
+        "evidence": "Plants should be spaced 18 to 24 inches apart; midpoint recorded"
+      }
+    ]
+  }
+}

@@ -65,10 +65,100 @@ sources:
     url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/nasturtium
     accessed: 2026-12-24
     note: Tropaeolum majus listing for dogs, cats, and horses (no toxicity reported)
+  - name: "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"
+    url: https://mail.growables.org/informationVeg/documents/CompanionGuideUF.pdf
+    accessed: 2026-12-26
+    tier: high
+    derivedFrom: "Texas Agricultural Extension Service, herb companion chart (data courtesy, as credited in the UF/IFAS Manatee chart; not read at source)"
+    note: "county extension charts; the herb chart is credited to the Texas Agricultural Extension Service, so herb rows are a copy and count once with it"
+  - name: "Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)"
+    url: https://extension.oregonstate.edu/sites/default/files/documents/12846/companion-herbs-flowers.pdf
+    accessed: 2026-12-26
+    tier: high
+    note: "one-page extension list of what each herb or flower enhances and repels; read 2026-12-26"
+  - name: "University of Minnesota Extension, Companion planting in home gardens"
+    url: https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/companion-planting-in-home-gardens
+    accessed: 2026-12-26
+    tier: high
+    note: "review of companion practices backed by research; read 2026-12-26"
+  - name: "SARE, Pest control in cucurbits using paper mulch and intercropping (project report; seen in search results)"
+    url: https://projects.sare.org/?p=472046
+    accessed: 2026-12-26
+    tier: high
+    note: "companion crops (nasturtium, oilseed radish, tansy) gave significant control of cucumber beetles in cucurbits"
+
+companions:
+  - guideId: kale
+    reason: "Oregon State Extension and the UF/IFAS Manatee chart: nasturtium helps cole crops and repels cabbage looper. Two extension sources; kale is not named."
+    evidence: documented
+    weight: 1
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)", "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - guideId: collards
+    reason: "Oregon State Extension and the UF/IFAS Manatee chart: nasturtium helps cole crops and repels cabbage looper. Two extension sources; collards are not named."
+    evidence: documented
+    weight: 1
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)", "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - guideId: seminole-pumpkin
+    reason: "UF/IFAS Manatee herb chart, UMN Extension and SARE: nasturtium helps cucurbits and cuts squash bug and cucumber beetle damage (UMN cites research). Seminole pumpkin is a squash; none of the sources names it. Several extension sources."
+    evidence: documented
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)", "University of Minnesota Extension, Companion planting in home gardens"]
+  - guideId: luffa
+    reason: "UF/IFAS Manatee herb chart, UMN Extension and Oregon State Extension: nasturtium helps cucurbits and cuts squash bug and cucumber beetle damage. Luffa is a cucurbit; none of the sources names it. Several extension sources."
+    evidence: documented
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)", "University of Minnesota Extension, Companion planting in home gardens", "Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)"]
+  - guideId: strawberry
+    reason: "UF/IFAS Manatee chart (strawberry row): nasturtium is a good companion for strawberry. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - guideId: heat-set-tomato
+    reason: "UF/IFAS Manatee chart (tomato row): nasturtium is a good companion for tomato. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+otherNeighbours:
+  - name: "cucumber"
+    role: good
+    reason: "Oregon State Extension and the UF/IFAS Manatee chart: nasturtium is a good companion for cucumbers and repels cucumber beetle. Two extension sources."
+    evidence: documented
+    weight: 1
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)", "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - name: "melon"
+    role: good
+    reason: "Oregon State Extension and the UF/IFAS Manatee chart (melon row): nasturtium is a good companion for melons. Two extension sources."
+    evidence: documented
+    weight: 1
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)", "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - name: "radish"
+    role: good
+    reason: "UF/IFAS Manatee chart: nasturtium and radish are good companions (listed under both). One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - name: "peas and beans"
+    role: good
+    reason: "Oregon State Extension: nasturtium enhances peas and beans. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)"]
+  - name: "fruit trees"
+    role: good
+    reason: "UF/IFAS Manatee herb chart: nasturtium is a good companion for fruit trees (derived from Texas AgriLife). One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - name: "broccoli"
+    role: good
+    reason: "UMN Extension: in an Iowa study thyme, onion and nasturtium helped cut cabbage looper and imported cabbageworm damage in broccoli. Not read at source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["University of Minnesota Extension, Companion planting in home gardens"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
-revisedOn: 2026-12-24
+revision: 2
+revisedOn: 2026-12-26

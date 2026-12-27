@@ -1,0 +1,100 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-uf-ifas-extension-tropical-perennial-greens-context": {
+      "prov:label": "UF/IFAS Extension, tropical perennial greens context",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-cifor-icraf-and-ipb-studies-of-katuk-in-agroforestry-and-shade-seen-in-search-results-the-poster-itself-returned-401": {
+      "prov:label": "CIFOR-ICRAF and IPB studies of katuk in agroforestry and shade (seen in search results; the poster itself returned 401)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:claim-good-cassava": {
+      "prov:label": "good neighbour: cassava",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-dessert-banana": {
+      "prov:label": "good neighbour: dessert-banana",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-eggplant": {
+      "prov:label": "good neighbour: eggplant",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-datil-pepper": {
+      "prov:label": "good neighbour: datil-pepper",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    }
+  },
+  "activity": {
+    "plantdash:extract-katuk": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id1": {
+      "prov:activity": "plantdash:extract-katuk",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id2": {
+      "prov:entity": "plantdash:claim-good-cassava",
+      "prov:activity": "plantdash:extract-katuk"
+    },
+    "_:id4": {
+      "prov:entity": "plantdash:claim-good-dessert-banana",
+      "prov:activity": "plantdash:extract-katuk"
+    },
+    "_:id6": {
+      "prov:entity": "plantdash:claim-good-eggplant",
+      "prov:activity": "plantdash:extract-katuk"
+    },
+    "_:id8": {
+      "prov:entity": "plantdash:claim-good-datil-pepper",
+      "prov:activity": "plantdash:extract-katuk"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id3": {
+      "prov:generatedEntity": "plantdash:claim-good-cassava",
+      "prov:usedEntity": "plantdash:src-cifor-icraf-and-ipb-studies-of-katuk-in-agroforestry-and-shade-seen-in-search-results-the-poster-itself-returned-401"
+    },
+    "_:id5": {
+      "prov:generatedEntity": "plantdash:claim-good-dessert-banana",
+      "prov:usedEntity": "plantdash:src-cifor-icraf-and-ipb-studies-of-katuk-in-agroforestry-and-shade-seen-in-search-results-the-poster-itself-returned-401"
+    },
+    "_:id7": {
+      "prov:generatedEntity": "plantdash:claim-good-eggplant",
+      "prov:usedEntity": "plantdash:src-cifor-icraf-and-ipb-studies-of-katuk-in-agroforestry-and-shade-seen-in-search-results-the-poster-itself-returned-401"
+    },
+    "_:id9": {
+      "prov:generatedEntity": "plantdash:claim-good-datil-pepper",
+      "prov:usedEntity": "plantdash:src-cifor-icraf-and-ipb-studies-of-katuk-in-agroforestry-and-shade-seen-in-search-results-the-poster-itself-returned-401"
+    }
+  }
+}

@@ -1,0 +1,45 @@
+# Sea grape (Coccoloba uvifera), tuned to Florida 9b.
+# Category: Shrubs
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Sea grape
+lifecycle: perennial
+layer: shrub
+uses: [fruit, pollinator, ornamental]
+description: >-
+  Florida native evergreen shrub/tree with large round red-veined leaves and summer-to-fall clusters of red-purple grape-like fruit for jelly.
+careNotes: >-
+  Plant in full sun or partial shade; very drought- and salt-tolerant. Prune by hand rather than mechanical shearing.
+advisory: >-
+  Protected on coastal sand dunes under Florida Statutes 161.053(2)(a); never harvest wild coastal plants. Sensitive to frost and hard freezes.
+
+sun: full-sun
+spacing: 120 # inches
+zones: { min: 9a, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 3, to: 5 }
+
+tasks:
+  water: { everyDays: 14 }
+  feed: { everyDays: 180 }
+  harvest: { everyDays: 14 }
+  inspect: { everyDays: 30 }
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Seagrape
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/trees-and-shrubs/trees/seagrape/
+    accessed: 2026-12-26
+    note: zones 9a–11, coastal legal protection, full sun/part shade, frost sensitivity
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

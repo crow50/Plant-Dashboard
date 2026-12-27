@@ -1,0 +1,75 @@
+# Low-chill pear ('Flordahome') (Pyrus communis 'Flordahome'), tuned to Florida 9b.
+# Category: Fruit trees
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: "Low-chill pear ('Flordahome')"
+lifecycle: perennial
+layer: canopy
+uses: [fruit]
+description: >-
+  UF/IFAS low-chill pear cultivar bred for mild North and Central Florida winters with tender, juicy fruit suitable for fresh eating and canning.
+careNotes: >-
+  Plant bare-root in winter in full sun and well-drained soil. Pair with a compatible pollinator cultivar and avoid excess nitrogen, which promotes fire blight.
+advisory: >-
+  Over-fertilizing encourages fire blight; prune infected shoots well below visible dieback.
+
+sun: full-sun
+soilPh: { min: 6.0, max: 6.5 }
+spacing: 180 # inches
+zones: { min: 8a, max: 9b }
+
+plantingWindows:
+  - zones: { min: 8a, max: 9b }
+    method: transplant
+    months: { from: 12, to: 2 }
+
+tasks:
+  water: { everyDays: 10 }
+  feed: { everyDays: 365 }
+  harvest: { everyDays: 14 }
+  inspect: { everyDays: 30 }
+
+risks:
+  - issueId: stem-blight
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Extension Miami-Dade, Fruit Trees
+    url: https://sfyl.ifas.ufl.edu/miami-dade/landscapes--gardening/fruit-trees/
+    accessed: 2026-12-26
+    note: low-chill pear care; over-use of fertilizer increases fire blight risk
+  - name: "UF/IFAS, Growing Pears in Florida (HS1393)"
+    url: https://edis.ifas.ufl.edu/publication/HS1393/pdf
+    accessed: 2026-12-26
+    note: "low chill and disease resistance decide success; Flordahome best on Pyrus calleryana rootstock"
+  - name: "NC State Extension Gardener Plant Toolbox, Pyrus communis"
+    url: https://plants.ces.ncsu.edu/plants/pyrus-communis/
+    accessed: 2026-12-26
+    note: "common pear: zones 4a to 8b, planting space 12 to 24 ft; no poison tags"
+  - name: "Mississippi State University Extension, Mayhaw Diseases (P2916)"
+    url: https://extension.msstate.edu/sites/default/files/publications/P2916_web.pdf
+    accessed: 2026-12-26
+    tier: high
+    note: "mayhaws get quince rust and cedar apple rust, which need a juniper or red cedar; Table 1 lists apple, pear, hawthorn/mayhaw, quince and other Rosaceae as hosts; read 2026-12-26"
+  - name: "University of Minnesota Extension, Cedar apple rust"
+    url: https://extension.umn.edu/plant-diseases/cedar-apple-rust
+    accessed: 2026-12-26
+    tier: high
+    note: "do not plant eastern red cedar and juniper within a few hundred yards of apples, hawthorns and other Rosaceae; read 2026-12-26"
+
+otherNeighbours:
+  - name: "juniper and eastern red cedar"
+    role: bad
+    reason: "Mississippi State Extension: pear (Table 1 of the mayhaw publication) gets quince rust and cedar apple rust, which need a juniper or red cedar nearby to complete their life cycle. UMN Extension: do not plant eastern red cedar and juniper within a few hundred yards of apples, hawthorns and other Rosaceae. Two extension sources."
+    evidence: documented
+    weight: 1
+    sources: ["Mississippi State University Extension, Mayhaw Diseases (P2916)", "University of Minnesota Extension, Cedar apple rust"]
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 3
+revisedOn: 2026-12-26

@@ -1,0 +1,19 @@
+# Claims behind the galangal guide (issue #106), recorded 2026-12-26 from the fact-check batch 3.
+# Only values a source was read for are recorded. `quote` stays empty.
+guide: galangal
+region: { state: FL, zone: 9b }
+
+sources:
+  - id: ifas-ep638
+    name: "UF/IFAS, Ginger, Galangal, and Turmeric Production in Florida (EP638)"
+    url: https://edis.ifas.ufl.edu/publication/EP638/pdf
+    publisher: UF/IFAS Extension
+    tier: region-extension
+    region: { state: FL }
+    accessed: 2026-12-26
+
+objects:
+  - { id: spacing, kind: number, unit: inches, path: spacing }
+
+claims:
+  - { source: ifas-ep638, object: spacing, value: 18, evidence: "Plant at a 1.5 foot spacing along rows" }

@@ -1,0 +1,33 @@
+# Claims behind the mexican-tarragon guide (issue #106), recorded 2026-12-26 from the fact-check batch 5.
+# Only values a source was read for are recorded. `quote` stays empty.
+guide: mexican-tarragon
+region: { state: FL, zone: 9b }
+
+sources:
+  - id: ncsu-tl
+    name: "NC State Extension Gardener Plant Toolbox, Tagetes lucida"
+    url: https://plants.ces.ncsu.edu/plants/tagetes-lucida/
+    publisher: NC State Extension
+    tier: other-extension
+    region: { state: NC }
+    accessed: 2026-12-26
+  - id: ifas-mt
+    name: "UF/IFAS Gardening Solutions, Mexican Tarragon"
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/mexican-tarragon/
+    publisher: UF/IFAS Extension
+    tier: region-extension
+    region: { state: FL }
+    accessed: 2026-12-26
+
+objects:
+  - { id: zones.min, kind: category, path: zones.min }
+  - { id: zones.max, kind: category, path: zones.max }
+  - { id: spacing, kind: number, unit: inches, path: spacing }
+  - { id: toxicity.people.status, kind: category, path: toxicity.people.status }
+
+claims:
+  - { source: ncsu-tl, object: zones.min, value: 8a, evidence: "Listed zones 8a to 11b" }
+  - { source: ncsu-tl, object: zones.max, value: 11b, evidence: "Listed zones 8a to 11b" }
+  - { source: ncsu-tl, object: spacing, value: 24, evidence: "Planting space 12 in to 3 ft; midpoint recorded" }
+  - { source: ifas-mt, object: toxicity.people.status, value: reported, evidence: "Some individuals develop contact dermatitis from certain plants in this family" }
+  - { source: ncsu-tl, object: toxicity.people.status, value: reported, evidence: "Poisonous to humans, severity low" }

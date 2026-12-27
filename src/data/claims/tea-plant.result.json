@@ -1,0 +1,86 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "ncsu-camellia",
+      "tier": 0.8,
+      "regionFit": 0.4,
+      "prior": 0.32,
+      "reliability": 1,
+      "weight": 0.32,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "zones.min",
+      "kind": "category",
+      "guideValue": "6a",
+      "merged": [],
+      "pick": "6a",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu-camellia",
+          "value": "6a",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "zones.max",
+      "kind": "category",
+      "guideValue": "9b",
+      "merged": [],
+      "pick": "9b",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu-camellia",
+          "value": "9b",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "ncsu-camellia",
+        "name": "NC State Extension Gardener Plant Toolbox, Camellia sinensis",
+        "url": "https://plants.ces.ncsu.edu/plants/camellia-sinensis/",
+        "publisher": "NC State Extension",
+        "tier": "other-extension",
+        "region": {
+          "state": "NC"
+        },
+        "accessed": "2026-12-27"
+      }
+    ],
+    "claims": [
+      {
+        "source": "ncsu-camellia",
+        "object": "zones.min",
+        "value": "6a",
+        "evidence": "USDA Plant Hardiness Zone: 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b; var. sinensis hardy into USDA Zone 6"
+      },
+      {
+        "source": "ncsu-camellia",
+        "object": "zones.max",
+        "value": "9b",
+        "evidence": "USDA Plant Hardiness Zone: 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b"
+      }
+    ]
+  }
+}

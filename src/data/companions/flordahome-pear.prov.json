@@ -1,0 +1,60 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-uf-ifas-extension-miami-dade-fruit-trees": {
+      "prov:label": "UF/IFAS Extension Miami-Dade, Fruit Trees",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-mississippi-state-university-extension-mayhaw-diseases-p2916": {
+      "prov:label": "Mississippi State University Extension, Mayhaw Diseases (P2916)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-university-of-minnesota-extension-cedar-apple-rust": {
+      "prov:label": "University of Minnesota Extension, Cedar apple rust",
+      "plantdash:tier": "high"
+    },
+    "plantdash:claim-bad-juniper-and-eastern-red-cedar": {
+      "prov:label": "bad neighbour: juniper and eastern red cedar",
+      "plantdash:evidence": "documented",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    }
+  },
+  "activity": {
+    "plantdash:extract-flordahome-pear": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id1": {
+      "prov:activity": "plantdash:extract-flordahome-pear",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id2": {
+      "prov:entity": "plantdash:claim-bad-juniper-and-eastern-red-cedar",
+      "prov:activity": "plantdash:extract-flordahome-pear"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id3": {
+      "prov:generatedEntity": "plantdash:claim-bad-juniper-and-eastern-red-cedar",
+      "prov:usedEntity": "plantdash:src-mississippi-state-university-extension-mayhaw-diseases-p2916"
+    },
+    "_:id4": {
+      "prov:generatedEntity": "plantdash:claim-bad-juniper-and-eastern-red-cedar",
+      "prov:usedEntity": "plantdash:src-university-of-minnesota-extension-cedar-apple-rust"
+    }
+  }
+}

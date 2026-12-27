@@ -1,0 +1,9 @@
+# Claims behind the asian-persimmon guide (issue #106), from docs/guides/crosscheck/asian-persimmon.md.
+# Only what a source that was read says is recorded.
+guide: asian-persimmon
+region: { state: FL, zone: 9b }
+sources:
+  ifas2: "UF/IFAS Ask IFAS HS1389, Japanese Persimmon Production Areas and Suitability"
+claims:
+  soilPh.min: { ifas2: 6.0 }
+  soilPh.max: { ifas2: 7.0 }

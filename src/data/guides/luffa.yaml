@@ -1,0 +1,95 @@
+# Luffa (loofah gourd) (Luffa aegyptiaca), tuned to Florida 9b.
+# Category: Vines
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Luffa (loofah gourd)
+lifecycle: annual
+layer: vine
+uses: [vegetable, fibre]
+description: >-
+  Vigorous summer vine grown either for young zucchini-like edible fruits or mature dried fibrous bath/kitchen sponges.
+careNotes: >-
+  Direct-sow in spring after frost onto a strong fence or arbor in full sun and well-drained soil. Water regularly during fruit fill.
+advisory: >-
+  Harvest young (<6–8 in) for eating; leave fully brown and dry on vine for sponges.
+
+sun: full-sun
+soilPh: { min: 6.0, max: 6.8 }
+spacing: 36 # inches
+zones: { min: 8a, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: seed
+    months: { from: 3, to: 5 }
+
+tasks:
+  water: { everyDays: 4 }
+  feed: { everyDays: 45 }
+  harvest: { everyDays: 10 }
+  inspect: { everyDays: 21 }
+
+risks:
+  - issueId: powdery-mildew
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Vegetables
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/
+    accessed: 2026-12-26
+    note: Florida warm-season trellis gourd context
+  - name: "UF/IFAS, Angled Luffa (HS1285)"
+    url: https://edis.ifas.ufl.edu/publication/HS1285/pdf
+    accessed: 2026-12-26
+    note: "3 ft between plants, 6 ft between rows; pH 6.0 to 6.5; written for angled luffa, a close relative"
+  - name: "NC State Extension Gardener Plant Toolbox, Luffa aegyptiaca"
+    url: https://plants.ces.ncsu.edu/plants/luffa-aegyptiaca/
+    accessed: 2026-12-26
+    note: "zones 8a to 11b; planting space 12 in to 3 ft; no poison tags"
+  - name: "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"
+    url: https://mail.growables.org/informationVeg/documents/CompanionGuideUF.pdf
+    accessed: 2026-12-26
+    tier: high
+    derivedFrom: "Texas Agricultural Extension Service, herb companion chart (data courtesy, as credited in the UF/IFAS Manatee chart; not read at source)"
+    note: "county extension charts; the herb chart is credited to the Texas Agricultural Extension Service, so herb rows are a copy and count once with it"
+  - name: "University of Minnesota Extension, Companion planting in home gardens"
+    url: https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/companion-planting-in-home-gardens
+    accessed: 2026-12-26
+    tier: high
+    note: "review of companion practices backed by research; read 2026-12-26"
+  - name: "Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)"
+    url: https://extension.oregonstate.edu/sites/default/files/documents/12846/companion-herbs-flowers.pdf
+    accessed: 2026-12-26
+    tier: high
+    note: "one-page extension list of what each herb or flower enhances and repels; read 2026-12-26"
+  - name: "Arthropod-Plant Interactions 2025, triple cropping of okra, calabash and sponge gourd in Pakistan (seen in search results)"
+    url: https://orbi.uliege.be/bitstream/2268/349471/1/s11829-025-10187-5%281%29.pdf
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed; triple cropping gave fewer herbivores and more predators than monocropping; abstract seen in a search result"
+  - name: "SARE, Pest control in cucurbits using paper mulch and intercropping (project report; seen in search results)"
+    url: https://projects.sare.org/?p=472046
+    accessed: 2026-12-26
+    tier: high
+    note: "companion crops (nasturtium, oilseed radish, tansy) gave significant control of cucumber beetles in cucurbits"
+
+companions:
+  - guideId: nasturtium
+    reason: "UF/IFAS Manatee chart (derived from Texas AgriLife), UMN Extension and Oregon State Extension: nasturtium helps cucurbits and cuts squash bug and cucumber beetle damage. Luffa is a cucurbit; no source names it. Several extension sources."
+    evidence: documented
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)", "University of Minnesota Extension, Companion planting in home gardens", "Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)", "SARE, Pest control in cucurbits using paper mulch and intercropping (project report; seen in search results)"]
+  - guideId: okra
+    reason: "A Pakistani field study (2025, seen in search results): okra, calabash and sponge gourd grown together had fewer herbivore species and more predators than monocrops. One study, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Arthropod-Plant Interactions 2025, triple cropping of okra, calabash and sponge gourd in Pakistan (seen in search results)"]
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 3
+revisedOn: 2026-12-26

@@ -1,0 +1,148 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-uf-ifas-gardening-solutions-sweet-potatoes": {
+      "prov:label": "UF/IFAS Gardening Solutions, Sweet Potatoes",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-extension-pasco-county-heat-tolerant-edibles-sweet-potato-2026": {
+      "prov:label": "UF/IFAS Extension Pasco County, Heat-Tolerant Edibles: Sweet Potato (2026)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-aspca-animal-poison-control-sweet-potato-vine": {
+      "prov:label": "ASPCA Animal Poison Control, Sweet Potato Vine",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-frontiers-in-plant-science-2025-north-carolina-winter-cover-crops-and-biopesticides-for-sweet-potato-nematodes-pmc12676265-seen-in-search-results": {
+      "prov:label": "Frontiers in Plant Science 2025 (North Carolina), winter cover crops and biopesticides for sweet potato nematodes (PMC12676265; seen in search results)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-weed-technology-2025-indiana-buckwheat-and-silage-tarps-on-sweetpotato-between-row-weed-control-seen-in-search-results": {
+      "prov:label": "Weed Technology 2025 (Indiana), buckwheat and silage tarps on sweetpotato between-row weed control (seen in search results)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-blomme-et-al-2020-sensitivity-and-tolerance-of-different-annual-crops-to-different-levels-of-banana-shade-and-dry-season-weather-frontiers-in-sustainable-food-systems-4-545926": {
+      "prov:label": "Blomme et al. 2020, Sensitivity and tolerance of different annual crops to different levels of banana shade and dry season weather (Frontiers in Sustainable Food Systems 4: 545926)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-achievements-of-banana-musa-sp-based-intercropping-systems-in-improving-crop-sustainability-horticulturae-10-9-956-2024": {
+      "prov:label": "Achievements of Banana (Musa sp.)-Based Intercropping Systems in Improving Crop Sustainability (Horticulturae 10(9): 956, 2024)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-search-results-moringa-intercropping-trials-south-africa-legume-trial-with-okra-and-kale-nigeria-maize-and-sweet-potato-zimbabwe-rape-groundnut-aflatoxin-allelopathy-test-on-broad-bean-and-maize": {
+      "prov:label": "Search results: moringa intercropping trials (South Africa legume trial with okra and kale; Nigeria maize and sweet potato; Zimbabwe rape; groundnut aflatoxin; allelopathy test on broad bean and maize)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-berry-et-al-2009-effect-of-intercropping-on-nematodes-in-two-small-scale-sugarcane-farming-systems-in-south-africa-nematropica": {
+      "prov:label": "Berry et al. 2009, Effect of intercropping on nematodes in two small-scale sugarcane farming systems in South Africa (Nematropica)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:claim-good-moringa": {
+      "prov:label": "good neighbour: moringa",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-dessert-banana": {
+      "prov:label": "good neighbour: dessert-banana",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-cooking-plantain-horn": {
+      "prov:label": "good neighbour: cooking-plantain-horn",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-bad-sugarcane": {
+      "prov:label": "bad neighbour: sugarcane",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-bad-buckwheat": {
+      "prov:label": "bad neighbour: buckwheat",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    }
+  },
+  "activity": {
+    "plantdash:extract-sweet-potato": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id1": {
+      "prov:activity": "plantdash:extract-sweet-potato",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id2": {
+      "prov:entity": "plantdash:claim-good-moringa",
+      "prov:activity": "plantdash:extract-sweet-potato"
+    },
+    "_:id4": {
+      "prov:entity": "plantdash:claim-good-dessert-banana",
+      "prov:activity": "plantdash:extract-sweet-potato"
+    },
+    "_:id7": {
+      "prov:entity": "plantdash:claim-good-cooking-plantain-horn",
+      "prov:activity": "plantdash:extract-sweet-potato"
+    },
+    "_:id9": {
+      "prov:entity": "plantdash:claim-bad-sugarcane",
+      "prov:activity": "plantdash:extract-sweet-potato"
+    },
+    "_:id11": {
+      "prov:entity": "plantdash:claim-bad-buckwheat",
+      "prov:activity": "plantdash:extract-sweet-potato"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id3": {
+      "prov:generatedEntity": "plantdash:claim-good-moringa",
+      "prov:usedEntity": "plantdash:src-search-results-moringa-intercropping-trials-south-africa-legume-trial-with-okra-and-kale-nigeria-maize-and-sweet-potato-zimbabwe-rape-groundnut-aflatoxin-allelopathy-test-on-broad-bean-and-maize"
+    },
+    "_:id5": {
+      "prov:generatedEntity": "plantdash:claim-good-dessert-banana",
+      "prov:usedEntity": "plantdash:src-blomme-et-al-2020-sensitivity-and-tolerance-of-different-annual-crops-to-different-levels-of-banana-shade-and-dry-season-weather-frontiers-in-sustainable-food-systems-4-545926"
+    },
+    "_:id6": {
+      "prov:generatedEntity": "plantdash:claim-good-dessert-banana",
+      "prov:usedEntity": "plantdash:src-achievements-of-banana-musa-sp-based-intercropping-systems-in-improving-crop-sustainability-horticulturae-10-9-956-2024"
+    },
+    "_:id8": {
+      "prov:generatedEntity": "plantdash:claim-good-cooking-plantain-horn",
+      "prov:usedEntity": "plantdash:src-blomme-et-al-2020-sensitivity-and-tolerance-of-different-annual-crops-to-different-levels-of-banana-shade-and-dry-season-weather-frontiers-in-sustainable-food-systems-4-545926"
+    },
+    "_:id10": {
+      "prov:generatedEntity": "plantdash:claim-bad-sugarcane",
+      "prov:usedEntity": "plantdash:src-berry-et-al-2009-effect-of-intercropping-on-nematodes-in-two-small-scale-sugarcane-farming-systems-in-south-africa-nematropica"
+    },
+    "_:id12": {
+      "prov:generatedEntity": "plantdash:claim-bad-buckwheat",
+      "prov:usedEntity": "plantdash:src-weed-technology-2025-indiana-buckwheat-and-silage-tarps-on-sweetpotato-between-row-weed-control-seen-in-search-results"
+    }
+  }
+}

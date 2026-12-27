@@ -100,3 +100,39 @@ describe('water is never paused or held to a season', () => {
     expect(nextDueDate('feed', windowed, 'dormant', '2026-11-01', '2026-11-01')).toBe('2027-04-01');
   });
 });
+
+describe('more than one seasonal window (issue #213)', () => {
+  // Lion's mane: spring and fall.
+  const twice: Recurrence = { everyDays: 7, window: [{ from: 3, to: 5 }, { from: 10, to: 11 }] };
+  const due = (from: string, today = from) => nextDueDate('harvest', twice, 'vegetative', from, today);
+
+  it('leaves a date inside either window alone', () => {
+    expect(due('2026-04-01')).toBe('2026-04-08');
+    expect(due('2026-10-10')).toBe('2026-10-17');
+  });
+
+  it('moves a date between the windows to the start of the next one', () => {
+    expect(due('2026-06-01')).toBe('2026-10-01');
+    expect(due('2026-08-20')).toBe('2026-10-01');
+  });
+
+  it('moves a date after the last window to the start of next spring', () => {
+    expect(due('2026-11-28')).toBe('2027-03-01');
+    expect(due('2026-12-26')).toBe('2027-03-01');
+  });
+
+  it('moves a date before the first window to its start, not the fall one', () => {
+    expect(due('2026-01-10')).toBe('2026-03-01');
+  });
+
+  it('treats an old single window exactly as before', () => {
+    const one: Recurrence = { everyDays: 7, window: { from: 3, to: 5 } };
+    expect(nextDueDate('harvest', one, 'vegetative', '2026-06-01', '2026-06-01')).toBe('2027-03-01');
+  });
+
+  it('handles a window that wraps the new year next to another', () => {
+    const wrapping: Recurrence = { everyDays: 7, window: [{ from: 11, to: 2 }, { from: 6, to: 7 }] };
+    expect(nextDueDate('harvest', wrapping, 'vegetative', '2026-03-05', '2026-03-05')).toBe('2026-06-01');
+    expect(nextDueDate('harvest', wrapping, 'vegetative', '2026-12-01', '2026-12-01')).toBe('2026-12-08');
+  });
+});

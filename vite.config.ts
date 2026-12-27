@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { appVersion } from './scripts/appVersion.ts'
 import { plantGuides } from './scripts/plantGuidesPlugin.ts'
+import { guideChecks } from './scripts/truthPlugin.ts'
 import { readFileSync } from 'node:fs'
 
 // The headers public/_headers gives every path, so npm run preview (and the e2e test) serves
@@ -26,7 +27,7 @@ export default defineConfig({
   preview: { headers: siteHeaders() },
   plugins: [
     react(),
-    plantGuides(),
+    plantGuides(), guideChecks(),
     VitePWA({
       // The owner applies an update, so a half-filled form is never lost (issue #47).
       registerType: 'prompt',

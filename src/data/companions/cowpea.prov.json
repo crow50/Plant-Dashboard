@@ -1,0 +1,148 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-uf-ifas-gardening-solutions-southern-peas": {
+      "prov:label": "UF/IFAS Gardening Solutions, Southern Peas",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-citrus-research-education-center-cowpea-iron-clay": {
+      "prov:label": "UF/IFAS Citrus Research & Education Center, Cowpea ('Iron Clay')",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-everglades-rec-cowpea-vigna-unguiculata": {
+      "prov:label": "UF/IFAS Everglades REC, Cowpea (Vigna unguiculata)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-sare-project-ls17-279-dingha-et-al-intercropping-cowpea-with-okra-squash-and-watermelon-final-report-read-in-search-results": {
+      "prov:label": "SARE project LS17-279 (Dingha et al.), Intercropping cowpea with okra, squash and watermelon (final report; read in search results)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-lopez-and-liburd-2023-effects-of-intercropping-marigold-cowpea-and-an-insecticidal-soap-on-whiteflies-and-aphids-in-organic-squash-journal-of-applied-entomology": {
+      "prov:label": "Lopez and Liburd 2023, Effects of intercropping marigold, cowpea and an insecticidal soap on whiteflies and aphids in organic squash (Journal of Applied Entomology)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-university-of-minnesota-extension-companion-planting-in-home-gardens": {
+      "prov:label": "University of Minnesota Extension, Companion planting in home gardens",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-delaquis-de-haan-and-wyckhuys-2018-on-farm-diversity-offsets-environmental-pressures-in-tropical-agro-ecosystems-a-synthetic-review-for-cassava-based-systems-agriculture-ecosystems-and-environment-251-226-235": {
+      "prov:label": "Delaquis, de Haan and Wyckhuys 2018, On-farm diversity offsets environmental pressures in tropical agro-ecosystems: a synthetic review for cassava-based systems (Agriculture, Ecosystems and Environment 251: 226-235)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-fondong-thresh-and-zok-2002-spatial-and-temporal-spread-of-cassava-mosaic-virus-disease-in-cassava-grown-alone-and-when-intercropped-with-maize-and-or-cowpea-journal-of-phytopathology-150-365-374": {
+      "prov:label": "Fondong, Thresh and Zok 2002, Spatial and temporal spread of cassava mosaic virus disease in cassava grown alone and when intercropped with maize and/or cowpea (Journal of Phytopathology 150: 365-374)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:claim-good-okra": {
+      "prov:label": "good neighbour: okra",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-cassava": {
+      "prov:label": "good neighbour: cassava",
+      "plantdash:evidence": "documented",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-squash": {
+      "prov:label": "good neighbour: squash",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-watermelon": {
+      "prov:label": "good neighbour: watermelon",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-sweet-corn": {
+      "prov:label": "good neighbour: sweet corn",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    }
+  },
+  "activity": {
+    "plantdash:extract-cowpea": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id1": {
+      "prov:activity": "plantdash:extract-cowpea",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id2": {
+      "prov:entity": "plantdash:claim-good-okra",
+      "prov:activity": "plantdash:extract-cowpea"
+    },
+    "_:id4": {
+      "prov:entity": "plantdash:claim-good-cassava",
+      "prov:activity": "plantdash:extract-cowpea"
+    },
+    "_:id7": {
+      "prov:entity": "plantdash:claim-good-squash",
+      "prov:activity": "plantdash:extract-cowpea"
+    },
+    "_:id10": {
+      "prov:entity": "plantdash:claim-good-watermelon",
+      "prov:activity": "plantdash:extract-cowpea"
+    },
+    "_:id12": {
+      "prov:entity": "plantdash:claim-good-sweet-corn",
+      "prov:activity": "plantdash:extract-cowpea"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id3": {
+      "prov:generatedEntity": "plantdash:claim-good-okra",
+      "prov:usedEntity": "plantdash:src-sare-project-ls17-279-dingha-et-al-intercropping-cowpea-with-okra-squash-and-watermelon-final-report-read-in-search-results"
+    },
+    "_:id5": {
+      "prov:generatedEntity": "plantdash:claim-good-cassava",
+      "prov:usedEntity": "plantdash:src-delaquis-de-haan-and-wyckhuys-2018-on-farm-diversity-offsets-environmental-pressures-in-tropical-agro-ecosystems-a-synthetic-review-for-cassava-based-systems-agriculture-ecosystems-and-environment-251-226-235"
+    },
+    "_:id6": {
+      "prov:generatedEntity": "plantdash:claim-good-cassava",
+      "prov:usedEntity": "plantdash:src-fondong-thresh-and-zok-2002-spatial-and-temporal-spread-of-cassava-mosaic-virus-disease-in-cassava-grown-alone-and-when-intercropped-with-maize-and-or-cowpea-journal-of-phytopathology-150-365-374"
+    },
+    "_:id8": {
+      "prov:generatedEntity": "plantdash:claim-good-squash",
+      "prov:usedEntity": "plantdash:src-sare-project-ls17-279-dingha-et-al-intercropping-cowpea-with-okra-squash-and-watermelon-final-report-read-in-search-results"
+    },
+    "_:id9": {
+      "prov:generatedEntity": "plantdash:claim-good-squash",
+      "prov:usedEntity": "plantdash:src-lopez-and-liburd-2023-effects-of-intercropping-marigold-cowpea-and-an-insecticidal-soap-on-whiteflies-and-aphids-in-organic-squash-journal-of-applied-entomology"
+    },
+    "_:id11": {
+      "prov:generatedEntity": "plantdash:claim-good-watermelon",
+      "prov:usedEntity": "plantdash:src-sare-project-ls17-279-dingha-et-al-intercropping-cowpea-with-okra-squash-and-watermelon-final-report-read-in-search-results"
+    },
+    "_:id13": {
+      "prov:generatedEntity": "plantdash:claim-good-sweet-corn",
+      "prov:usedEntity": "plantdash:src-university-of-minnesota-extension-companion-planting-in-home-gardens"
+    }
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "ncsu-laurus",
+      "tier": 0.8,
+      "regionFit": 0.4,
+      "prior": 0.32,
+      "reliability": 1,
+      "weight": 0.32,
+      "counted": 0
+    },
+    {
+      "id": "aspca-bay",
+      "tier": 0.7,
+      "regionFit": 0.4,
+      "prior": 0.28,
+      "reliability": 1,
+      "weight": 0.28,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "zones.min",
+      "kind": "category",
+      "guideValue": "8b",
+      "merged": [],
+      "pick": "8b",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu-laurus",
+          "value": "8b",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "zones.max",
+      "kind": "category",
+      "guideValue": "10b",
+      "merged": [],
+      "pick": "10b",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu-laurus",
+          "value": "10b",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "toxicity.people.status",
+      "kind": "category",
+      "guideValue": "reported",
+      "merged": [],
+      "pick": "reported",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu-laurus",
+          "value": "reported",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "toxicity.pets.status",
+      "kind": "category",
+      "guideValue": "reported",
+      "merged": [],
+      "pick": "reported",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "aspca-bay",
+          "value": "reported",
+          "weight": 0.28,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "ncsu-laurus",
+        "name": "NC State Extension Gardener Plant Toolbox, Laurus nobilis",
+        "url": "https://plants.ces.ncsu.edu/plants/laurus-nobilis/",
+        "publisher": "NC State Extension",
+        "tier": "other-extension",
+        "region": {
+          "state": "NC"
+        },
+        "accessed": "2026-12-26"
+      },
+      {
+        "id": "aspca-bay",
+        "name": "ASPCA Animal Poison Control, Bay Laurel",
+        "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/bay-laurel",
+        "publisher": "ASPCA",
+        "tier": "garden-or-database",
+        "region": {
+          "state": "US"
+        },
+        "accessed": "2026-12-26"
+      }
+    ],
+    "claims": [
+      {
+        "source": "ncsu-laurus",
+        "object": "zones.min",
+        "value": "8b",
+        "evidence": "Listed zones 8b, 9a, 9b, 10a, 10b"
+      },
+      {
+        "source": "ncsu-laurus",
+        "object": "zones.max",
+        "value": "10b",
+        "evidence": "Listed zones 8b to 10b"
+      },
+      {
+        "source": "ncsu-laurus",
+        "object": "toxicity.people.status",
+        "value": "reported",
+        "evidence": "Poisonous to humans, low severity (vomiting, diarrhoea)"
+      },
+      {
+        "source": "aspca-bay",
+        "object": "toxicity.pets.status",
+        "value": "reported",
+        "evidence": "Toxic to dogs, cats and horses (eugenol)"
+      }
+    ]
+  }
+}

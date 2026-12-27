@@ -1,0 +1,80 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-uf-ifas-gardening-solutions-elderberry": {
+      "prov:label": "UF/IFAS Gardening Solutions, Elderberry",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-plant-directory-sambucus-nigra-subsp-canadensis": {
+      "prov:label": "UF/IFAS Plant Directory, Sambucus nigra subsp. canadensis",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-ask-ifas-hs1390-elderberry-and-elderflower-sambucus-spp": {
+      "prov:label": "UF/IFAS Ask IFAS HS1390, Elderberry and Elderflower (Sambucus spp.)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-university-of-illinois-college-of-veterinary-medicine-poisonous-plant-garden": {
+      "prov:label": "University of Illinois College of Veterinary Medicine, Poisonous Plant Garden",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-better-homes-and-gardens-elderberry-note-read-in-search-results-2026-12-26": {
+      "prov:label": "Better Homes and Gardens elderberry note (read in search results, 2026-12-26)",
+      "plantdash:tier": "low"
+    },
+    "plantdash:claim-good-red-osier-dogwood": {
+      "prov:label": "good neighbour: red-osier dogwood",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-pagoda-dogwood": {
+      "prov:label": "good neighbour: pagoda dogwood",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    }
+  },
+  "activity": {
+    "plantdash:extract-american-black-elderberry": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id1": {
+      "prov:activity": "plantdash:extract-american-black-elderberry",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id2": {
+      "prov:entity": "plantdash:claim-good-red-osier-dogwood",
+      "prov:activity": "plantdash:extract-american-black-elderberry"
+    },
+    "_:id4": {
+      "prov:entity": "plantdash:claim-good-pagoda-dogwood",
+      "prov:activity": "plantdash:extract-american-black-elderberry"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id3": {
+      "prov:generatedEntity": "plantdash:claim-good-red-osier-dogwood",
+      "prov:usedEntity": "plantdash:src-better-homes-and-gardens-elderberry-note-read-in-search-results-2026-12-26"
+    },
+    "_:id5": {
+      "prov:generatedEntity": "plantdash:claim-good-pagoda-dogwood",
+      "prov:usedEntity": "plantdash:src-better-homes-and-gardens-elderberry-note-read-in-search-results-2026-12-26"
+    }
+  }
+}

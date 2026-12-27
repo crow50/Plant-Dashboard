@@ -1,0 +1,90 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "fsanz",
+      "tier": 0.3,
+      "regionFit": 0.4,
+      "prior": 0.12,
+      "reliability": 1,
+      "weight": 0.12,
+      "counted": 1
+    },
+    {
+      "id": "extoxnet",
+      "tier": 0.8,
+      "regionFit": 0.4,
+      "prior": 0.32,
+      "reliability": 1,
+      "weight": 0.32,
+      "counted": 1
+    }
+  ],
+  "objects": [
+    {
+      "id": "toxicity.people.status",
+      "kind": "category",
+      "guideValue": "reported",
+      "merged": [],
+      "pick": "reported",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "fsanz",
+          "value": "reported",
+          "weight": 0.12,
+          "agrees": true
+        },
+        {
+          "source": "extoxnet",
+          "value": "reported",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": []
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "fsanz",
+        "name": "Food Standards Australia New Zealand, Cassava and bamboo shoots",
+        "url": "https://www.foodstandards.gov.au/consumer/prevention-of-foodborne-illness/cassava",
+        "publisher": "Food Standards Australia New Zealand",
+        "tier": "other",
+        "region": {
+          "state": "AU"
+        },
+        "accessed": "2026-12-26"
+      },
+      {
+        "id": "extoxnet",
+        "name": "EXTOXNET, Natural toxicants: cassava (1997)",
+        "url": "https://extoxnet.orst.edu/faqs/natural/ex3.htm",
+        "publisher": "EXTOXNET (Oregon State / University of Idaho)",
+        "tier": "other-extension",
+        "region": {
+          "state": "US"
+        },
+        "accessed": "2026-12-26"
+      }
+    ],
+    "claims": [
+      {
+        "source": "fsanz",
+        "object": "toxicity.people.status",
+        "value": "reported",
+        "evidence": "Raw roots contain cyanogenic glycosides; cooking methods remove 10 to 75 percent"
+      },
+      {
+        "source": "extoxnet",
+        "object": "toxicity.people.status",
+        "value": "reported",
+        "evidence": "Cyanogenic glycosides reduced by peeling, washing, then cooking and/or fermenting"
+      }
+    ]
+  }
+}

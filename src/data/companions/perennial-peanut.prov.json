@@ -1,0 +1,152 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-uf-ifas-extension-gulf-county-perennial-peanut-2016": {
+      "prov:label": "UF/IFAS Extension Gulf County, Perennial Peanut (2016)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-extension-nassau-county-fact-sheet-perennial-peanut-2017": {
+      "prov:label": "UF/IFAS Extension Nassau County, Fact sheet: Perennial Peanut (2017)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-perennial-peanut-as-a-potential-living-mulch-and-nitrogen-source-for-citrus-and-other-orchard-crops-in-florida-hs1474-2023": {
+      "prov:label": "UF/IFAS, Perennial Peanut as a Potential Living Mulch and Nitrogen Source for Citrus and Other Orchard Crops in Florida (HS1474, 2023)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-uf-ifas-cover-crop-benefits-for-south-florida-commercial-vegetable-producers-sl-242-ss461": {
+      "prov:label": "UF/IFAS, Cover Crop Benefits for South Florida Commercial Vegetable Producers (SL-242 / SS461)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:claim-good-satsuma-mandarin": {
+      "prov:label": "good neighbour: satsuma-mandarin",
+      "plantdash:evidence": "documented",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-meyer-lemon": {
+      "prov:label": "good neighbour: meyer-lemon",
+      "plantdash:evidence": "documented",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-nagami-kumquat": {
+      "prov:label": "good neighbour: nagami-kumquat",
+      "plantdash:evidence": "documented",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-pecan": {
+      "prov:label": "good neighbour: pecan",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-cooking-plantain-horn": {
+      "prov:label": "good neighbour: cooking-plantain-horn",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-palm-coffee-and-cacao": {
+      "prov:label": "good neighbour: palm, coffee and cacao",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    }
+  },
+  "activity": {
+    "plantdash:extract-perennial-peanut": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id1": {
+      "prov:activity": "plantdash:extract-perennial-peanut",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id2": {
+      "prov:entity": "plantdash:claim-good-satsuma-mandarin",
+      "prov:activity": "plantdash:extract-perennial-peanut"
+    },
+    "_:id5": {
+      "prov:entity": "plantdash:claim-good-meyer-lemon",
+      "prov:activity": "plantdash:extract-perennial-peanut"
+    },
+    "_:id8": {
+      "prov:entity": "plantdash:claim-good-nagami-kumquat",
+      "prov:activity": "plantdash:extract-perennial-peanut"
+    },
+    "_:id11": {
+      "prov:entity": "plantdash:claim-good-pecan",
+      "prov:activity": "plantdash:extract-perennial-peanut"
+    },
+    "_:id13": {
+      "prov:entity": "plantdash:claim-good-cooking-plantain-horn",
+      "prov:activity": "plantdash:extract-perennial-peanut"
+    },
+    "_:id15": {
+      "prov:entity": "plantdash:claim-good-palm-coffee-and-cacao",
+      "prov:activity": "plantdash:extract-perennial-peanut"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id3": {
+      "prov:generatedEntity": "plantdash:claim-good-satsuma-mandarin",
+      "prov:usedEntity": "plantdash:src-uf-ifas-perennial-peanut-as-a-potential-living-mulch-and-nitrogen-source-for-citrus-and-other-orchard-crops-in-florida-hs1474-2023"
+    },
+    "_:id4": {
+      "prov:generatedEntity": "plantdash:claim-good-satsuma-mandarin",
+      "prov:usedEntity": "plantdash:src-uf-ifas-cover-crop-benefits-for-south-florida-commercial-vegetable-producers-sl-242-ss461"
+    },
+    "_:id6": {
+      "prov:generatedEntity": "plantdash:claim-good-meyer-lemon",
+      "prov:usedEntity": "plantdash:src-uf-ifas-perennial-peanut-as-a-potential-living-mulch-and-nitrogen-source-for-citrus-and-other-orchard-crops-in-florida-hs1474-2023"
+    },
+    "_:id7": {
+      "prov:generatedEntity": "plantdash:claim-good-meyer-lemon",
+      "prov:usedEntity": "plantdash:src-uf-ifas-cover-crop-benefits-for-south-florida-commercial-vegetable-producers-sl-242-ss461"
+    },
+    "_:id9": {
+      "prov:generatedEntity": "plantdash:claim-good-nagami-kumquat",
+      "prov:usedEntity": "plantdash:src-uf-ifas-perennial-peanut-as-a-potential-living-mulch-and-nitrogen-source-for-citrus-and-other-orchard-crops-in-florida-hs1474-2023"
+    },
+    "_:id10": {
+      "prov:generatedEntity": "plantdash:claim-good-nagami-kumquat",
+      "prov:usedEntity": "plantdash:src-uf-ifas-cover-crop-benefits-for-south-florida-commercial-vegetable-producers-sl-242-ss461"
+    },
+    "_:id12": {
+      "prov:generatedEntity": "plantdash:claim-good-pecan",
+      "prov:usedEntity": "plantdash:src-uf-ifas-perennial-peanut-as-a-potential-living-mulch-and-nitrogen-source-for-citrus-and-other-orchard-crops-in-florida-hs1474-2023"
+    },
+    "_:id14": {
+      "prov:generatedEntity": "plantdash:claim-good-cooking-plantain-horn",
+      "prov:usedEntity": "plantdash:src-uf-ifas-perennial-peanut-as-a-potential-living-mulch-and-nitrogen-source-for-citrus-and-other-orchard-crops-in-florida-hs1474-2023"
+    },
+    "_:id16": {
+      "prov:generatedEntity": "plantdash:claim-good-palm-coffee-and-cacao",
+      "prov:usedEntity": "plantdash:src-uf-ifas-perennial-peanut-as-a-potential-living-mulch-and-nitrogen-source-for-citrus-and-other-orchard-crops-in-florida-hs1474-2023"
+    }
+  }
+}

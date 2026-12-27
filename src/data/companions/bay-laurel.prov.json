@@ -1,0 +1,120 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-aspca-animal-poison-control-bay-laurel": {
+      "prov:label": "ASPCA Animal Poison Control, Bay Laurel",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-nc-state-extension-laurus-nobilis": {
+      "prov:label": "NC State Extension, Laurus nobilis",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-monrovia-plant-catalogue-companion-lists-nursery-read-in-search-results-2026-12-26": {
+      "prov:label": "Monrovia plant catalogue companion lists (nursery; read in search results, 2026-12-26)",
+      "plantdash:tier": "middle"
+    },
+    "plantdash:claim-good-pomegranate": {
+      "prov:label": "good neighbour: pomegranate",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.5",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-culinary-rosemary": {
+      "prov:label": "good neighbour: culinary-rosemary",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.5",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-spanish-lavender": {
+      "prov:label": "good neighbour: spanish-lavender",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.5",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-arbequina-olive": {
+      "prov:label": "good neighbour: arbequina-olive",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.5",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-meyer-lemon": {
+      "prov:label": "good neighbour: meyer-lemon",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.5",
+        "type": "xsd:double"
+      }
+    }
+  },
+  "activity": {
+    "plantdash:extract-bay-laurel": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id1": {
+      "prov:activity": "plantdash:extract-bay-laurel",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id2": {
+      "prov:entity": "plantdash:claim-good-pomegranate",
+      "prov:activity": "plantdash:extract-bay-laurel"
+    },
+    "_:id4": {
+      "prov:entity": "plantdash:claim-good-culinary-rosemary",
+      "prov:activity": "plantdash:extract-bay-laurel"
+    },
+    "_:id6": {
+      "prov:entity": "plantdash:claim-good-spanish-lavender",
+      "prov:activity": "plantdash:extract-bay-laurel"
+    },
+    "_:id8": {
+      "prov:entity": "plantdash:claim-good-arbequina-olive",
+      "prov:activity": "plantdash:extract-bay-laurel"
+    },
+    "_:id10": {
+      "prov:entity": "plantdash:claim-good-meyer-lemon",
+      "prov:activity": "plantdash:extract-bay-laurel"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id3": {
+      "prov:generatedEntity": "plantdash:claim-good-pomegranate",
+      "prov:usedEntity": "plantdash:src-monrovia-plant-catalogue-companion-lists-nursery-read-in-search-results-2026-12-26"
+    },
+    "_:id5": {
+      "prov:generatedEntity": "plantdash:claim-good-culinary-rosemary",
+      "prov:usedEntity": "plantdash:src-monrovia-plant-catalogue-companion-lists-nursery-read-in-search-results-2026-12-26"
+    },
+    "_:id7": {
+      "prov:generatedEntity": "plantdash:claim-good-spanish-lavender",
+      "prov:usedEntity": "plantdash:src-monrovia-plant-catalogue-companion-lists-nursery-read-in-search-results-2026-12-26"
+    },
+    "_:id9": {
+      "prov:generatedEntity": "plantdash:claim-good-arbequina-olive",
+      "prov:usedEntity": "plantdash:src-monrovia-plant-catalogue-companion-lists-nursery-read-in-search-results-2026-12-26"
+    },
+    "_:id11": {
+      "prov:generatedEntity": "plantdash:claim-good-meyer-lemon",
+      "prov:usedEntity": "plantdash:src-monrovia-plant-catalogue-companion-lists-nursery-read-in-search-results-2026-12-26"
+    }
+  }
+}

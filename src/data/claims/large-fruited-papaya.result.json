@@ -1,0 +1,441 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "ifas0",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 5
+    },
+    {
+      "id": "gs1",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 1
+    },
+    {
+      "id": "tamu2",
+      "tier": 0.8,
+      "regionFit": 0.4,
+      "prior": 0.32,
+      "reliability": 0.670393,
+      "weight": 0.214526,
+      "counted": 2
+    },
+    {
+      "id": "ctahr3",
+      "tier": 0.3,
+      "regionFit": 0.4,
+      "prior": 0.12,
+      "reliability": 0.445411,
+      "weight": 0.053449,
+      "counted": 4
+    },
+    {
+      "id": "medline4",
+      "tier": 0.3,
+      "regionFit": 0.4,
+      "prior": 0.12,
+      "reliability": 1,
+      "weight": 0.12,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "minTempF",
+      "kind": "number",
+      "guideValue": 31,
+      "merged": [],
+      "pick": 31,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "gs1",
+          "value": 31,
+          "weight": 1,
+          "agrees": true
+        },
+        {
+          "source": "ifas0",
+          "value": 31,
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "zones.min",
+      "kind": "category",
+      "guideValue": "9b",
+      "merged": [],
+      "pick": "9b",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "gs1",
+          "value": "9b",
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "zones.max",
+      "kind": "category",
+      "guideValue": "11b",
+      "merged": [],
+      "pick": "11b",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "gs1",
+          "value": "11b",
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "soilPh.min",
+      "kind": "number",
+      "guideValue": 4.5,
+      "merged": [],
+      "pick": 4.5,
+      "support": 0.949263,
+      "spread": 1.5,
+      "voters": [
+        {
+          "source": "ifas0",
+          "value": 4.5,
+          "weight": 1,
+          "agrees": true
+        },
+        {
+          "source": "ctahr3",
+          "value": 6,
+          "weight": 0.053449,
+          "agrees": false
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "soilPh.max",
+      "kind": "number",
+      "guideValue": 8,
+      "merged": [],
+      "pick": 8,
+      "support": 0.949263,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ifas0",
+          "value": 8,
+          "weight": 1,
+          "agrees": true
+        },
+        {
+          "source": "ctahr3",
+          "value": 7,
+          "weight": 0.053449,
+          "agrees": false
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "spacing",
+      "kind": "number",
+      "guideValue": 96,
+      "merged": [],
+      "pick": 114,
+      "support": 0.788659,
+      "spread": 42,
+      "voters": [
+        {
+          "source": "ifas0",
+          "value": 114,
+          "weight": 1,
+          "agrees": true
+        },
+        {
+          "source": "tamu2",
+          "value": 108,
+          "weight": 0.214526,
+          "agrees": false
+        },
+        {
+          "source": "ctahr3",
+          "value": 72,
+          "weight": 0.053449,
+          "agrees": false
+        }
+      ],
+      "flags": [
+        "differs-from-guide"
+      ]
+    },
+    {
+      "id": "tasks.water.everyDays",
+      "kind": "number",
+      "guideValue": 2,
+      "merged": [],
+      "pick": 3.5,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ifas0",
+          "value": 3.5,
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source",
+        "differs-from-guide"
+      ]
+    },
+    {
+      "id": "tasks.feed.everyDays",
+      "kind": "number",
+      "guideValue": 14,
+      "merged": [],
+      "pick": 14,
+      "support": 0.788659,
+      "spread": 16,
+      "voters": [
+        {
+          "source": "ifas0",
+          "value": 14,
+          "weight": 1,
+          "agrees": true
+        },
+        {
+          "source": "tamu2",
+          "value": 30,
+          "weight": 0.214526,
+          "agrees": false
+        },
+        {
+          "source": "ctahr3",
+          "value": 30,
+          "weight": 0.053449,
+          "agrees": false
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "maxRate.amount",
+      "kind": "number",
+      "guideValue": 2,
+      "merged": [],
+      "pick": 2,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ifas0",
+          "value": 2,
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "toxicity.people.status",
+      "kind": "category",
+      "guideValue": "reported",
+      "merged": [],
+      "pick": "reported",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "medline4",
+          "value": "reported",
+          "weight": 0.12,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "ifas0",
+        "name": "UF/IFAS, Papaya Growing in the Florida Home Landscape (MG054)",
+        "url": "https://ask.ifas.ufl.edu/publication/MG054",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-18"
+      },
+      {
+        "id": "gs1",
+        "name": "UF/IFAS Gardening Solutions, Papaya",
+        "url": "https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/papaya.html",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-18"
+      },
+      {
+        "id": "tamu2",
+        "name": "Texas A&M AgriLife Extension, Papaya fact sheet",
+        "url": "https://aggie-horticulture.tamu.edu/fruit-nut/fact-sheets/papaya",
+        "publisher": "Texas A&M AgriLife",
+        "tier": "other-extension",
+        "region": {
+          "state": "TX"
+        },
+        "accessed": "2026-12-18"
+      },
+      {
+        "id": "ctahr3",
+        "name": "University of Hawaii, Commodity Fact Sheet PA-3(A) Papaya (1989)",
+        "url": "https://scholarspace.manoa.hawaii.edu/server/api/core/bitstreams/4a132e8c-b164-4b53-afeb-6e7626ea5110/content",
+        "tier": "other",
+        "region": {
+          "state": "INT"
+        },
+        "accessed": "2026-12-18"
+      },
+      {
+        "id": "medline4",
+        "name": "MedlinePlus, Papaya",
+        "url": "https://medlineplus.gov/druginfo/natural/488.html",
+        "tier": "other",
+        "region": {
+          "state": "INT"
+        },
+        "accessed": "2026-12-26"
+      }
+    ],
+    "claims": [
+      {
+        "source": "gs1",
+        "object": "minTempF",
+        "value": 31
+      },
+      {
+        "source": "ifas0",
+        "object": "minTempF",
+        "value": 31
+      },
+      {
+        "source": "gs1",
+        "object": "zones.min",
+        "value": "9b"
+      },
+      {
+        "source": "gs1",
+        "object": "zones.max",
+        "value": "11b"
+      },
+      {
+        "source": "ifas0",
+        "object": "soilPh.min",
+        "value": 4.5
+      },
+      {
+        "source": "ctahr3",
+        "object": "soilPh.min",
+        "value": 6,
+        "note": "prefers 6.0 to 7.0"
+      },
+      {
+        "source": "ifas0",
+        "object": "soilPh.max",
+        "value": 8
+      },
+      {
+        "source": "ctahr3",
+        "object": "soilPh.max",
+        "value": 7,
+        "note": "prefers 6.0 to 7.0"
+      },
+      {
+        "source": "ifas0",
+        "object": "spacing",
+        "value": 114,
+        "note": "midpoint of 7 to 12 ft"
+      },
+      {
+        "source": "tamu2",
+        "object": "spacing",
+        "value": 108,
+        "note": "midpoint of 8 to 10 ft"
+      },
+      {
+        "source": "ctahr3",
+        "object": "spacing",
+        "value": 72,
+        "note": "5 to 7 ft, commercial"
+      },
+      {
+        "source": "ifas0",
+        "object": "tasks.water.everyDays",
+        "value": 3.5,
+        "note": "every 3 to 4 days, on loam"
+      },
+      {
+        "source": "ifas0",
+        "object": "tasks.feed.everyDays",
+        "value": 14,
+        "note": "every 2 weeks while young"
+      },
+      {
+        "source": "tamu2",
+        "object": "tasks.feed.everyDays",
+        "value": 30,
+        "note": "monthly"
+      },
+      {
+        "source": "ctahr3",
+        "object": "tasks.feed.everyDays",
+        "value": 30,
+        "note": "monthly"
+      },
+      {
+        "source": "ifas0",
+        "object": "maxRate.amount",
+        "value": 2
+      },
+      {
+        "source": "medline4",
+        "object": "toxicity.people.status",
+        "value": "reported"
+      }
+    ]
+  }
+}

@@ -85,10 +85,50 @@ sources:
     url: https://ask.ifas.ufl.edu/publication/FP039
     accessed: 2026-12-24
     note: zones 10a–11b, planting year-round in zones 10–11 (source for the window), partial shade, 36–60 in spacing, drought tolerance, 'Florida Special', contact dermatitis toxicity
+  - name: "Wang, Sipes and Schmitt, Intercropping cover crops with pineapple for the management of Rotylenchulus reniformis (Journal of Nematology; Hawaii)"
+    url: https://journals.flvc.org/jon/article/view/69459
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed; abstract read: sunn hemp or rapeseed beside pineapple gave lower reniform nematode than African marigold, weeds or pineapple alone; pineapple fruit were heavier after sunn hemp"
+  - name: "UF/IFAS, Questions and Answers for Using Sunn Hemp (AG443; read from the local PDF text, 2026-12-26)"
+    url: https://ask.ifas.ufl.edu/publication/AG443
+    accessed: 2026-12-26
+    tier: high
+    note: "Q10: sunn hemp intercropped in aisles or row middles in pineapple systems"
+  - name: "Embrapa and Roraima studies of pineapple with cowpea and cassava (Intercropping studies in pineapple; seen in search results)"
+    url: https://apct.sede.embrapa.br/pab/article/view/14932
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed; intercropping did not affect pineapple production, with the highest production under cowpea at 0.80 by 0.30 m; abstract seen in a search result"
+
+companions:
+  - guideId: sunn-hemp
+    reason: "UF/IFAS AG443: sunn hemp is used between rows in pineapple systems. A Hawaii field trial (Journal of Nematology) found sunn hemp intercropped with pineapple cut reniform nematode and gave heavier fruit. Two high-tier sources."
+    evidence: documented
+    weight: 1
+    sources: ["UF/IFAS, Questions and Answers for Using Sunn Hemp (AG443; read from the local PDF text, 2026-12-26)", "Wang, Sipes and Schmitt, Intercropping cover crops with pineapple for the management of Rotylenchulus reniformis (Journal of Nematology; Hawaii)"]
+  - guideId: cowpea
+    reason: "Brazilian trials (seen in search results): cowpea intercropped with pineapple did not reduce pineapple production, and gave the highest production at 0.80 by 0.30 m spacing. One source, not read in full, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Embrapa and Roraima studies of pineapple with cowpea and cassava (Intercropping studies in pineapple; seen in search results)"]
+otherNeighbours:
+  - name: "marigold"
+    role: good
+    reason: "A Hawaii trial (Journal of Nematology) found African marigold intercropped with pineapple did not cut reniform nematode more than weeds did; other work says marigold helps. Conflicting, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Wang, Sipes and Schmitt, Intercropping cover crops with pineapple for the management of Rotylenchulus reniformis (Journal of Nematology; Hawaii)"]
+  - name: "velvet bean"
+    role: bad
+    reason: "Search results: velvet bean was susceptible to the nematode in a pineapple trial and did not keep numbers down. Weak."
+    evidence: weak
+    weight: 1
+    sources: ["Embrapa and Roraima studies of pineapple with cowpea and cassava (Intercropping studies in pineapple; seen in search results)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
-revisedOn: 2026-12-24
+revision: 2
+revisedOn: 2026-12-26

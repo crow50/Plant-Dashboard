@@ -1,0 +1,186 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "aspca-st",
+      "tier": 0.7,
+      "regionFit": 0.4,
+      "prior": 0.28,
+      "reliability": 1,
+      "weight": 0.28,
+      "counted": 0
+    },
+    {
+      "id": "ncsu-ca",
+      "tier": 0.8,
+      "regionFit": 0.4,
+      "prior": 0.32,
+      "reliability": 1,
+      "weight": 0.32,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "zones.min",
+      "kind": "category",
+      "guideValue": "9b",
+      "merged": [],
+      "pick": "9a",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu-ca",
+          "value": "9a",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source",
+        "differs-from-guide"
+      ]
+    },
+    {
+      "id": "zones.max",
+      "kind": "category",
+      "guideValue": "11b",
+      "merged": [],
+      "pick": "11b",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu-ca",
+          "value": "11b",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "spacing",
+      "kind": "number",
+      "unit": "inches",
+      "guideValue": 24,
+      "merged": [],
+      "pick": 24,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ncsu-ca",
+          "value": 24,
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "toxicity.people.status",
+      "kind": "category",
+      "guideValue": "none-found",
+      "merged": [],
+      "pick": "none-found",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu-ca",
+          "value": "none-found",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "toxicity.pets.status",
+      "kind": "category",
+      "guideValue": "reported",
+      "merged": [],
+      "pick": "reported",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "aspca-st",
+          "value": "reported",
+          "weight": 0.28,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "aspca-st",
+        "name": "ASPCA Animal Poison Control, Spanish Thyme",
+        "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/spanish-thyme",
+        "publisher": "ASPCA",
+        "tier": "garden-or-database",
+        "region": {
+          "state": "US"
+        },
+        "accessed": "2026-12-26"
+      },
+      {
+        "id": "ncsu-ca",
+        "name": "NC State Extension Gardener Plant Toolbox, Coleus amboinicus",
+        "url": "https://plants.ces.ncsu.edu/plants/coleus-amboinicus/",
+        "publisher": "NC State Extension",
+        "tier": "other-extension",
+        "region": {
+          "state": "NC"
+        },
+        "accessed": "2026-12-26"
+      }
+    ],
+    "claims": [
+      {
+        "source": "ncsu-ca",
+        "object": "zones.min",
+        "value": "9a",
+        "evidence": "Listed zones 9a to 11b"
+      },
+      {
+        "source": "ncsu-ca",
+        "object": "zones.max",
+        "value": "11b",
+        "evidence": "Listed zones 9a to 11b"
+      },
+      {
+        "source": "ncsu-ca",
+        "object": "spacing",
+        "value": 24,
+        "evidence": "Width 1 to 3 ft; midpoint recorded"
+      },
+      {
+        "source": "aspca-st",
+        "object": "toxicity.pets.status",
+        "value": "reported",
+        "evidence": "Toxic to dogs, cats and horses; essential oils"
+      },
+      {
+        "source": "ncsu-ca",
+        "object": "toxicity.people.status",
+        "value": "none-found",
+        "evidence": "No poison tag"
+      }
+    ]
+  }
+}

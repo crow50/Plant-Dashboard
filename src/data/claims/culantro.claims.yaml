@@ -1,0 +1,27 @@
+# Claims behind the culantro guide (issue #106), recorded 2026-12-27 from the fact-check batch 7.
+# Only values a source was read for are recorded. `quote` stays empty.
+guide: culantro
+region: { state: FL, zone: 9b }
+
+sources:
+  - id: uf-gardening-solutions
+    name: "UF/IFAS Gardening Solutions, Culantro"
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/culantro/
+    publisher: UF/IFAS Extension
+    tier: region-extension
+    region: { state: FL }
+    accessed: 2026-12-27
+  - id: uf-nassau-blog
+    name: "UF/IFAS Nassau County, Fact sheet: Culantro (2017; updated 2022)"
+    url: https://blogs.ifas.ufl.edu/nassauco/2017/05/28/fact-sheet-culantro
+    publisher: UF/IFAS Extension Nassau County (blog)
+    tier: other
+    region: { state: FL }
+    accessed: 2026-12-27
+
+objects:
+  - { id: lifecycle, kind: category, path: lifecycle }
+
+claims:
+  - { source: uf-gardening-solutions, object: lifecycle, value: biennial, evidence: "Culantro is a biennial herb commonly grown in the Caribbean and Central America" }
+  - { source: uf-nassau-blog, object: lifecycle, value: biennial, evidence: "Culantro is a biennial herb grown throughout the Caribbean and Central America" }

@@ -1,0 +1,128 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "clemson3",
+      "tier": 0.8,
+      "regionFit": 0.4,
+      "prior": 0.32,
+      "reliability": 1,
+      "weight": 0.32,
+      "counted": 2
+    },
+    {
+      "id": "tamu4",
+      "tier": 0.8,
+      "regionFit": 0.4,
+      "prior": 0.32,
+      "reliability": 1,
+      "weight": 0.32,
+      "counted": 2
+    }
+  ],
+  "objects": [
+    {
+      "id": "soilPh.min",
+      "kind": "number",
+      "guideValue": 6,
+      "merged": [],
+      "pick": 5.25,
+      "support": 0,
+      "spread": 1.5,
+      "voters": [
+        {
+          "source": "clemson3",
+          "value": 6,
+          "weight": 0.32,
+          "agrees": false
+        },
+        {
+          "source": "tamu4",
+          "value": 4.5,
+          "weight": 0.32,
+          "agrees": false
+        }
+      ],
+      "flags": [
+        "low-support",
+        "differs-from-guide"
+      ]
+    },
+    {
+      "id": "soilPh.max",
+      "kind": "number",
+      "guideValue": 6.5,
+      "merged": [],
+      "pick": 7,
+      "support": 0,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "clemson3",
+          "value": 6.5,
+          "weight": 0.32,
+          "agrees": false
+        },
+        {
+          "source": "tamu4",
+          "value": 7.5,
+          "weight": 0.32,
+          "agrees": false
+        }
+      ],
+      "flags": [
+        "low-support",
+        "differs-from-guide"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "clemson3",
+        "name": "Clemson HGIC, Blackberry",
+        "url": "https://hgic.clemson.edu/factsheet/blackberry/",
+        "publisher": "Clemson HGIC",
+        "tier": "other-extension",
+        "region": {
+          "state": "SC"
+        },
+        "accessed": "2026-12-24"
+      },
+      {
+        "id": "tamu4",
+        "name": "Texas A&M AgriLife Extension, Blackberries (2015)",
+        "url": "https://aggie-horticulture.tamu.edu/fruit-nut/wp-content/uploads/sites/6/2015/04/blackberries_2015.pdf",
+        "publisher": "Texas A&M AgriLife",
+        "tier": "other-extension",
+        "region": {
+          "state": "TX"
+        },
+        "accessed": "2026-12-24"
+      }
+    ],
+    "claims": [
+      {
+        "source": "clemson3",
+        "object": "soilPh.min",
+        "value": 6
+      },
+      {
+        "source": "tamu4",
+        "object": "soilPh.min",
+        "value": 4.5
+      },
+      {
+        "source": "clemson3",
+        "object": "soilPh.max",
+        "value": 6.5
+      },
+      {
+        "source": "tamu4",
+        "object": "soilPh.max",
+        "value": 7.5
+      }
+    ]
+  }
+}

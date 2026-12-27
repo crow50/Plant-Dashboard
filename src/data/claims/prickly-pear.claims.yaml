@@ -1,0 +1,9 @@
+# Claims behind the prickly-pear guide (issue #106), from docs/guides/crosscheck/prickly-pear.md.
+# Only what a source that was read says is recorded.
+guide: prickly-pear
+region: { state: FL, zone: 9b }
+sources:
+  blog0: "UF/IFAS Extension Pasco County, Exploring Florida's Natives: The Prickly Pear (2025)"
+claims:
+  zones.min: { blog0: "4a" }
+  zones.max: { blog0: "10b" }

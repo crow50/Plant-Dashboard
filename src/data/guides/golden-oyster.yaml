@@ -1,0 +1,78 @@
+# Golden oyster mushroom (Pleurotus citrinopileatus), tuned to Florida 9b.
+# A fungus, not a plant: it is started by inoculating a substrate, not by planting.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Golden oyster mushroom
+lifecycle: perennial
+lifecycleNote: >-
+  Saprotrophic wood-decay fungus (not a plant). INVASIVE WARNING: native to eastern Asia, escaped
+  cultivation ~2010 and established across 25+ North American states. Listed as an indoor-only
+  caution candidate—avoid inoculating outdoor logs in Florida.
+layer: fungus
+uses: [vegetable]
+description: >-
+  Bright yellow clustered oyster (Pleurotus citrinopileatus) with a delicate, nutty-sweet flavor
+  and warm-weather vigor. Although it fruits reliably in heat (70–84°F), North American extension
+  and USDA Forest Service research classify it as an invasive fungus spreading from outdoor grow
+  kits and disrupting native wood-decay fungal communities.
+careNotes: >-
+  If grown at all, confine golden oyster strictly indoors with filtered exhaust or spore capture,
+  and spent blocks should be bagged or disposed of safely rather than composted outdoors near
+  hardwoods. Do not introduce it into outdoor woodlots in Florida; choose native or locally
+  established oyster strains instead.
+advisory: >-
+  INVASIVE SPECIES WARNING: University of Illinois Extension, MISIN, and USDA Forest Service
+  research (Current Biology, 2025) report that golden oyster has become invasive in at least 25
+  US states and displaces native wood-decay fungi. Do not grow outdoors; report wild sightings on
+  iNaturalist or MushroomObserver. Always confirm mushroom identity before eating.
+sun: full-shade
+zones: { min: 9a, max: 11b }
+minTempF: 55
+plantingWindows:
+  - zones: { min: 8a, max: 9b }
+    method: inoculate
+    substrate: sawdust-blocks
+    months: { from: 4, to: 10 }
+tasks:
+  water: { everyDays: 2, window: { from: 4, to: 10 } }
+  harvest: { everyDays: 3, window: { from: 4, to: 10 } }
+  inspect: { everyDays: 14 }
+harvest:
+  parts:
+    - part: fruiting bodies (caps and stems)
+      when: Warm temperatures (70–84°F), ideally harvested indoors before spore drop when bright yellow caps are still slightly cupped.
+      how: Cut clusters cleanly at the base to limit spore dispersal; cook thoroughly before eating.
+      afterHarvest: continues
+      amountUnit: oz
+toxicity:
+  people:
+    status: none-found
+  pets:
+    status: none-found
+    animals: [dogs, cats]
+sources:
+  - name: "University of Illinois Extension, Everyday Environment: Golden Oyster Invasive Alert (2026)"
+    url: https://extension.illinois.edu/blogs/everyday-environment/2026-05-14-golden-opportunity-learn-mushrooms-can-be-invasive-too
+    accessed: 2026-12-26
+    note: invasive in North America; do not introduce outdoors; grow local varieties instead
+  - name: "USDA Forest Service / Current Biology (2025, PMID 40675152)"
+    url: https://pubmed.ncbi.nlm.nih.gov/40675152/
+    accessed: 2026-12-26
+    note: native to eastern Asia, escaped ~2010, disrupts native fungal communities
+  - name: "Midwest Invasive Species Information Network (MISIN), Fact Sheet 313"
+    url: https://www.misin.msu.edu/facts/313
+    accessed: 2026-12-26
+    note: established across at least 25 US states; crowds out native wood-decay fungi
+  - name: "MushroomGrowLab, Oyster Mushroom Species Guide"
+    url: https://mushroomgrowlab.com/species/oyster/
+    accessed: 2026-12-26
+    note: 70–84°F fruiting; slows below 60°F
+  - name: "Redwood Mushroom Supply, Introduction to Fruiting"
+    url: https://www.redwoodmushroomsupply.com/blogs/news/introduction-to-fruiting
+    accessed: 2026-12-26
+    note: 70–80°F fruiting band
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

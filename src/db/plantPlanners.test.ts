@@ -77,6 +77,17 @@ describe('a Plant in a container (issue #206)', () => {
   });
 });
 
+describe('the fungus layer on a Plant (issue #211)', () => {
+  it('is a Layer a Plant can be given when added or changed, and nothing else off the list is', () => {
+    const input = { guideId: 'shiitake', areaId: 'a1', name: 'Logs', stage: 'vegetative' as const };
+    const made = (planAddPlant([area()], { ...input, layer: 'fungus' }, guideTasks, today, ctx())[0] as { put: Plant }).put;
+    expect(made.layer).toBe('fungus');
+    expect(() => planAddPlant([area()], { ...input, layer: 'mushroom' as never }, guideTasks, today, ctx())).toThrow('Layer');
+    const [change] = planUpdatePlant([plant()], [area()], 'p1', { name: 'Logs', areaId: 'a1', layer: 'fungus' }, ctx());
+    expect((change as { put: Plant }).put.layer).toBe('fungus');
+  });
+});
+
 describe('planUpdatePlant', () => {
   it('changes name, Area and Layer, and clears the Layer override', () => {
     const [change] = planUpdatePlant([plant({ layer: 'shrub' })], [area(), area({ id: 'a2' })], 'p1', { name: 'B2', areaId: 'a2' }, ctx());

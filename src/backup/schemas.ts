@@ -39,7 +39,12 @@ const stage = v.picklist(STAGES);
 const recurrence = v.pipe(
   v.looseObject({
     everyDays: days,
-    window: v.optional(v.looseObject({ from: month, to: month })),
+    window: v.optional(
+      v.union([
+        v.looseObject({ from: month, to: month }),
+        v.pipe(v.array(v.looseObject({ from: month, to: month })), v.minLength(2)),
+      ]),
+    ),
     byStage: v.optional(v.record(stage, days)),
     pausedStages: v.optional(v.pipe(v.array(stage), v.minLength(1))),
   }),

@@ -1,0 +1,19 @@
+# Claims behind the winged-bean guide (issue #106), recorded 2026-12-27 from the fact-check batch 8.
+# Only values a source was read for are recorded. `quote` stays empty.
+guide: winged-bean
+region: { state: FL, zone: 9b }
+
+sources:
+  - id: uf-hs727
+    name: "UF/IFAS, Chapter 11 Legume Production (HS727 / CV125)"
+    url: https://ask.ifas.ufl.edu/publication/CV125/pdf
+    publisher: UF/IFAS Extension
+    tier: region-extension
+    region: { state: FL }
+    accessed: 2026-12-27
+
+objects:
+  - { id: lifecycle, kind: category, path: lifecycle }
+
+claims:
+  - { source: uf-hs727, object: lifecycle, value: annual, evidence: "Cultivar table: Winged bean, goa bean listed with life cycle Annual" }

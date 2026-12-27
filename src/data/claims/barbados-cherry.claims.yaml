@@ -1,0 +1,10 @@
+# Claims behind the barbados-cherry guide (issue #106), from docs/guides/crosscheck/barbados-cherry.md.
+# Only what a source that was read says is recorded.
+guide: barbados-cherry
+region: { state: FL, zone: 9b }
+sources:
+  blog0: "UF/IFAS Extension St. Lucie County, Growing Barbados Cherry in Florida (2025)"
+claims:
+  zones.min: { blog0: "9a" }
+  zones.max: { blog0: "11b" }
+  minTempF: { blog0: { value: 30, note: "damaged below 30 F" } }

@@ -77,10 +77,52 @@ sources:
     url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/hibiscus
     accessed: 2026-12-24
     note: Hibiscus syriacus covered for dogs, cats and horses (no toxicity reported; H. sabdariffa not listed separately)
+  - name: "Roselle intercropping studies (Experimental Agriculture, Nigerian and Ethiopian trials, Sudan agroforestry; seen in search results)"
+    url: https://resolve.cambridge.org/core/journals/experimental-agriculture/article/effects-of-intercropping-oilseeds-and-pulses-in-roselle-hibiscus-sabdariffa/676C619FD46154F2A7F1B991814B9788
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed per the search summaries; roselle did best with annual legumes (groundnut, cowpea), worse with millet and sorghum; common bean cut roselle seed yield 16.6 percent; under Acacia senegal agroforestry roselle yield fell 20 percent; none read in full"
+  - name: "ASHS 2015 and 2016 conference abstracts, chaya intercropped with roselle in Quintana Roo (read in search results; pages now unavailable)"
+    url: https://ashs.confex.com/ashs/2015/webprogram/Paper21502.html
+    accessed: 2026-12-26
+    tier: middle
+    note: "conference abstracts; not read directly"
+
+companions:
+  - guideId: cowpea
+    reason: "Nigerian and Iranian trials (seen in search results): roselle did better with annual legumes than cereals; the cash advantage was second highest with cowpea after groundnut, and an Iranian trial found a high land equivalent ratio with 25 percent cowpea. Not read in full, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Roselle intercropping studies (Experimental Agriculture, Nigerian and Ethiopian trials, Sudan agroforestry; seen in search results)"]
+badNeighbours:
+  - guideId: chaya
+    reason: "ASHS conference abstracts (2015 and 2016, Quintana Roo; see the chaya guide): chaya intercropped with roselle was not recommended; roselle had no positive effect on chaya. Seen only in search results, so weak."
+    evidence: weak
+    weight: 0.5
+    sources: ["ASHS 2015 and 2016 conference abstracts, chaya intercropped with roselle in Quintana Roo (read in search results; pages now unavailable)"]
+otherNeighbours:
+  - name: "groundnut"
+    role: good
+    reason: "A Nigerian study (seen in search results): the cash advantage of intercropping roselle was highest with groundnut. Not read in full, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Roselle intercropping studies (Experimental Agriculture, Nigerian and Ethiopian trials, Sudan agroforestry; seen in search results)"]
+  - name: "millet and sorghum"
+    role: bad
+    reason: "A Nigerian study (seen in search results): roselle yield was reduced more by millet and sorghum than by legumes. Not read in full, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Roselle intercropping studies (Experimental Agriculture, Nigerian and Ethiopian trials, Sudan agroforestry; seen in search results)"]
+  - name: "common bean"
+    role: bad
+    reason: "An Ethiopian trial (seen in search results): intercropping with common bean cut roselle seed yield per plant 16.62 percent and dry calyx yield 12.1 percent, though it helped weed control. Not read in full, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Roselle intercropping studies (Experimental Agriculture, Nigerian and Ethiopian trials, Sudan agroforestry; seen in search results)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
-revisedOn: 2026-12-24
+revision: 2
+revisedOn: 2026-12-26

@@ -1,0 +1,11 @@
+# Claims behind the pecan guide (issue #106), from docs/guides/crosscheck/pecan.md.
+# Only what a source that was read says is recorded.
+guide: pecan
+region: { state: FL, zone: 9b }
+sources:
+  gs0: "UF/IFAS Gardening Solutions, Pecan"
+  aspca2: "ASPCA, People Foods to Avoid Feeding Your Pets"
+claims:
+  zones.min: { gs0: "5b" }
+  zones.max: { gs0: "9a" }
+  toxicity.pets.status: { aspca2: { value: "reported", note: "the nuts: high in fat" } }

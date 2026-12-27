@@ -1,0 +1,101 @@
+# Sweet bell pepper (Capsicum annuum), tuned to Florida 9b.
+# Category: Annual vegetables
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Sweet bell pepper
+lifecycle: annual
+layer: herbaceous
+uses: [vegetable]
+description: >-
+  Warm-season Florida staple producing crisp sweet bell or cubanelle peppers in spring and fall.
+careNotes: >-
+  Transplant in full sun (light afternoon shade in late spring heat) in well-drained sandy soil amended with compost. Keep soil evenly moist.
+advisory: >-
+  Nightshade foliage can irritate pets if chewed.
+
+sun: full-sun
+soilPh: { min: 6.0, max: 6.8 }
+spacing: 18 # inches
+zones: { min: 8a, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 2, to: 4 }
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 8, to: 9 }
+
+tasks:
+  water: { everyDays: 3 }
+  feed: { everyDays: 14 }
+  harvest: { everyDays: 7 }
+  inspect: { everyDays: 14 }
+
+risks:
+  - issueId: aphids
+  - issueId: spider-mites
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Hot & Sweet Peppers
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/hot-peppers/
+    accessed: 2026-12-26
+    note: Florida pepper cultivation overview
+  - name: "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"
+    url: https://mail.growables.org/informationVeg/documents/CompanionGuideUF.pdf
+    accessed: 2026-12-26
+    note: basil row lists pepper among good companions; the same chart is the basil guide's source
+  - name: "Virginia Cooperative Extension, Companion Planting in Gardening, SPES-620P (2026-01-08)"
+    url: https://pubs.ext.vt.edu/SPES/spes-620.html
+    accessed: 2026-12-26
+    note: examples of companions include pepper and basil (Fig. 2)
+  - name: "Virginia Cooperative Extension, Companion Planting in Gardening, SPES-620P (2026-01-08)"
+    url: https://pubs.ext.vt.edu/SPES/spes-620.html
+    accessed: 2026-12-26
+    tier: high
+    note: "examples: pepper with basil and zinnia, dill with pepper, kale with zinnia, eggplant with celery; collards as a trap crop; read 2026-12-26"
+  - name: "Adeleye, Seal and Liburd 2022, Pepper weevil suppression on jalapeno pepper using non-host insect repellent plants (Crop Protection; abstract seen in search results)"
+    url: https://doi.org/10.1016/j.cropro.2021.105893
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed, Florida; basil, marigold, cabbage and cilantro intercropped with jalapeno cut pepper weevil adults; closed to read, so the result is from a search-result excerpt"
+
+companions:
+  - guideId: sweet-basil
+    reason: "Pepper is a listed good companion for basil in the UF/IFAS Manatee vegetable chart and in Virginia Cooperative Extension SPES-620P."
+    evidence: documented
+otherNeighbours:
+  - name: "dill"
+    role: good
+    reason: "Virginia Cooperative Extension lists dill and pepper as companions. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Virginia Cooperative Extension, Companion Planting in Gardening, SPES-620P (2026-01-08)"]
+  - name: "marigold"
+    role: good
+    reason: "Florida trial (jalapeno): marigold intercropped with pepper cut pepper weevil adults. Seen in a search-result excerpt, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Adeleye, Seal and Liburd 2022, Pepper weevil suppression on jalapeno pepper using non-host insect repellent plants (Crop Protection; abstract seen in search results)"]
+  - name: "cilantro"
+    role: good
+    reason: "Florida trial (jalapeno): cilantro intercropped with pepper cut pepper weevil adults. Seen in a search-result excerpt, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Adeleye, Seal and Liburd 2022, Pepper weevil suppression on jalapeno pepper using non-host insect repellent plants (Crop Protection; abstract seen in search results)"]
+  - name: "cabbage"
+    role: good
+    reason: "Florida trial (jalapeno): cabbage intercropped with pepper cut pepper weevil adults. Seen in a search-result excerpt, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Adeleye, Seal and Liburd 2022, Pepper weevil suppression on jalapeno pepper using non-host insect repellent plants (Crop Protection; abstract seen in search results)"]
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 3
+revisedOn: 2026-12-26

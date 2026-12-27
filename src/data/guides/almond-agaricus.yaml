@@ -1,0 +1,65 @@
+# Almond agaricus (Agaricus subrufescens), tuned to Florida 9b.
+# A fungus, not a plant: it is started by inoculating a substrate, not by planting.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Almond agaricus
+lifecycle: perennial
+lifecycleNote: >-
+  Warm-loving compost-decomposing fungus (not a plant). Often called almond mushroom for its
+  sweet, nutty aroma; prefers composted manure/straw beds topped with an alkaline casing layer.
+layer: fungus
+uses: [vegetable]
+description: >-
+  Gourmet Agaricus (Agaricus subrufescens) with rich almond-marzipan aroma that thrives in hot,
+  humid Florida weather where button mushrooms fail. Grown outdoors in partially shaded,
+  composted horse-manure and straw beds rather than hardwood logs.
+careNotes: >-
+  Mycelium dies below 35°F—never refrigerate spawn or liquid culture. Use composted horse manure
+  and straw (~70:30, properly hot-composted/pasteurized) inoculated at 10–15% spawn rate.
+  Colonizes at 70–85°F; top with a 50:50 peat/lime casing layer (pH 7.5–8.0) which is essential
+  to trigger pinning. Outdoor fruiting runs 70–90°F at 80–90% relative humidity; expect 10 to 16
+  weeks to first flush.
+advisory: >-
+  COLD-SENSITIVE MYCELIUM: dies below 35°F, so protect beds in Zone 9b winter freezes and never
+  store spawn in a refrigerator. Always confirm mushroom identity—wild Agaricus species include
+  toxic look-alikes.
+sun: partial-shade
+zones: { min: 9b, max: 11b }
+minTempF: 35
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    # Composted manure and straw with a casing layer; the app has no compost substrate, so straw is the nearest.
+    method: inoculate
+    substrate: straw
+    months: { from: 4, to: 9 }
+tasks:
+  water: { everyDays: 2, window: { from: 4, to: 10 } }
+  harvest: { everyDays: 3, window: { from: 6, to: 11 } }
+  inspect: { everyDays: 14 }
+harvest:
+  parts:
+    - part: fruiting bodies (caps and stems)
+      when: Warm weather (70–90°F), 10–16 weeks after spawning, just as the partial veil begins to stretch before caps fully flatten.
+      how: Gently twist and lift mushrooms from the casing layer; refill the divot with fresh casing mix.
+      afterHarvest: continues
+      amountUnit: oz
+toxicity:
+  people:
+    status: none-found
+  pets:
+    status: none-found
+    animals: [dogs, cats]
+sources:
+  - name: "Out-Grow, How to Grow Almond Agaricus (Agaricus subrufescens)"
+    url: https://www.out-grow.com/pages/how-to-grow-almond-agaricus-agaricus-subrufescens
+    accessed: 2026-12-26
+    note: mycelium dies below 35°F; outdoor colonization 70–85°F, fruiting 70–90°F, 80–90% RH, partial shade
+  - name: "Mushroom Almanac, Almond Agaricus Cultivation Guide"
+    url: https://mushroomalmanac.com/mushrooms/almond-agaricus/
+    accessed: 2026-12-26
+    note: composted horse manure + straw (~70:30), 10–15% spawn, 50:50 peat/lime casing (pH 7.5–8.0), 10–16 weeks to flush
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

@@ -1,0 +1,23 @@
+# Claims behind the longevity-spinach guide (issue #106), recorded 2026-12-26 from the fact-check batch 4.
+# Only values a source was read for are recorded. `quote` stays empty.
+guide: longevity-spinach
+region: { state: FL, zone: 9b }
+
+sources:
+  - id: ifas-ts
+    name: "UF/IFAS Gardening Solutions, Tropical Spinaches"
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/tropical-spinaches/
+    publisher: UF/IFAS Extension
+    tier: region-extension
+    region: { state: FL }
+    accessed: 2026-12-26
+
+objects:
+  - { id: zones.min, kind: category, path: zones.min }
+  - { id: zones.max, kind: category, path: zones.max }
+  - { id: spacing, kind: number, unit: inches, path: spacing }
+
+claims:
+  - { source: ifas-ts, object: zones.min, value: "9", evidence: "Okinawa and longevity spinach grow best in zones 9 to 11" }
+  - { source: ifas-ts, object: zones.max, value: "11", evidence: "Okinawa and longevity spinach grow best in zones 9 to 11" }
+  - { source: ifas-ts, object: spacing, value: 21, evidence: "Plants should be spaced 18 to 24 inches apart; midpoint recorded" }

@@ -9,8 +9,8 @@ root-rot:
   prevention: Plant where water drains.
 `;
 
-/** The least a built-in guide may hold. */
-const MINIMAL = `
+/** A built-in guide without the toxicity every one must have (issue #128). */
+const BARE = `
 name: Fig
 lifecycle: perennial
 layer: understory
@@ -22,6 +22,12 @@ sources:
 reviews: { core: null, feeding: null, companions: null }
 revision: 1
 revisedOn: 2026-12-14
+`;
+
+/** The least a built-in guide may hold. */
+const MINIMAL = `${BARE}toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
 `;
 
 const check = (guides: Record<string, string>, issues = ISSUES) => {
@@ -81,12 +87,12 @@ describe('a built-in guide file', () => {
 
 describe('toxicity', () => {
   const toxicity = (people: string, pets = '{ status: none-found }') =>
-    `${MINIMAL}toxicity:\n  people: ${people}\n  pets: ${pets}\n`;
+    `${BARE}toxicity:\n  people: ${people}\n  pets: ${pets}\n`;
 
-  it('is only a warning when a guide lacks it', () => {
-    const { errors, warnings } = check({ fig: MINIMAL });
-    expect(errors).toEqual([]);
-    expect(warnings).toEqual(['fig.yaml: toxicity: missing']);
+  it('is required: a guide without it fails the build', () => {
+    const { errors, warnings } = check({ fig: BARE });
+    expect(errors).toEqual(['fig.yaml: toxicity: missing']);
+    expect(warnings).toEqual([]);
   });
 
   it('is reported with a note, or none-found', () => {
@@ -108,7 +114,7 @@ describe('toxicity', () => {
   });
 
   it('needs both people and pets', () => {
-    expect(errorsOf(`${MINIMAL}toxicity:\n  people: { status: none-found }\n`)).toContain('toxicity.pets');
+    expect(errorsOf(`${BARE}toxicity:\n  people: { status: none-found }\n`)).toContain('toxicity.pets');
   });
 });
 
@@ -190,5 +196,49 @@ describe('a review stamp', () => {
   it('cannot be for a later revision than the guide has', () => {
     const later = sources('{ name: Two, accessed: 2026-12-14 }').replace('revision: 1 }', 'revision: 2 }');
     expect(errorsOf(later)).toContain('reviews.core');
+  });
+});
+
+describe('a fungus guide (issues #211, #212, #213)', () => {
+  const MUSHROOM = MINIMAL.replace('layer: understory', 'layer: fungus').replace(
+    'tasks:\n',
+    `plantingWindows:
+  - { zones: { min: 8a, max: 9b }, method: inoculate, substrate: logs, months: { from: 12, to: 2 } }
+tasks:
+`,
+  );
+
+  it('is a layer, started by inoculating a substrate', () => {
+    expect(check({ fig: MUSHROOM }).errors).toEqual([]);
+    expect(check({ fig: MUSHROOM }).data.guides[0]).toMatchObject({ layer: 'fungus', plantingWindows: [{ method: 'inoculate', substrate: 'logs' }] });
+  });
+
+  it('may take each of the four substrates', () => {
+    for (const substrate of ['logs', 'straw', 'wood-chips', 'sawdust-blocks']) {
+      expect(check({ fig: MUSHROOM.replace('substrate: logs', `substrate: ${substrate}`) }).errors).toEqual([]);
+    }
+    expect(errorsOf(MUSHROOM.replace('substrate: logs', 'substrate: moss'))).toContain('substrate');
+  });
+
+  it('needs an inoculate window with a substrate when the layer is fungus', () => {
+    expect(errorsOf(MINIMAL.replace('layer: understory', 'layer: fungus'))).toContain('a fungus needs an inoculate planting window');
+    expect(errorsOf(MUSHROOM.replace('method: inoculate, substrate: logs', 'method: division'))).toContain('a fungus needs an inoculate planting window');
+  });
+
+  it('an inoculate window needs its substrate, and only inoculate has one', () => {
+    expect(errorsOf(MUSHROOM.replace(', substrate: logs', ''))).toContain('inoculate needs a substrate');
+    expect(errorsOf(MINIMAL.replace('tasks:\n', 'plantingWindows:\n  - { zones: { min: 8a, max: 9b }, method: seed, substrate: logs, months: { from: 3, to: 5 } }\ntasks:\n'))).toContain('inoculate needs a substrate, and only inoculate has one');
+  });
+
+  it('only a fungus is inoculated', () => {
+    expect(errorsOf(MUSHROOM.replace('layer: fungus', 'layer: shrub'))).toContain('only a fungus is inoculated');
+  });
+
+  it('may have one seasonal window or two, but not a list of one', () => {
+    const task = (window: string) => MINIMAL.replace('water: { everyDays: 3 }', `water: { everyDays: 3 }\n  harvest: { everyDays: 7, window: ${window} }`);
+    expect(check({ fig: task('{ from: 3, to: 5 }') }).errors).toEqual([]);
+    expect(check({ fig: task('[{ from: 3, to: 5 }, { from: 10, to: 11 }]') }).errors).toEqual([]);
+    expect(errorsOf(task('[{ from: 3, to: 5 }]'))).toContain('tasks.harvest.window');
+    expect(errorsOf(task('[{ from: 3, to: 13 }, { from: 10, to: 11 }]'))).toContain('tasks.harvest.window');
   });
 });

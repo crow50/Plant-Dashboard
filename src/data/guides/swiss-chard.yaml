@@ -1,0 +1,174 @@
+# Swiss chard (Beta vulgaris subsp. cicla), tuned to Florida 9b.
+# Category: Annual vegetables
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Swiss chard
+lifecycle: biennial
+layer: herbaceous
+uses: [vegetable, ornamental]
+description: >-
+  Colorful, cut-and-come-again cool-season green lasting longer into spring than standard spinach.
+careNotes: >-
+  Direct-sow or transplant Sep–May in full sun to light afternoon shade in rich well-drained soil.
+advisory: >-
+  Contains oxalates like spinach; rotate with other crops in nematode-prone sandy beds.
+
+sun: full-sun
+soilPh: { min: 6.0, max: 7.0 }
+spacing: 12 # inches
+zones: { min: 6a, max: 10b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: seed
+    months: { from: 9, to: 5 }
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 9, to: 5 }
+
+tasks:
+  water: { everyDays: 4 }
+  feed: { everyDays: 21 }
+  harvest: { everyDays: 7 }
+  inspect: { everyDays: 14 }
+
+risks:
+  - issueId: nematodes
+  - issueId: aphids
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Vegetables
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/
+    accessed: 2026-12-26
+    note: Florida cool-season greens context
+  - name: "UF/IFAS Gardening Solutions, Swiss Chard (read 2026-12-27)"
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/swiss-chard/
+    accessed: 2026-12-27
+    note: "North and Central Florida: plant from September to May; South Florida September to March; spacing 6 to 12 inches apart in rows"
+  - name: "UF/IFAS Florida Fresh, Swiss Chard (plant details, modified 2020)"
+    url: https://floridafresh.ifas.ufl.edu/PlantDetails/Details/37
+    accessed: 2026-12-27
+    note: "planting dates Sept-May (N. FL), Sept-May (C. FL), Sept-Mar (S. FL); plant spacing 6-12 inches"
+  - name: "Epic Gardening (blog), 15 Companion Plants to Grow with Chard"
+    url: https://www.epicgardening.com/chard-companion-plants/
+    accessed: 2026-12-26
+    tier: low
+    note: "blog list: beans, cabbage, celery, chamomile, cilantro, garlic, lavender, lettuce, marigolds, mint, nasturtium, radishes, sweet alyssum, tomatoes, turnips; read 2026-12-26"
+  - name: "University of Maryland Extension, Swiss chard leafminers and seed maggot update"
+    url: https://extension.umd.edu/resource/swiss-chard-leafminers-and-seed-maggot-update
+    accessed: 2026-12-26
+    tier: high
+    note: "leaf miners attack beets, Swiss chard and spinach; row covers or sprays protect plants; no companion plant named; seen in search results"
+
+companions:
+  - guideId: softneck-garlic
+    reason: "Epic Gardening (blog) lists garlic as a companion for chard; a Maryland extension answer says garlic and onions deter pests in general. Blog only for chard, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Epic Gardening (blog), 15 Companion Plants to Grow with Chard"]
+  - guideId: short-day-onion
+    reason: "A Maryland extension answer says garlic and onions deter pests in general; Epic Gardening (blog) lists alliums for chard. Not chard-specific, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Epic Gardening (blog), 15 Companion Plants to Grow with Chard"]
+  - guideId: collards
+    reason: "Epic Gardening (blog) lists cabbage-family crops as companions for chard. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Epic Gardening (blog), 15 Companion Plants to Grow with Chard"]
+  - guideId: kale
+    reason: "Epic Gardening (blog) lists cabbage-family crops as companions for chard. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Epic Gardening (blog), 15 Companion Plants to Grow with Chard"]
+  - guideId: spanish-lavender
+    reason: "Epic Gardening (blog) lists lavender as a companion for chard. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Epic Gardening (blog), 15 Companion Plants to Grow with Chard"]
+  - guideId: spearmint
+    reason: "Epic Gardening (blog) lists mint as a companion for chard. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Epic Gardening (blog), 15 Companion Plants to Grow with Chard"]
+  - guideId: nasturtium
+    reason: "Epic Gardening (blog) lists nasturtium as a companion for chard. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Epic Gardening (blog), 15 Companion Plants to Grow with Chard"]
+  - guideId: heat-set-tomato
+    reason: "Epic Gardening (blog) lists tomatoes as companions for chard; other blogs list tomato as a bad neighbour. Conflicting, blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Epic Gardening (blog), 15 Companion Plants to Grow with Chard"]
+otherNeighbours:
+  - name: "bush beans"
+    role: good
+    reason: "Epic Gardening and Gardener's Path (blogs): beans and peas fix nitrogen and are good companions for chard. Blogs only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Epic Gardening (blog), 15 Companion Plants to Grow with Chard"]
+  - name: "pole beans"
+    role: bad
+    reason: "Gardener's Path and most blogs advise against pole beans beside chard because they shade it (plant chard south of the trellis). Blogs only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Epic Gardening (blog), 15 Companion Plants to Grow with Chard"]
+  - name: "celery"
+    role: good
+    reason: "Epic Gardening (blog) lists celery as a companion for chard. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Epic Gardening (blog), 15 Companion Plants to Grow with Chard"]
+  - name: "lettuce"
+    role: good
+    reason: "Epic Gardening (blog) lists lettuce as a companion for chard. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Epic Gardening (blog), 15 Companion Plants to Grow with Chard"]
+  - name: "radish"
+    role: good
+    reason: "Epic Gardening (blog) lists radishes as companions for chard. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Epic Gardening (blog), 15 Companion Plants to Grow with Chard"]
+  - name: "turnip"
+    role: good
+    reason: "Epic Gardening (blog) lists turnips as companions for chard. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Epic Gardening (blog), 15 Companion Plants to Grow with Chard"]
+  - name: "cilantro"
+    role: good
+    reason: "Epic Gardening (blog) lists cilantro as a companion for chard. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Epic Gardening (blog), 15 Companion Plants to Grow with Chard"]
+  - name: "marigold"
+    role: good
+    reason: "Epic Gardening (blog) lists marigolds as companions for chard. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Epic Gardening (blog), 15 Companion Plants to Grow with Chard"]
+  - name: "chamomile"
+    role: good
+    reason: "Epic Gardening (blog) lists chamomile as a companion for chard. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Epic Gardening (blog), 15 Companion Plants to Grow with Chard"]
+  - name: "sweet alyssum"
+    role: good
+    reason: "Epic Gardening (blog) lists sweet alyssum as a companion for chard. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Epic Gardening (blog), 15 Companion Plants to Grow with Chard"]
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 3
+revisedOn: 2026-12-27

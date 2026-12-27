@@ -1,0 +1,62 @@
+# Maypop (native passionvine) (Passiflora incarnata), tuned to Florida 9b.
+# Category: Vines
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Maypop (native passionvine)
+lifecycle: perennial
+layer: vine
+uses: [fruit, pollinator, ornamental]
+description: >-
+  Cold-hardy Florida native passionvine (larval host for Gulf fritillary and zebra longwing butterflies) with fragrant lavender flowers and tart aromatic summer fruit.
+careNotes: >-
+  Plant in full sun to partial shade in well-drained soil along a sturdy trellis. Dies back in winter and resprouts vigorously via spreading root suckers.
+advisory: >-
+  Spreads aggressively by root suckers in loose sandy soil—site thoughtfully.
+
+sun: full-sun
+soilPh: { min: 6.0, max: 7.0 }
+spacing: 48 # inches
+zones: { min: 5a, max: 10b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 3, to: 5 }
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 9, to: 10 }
+
+tasks:
+  water: { everyDays: 7 }
+  feed: { everyDays: 90 }
+  harvest: { everyDays: 7 }
+  inspect: { everyDays: 30 }
+
+toxicity:
+  people:
+    status: reported
+    note: >-
+      NC State rates maypop a medium poison severity: eating the leaves can cause severe nausea, vomiting, drowsiness and
+      an irregular heartbeat, and it advises against leaves as an herbal remedy. The ripe fruit is the food. Confirm the
+      plant's identity.
+  pets:
+    status: reported
+    animals: [dogs, cats, horses]
+    note: >-
+      NC State lists maypop as a problem for cats, dogs and horses. Keep pets from eating the vine.
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Native Vines / Passionflower context
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/
+    accessed: 2026-12-26
+    note: Florida native butterfly host passionvine
+  - name: "NC State Extension Gardener Plant Toolbox, Passiflora incarnata"
+    url: https://plants.ces.ncsu.edu/plants/passiflora-incarnata/
+    accessed: 2026-12-26
+    note: "poisonous to humans (medium); problem for cats, dogs, horses and children; zones 5a to 9b"
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 2
+revisedOn: 2026-12-26

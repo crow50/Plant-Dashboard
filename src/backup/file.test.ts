@@ -290,3 +290,31 @@ describe('a backup made before containers moved to Plants (issue #203)', () => {
     expect(rejection(JSON.stringify(file)).message).toContain('plant');
   });
 });
+
+describe('the fungus layer and two seasonal windows in a backup (issues #211, #213)', () => {
+  const T = '2026-03-01T00:00:00.000Z';
+  const withPlant = (extra: Record<string, unknown>) => {
+    const file = backupObject();
+    file.plant = [{ id: 'lm', createdAt: T, updatedAt: T, guideId: 'lions-mane', areaId: bed.id, name: "Lion's mane", stage: 'vegetative', addedOn: '2026-01-01', ...extra }];
+    return file;
+  };
+
+  it('keeps a Plant whose layer is fungus, and refuses a layer that is not on the list', () => {
+    const ok = parseBackup(JSON.stringify(withPlant({ layer: 'fungus' })));
+    expect(ok.ok && ok.snapshot.plant[0].layer).toBe('fungus');
+    expect(rejection(JSON.stringify(withPlant({ layer: 'mushroom' }))).message).toContain('plant');
+  });
+
+  it('keeps a Task with one seasonal window or two, and refuses a list of one', () => {
+    const task = (window: unknown) => {
+      const file = withPlant({});
+      file.task = [{ id: 't', createdAt: T, updatedAt: T, plantId: 'lm', kind: 'harvest', dueDate: '2026-03-08', status: 'open', recurrence: { everyDays: 7, window } }];
+      return JSON.stringify(file);
+    };
+    expect(parseBackup(task({ from: 3, to: 5 })).ok).toBe(true);
+    const two = parseBackup(task([{ from: 3, to: 5 }, { from: 10, to: 11 }]));
+    expect(two.ok && two.snapshot.task[0].recurrence?.window).toEqual([{ from: 3, to: 5 }, { from: 10, to: 11 }]);
+    expect(rejection(task([{ from: 3, to: 5 }])).message).toContain('task');
+    expect(rejection(task([{ from: 3, to: 13 }, { from: 10, to: 11 }])).message).toContain('task');
+  });
+});

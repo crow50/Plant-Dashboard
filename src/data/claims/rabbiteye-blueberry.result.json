@@ -1,0 +1,199 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "ifas-gs",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 1
+    },
+    {
+      "id": "ncsu-vv",
+      "tier": 0.8,
+      "regionFit": 0.4,
+      "prior": 0.32,
+      "reliability": 0.750036,
+      "weight": 0.240012,
+      "counted": 1
+    }
+  ],
+  "objects": [
+    {
+      "id": "zones.min",
+      "kind": "category",
+      "guideValue": "7a",
+      "merged": [],
+      "pick": "3a",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu-vv",
+          "value": "3a",
+          "weight": 0.240012,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source",
+        "differs-from-guide"
+      ]
+    },
+    {
+      "id": "zones.max",
+      "kind": "category",
+      "guideValue": "9b",
+      "merged": [],
+      "pick": "8b",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu-vv",
+          "value": "8b",
+          "weight": 0.240012,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source",
+        "differs-from-guide"
+      ]
+    },
+    {
+      "id": "spacing",
+      "kind": "number",
+      "unit": "inches",
+      "guideValue": 120,
+      "merged": [],
+      "pick": 120,
+      "support": 0.806444,
+      "spread": 12,
+      "voters": [
+        {
+          "source": "ifas-gs",
+          "value": 120,
+          "weight": 1,
+          "agrees": true
+        },
+        {
+          "source": "ncsu-vv",
+          "value": 108,
+          "weight": 0.240012,
+          "agrees": false
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "soilPh.min",
+      "kind": "number",
+      "unit": "pH",
+      "guideValue": 4,
+      "merged": [],
+      "pick": 4,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ifas-gs",
+          "value": 4,
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "soilPh.max",
+      "kind": "number",
+      "unit": "pH",
+      "guideValue": 5.5,
+      "merged": [],
+      "pick": 5.5,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ifas-gs",
+          "value": 5.5,
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "ifas-gs",
+        "name": "UF/IFAS Gardening Solutions, Blueberry",
+        "url": "https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/blueberries/",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-26"
+      },
+      {
+        "id": "ncsu-vv",
+        "name": "NC State Extension Gardener Plant Toolbox, Vaccinium virgatum",
+        "url": "https://plants.ces.ncsu.edu/plants/vaccinium-virgatum/",
+        "publisher": "NC State Extension",
+        "tier": "other-extension",
+        "region": {
+          "state": "NC"
+        },
+        "accessed": "2026-12-26"
+      }
+    ],
+    "claims": [
+      {
+        "source": "ncsu-vv",
+        "object": "zones.min",
+        "value": "3a",
+        "evidence": "Listed zones 3a to 8b"
+      },
+      {
+        "source": "ncsu-vv",
+        "object": "zones.max",
+        "value": "8b",
+        "evidence": "Listed zones 3a to 8b"
+      },
+      {
+        "source": "ifas-gs",
+        "object": "spacing",
+        "value": 120,
+        "evidence": "Each rabbiteye bush needs a circle of space 10 feet across"
+      },
+      {
+        "source": "ncsu-vv",
+        "object": "spacing",
+        "value": 108,
+        "evidence": "Planting space 6 to 12 ft; midpoint recorded"
+      },
+      {
+        "source": "ifas-gs",
+        "object": "soilPh.min",
+        "value": 4,
+        "evidence": "Soil pH between 4 and 5.5"
+      },
+      {
+        "source": "ifas-gs",
+        "object": "soilPh.max",
+        "value": 5.5,
+        "evidence": "Soil pH between 4 and 5.5"
+      }
+    ]
+  }
+}

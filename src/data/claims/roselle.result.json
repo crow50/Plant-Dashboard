@@ -1,0 +1,122 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "gs0",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 2
+    },
+    {
+      "id": "blog1",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 2
+    }
+  ],
+  "objects": [
+    {
+      "id": "zones.min",
+      "kind": "category",
+      "guideValue": "9a",
+      "merged": [],
+      "pick": "9a",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "gs0",
+          "value": "9a",
+          "weight": 1,
+          "agrees": true
+        },
+        {
+          "source": "blog1",
+          "value": "9a",
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "zones.max",
+      "kind": "category",
+      "guideValue": "10b",
+      "merged": [],
+      "pick": "10b",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "gs0",
+          "value": "10b",
+          "weight": 1,
+          "agrees": true
+        },
+        {
+          "source": "blog1",
+          "value": "10b",
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": []
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "gs0",
+        "name": "UF/IFAS Gardening Solutions, Roselle",
+        "url": "https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/roselle/",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-24"
+      },
+      {
+        "id": "blog1",
+        "name": "UF/IFAS Extension St. Lucie County, Roselle in Florida: A Heat-Tolerant Superfood",
+        "url": "https://blogs.ifas.ufl.edu/stlucieco/2026/07/08/roselle-in-florida-a-heat-tolerant-superfood-for-your-garden-and-kitchen/",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-24"
+      }
+    ],
+    "claims": [
+      {
+        "source": "gs0",
+        "object": "zones.min",
+        "value": "9a"
+      },
+      {
+        "source": "blog1",
+        "object": "zones.min",
+        "value": "9a"
+      },
+      {
+        "source": "gs0",
+        "object": "zones.max",
+        "value": "10b"
+      },
+      {
+        "source": "blog1",
+        "object": "zones.max",
+        "value": "10b"
+      }
+    ]
+  }
+}

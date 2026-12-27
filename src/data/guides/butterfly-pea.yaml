@@ -1,0 +1,72 @@
+# Butterfly pea (Clitoria ternatea), tuned to Florida 9b.
+# Category: Vines
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Butterfly pea
+lifecycle: perennial
+layer: vine
+uses: [tea, nitrogen-fixer, ornamental]
+description: >-
+  Vigorous Asian nitrogen-fixing vine (up to 15 ft) with vibrant cobalt-blue edible flowers used for pH-reactive color-changing tea and dye, plus edible young shoots and pods.
+careNotes: >-
+  Plant in full sun on a light trellis in well-drained soil. Steep dried flowers in hot water (turn pink with lemon juice). Save seeds each fall for spring replanting in colder Zone 9b spots.
+advisory: >-
+  Treated as an annual in North Florida; dies back in hard freezes.
+
+sun: full-sun
+soilPh: { min: 6.0, max: 7.0 }
+spacing: 18 # inches
+zones: { min: 9b, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: seed
+    months: { from: 3, to: 5 }
+
+tasks:
+  water: { everyDays: 5 }
+  feed: { everyDays: 60 }
+  harvest: { everyDays: 7 }
+  inspect: { everyDays: 30 }
+
+toxicity:
+  people:
+    status: reported
+    note: >-
+      The seeds and roots are poisonous and can cause nausea, vomiting and diarrhoea. The flowers,
+      leaves, young shoots and tender pods are edible. Confirm the plant's identity.
+  pets: { status: none-found }
+
+sources:
+  - name: "Hospital Authority Toxicology Reference Laboratory, Atlas of Poisonous Plants in Hong Kong: Clitoria ternatea"
+    url: https://www3.ha.org.hk/toxicplant/en/clitoria_ternatea.html
+    accessed: 2026-12-26
+    note: poisonous parts are roots and seeds; nausea, vomiting and diarrhoea; no statement on pets
+  - name: UF/IFAS Gardening Solutions, Butterfly Pea
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/butterfly-pea/
+    accessed: 2026-12-26
+    note: nitrogen fixing, 15 ft vine, edible flowers/shoots/pods, color-changing tea
+  - name: "NCAT ATTRA, Butterfly Pea: A Cover Crop for Hot and Humid Areas"
+    url: https://www.ncat.org/publication/butterfly-pea/
+    accessed: 2026-12-26
+    tier: high
+    derivedFrom: "Elfeel et al. 2013, Clitoria and Leucaena intercrop (cited by NCAT, not read)"
+    note: "USDA-funded ATTRA tip sheet; restates Elfeel et al. 2013 for the Leucaena intercrop"
+  - name: "Elfeel et al. 2013, Clitoria and Leucaena intercrop organic matter (cited by NCAT, not read)"
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed study cited by NCAT; not read"
+
+otherNeighbours:
+  - name: "leucaena"
+    role: good
+    reason: "NCAT cites a study in which an intercrop of Clitoria and Leucaena produced more soil organic matter than either grown alone. NCAT restates that study, so it counts once and is weak."
+    evidence: weak
+    weight: 1
+    sources: ["NCAT ATTRA, Butterfly Pea: A Cover Crop for Hot and Humid Areas", "Elfeel et al. 2013, Clitoria and Leucaena intercrop organic matter (cited by NCAT, not read)"]
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 3
+revisedOn: 2026-12-26

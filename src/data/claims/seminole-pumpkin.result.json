@@ -1,0 +1,222 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "gs0",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 1
+    },
+    {
+      "id": "blog1",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 1
+    },
+    {
+      "id": "blog2",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "spacing",
+      "kind": "number",
+      "guideValue": 48,
+      "merged": [],
+      "pick": 42,
+      "support": 0,
+      "spread": 12,
+      "voters": [
+        {
+          "source": "gs0",
+          "value": 48,
+          "weight": 1,
+          "agrees": false
+        },
+        {
+          "source": "blog1",
+          "value": 36,
+          "weight": 1,
+          "agrees": false
+        }
+      ],
+      "flags": [
+        "low-support",
+        "differs-from-guide"
+      ]
+    },
+    {
+      "id": "plantingWindows.0.months",
+      "kind": "months",
+      "guideValue": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "merged": [],
+      "pick": [
+        2,
+        3,
+        4
+      ],
+      "support": 0.333333,
+      "spread": 3,
+      "voters": [
+        {
+          "source": "gs0",
+          "value": [
+            2,
+            3,
+            4
+          ],
+          "weight": 1,
+          "agrees": true
+        },
+        {
+          "source": "blog1",
+          "value": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "weight": 1,
+          "agrees": false
+        },
+        {
+          "source": "blog2",
+          "value": [
+            3,
+            4
+          ],
+          "weight": 1,
+          "agrees": false
+        }
+      ],
+      "flags": [
+        "low-support",
+        "differs-from-guide",
+        "tied"
+      ]
+    },
+    {
+      "id": "minTempF",
+      "kind": "number",
+      "guideValue": 32,
+      "merged": [],
+      "pick": 32,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "blog2",
+          "value": 32,
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "gs0",
+        "name": "UF/IFAS Gardening Solutions, Seminole Pumpkin",
+        "url": "https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/seminole-pumpkin/",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-24"
+      },
+      {
+        "id": "blog1",
+        "name": "UF/IFAS Extension Hillsborough County, Growing Seminole Pumpkin in Florida",
+        "url": "https://blogs.ifas.ufl.edu/hillsboroughco/2025/04/27/growing-seminole-pumpkin-in-florida/",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-24"
+      },
+      {
+        "id": "blog2",
+        "name": "UF/IFAS Extension Polk County, Something to Talk About: Seminole Pumpkins!",
+        "url": "https://blogs.ifas.ufl.edu/polkco/2022/10/25/something-to-talk-about-seminole-pumpkins/",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-24"
+      }
+    ],
+    "claims": [
+      {
+        "source": "gs0",
+        "object": "spacing",
+        "value": 48
+      },
+      {
+        "source": "blog1",
+        "object": "spacing",
+        "value": 36,
+        "note": "3 ft mounds"
+      },
+      {
+        "source": "gs0",
+        "object": "plantingWindows.0.months",
+        "value": [
+          2,
+          3,
+          4
+        ],
+        "note": "north and central Florida"
+      },
+      {
+        "source": "blog1",
+        "object": "plantingWindows.0.months",
+        "value": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "source": "blog2",
+        "object": "plantingWindows.0.months",
+        "value": [
+          3,
+          4
+        ],
+        "note": "optimal months"
+      },
+      {
+        "source": "blog2",
+        "object": "minTempF",
+        "value": 32,
+        "note": "freezing weather not tolerated"
+      }
+    ]
+  }
+}

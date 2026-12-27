@@ -6,16 +6,19 @@ import UndoToast, { type Toast } from '../components/UndoToast';
 import { useGardenStore, usePlantLog, useRecentLog, useRecords } from '../db/react';
 import FeedHint from '../feeding/FeedHint';
 import { suggestFeed } from '../feeding/suggest';
-import { REMOVAL_REASONS, type Area, type LogEntry, type LogKind, type Plant, type RemovalReason, type Stage, type TaskKind } from '../db/records';
+import { REMOVAL_REASONS, type Area, type Recurrence, type LogEntry, type LogKind, type Plant, type RemovalReason, type Stage, type TaskKind } from '../db/records';
 import { LAYERS, STAGES } from '../guides/constants';
 import Toxicity from '../guides/Toxicity';
 import { toLocalDate } from '../scheduling/dates';
 import Failure from '../supplies/Failure';
 import { useSave } from '../supplies/useSave';
 import LogCare, { type Logged } from './LogCare';
-import { CARE_LABELS, everyText, KIND_LABELS, retiredGuideById, spacingText, STAGE_LABELS, words, type GuideView } from './guides';
+import { CARE_LABELS, everyText, factRows, KIND_LABELS, plantingText, retiredGuideById, seasonText, STAGE_LABELS, stampText, words, type GuideView } from './guides';
 import { useGrowing } from './GrowingFields';
 import { useGuides } from './useGuides';
+import { pairsIn } from '../areas/neighbours';
+import { latestTest } from '../db/soilPlanners';
+import { PhBar } from './FitCheck';
 import { NotFoundRedirect } from '../components/NotFoundNotice';
 import { quietNotFound } from '../components/notFound';
 import { BackLink } from '../components/BackLink';
@@ -116,7 +119,8 @@ function PlantDetail({ plant }: { plant: Plant }) {
               .sort((a, b) => a.dueDate.localeCompare(b.dueDate))
               .map(t => (
                 <li key={t.id} className="card-sm flex items-center justify-between gap-3 p-3">
-                  <span>
+                  {/* The words take the room that is left and wrap; the button keeps its width (a long Feed hint once squeezed "Done" to one letter a line). */}
+                  <span className="min-w-0 flex-1">
                     <span className="block">{KIND_LABELS[t.kind]}</span>
                     {t.kind === 'feed' && <FeedHint suggestion={suggestion} />}
                     <span className="text-garden-300">
@@ -125,7 +129,7 @@ function PlantDetail({ plant }: { plant: Plant }) {
                   </span>
                   <button
                     type="button"
-                    className="btn-secondary"
+                    className="btn-secondary shrink-0"
                     disabled={saving}
                     aria-label={`Mark ${KIND_LABELS[t.kind].toLowerCase()} done today`}
                     onClick={() => (t.kind === 'feed' ? setLogging('feed') : complete(t.kind))}
@@ -184,6 +188,7 @@ function PlantDetail({ plant }: { plant: Plant }) {
       <History plant={plant} entries={log} onUndo={ids => save(() => store.undoLog(ids))} onDismiss={id => save(() => store.dismissShortfall(id))} />
 
       {area && <WhereItGrows plant={plant} area={area} areas={areas} />}
+      {area && guide && <NeighboursAndSoil guide={guide} area={area} areas={areas} />}
       {guide ? <GuideFacts guide={guide} layer={layer} /> : <MissingGuide id={plant.guideId} />}
 
       <section className="space-y-2">
@@ -298,6 +303,43 @@ function History({
   );
 }
 
+/** Who grows well or badly beside this Plant, in its Area, and its pH range against the Area's latest Soil Test (issue #82). */
+function NeighboursAndSoil({ guide, area, areas }: { guide: GuideView; area: Area; areas: readonly Area[] }) {
+  const { guideOf } = useGuides();
+  const inArea = useRecords('plant').filter(p => p.areaId === area.id);
+  const test = latestTest(useRecords('soilTest'), area, areas)?.test;
+  const pairs = pairsIn(inArea, guideOf).filter(p => p.guides.some(g => g.id === guide.id));
+  const other = (pair: (typeof pairs)[number]) => pair.guides.find(g => g.id !== guide.id)!;
+  const good = pairs.filter(p => p.kind === 'good');
+  const bad = pairs.filter(p => p.kind === 'bad');
+  return (
+    <section className="card space-y-3 p-4" aria-label="Neighbours and soil">
+      <h2 className="text-lg font-semibold text-white">Neighbours and soil</h2>
+      <div className="grid grid-cols-2 gap-2 text-sm">
+        <div>
+          <h3 className="mb-1 text-xs uppercase text-garden-300">Pairs well</h3>
+          {good.map(p => (
+            <p key={p.key} className="text-emerald-200">
+              {other(p).name}
+            </p>
+          ))}
+          {good.length === 0 && <p className="text-garden-400">None here</p>}
+        </div>
+        <div>
+          <h3 className="mb-1 text-xs uppercase text-garden-300">Clashes</h3>
+          {bad.map(p => (
+            <p key={p.key} className={area.dismissedPairs.includes(p.key) ? 'text-garden-400 line-through' : 'text-red-200'}>
+              {other(p).name}
+            </p>
+          ))}
+          {bad.length === 0 && <p className="text-garden-400">None here</p>}
+        </div>
+      </div>
+      <PhBar guide={guide} ph={test?.ph} from={test ? `${area.name}'s latest soil test (${test.date})` : undefined} />
+    </section>
+  );
+}
+
 /** Rain and soil for this Plant: its container's say first, then the Area's (issue #203). */
 function WhereItGrows({ plant, area, areas }: { plant: Plant; area: Area; areas: readonly Area[] }) {
   const container = plant.container;
@@ -335,28 +377,13 @@ function MissingGuide({ id }: { id: string }) {
   );
 }
 
-function stamp(guide: GuideView, section: 'core' | 'feeding' | 'companions') {
-  if (guide.custom) return 'Your own guide';
-  const s = guide.reviews[section];
-  return s ? `Reviewed by ${s.by} on ${day(s.on)}` : 'Not reviewed yet';
-}
-
 function GuideFacts({ guide, layer }: { guide: GuideView; layer?: string }) {
-  const facts: [string, string | undefined][] = [
-    ['Lifecycle', words(guide.lifecycle)],
-    ['Layer', layer && words(layer)],
-    ['Sun', guide.sun && words(guide.sun)],
-    ['Soil pH', guide.soilPh && `${guide.soilPh.min} to ${guide.soilPh.max}`],
-    ['Spacing', guide.spacing !== undefined ? spacingText(guide.spacing) : undefined],
-    ['Days to maturity', guide.daysToMaturity && `${guide.daysToMaturity.min} to ${guide.daysToMaturity.max}`],
-    ['Hardiness Zones', guide.zones && `${guide.zones.min} to ${guide.zones.max}`],
-    ['Lowest temperature', guide.minTempF !== undefined ? `${guide.minTempF}°F` : undefined],
-  ];
+  const facts = factRows(guide, layer);
   return (
     <>
       <section className="card space-y-2 p-4">
         <h2 className="text-lg font-semibold text-white">About this plant</h2>
-        <p className="text-xs text-garden-300">Facts: {stamp(guide, 'core')}.</p>
+        <p className="text-xs text-garden-300">Facts: {stampText(guide, 'core')}.</p>
         {guide.description && <p className="text-sm text-garden-100">{guide.description}</p>}
         <dl className="grid grid-cols-2 gap-2 text-sm text-garden-200">
           {facts.map(([term, value]) => (
@@ -375,16 +402,28 @@ function GuideFacts({ guide, layer }: { guide: GuideView; layer?: string }) {
         </section>
       )}
       <Toxicity toxicity={guide.toxicity} />
+      {guide.plantingWindows && guide.plantingWindows.length > 0 && (
+        <section className="space-y-1 text-sm text-garden-200">
+          <h2 className="text-lg font-semibold text-white">How to start it</h2>
+          <ul className="list-disc pl-5">
+            {guide.plantingWindows.map((window, i) => (
+              <li key={i}>
+                {plantingText(window)} (Zones {window.zones.min} to {window.zones.max})
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <section className="space-y-1 text-sm text-garden-200">
         <h2 className="text-lg font-semibold text-white">Care schedule</h2>
         <ul className="list-disc pl-5">
-          {(Object.entries(guide.tasks) as [keyof typeof KIND_LABELS, { everyDays: number }][]).map(([kind, r]) => (
+          {(Object.entries(guide.tasks) as [keyof typeof KIND_LABELS, Recurrence][]).map(([kind, r]) => (
             <li key={kind}>
-              {KIND_LABELS[kind]} {everyText(r.everyDays)}
+              {KIND_LABELS[kind]} {everyText(r.everyDays)}{seasonText(r.window)}
             </li>
           ))}
         </ul>
-        <p className="text-xs text-garden-300">Feeding: {stamp(guide, 'feeding')}. Companions: {stamp(guide, 'companions')}.</p>
+        <p className="text-xs text-garden-300">Feeding: {stampText(guide, 'feeding')}. Companions: {stampText(guide, 'companions')}.</p>
       </section>
     </>
   );

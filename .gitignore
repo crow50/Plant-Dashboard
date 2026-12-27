@@ -1,5 +1,6 @@
 *.env
-node_modules/
+# No trailing slash: a symlinked node_modules (from a worktree) is a file to git, and was once committed.
+node_modules
 dist/
 test-results/
 playwright-report/

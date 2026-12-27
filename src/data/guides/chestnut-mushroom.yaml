@@ -1,0 +1,61 @@
+# Chestnut mushroom (Pholiota adiposa), tuned to Florida 9b.
+# A fungus, not a plant: it is started by inoculating a substrate, not by planting.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Chestnut mushroom
+lifecycle: perennial
+lifecycleNote: >-
+  Saprotrophic wood-decay fungus (not a plant). Clustered cinnamon-capped gourmet mushroom best
+  grown outdoors in Florida only during cool fall-to-spring windows.
+layer: fungus
+uses: [vegetable]
+description: >-
+  Crunchy, nutty, cinnamon-brown capped clusters (Pholiota adiposa) flecked with creamy scales.
+  Takes slightly longer to pin than oyster mushrooms and needs cool temperatures (50–70°F) and
+  high humidity to fruit well.
+careNotes: >-
+  Colonize supplemented hardwood blocks at 68–77°F (~20 days; mycelium often turns orange when
+  mature). Fruiting peaks at 55–70°F (supplier catalogs list 50–68°F to 58–68°F), 85–90% relative
+  humidity, CO₂ below 1,000 ppm, and ~12 hours of light. Cold shock (3–5 days at 32–41°F) is
+  optional. Expect 10–30 days from initiation to harvest and 1–2.5 lb per mature block.
+advisory: >-
+  Confirm mushroom identity before eating anything grown outdoors—some wild Pholiota species are
+  bitter or cause stomach upset. Always cook thoroughly.
+sun: full-shade
+zones: { min: 5a, max: 9b }
+plantingWindows:
+  - zones: { min: 8a, max: 9b }
+    method: inoculate
+    substrate: sawdust-blocks
+    months: { from: 11, to: 3 }
+tasks:
+  water: { everyDays: 2, window: { from: 11, to: 3 } }
+  harvest: { everyDays: 5, window: { from: 11, to: 3 } }
+  inspect: { everyDays: 14 }
+harvest:
+  parts:
+    - part: fruiting bodies (caps and stems)
+      when: Cool weather (50–70°F), just before partial veils break while caps remain firm and bell-shaped.
+      how: Cut the whole cluster cleanly at the base; cook thoroughly to preserve crunch.
+      afterHarvest: continues
+      amountUnit: oz
+toxicity:
+  people:
+    status: none-found
+  pets:
+    status: none-found
+    animals: [dogs, cats]
+sources:
+  - name: "MycoQR, Growing Chestnut Mushrooms (2026)"
+    url: https://www.mycoqr.com/guides/growing-chestnut-mushrooms
+    accessed: 2026-12-26
+    note: colonize 68–77°F (~20 days), fruit 55–70°F, 85–90% RH, CO₂ <1,000 ppm, 12 hr light, optional cold shock
+  - name: "MidAm Mushrooms, Mushroom Varieties"
+    url: https://www.midammushrooms.com/varieties
+    accessed: 2026-12-26
+    note: 58–68°F (catalog 50–68°F), 10–15 days (catalog 20–30 days), 1–2.5 lb yield
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

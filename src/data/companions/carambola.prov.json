@@ -1,0 +1,84 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-uf-ifas-ask-ifas-mg373-tropical-and-subtropical-fruit-crops-not-readable-2026-12-26-redirect-loop-the-kidney-warning-was-not-confirmed-from-it": {
+      "prov:label": "UF/IFAS Ask IFAS MG373, Tropical and Subtropical Fruit Crops (not readable 2026-12-26, redirect loop; the kidney warning was not confirmed from it)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-national-kidney-foundation-starfruit-benefits-risks-poisoning": {
+      "prov:label": "National Kidney Foundation, Starfruit - Benefits, risks, poisoning",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-cleveland-clinic-starfruit-dated-2026-11-13": {
+      "prov:label": "Cleveland Clinic, Starfruit (dated 2026-11-13)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-freidenreich-et-al-2022-influence-of-leguminous-cover-crops-on-soil-chemical-and-biological-properties-in-a-no-till-tropical-fruit-orchard-land-11-6-932": {
+      "prov:label": "Freidenreich et al. 2022, Influence of Leguminous Cover Crops on Soil Chemical and Biological Properties in a No-Till Tropical Fruit Orchard (Land 11(6): 932)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-uf-ifas-questions-and-answers-for-using-sunn-hemp-ag443-read-from-the-local-pdf-text-2026-12-26": {
+      "prov:label": "UF/IFAS, Questions and Answers for Using Sunn Hemp (AG443; read from the local PDF text, 2026-12-26)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:claim-good-sunn-hemp": {
+      "prov:label": "good neighbour: sunn-hemp",
+      "plantdash:evidence": "documented",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-velvet-bean": {
+      "prov:label": "good neighbour: velvet bean",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    }
+  },
+  "activity": {
+    "plantdash:extract-carambola": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id1": {
+      "prov:activity": "plantdash:extract-carambola",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id2": {
+      "prov:entity": "plantdash:claim-good-sunn-hemp",
+      "prov:activity": "plantdash:extract-carambola"
+    },
+    "_:id5": {
+      "prov:entity": "plantdash:claim-good-velvet-bean",
+      "prov:activity": "plantdash:extract-carambola"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id3": {
+      "prov:generatedEntity": "plantdash:claim-good-sunn-hemp",
+      "prov:usedEntity": "plantdash:src-freidenreich-et-al-2022-influence-of-leguminous-cover-crops-on-soil-chemical-and-biological-properties-in-a-no-till-tropical-fruit-orchard-land-11-6-932"
+    },
+    "_:id4": {
+      "prov:generatedEntity": "plantdash:claim-good-sunn-hemp",
+      "prov:usedEntity": "plantdash:src-uf-ifas-questions-and-answers-for-using-sunn-hemp-ag443-read-from-the-local-pdf-text-2026-12-26"
+    },
+    "_:id6": {
+      "prov:generatedEntity": "plantdash:claim-good-velvet-bean",
+      "prov:usedEntity": "plantdash:src-freidenreich-et-al-2022-influence-of-leguminous-cover-crops-on-soil-chemical-and-biological-properties-in-a-no-till-tropical-fruit-orchard-land-11-6-932"
+    }
+  }
+}

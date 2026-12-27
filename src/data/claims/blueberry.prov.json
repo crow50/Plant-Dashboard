@@ -6,57 +6,53 @@
     }
   },
   "activity": {
-    "plantdash:extraction-clemson-hgic": {
+    "plantdash:extraction-src-clemson-hgic-blueberry": {
       "prov:endTime": "2026-12-18T00:00:00+00:00",
       "prov:type": "plantdash:Extraction"
     },
-    "plantdash:extraction-ifas-gs": {
+    "plantdash:extraction-src-msu-extension-critical-spring-temperatures-for-blueberry": {
       "prov:endTime": "2026-12-18T00:00:00+00:00",
       "prov:type": "plantdash:Extraction"
     },
-    "plantdash:extraction-ifas-mg359": {
+    "plantdash:extraction-src-nc-state-extension-blueberry-freeze-damage-and-protection-measures": {
       "prov:endTime": "2026-12-18T00:00:00+00:00",
       "prov:type": "plantdash:Extraction"
     },
-    "plantdash:extraction-msu-spring": {
+    "plantdash:extraction-src-uf-ifas-blueberry-gardener-s-guide-cir1192-mg359": {
       "prov:endTime": "2026-12-18T00:00:00+00:00",
       "prov:type": "plantdash:Extraction"
     },
-    "plantdash:extraction-ncsu-freeze": {
+    "plantdash:extraction-src-uf-ifas-gardening-solutions-blueberries": {
       "prov:endTime": "2026-12-18T00:00:00+00:00",
       "prov:type": "plantdash:Extraction"
     },
-    "plantdash:extraction-uga-c946": {
+    "plantdash:extraction-src-uga-extension-home-garden-blueberries-circular-946": {
       "prov:endTime": "2026-12-18T00:00:00+00:00",
       "prov:type": "plantdash:Extraction"
     },
-    "plantdash:retrieval-clemson-hgic": {
+    "plantdash:retrieval-src-clemson-hgic-blueberry": {
       "prov:endTime": "2026-12-18T00:00:00+00:00",
       "prov:type": "plantdash:Retrieval"
     },
-    "plantdash:retrieval-ifas-gs": {
+    "plantdash:retrieval-src-msu-extension-critical-spring-temperatures-for-blueberry": {
       "prov:endTime": "2026-12-18T00:00:00+00:00",
       "prov:type": "plantdash:Retrieval"
     },
-    "plantdash:retrieval-ifas-mg359": {
+    "plantdash:retrieval-src-nc-state-extension-blueberry-freeze-damage-and-protection-measures": {
       "prov:endTime": "2026-12-18T00:00:00+00:00",
       "prov:type": "plantdash:Retrieval"
     },
-    "plantdash:retrieval-msu-spring": {
+    "plantdash:retrieval-src-uf-ifas-blueberry-gardener-s-guide-cir1192-mg359": {
       "prov:endTime": "2026-12-18T00:00:00+00:00",
       "prov:type": "plantdash:Retrieval"
     },
-    "plantdash:retrieval-ncsu-freeze": {
+    "plantdash:retrieval-src-uf-ifas-gardening-solutions-blueberries": {
       "prov:endTime": "2026-12-18T00:00:00+00:00",
       "prov:type": "plantdash:Retrieval"
     },
-    "plantdash:retrieval-uga-c946": {
+    "plantdash:retrieval-src-uga-extension-home-garden-blueberries-circular-946": {
       "prov:endTime": "2026-12-18T00:00:00+00:00",
       "prov:type": "plantdash:Retrieval"
-    },
-    "plantdash:review-core": {
-      "prov:endTime": "2026-12-18T00:00:00+00:00",
-      "prov:type": "plantdash:Review"
     },
     "plantdash:review-feeding": {
       "prov:endTime": "2026-12-18T00:00:00+00:00",
@@ -69,7 +65,7 @@
         "$": "2",
         "type": "xsd:int"
       },
-      "plantdash:settings": "{\"loop\": {\"confidenceK\": 3, \"epsilon\": 0.001, \"maxRounds\": 20}, \"neighbours\": {\"FL\": [\"GA\", \"AL\"]}, \"regionFit\": {\"elsewhere\": 0.4, \"neighbouring\": 0.7, \"same\": 1.0}, \"thresholds\": {\"lowSupport\": 0.6, \"numberTolerance\": 0.05}, \"tiers\": {\"garden-or-database\": 0.7, \"nursery-or-grower\": 0.5, \"other\": 0.3, \"other-extension\": 0.8, \"region-extension\": 1.0}}",
+      "plantdash:settings": "{\"domains\": [{\"host\": \"ifas.ufl.edu\", \"publisher\": \"UF/IFAS Extension\", \"region\": \"FL\", \"tier\": \"region-extension\"}, {\"host\": \"ces.ncsu.edu\", \"publisher\": \"NC State Extension\", \"region\": \"NC\", \"tier\": \"other-extension\"}, {\"host\": \"clemson.edu\", \"publisher\": \"Clemson HGIC\", \"region\": \"SC\", \"tier\": \"other-extension\"}, {\"host\": \"uga.edu\", \"publisher\": \"UGA Extension\", \"region\": \"GA\", \"tier\": \"other-extension\"}, {\"host\": \"psu.edu\", \"publisher\": \"Penn State Extension\", \"region\": \"PA\", \"tier\": \"other-extension\"}, {\"host\": \"umn.edu\", \"publisher\": \"University of Minnesota Extension\", \"region\": \"MN\", \"tier\": \"other-extension\"}, {\"host\": \"arizona.edu\", \"publisher\": \"University of Arizona Extension\", \"region\": \"AZ\", \"tier\": \"other-extension\"}, {\"host\": \"tamu.edu\", \"publisher\": \"Texas A&M AgriLife\", \"region\": \"TX\", \"tier\": \"other-extension\"}, {\"host\": \"oregonstate.edu\", \"publisher\": \"Oregon State University\", \"region\": \"OR\", \"tier\": \"other-extension\"}, {\"host\": \"msstate.edu\", \"publisher\": \"Mississippi State Extension\", \"region\": \"MS\", \"tier\": \"other-extension\"}, {\"host\": \"ext.vt.edu\", \"publisher\": \"Virginia Cooperative Extension\", \"region\": \"VA\", \"tier\": \"other-extension\"}, {\"host\": \"aspca.org\", \"publisher\": \"ASPCA\", \"region\": \"US\", \"tier\": \"garden-or-database\"}, {\"host\": \"nih.gov\", \"publisher\": \"US National Institutes of Health\", \"region\": \"US\", \"tier\": \"garden-or-database\"}, {\"host\": \"usda.gov\", \"publisher\": \"USDA\", \"region\": \"US\", \"tier\": \"garden-or-database\"}, {\"host\": \"doi.org\", \"publisher\": \"Peer-reviewed\", \"region\": \"INT\", \"tier\": \"region-extension\"}, {\"host\": \"mdpi.com\", \"publisher\": \"Peer-reviewed\", \"region\": \"INT\", \"tier\": \"region-extension\"}], \"guideTiers\": {\"high\": \"other-extension\", \"low\": \"other\", \"middle\": \"nursery-or-grower\"}, \"loop\": {\"confidenceK\": 3, \"epsilon\": 0.001, \"maxRounds\": 20}, \"neighbours\": {\"FL\": [\"GA\", \"AL\"]}, \"regionFit\": {\"elsewhere\": 0.4, \"neighbouring\": 0.7, \"same\": 1.0}, \"thresholds\": {\"lowSupport\": 0.6, \"numberTolerance\": 0.05}, \"tiers\": {\"garden-or-database\": 0.7, \"nursery-or-grower\": 0.5, \"other\": 0.3, \"other-extension\": 0.8, \"region-extension\": 1.0}}",
       "prov:type": "plantdash:TruthFindingRun"
     }
   },
@@ -104,7 +100,7 @@
       "plantdash:evidence": "Clemson only says avoid above 6.0 (cross-check)",
       "plantdash:field": "soilPh.max",
       "plantdash:note": "A ceiling to avoid, read as the top of the range.",
-      "plantdash:value": "6.0",
+      "plantdash:value": "6",
       "prov:type": "plantdash:Claim"
     },
     "plantdash:claim-clemson-hgic--spacing": {
@@ -142,7 +138,7 @@
     "plantdash:claim-ifas-gs--soilPh-min": {
       "plantdash:evidence": "Agrees with 4.0 to 5.5 (cross-check)",
       "plantdash:field": "soilPh.min",
-      "plantdash:value": "4.0",
+      "plantdash:value": "4",
       "prov:type": "plantdash:Claim"
     },
     "plantdash:claim-ifas-gs--spacing": {
@@ -178,7 +174,7 @@
     "plantdash:claim-ifas-mg359--soilPh-min": {
       "plantdash:evidence": "Agrees with the guide's 4.0 to 5.5 (cross-check)",
       "plantdash:field": "soilPh.min",
-      "plantdash:value": "4.0",
+      "plantdash:value": "4",
       "prov:type": "plantdash:Claim"
     },
     "plantdash:claim-ifas-mg359--spacing": {
@@ -356,54 +352,6 @@
       "plantdash:voterWeights": "{\"clemson-hgic\": 0.151526}",
       "prov:type": "plantdash:ResolvedValue"
     },
-    "plantdash:source-clemson-hgic": {
-      "plantdash:region": "SC",
-      "plantdash:tier": "other-extension",
-      "prov:label": "Clemson HGIC, Blueberry",
-      "prov:type": "schema:WebPage",
-      "schema:publisher": "Clemson Cooperative Extension",
-      "schema:url": "https://hgic.clemson.edu/factsheet/blueberry/"
-    },
-    "plantdash:source-ifas-gs": {
-      "plantdash:region": "FL",
-      "plantdash:tier": "region-extension",
-      "prov:label": "UF/IFAS Gardening Solutions, Blueberries",
-      "prov:type": "schema:WebPage",
-      "schema:publisher": "UF/IFAS Extension",
-      "schema:url": "https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/blueberries/"
-    },
-    "plantdash:source-ifas-mg359": {
-      "plantdash:region": "FL",
-      "plantdash:tier": "region-extension",
-      "prov:label": "UF/IFAS, Blueberry Gardener's Guide (CIR1192/MG359)",
-      "prov:type": "schema:WebPage",
-      "schema:publisher": "UF/IFAS Extension",
-      "schema:url": "https://ask.ifas.ufl.edu/publication/MG359"
-    },
-    "plantdash:source-msu-spring": {
-      "plantdash:region": "MI",
-      "plantdash:tier": "other-extension",
-      "prov:label": "MSU Extension, Critical Spring Temperatures for Blueberry",
-      "prov:type": "schema:WebPage",
-      "schema:publisher": "Michigan State University Extension",
-      "schema:url": "https://www.canr.msu.edu/blueberries/weather/critical-spring-temperatures"
-    },
-    "plantdash:source-ncsu-freeze": {
-      "plantdash:region": "NC",
-      "plantdash:tier": "other-extension",
-      "prov:label": "NC State Extension, Blueberry Freeze Damage and Protection Measures",
-      "prov:type": "schema:WebPage",
-      "schema:publisher": "NC State Extension",
-      "schema:url": "https://content.ces.ncsu.edu/blueberry-freeze-damage-and-protection-measures"
-    },
-    "plantdash:source-uga-c946": {
-      "plantdash:region": "GA",
-      "plantdash:tier": "other-extension",
-      "prov:label": "UGA Extension, Home Garden Blueberries (Circular 946)",
-      "prov:type": "schema:WebPage",
-      "schema:publisher": "University of Georgia Extension",
-      "schema:url": "https://fieldreport.caes.uga.edu/publications/C946/home-garden-blueberries/"
-    },
     "plantdash:source-weight-clemson-hgic": {
       "plantdash:prior": {
         "$": "0.32",
@@ -494,14 +442,53 @@
       },
       "prov:type": "plantdash:SourceWeight"
     },
-    "plantdash:stamp-core": {
-      "plantdash:by": "crow50",
-      "plantdash:revision": {
-        "$": "2",
-        "type": "xsd:int"
-      },
-      "plantdash:section": "core",
-      "prov:type": "plantdash:ReviewStamp"
+    "plantdash:src-clemson-hgic-blueberry": {
+      "plantdash:region": "SC",
+      "plantdash:tier": "other-extension",
+      "prov:label": "Clemson HGIC, Blueberry",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "Clemson Cooperative Extension",
+      "schema:url": "https://hgic.clemson.edu/factsheet/blueberry/"
+    },
+    "plantdash:src-msu-extension-critical-spring-temperatures-for-blueberry": {
+      "plantdash:region": "MI",
+      "plantdash:tier": "other-extension",
+      "prov:label": "MSU Extension, Critical Spring Temperatures for Blueberry",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "Michigan State University Extension",
+      "schema:url": "https://www.canr.msu.edu/blueberries/weather/critical-spring-temperatures"
+    },
+    "plantdash:src-nc-state-extension-blueberry-freeze-damage-and-protection-measures": {
+      "plantdash:region": "NC",
+      "plantdash:tier": "other-extension",
+      "prov:label": "NC State Extension, Blueberry Freeze Damage and Protection Measures",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "NC State Extension",
+      "schema:url": "https://content.ces.ncsu.edu/blueberry-freeze-damage-and-protection-measures"
+    },
+    "plantdash:src-uf-ifas-blueberry-gardener-s-guide-cir1192-mg359": {
+      "plantdash:region": "FL",
+      "plantdash:tier": "region-extension",
+      "prov:label": "UF/IFAS, Blueberry Gardener's Guide (CIR1192/MG359)",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "UF/IFAS Extension",
+      "schema:url": "https://ask.ifas.ufl.edu/publication/MG359"
+    },
+    "plantdash:src-uf-ifas-gardening-solutions-blueberries": {
+      "plantdash:region": "FL",
+      "plantdash:tier": "region-extension",
+      "prov:label": "UF/IFAS Gardening Solutions, Blueberries",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "UF/IFAS Extension",
+      "schema:url": "https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/blueberries/"
+    },
+    "plantdash:src-uga-extension-home-garden-blueberries-circular-946": {
+      "plantdash:region": "GA",
+      "plantdash:tier": "other-extension",
+      "prov:label": "UGA Extension, Home Garden Blueberries (Circular 946)",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "University of Georgia Extension",
+      "schema:url": "https://fieldreport.caes.uga.edu/publications/C946/home-garden-blueberries/"
     },
     "plantdash:stamp-feeding": {
       "plantdash:by": "crow50",
@@ -519,49 +506,49 @@
   },
   "used": {
     "_:id11": {
-      "prov:activity": "plantdash:retrieval-clemson-hgic",
-      "prov:entity": "plantdash:source-clemson-hgic",
+      "prov:activity": "plantdash:retrieval-src-clemson-hgic-blueberry",
+      "prov:entity": "plantdash:src-clemson-hgic-blueberry",
       "prov:type": "plantdash:read"
     },
     "_:id12": {
-      "prov:activity": "plantdash:extraction-clemson-hgic",
-      "prov:entity": "plantdash:source-clemson-hgic"
+      "prov:activity": "plantdash:extraction-src-clemson-hgic-blueberry",
+      "prov:entity": "plantdash:src-clemson-hgic-blueberry"
     },
     "_:id14": {
-      "prov:activity": "plantdash:retrieval-ncsu-freeze",
-      "prov:entity": "plantdash:source-ncsu-freeze",
+      "prov:activity": "plantdash:retrieval-src-nc-state-extension-blueberry-freeze-damage-and-protection-measures",
+      "prov:entity": "plantdash:src-nc-state-extension-blueberry-freeze-damage-and-protection-measures",
       "prov:type": "plantdash:read"
     },
     "_:id15": {
-      "prov:activity": "plantdash:extraction-ncsu-freeze",
-      "prov:entity": "plantdash:source-ncsu-freeze"
+      "prov:activity": "plantdash:extraction-src-nc-state-extension-blueberry-freeze-damage-and-protection-measures",
+      "prov:entity": "plantdash:src-nc-state-extension-blueberry-freeze-damage-and-protection-measures"
     },
     "_:id17": {
-      "prov:activity": "plantdash:retrieval-msu-spring",
-      "prov:entity": "plantdash:source-msu-spring",
+      "prov:activity": "plantdash:retrieval-src-msu-extension-critical-spring-temperatures-for-blueberry",
+      "prov:entity": "plantdash:src-msu-extension-critical-spring-temperatures-for-blueberry",
       "prov:type": "plantdash:read"
     },
     "_:id18": {
-      "prov:activity": "plantdash:extraction-msu-spring",
-      "prov:entity": "plantdash:source-msu-spring"
+      "prov:activity": "plantdash:extraction-src-msu-extension-critical-spring-temperatures-for-blueberry",
+      "prov:entity": "plantdash:src-msu-extension-critical-spring-temperatures-for-blueberry"
     },
     "_:id2": {
-      "prov:activity": "plantdash:retrieval-ifas-mg359",
-      "prov:entity": "plantdash:source-ifas-mg359",
+      "prov:activity": "plantdash:retrieval-src-uf-ifas-blueberry-gardener-s-guide-cir1192-mg359",
+      "prov:entity": "plantdash:src-uf-ifas-blueberry-gardener-s-guide-cir1192-mg359",
       "prov:type": "plantdash:read"
     },
     "_:id3": {
-      "prov:activity": "plantdash:extraction-ifas-mg359",
-      "prov:entity": "plantdash:source-ifas-mg359"
+      "prov:activity": "plantdash:extraction-src-uf-ifas-blueberry-gardener-s-guide-cir1192-mg359",
+      "prov:entity": "plantdash:src-uf-ifas-blueberry-gardener-s-guide-cir1192-mg359"
     },
     "_:id5": {
-      "prov:activity": "plantdash:retrieval-ifas-gs",
-      "prov:entity": "plantdash:source-ifas-gs",
+      "prov:activity": "plantdash:retrieval-src-uf-ifas-gardening-solutions-blueberries",
+      "prov:entity": "plantdash:src-uf-ifas-gardening-solutions-blueberries",
       "prov:type": "plantdash:read"
     },
     "_:id6": {
-      "prov:activity": "plantdash:extraction-ifas-gs",
-      "prov:entity": "plantdash:source-ifas-gs"
+      "prov:activity": "plantdash:extraction-src-uf-ifas-gardening-solutions-blueberries",
+      "prov:entity": "plantdash:src-uf-ifas-gardening-solutions-blueberries"
     },
     "_:id70": {
       "prov:activity": "plantdash:truth-finding-run",
@@ -604,8 +591,8 @@
       "prov:entity": "plantdash:claim-clemson-hgic--spacing"
     },
     "_:id8": {
-      "prov:activity": "plantdash:retrieval-uga-c946",
-      "prov:entity": "plantdash:source-uga-c946",
+      "prov:activity": "plantdash:retrieval-src-uga-extension-home-garden-blueberries-circular-946",
+      "prov:entity": "plantdash:src-uga-extension-home-garden-blueberries-circular-946",
       "prov:type": "plantdash:read"
     },
     "_:id80": {
@@ -649,8 +636,8 @@
       "prov:entity": "plantdash:claim-clemson-hgic--feed-timing"
     },
     "_:id9": {
-      "prov:activity": "plantdash:extraction-uga-c946",
-      "prov:entity": "plantdash:source-uga-c946"
+      "prov:activity": "plantdash:extraction-src-uga-extension-home-garden-blueberries-circular-946",
+      "prov:entity": "plantdash:src-uga-extension-home-garden-blueberries-circular-946"
     },
     "_:id90": {
       "prov:activity": "plantdash:truth-finding-run",
@@ -671,31 +658,27 @@
   },
   "wasAssociatedWith": {
     "_:id10": {
-      "prov:activity": "plantdash:extraction-uga-c946",
+      "prov:activity": "plantdash:extraction-src-uga-extension-home-garden-blueberries-circular-946",
       "prov:agent": "plantdash:drafting-agent"
     },
     "_:id13": {
-      "prov:activity": "plantdash:extraction-clemson-hgic",
+      "prov:activity": "plantdash:extraction-src-clemson-hgic-blueberry",
       "prov:agent": "plantdash:drafting-agent"
     },
     "_:id141": {
-      "prov:activity": "plantdash:review-core",
-      "prov:agent": "plantdash:owner"
-    },
-    "_:id144": {
       "prov:activity": "plantdash:review-feeding",
       "prov:agent": "plantdash:owner"
     },
     "_:id16": {
-      "prov:activity": "plantdash:extraction-ncsu-freeze",
+      "prov:activity": "plantdash:extraction-src-nc-state-extension-blueberry-freeze-damage-and-protection-measures",
       "prov:agent": "plantdash:drafting-agent"
     },
     "_:id19": {
-      "prov:activity": "plantdash:extraction-msu-spring",
+      "prov:activity": "plantdash:extraction-src-msu-extension-critical-spring-temperatures-for-blueberry",
       "prov:agent": "plantdash:drafting-agent"
     },
     "_:id4": {
-      "prov:activity": "plantdash:extraction-ifas-mg359",
+      "prov:activity": "plantdash:extraction-src-uf-ifas-blueberry-gardener-s-guide-cir1192-mg359",
       "prov:agent": "plantdash:drafting-agent"
     },
     "_:id69": {
@@ -703,7 +686,7 @@
       "prov:agent": "plantdash:truth-finding-script"
     },
     "_:id7": {
-      "prov:activity": "plantdash:extraction-ifas-gs",
+      "prov:activity": "plantdash:extraction-src-uf-ifas-gardening-solutions-blueberries",
       "prov:agent": "plantdash:drafting-agent"
     }
   },
@@ -737,10 +720,6 @@
       "prov:entity": "plantdash:resolved-plantingWindows-0-months"
     },
     "_:id142": {
-      "prov:agent": "plantdash:owner",
-      "prov:entity": "plantdash:stamp-core"
-    },
-    "_:id145": {
       "prov:agent": "plantdash:owner",
       "prov:entity": "plantdash:stamp-feeding"
     },
@@ -861,105 +840,105 @@
     },
     "_:id20": {
       "plantdash:declaredBy": "hand",
-      "prov:generatedEntity": "plantdash:source-ifas-gs",
+      "prov:generatedEntity": "plantdash:src-uf-ifas-gardening-solutions-blueberries",
       "prov:type": "prov:Revision",
-      "prov:usedEntity": "plantdash:source-ifas-mg359"
+      "prov:usedEntity": "plantdash:src-uf-ifas-blueberry-gardener-s-guide-cir1192-mg359"
     },
     "_:id21": {
       "prov:generatedEntity": "plantdash:claim-ifas-mg359--soilPh-min",
-      "prov:usedEntity": "plantdash:source-ifas-mg359"
+      "prov:usedEntity": "plantdash:src-uf-ifas-blueberry-gardener-s-guide-cir1192-mg359"
     },
     "_:id23": {
       "prov:generatedEntity": "plantdash:claim-ifas-gs--soilPh-min",
-      "prov:usedEntity": "plantdash:source-ifas-gs"
+      "prov:usedEntity": "plantdash:src-uf-ifas-gardening-solutions-blueberries"
     },
     "_:id25": {
       "prov:generatedEntity": "plantdash:claim-uga-c946--soilPh-min",
-      "prov:usedEntity": "plantdash:source-uga-c946"
+      "prov:usedEntity": "plantdash:src-uga-extension-home-garden-blueberries-circular-946"
     },
     "_:id27": {
       "prov:generatedEntity": "plantdash:claim-ifas-mg359--soilPh-max",
-      "prov:usedEntity": "plantdash:source-ifas-mg359"
+      "prov:usedEntity": "plantdash:src-uf-ifas-blueberry-gardener-s-guide-cir1192-mg359"
     },
     "_:id29": {
       "prov:generatedEntity": "plantdash:claim-ifas-gs--soilPh-max",
-      "prov:usedEntity": "plantdash:source-ifas-gs"
+      "prov:usedEntity": "plantdash:src-uf-ifas-gardening-solutions-blueberries"
     },
     "_:id31": {
       "prov:generatedEntity": "plantdash:claim-uga-c946--soilPh-max",
-      "prov:usedEntity": "plantdash:source-uga-c946"
+      "prov:usedEntity": "plantdash:src-uga-extension-home-garden-blueberries-circular-946"
     },
     "_:id33": {
       "prov:generatedEntity": "plantdash:claim-clemson-hgic--soilPh-max",
-      "prov:usedEntity": "plantdash:source-clemson-hgic"
+      "prov:usedEntity": "plantdash:src-clemson-hgic-blueberry"
     },
     "_:id35": {
       "prov:generatedEntity": "plantdash:claim-ifas-mg359--spacing",
-      "prov:usedEntity": "plantdash:source-ifas-mg359"
+      "prov:usedEntity": "plantdash:src-uf-ifas-blueberry-gardener-s-guide-cir1192-mg359"
     },
     "_:id37": {
       "prov:generatedEntity": "plantdash:claim-uga-c946--spacing",
-      "prov:usedEntity": "plantdash:source-uga-c946"
+      "prov:usedEntity": "plantdash:src-uga-extension-home-garden-blueberries-circular-946"
     },
     "_:id39": {
       "prov:generatedEntity": "plantdash:claim-clemson-hgic--spacing",
-      "prov:usedEntity": "plantdash:source-clemson-hgic"
+      "prov:usedEntity": "plantdash:src-clemson-hgic-blueberry"
     },
     "_:id41": {
       "prov:generatedEntity": "plantdash:claim-ifas-gs--spacing",
-      "prov:usedEntity": "plantdash:source-ifas-gs"
+      "prov:usedEntity": "plantdash:src-uf-ifas-gardening-solutions-blueberries"
     },
     "_:id43": {
       "prov:generatedEntity": "plantdash:claim-ncsu-freeze--minTempF",
-      "prov:usedEntity": "plantdash:source-ncsu-freeze"
+      "prov:usedEntity": "plantdash:src-nc-state-extension-blueberry-freeze-damage-and-protection-measures"
     },
     "_:id45": {
       "prov:generatedEntity": "plantdash:claim-msu-spring--minTempF",
-      "prov:usedEntity": "plantdash:source-msu-spring"
+      "prov:usedEntity": "plantdash:src-msu-extension-critical-spring-temperatures-for-blueberry"
     },
     "_:id47": {
       "prov:generatedEntity": "plantdash:claim-ifas-mg359--maxRate-amount",
-      "prov:usedEntity": "plantdash:source-ifas-mg359"
+      "prov:usedEntity": "plantdash:src-uf-ifas-blueberry-gardener-s-guide-cir1192-mg359"
     },
     "_:id49": {
       "prov:generatedEntity": "plantdash:claim-uga-c946--maxRate-amount",
-      "prov:usedEntity": "plantdash:source-uga-c946"
+      "prov:usedEntity": "plantdash:src-uga-extension-home-garden-blueberries-circular-946"
     },
     "_:id51": {
       "prov:generatedEntity": "plantdash:claim-clemson-hgic--tasks-harvest-everyDays",
-      "prov:usedEntity": "plantdash:source-clemson-hgic"
+      "prov:usedEntity": "plantdash:src-clemson-hgic-blueberry"
     },
     "_:id53": {
       "prov:generatedEntity": "plantdash:claim-ifas-mg359--feed-timing",
-      "prov:usedEntity": "plantdash:source-ifas-mg359"
+      "prov:usedEntity": "plantdash:src-uf-ifas-blueberry-gardener-s-guide-cir1192-mg359"
     },
     "_:id55": {
       "prov:generatedEntity": "plantdash:claim-ifas-gs--feed-timing",
-      "prov:usedEntity": "plantdash:source-ifas-gs"
+      "prov:usedEntity": "plantdash:src-uf-ifas-gardening-solutions-blueberries"
     },
     "_:id57": {
       "prov:generatedEntity": "plantdash:claim-uga-c946--feed-timing",
-      "prov:usedEntity": "plantdash:source-uga-c946"
+      "prov:usedEntity": "plantdash:src-uga-extension-home-garden-blueberries-circular-946"
     },
     "_:id59": {
       "prov:generatedEntity": "plantdash:claim-clemson-hgic--feed-timing",
-      "prov:usedEntity": "plantdash:source-clemson-hgic"
+      "prov:usedEntity": "plantdash:src-clemson-hgic-blueberry"
     },
     "_:id61": {
       "prov:generatedEntity": "plantdash:claim-ifas-mg359--plantingWindows-0-months",
-      "prov:usedEntity": "plantdash:source-ifas-mg359"
+      "prov:usedEntity": "plantdash:src-uf-ifas-blueberry-gardener-s-guide-cir1192-mg359"
     },
     "_:id63": {
       "prov:generatedEntity": "plantdash:claim-ifas-gs--plantingWindows-0-months",
-      "prov:usedEntity": "plantdash:source-ifas-gs"
+      "prov:usedEntity": "plantdash:src-uf-ifas-gardening-solutions-blueberries"
     },
     "_:id65": {
       "prov:generatedEntity": "plantdash:claim-uga-c946--plantingWindows-0-months",
-      "prov:usedEntity": "plantdash:source-uga-c946"
+      "prov:usedEntity": "plantdash:src-uga-extension-home-garden-blueberries-circular-946"
     },
     "_:id67": {
       "prov:generatedEntity": "plantdash:claim-clemson-hgic--plantingWindows-0-months",
-      "prov:usedEntity": "plantdash:source-clemson-hgic"
+      "prov:usedEntity": "plantdash:src-clemson-hgic-blueberry"
     },
     "_:id96": {
       "prov:activity": "plantdash:truth-finding-run",
@@ -1028,107 +1007,103 @@
       "prov:entity": "plantdash:source-weight-msu-spring"
     },
     "_:id140": {
-      "prov:activity": "plantdash:review-core",
-      "prov:entity": "plantdash:stamp-core"
-    },
-    "_:id143": {
       "prov:activity": "plantdash:review-feeding",
       "prov:entity": "plantdash:stamp-feeding"
     },
     "_:id22": {
-      "prov:activity": "plantdash:extraction-ifas-mg359",
+      "prov:activity": "plantdash:extraction-src-uf-ifas-blueberry-gardener-s-guide-cir1192-mg359",
       "prov:entity": "plantdash:claim-ifas-mg359--soilPh-min"
     },
     "_:id24": {
-      "prov:activity": "plantdash:extraction-ifas-gs",
+      "prov:activity": "plantdash:extraction-src-uf-ifas-gardening-solutions-blueberries",
       "prov:entity": "plantdash:claim-ifas-gs--soilPh-min"
     },
     "_:id26": {
-      "prov:activity": "plantdash:extraction-uga-c946",
+      "prov:activity": "plantdash:extraction-src-uga-extension-home-garden-blueberries-circular-946",
       "prov:entity": "plantdash:claim-uga-c946--soilPh-min"
     },
     "_:id28": {
-      "prov:activity": "plantdash:extraction-ifas-mg359",
+      "prov:activity": "plantdash:extraction-src-uf-ifas-blueberry-gardener-s-guide-cir1192-mg359",
       "prov:entity": "plantdash:claim-ifas-mg359--soilPh-max"
     },
     "_:id30": {
-      "prov:activity": "plantdash:extraction-ifas-gs",
+      "prov:activity": "plantdash:extraction-src-uf-ifas-gardening-solutions-blueberries",
       "prov:entity": "plantdash:claim-ifas-gs--soilPh-max"
     },
     "_:id32": {
-      "prov:activity": "plantdash:extraction-uga-c946",
+      "prov:activity": "plantdash:extraction-src-uga-extension-home-garden-blueberries-circular-946",
       "prov:entity": "plantdash:claim-uga-c946--soilPh-max"
     },
     "_:id34": {
-      "prov:activity": "plantdash:extraction-clemson-hgic",
+      "prov:activity": "plantdash:extraction-src-clemson-hgic-blueberry",
       "prov:entity": "plantdash:claim-clemson-hgic--soilPh-max"
     },
     "_:id36": {
-      "prov:activity": "plantdash:extraction-ifas-mg359",
+      "prov:activity": "plantdash:extraction-src-uf-ifas-blueberry-gardener-s-guide-cir1192-mg359",
       "prov:entity": "plantdash:claim-ifas-mg359--spacing"
     },
     "_:id38": {
-      "prov:activity": "plantdash:extraction-uga-c946",
+      "prov:activity": "plantdash:extraction-src-uga-extension-home-garden-blueberries-circular-946",
       "prov:entity": "plantdash:claim-uga-c946--spacing"
     },
     "_:id40": {
-      "prov:activity": "plantdash:extraction-clemson-hgic",
+      "prov:activity": "plantdash:extraction-src-clemson-hgic-blueberry",
       "prov:entity": "plantdash:claim-clemson-hgic--spacing"
     },
     "_:id42": {
-      "prov:activity": "plantdash:extraction-ifas-gs",
+      "prov:activity": "plantdash:extraction-src-uf-ifas-gardening-solutions-blueberries",
       "prov:entity": "plantdash:claim-ifas-gs--spacing"
     },
     "_:id44": {
-      "prov:activity": "plantdash:extraction-ncsu-freeze",
+      "prov:activity": "plantdash:extraction-src-nc-state-extension-blueberry-freeze-damage-and-protection-measures",
       "prov:entity": "plantdash:claim-ncsu-freeze--minTempF"
     },
     "_:id46": {
-      "prov:activity": "plantdash:extraction-msu-spring",
+      "prov:activity": "plantdash:extraction-src-msu-extension-critical-spring-temperatures-for-blueberry",
       "prov:entity": "plantdash:claim-msu-spring--minTempF"
     },
     "_:id48": {
-      "prov:activity": "plantdash:extraction-ifas-mg359",
+      "prov:activity": "plantdash:extraction-src-uf-ifas-blueberry-gardener-s-guide-cir1192-mg359",
       "prov:entity": "plantdash:claim-ifas-mg359--maxRate-amount"
     },
     "_:id50": {
-      "prov:activity": "plantdash:extraction-uga-c946",
+      "prov:activity": "plantdash:extraction-src-uga-extension-home-garden-blueberries-circular-946",
       "prov:entity": "plantdash:claim-uga-c946--maxRate-amount"
     },
     "_:id52": {
-      "prov:activity": "plantdash:extraction-clemson-hgic",
+      "prov:activity": "plantdash:extraction-src-clemson-hgic-blueberry",
       "prov:entity": "plantdash:claim-clemson-hgic--tasks-harvest-everyDays"
     },
     "_:id54": {
-      "prov:activity": "plantdash:extraction-ifas-mg359",
+      "prov:activity": "plantdash:extraction-src-uf-ifas-blueberry-gardener-s-guide-cir1192-mg359",
       "prov:entity": "plantdash:claim-ifas-mg359--feed-timing"
     },
     "_:id56": {
-      "prov:activity": "plantdash:extraction-ifas-gs",
+      "prov:activity": "plantdash:extraction-src-uf-ifas-gardening-solutions-blueberries",
       "prov:entity": "plantdash:claim-ifas-gs--feed-timing"
     },
     "_:id58": {
-      "prov:activity": "plantdash:extraction-uga-c946",
+      "prov:activity": "plantdash:extraction-src-uga-extension-home-garden-blueberries-circular-946",
       "prov:entity": "plantdash:claim-uga-c946--feed-timing"
     },
     "_:id60": {
-      "prov:activity": "plantdash:extraction-clemson-hgic",
+      "prov:activity": "plantdash:extraction-src-clemson-hgic-blueberry",
       "prov:entity": "plantdash:claim-clemson-hgic--feed-timing"
     },
     "_:id62": {
-      "prov:activity": "plantdash:extraction-ifas-mg359",
+      "prov:activity": "plantdash:extraction-src-uf-ifas-blueberry-gardener-s-guide-cir1192-mg359",
       "prov:entity": "plantdash:claim-ifas-mg359--plantingWindows-0-months"
     },
     "_:id64": {
-      "prov:activity": "plantdash:extraction-ifas-gs",
+      "prov:activity": "plantdash:extraction-src-uf-ifas-gardening-solutions-blueberries",
       "prov:entity": "plantdash:claim-ifas-gs--plantingWindows-0-months"
     },
     "_:id66": {
-      "prov:activity": "plantdash:extraction-uga-c946",
+      "prov:activity": "plantdash:extraction-src-uga-extension-home-garden-blueberries-circular-946",
       "prov:entity": "plantdash:claim-uga-c946--plantingWindows-0-months"
     },
     "_:id68": {
-      "prov:activity": "plantdash:extraction-clemson-hgic",
+      "prov:activity": "plantdash:extraction-src-clemson-hgic-blueberry",
       "prov:entity": "plantdash:claim-clemson-hgic--plantingWindows-0-months"
     },
     "_:id94": {

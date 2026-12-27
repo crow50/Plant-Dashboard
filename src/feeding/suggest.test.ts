@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { LogEntry, Plant, Supply } from '../db/records';
 import type { BuiltInGuide } from '../guides/schema';
-import { fits, harvestsLately, isProducing, overMaxRate, pickSupply, sameFeed, suggestFeed, type Emphasis } from './suggest';
+import { fits, harvestsLately, hintText, isProducing, overMaxRate, pickSupply, sameFeed, suggestFeed, type Emphasis } from './suggest';
 
 const stamp = { createdAt: '2026-03-01T00:00:00.000Z', updatedAt: '2026-03-01T00:00:00.000Z' };
 const today = '2026-03-10';
@@ -114,6 +114,15 @@ describe('suggestFeed', () => {
     const empty = suggestFeed(facts({ supplies: [supply('feed', { n: 12, p: 4, k: 8 }, 0)] }))!;
     expect(empty.supply).toBeNull();
     expect(empty.restock?.id).toBe('feed');
+  });
+
+  it('the hint reads as a sentence in each case: a colon after "Suggested" when nothing stocked fits', () => {
+    const unreviewed = guide({ reviews: { core: null, feeding: null, companions: null } });
+    const none = suggestFeed(facts({ guide: unreviewed, supplies: [] }))!;
+    expect(hintText(none)).toBe('Suggested: a nitrogen-led feed.');
+    expect(hintText(suggestFeed(facts())!)).toBe('Suggested a nitrogen-led feed: feed, 1 oz.');
+    const empty = suggestFeed(facts({ supplies: [supply('feed', { n: 12, p: 4, k: 8 }, 0)] }))!;
+    expect(hintText(empty)).toMatch(/^Suggested a nitrogen-led feed: feed fits but needs restock/);
   });
 
   it('only fertilizer-category Supplies are matched', () => {

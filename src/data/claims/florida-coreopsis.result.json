@@ -1,0 +1,114 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "ifas-fp142",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "zones.min",
+      "kind": "category",
+      "guideValue": "8a",
+      "merged": [],
+      "pick": "8a",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ifas-fp142",
+          "value": "8a",
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "zones.max",
+      "kind": "category",
+      "guideValue": "11b",
+      "merged": [],
+      "pick": "11b",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ifas-fp142",
+          "value": "11b",
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "spacing",
+      "kind": "number",
+      "unit": "inches",
+      "guideValue": 12,
+      "merged": [],
+      "pick": 15,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ifas-fp142",
+          "value": 15,
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source",
+        "differs-from-guide"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "ifas-fp142",
+        "name": "UF/IFAS, Coreopsis leavenworthii: Leavenworth's Tickseed (FP142)",
+        "url": "https://edis.ifas.ufl.edu/publication/FP142/pdf",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-26"
+      }
+    ],
+    "claims": [
+      {
+        "source": "ifas-fp142",
+        "object": "zones.min",
+        "value": "8a",
+        "evidence": "USDA zones 8A to 11A; 11B within the zone"
+      },
+      {
+        "source": "ifas-fp142",
+        "object": "zones.max",
+        "value": "11b",
+        "evidence": "USDA zones 8A to 11A; 11B within the planting zone but not pictured"
+      },
+      {
+        "source": "ifas-fp142",
+        "object": "spacing",
+        "value": 15,
+        "evidence": "Space plants 12 to 18 inches apart; midpoint recorded"
+      }
+    ]
+  }
+}

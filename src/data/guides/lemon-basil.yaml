@@ -1,0 +1,89 @@
+# Lemon basil (Ocimum × africanum), tuned to Florida 9b.
+# Category: Herbs
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Lemon basil
+lifecycle: annual
+layer: herbaceous
+uses: [herb, tea, pollinator]
+description: >-
+  Bright citrus-scented basil hybrid well suited to teas, marinades, and Florida summer gardens.
+careNotes: >-
+  Plant in full sun in moist well-drained soil after frost; pinch blooms regularly for bushy leaf growth.
+advisory: >-
+  Susceptible to downy mildew during wet humid spells.
+
+sun: full-sun
+soilPh: { min: 6.0, max: 7.0 }
+spacing: 15 # inches
+zones: { min: 9a, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: seed
+    months: { from: 3, to: 5 }
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 3, to: 6 }
+
+tasks:
+  water: { everyDays: 3 }
+  feed: { everyDays: 30 }
+  harvest: { everyDays: 7 }
+  inspect: { everyDays: 14 }
+
+risks:
+  - issueId: basil-downy-mildew
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Extension Orange County, Easy Herbs for Central Florida (2020)
+    url: https://blogs.ifas.ufl.edu/orangeco/2020/04/13/easy-herbs-for-central-florida/
+    accessed: 2026-12-26
+    note: Central FL basil care
+  - name: "ASPCA Animal Poison Control, Basil"
+    url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/basil
+    accessed: 2026-12-26
+    note: "Ocimum basilicum: non-toxic to dogs and cats; the nearest entry for lemon basil"
+  - name: "Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)"
+    url: https://extension.oregonstate.edu/sites/default/files/documents/12846/companion-herbs-flowers.pdf
+    accessed: 2026-12-26
+    tier: high
+    note: "one-page extension list of what each herb or flower enhances and repels; read 2026-12-26"
+  - name: "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"
+    url: https://mail.growables.org/informationVeg/documents/CompanionGuideUF.pdf
+    accessed: 2026-12-26
+    tier: high
+    derivedFrom: "Texas Agricultural Extension Service, herb companion chart (data courtesy, as credited in the UF/IFAS Manatee chart; not read at source)"
+    note: "county extension charts; the herb chart is credited to the Texas Agricultural Extension Service, so herb rows are a copy and count once with it"
+  - name: "Penn State Extension, Herbs Make Good Plant Partners and Companions (updated 2026-04-22)"
+    url: https://extension.psu.edu/herbs-make-good-plant-partners-and-companions
+    accessed: 2026-12-26
+    tier: high
+    note: "table of herb and vegetable partners with the pest effect; read 2026-12-26"
+
+companions:
+  - guideId: heat-set-tomato
+    reason: "Oregon State, Penn State and the UF/IFAS Manatee chart say basil with tomato masks it from thrips and hornworm. They say basil, not lemon basil (a different cultivar group), so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)", "Penn State Extension, Herbs Make Good Plant Partners and Companions (updated 2026-04-22)", "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - guideId: sweet-pepper
+    reason: "UF/IFAS Manatee chart: basil and pepper are good companions. The chart says basil, not lemon basil. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - guideId: datil-pepper
+    reason: "UF/IFAS Manatee chart: basil and pepper are good companions. The chart says basil, not lemon basil. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 3
+revisedOn: 2026-12-26

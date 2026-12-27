@@ -1,0 +1,60 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "usu-comfrey",
+      "tier": 0.8,
+      "regionFit": 0.4,
+      "prior": 0.32,
+      "reliability": 1,
+      "weight": 0.32,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "toxicity.people.status",
+      "kind": "category",
+      "guideValue": "reported",
+      "merged": [],
+      "pick": "reported",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "usu-comfrey",
+          "value": "reported",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "usu-comfrey",
+        "name": "Utah State University Extension, Comfrey in the Garden",
+        "url": "https://extension.usu.edu/yardandgarden/research/comfrey-in-the-garden",
+        "publisher": "Utah State University Extension",
+        "tier": "other-extension",
+        "region": {
+          "state": "UT"
+        },
+        "accessed": "2026-12-26"
+      }
+    ],
+    "claims": [
+      {
+        "source": "usu-comfrey",
+        "object": "toxicity.people.status",
+        "value": "reported",
+        "evidence": "Toxicity if repeatedly ingested or at a high dose; people with liver problems should consult a doctor before ingesting comfrey"
+      }
+    ]
+  }
+}

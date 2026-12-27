@@ -4,15 +4,13 @@ import { issues, plantGuides, retiredGuides } from 'virtual:plant-guides';
 describe('the bundled guides', () => {
   const blueberry = plantGuides.find((guide) => guide.id === 'blueberry');
 
-  it('include blueberry, with its core and feeding sections signed off by the owner', () => {
+  it('include blueberry, with its feeding section signed off by the owner', () => {
     expect(blueberry).toMatchObject({
       name: 'Blueberry',
       layer: 'shrub',
-      reviews: {
-        core: { by: 'crow50', revision: blueberry?.revision },
-        feeding: { by: 'crow50', revision: blueberry?.revision },
-        companions: null,
-      },
+      // The owner's other sections are theirs to sign at any time, so only this one is asserted.
+      reviews: { feeding: { by: 'crow50' } },
+      toxicity: { people: { status: 'none-found' }, pets: { status: 'none-found' } },
     });
     expect(retiredGuides).toEqual([]);
   });

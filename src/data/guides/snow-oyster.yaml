@@ -1,0 +1,64 @@
+# Snow / white oyster mushroom (Pleurotus ostreatus, white/cold strain), tuned to Florida 9b.
+# A fungus, not a plant: it is started by inoculating a substrate, not by planting.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Snow oyster mushroom
+lifecycle: perennial
+lifecycleNote: >-
+  Saprotrophic wood-decay fungus (not a plant). White-capped cold-season selection of Pleurotus
+  ostreatus suited to Florida's fall through spring outdoors.
+layer: fungus
+uses: [vegetable]
+description: >-
+  Crisp white-capped oyster (Pleurotus ostreatus, white/snow strain) prized for delicate flavor
+  and clean presentation. Well-suited to Florida's cool months (roughly October through April) in
+  deep shade.
+careNotes: >-
+  Fruiting temperatures range from 55–70°F for cooler white strains up to 60–80°F for broader
+  commercial white oyster selections, taking 7–14 days from pinning to harvest. Maintain steady
+  humidity and good airflow so delicate white caps do not yellow or dry at the margins.
+advisory: >-
+  Confirm mushroom identity before eating anything grown outdoors—wild look-alikes exist across
+  Florida (UF/IFAS PP384).
+sun: full-shade
+zones: { min: 5a, max: 10b }
+plantingWindows:
+  - zones: { min: 8a, max: 9b }
+    method: inoculate
+    substrate: sawdust-blocks
+    months: { from: 10, to: 4 }
+tasks:
+  water: { everyDays: 3, window: { from: 10, to: 4 } }
+  harvest: { everyDays: 4, window: { from: 10, to: 4 } }
+  inspect: { everyDays: 14 }
+harvest:
+  parts:
+    - part: fruiting bodies (caps and stems)
+      when: Cool season (55–75°F), while bright white caps are smooth and slightly cupped.
+      how: Twist or cut clusters cleanly at the base; cook thoroughly before eating.
+      afterHarvest: continues
+      amountUnit: oz
+toxicity:
+  people:
+    status: none-found
+  pets:
+    status: none-found
+    animals: [dogs, cats]
+sources:
+  - name: "Redwood Mushroom Supply, Introduction to Fruiting"
+    url: https://www.redwoodmushroomsupply.com/blogs/news/introduction-to-fruiting
+    accessed: 2026-12-26
+    note: White Oyster (Pleurotus ostreatus) 55–70°F fruiting
+  - name: "MidAm Mushrooms, Mushroom Blocks"
+    url: https://www.midammushrooms.com/mushroom-blocks-1
+    accessed: 2026-12-26
+    note: White Oyster (Pleurotus sp.) 60–80°F, 7–14 days fruiting
+  - name: "UF/IFAS Ask IFAS, Oyster Mushrooms of Florida (PP384)"
+    url: https://ask.ifas.ufl.edu/publication/PP384
+    accessed: 2026-12-26
+    note: Florida wild oyster context and look-alike caution
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

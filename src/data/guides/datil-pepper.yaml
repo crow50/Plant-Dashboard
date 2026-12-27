@@ -1,0 +1,121 @@
+# Datil pepper (Capsicum chinense 'Datil'), tuned to Florida 9b.
+# Category: Annual vegetables
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Datil pepper
+lifecycle: annual
+layer: shrub
+uses: [vegetable, spice]
+description: >-
+  Northeast Florida heritage hot pepper (St. Augustine / Putnam / Flagler) prized for sweet, fruity, tangy heat in sauces and chowders.
+careNotes: >-
+  Grow from seed or transplant in well-drained soil or containers. UF/IFAS notes datil peppers prefer 60–70% shade and keep producing through peak summer heat.
+advisory: >-
+  Hot peppers are very irritating to skin, eyes, and stomachs; place away from walkways, children, and pets.
+
+sun: partial-shade
+soilPh: { min: 6.0, max: 6.8 }
+spacing: 24 # inches
+zones: { min: 8b, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 2, to: 4 }
+  - zones: { min: 9a, max: 9b }
+    method: seed
+    months: { from: 1, to: 2 }
+
+tasks:
+  water: { everyDays: 4 }
+  feed: { everyDays: 21 }
+  harvest: { everyDays: 7 }
+  inspect: { everyDays: 14 }
+
+risks:
+  - issueId: aphids
+  - issueId: spider-mites
+
+toxicity:
+  people:
+    status: reported
+    note: >-
+      UF/IFAS warns hot peppers irritate skin and eyes and can cause stomach upset if eaten whole. Wear gloves when handling and confirm the plant's identity.
+  pets:
+    status: reported
+    animals: [dogs, cats, horses]
+    note: >-
+      Hot peppers irritate pets' mouths, eyes, and GI tract. Place pots or beds out of pet reach and confirm the plant's identity.
+
+sources:
+  - name: UF/IFAS Gardening Solutions, Datil Peppers
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/datil-peppers/
+    accessed: 2026-12-26
+    note: NE FL heritage, 60–70% shade, container/raised bed, skin/eye/pet caution
+  - name: UF/IFAS Extension Flagler County, Datil Fest (2025)
+    url: https://blogs.ifas.ufl.edu/flaglerco/2025/08/11/the-heart-of-town-datil-fest/
+    accessed: 2026-12-26
+    note: Putnam/Flagler/St. Johns regional adaptation
+  - name: "NC State Extension Gardener Plant Toolbox, Capsicum chinense"
+    url: https://plants.ces.ncsu.edu/plants/capsicum-chinense/
+    accessed: 2026-12-26
+    note: "zones 10a to 11b; planting space 12 in to 3 ft; height 1 to 2.5 ft"
+  - name: "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"
+    url: https://mail.growables.org/informationVeg/documents/CompanionGuideUF.pdf
+    accessed: 2026-12-26
+    tier: high
+    derivedFrom: "Texas Agricultural Extension Service, herb companion chart (data courtesy, as credited in the UF/IFAS Manatee chart; not read at source)"
+    note: "county extension charts; the herb chart is credited to the Texas Agricultural Extension Service, so herb rows are a copy and count once with it"
+  - name: "Virginia Cooperative Extension, Companion Planting in Gardening, SPES-620P (2026-01-08)"
+    url: https://pubs.ext.vt.edu/SPES/spes-620.html
+    accessed: 2026-12-26
+    tier: high
+    note: "examples: pepper with basil and zinnia, dill with pepper, kale with zinnia, eggplant with celery; collards as a trap crop; read 2026-12-26"
+  - name: "Adeleye, Seal and Liburd 2022, Pepper weevil suppression on jalapeno pepper using non-host insect repellent plants (Crop Protection; abstract seen in search results)"
+    url: https://doi.org/10.1016/j.cropro.2021.105893
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed, Florida; basil, marigold, cabbage and cilantro intercropped with jalapeno cut pepper weevil adults; closed to read, so the result is from a search-result excerpt"
+
+companions:
+  - guideId: sweet-basil
+    reason: "UF/IFAS Manatee chart: basil and pepper are good companions. Virginia Cooperative Extension shows pepper with basil. A Florida trial (jalapeno) found basil intercropped with pepper cut pepper weevil adults. Charts say 'pepper', not datil specifically. Two extension sources plus a trial."
+    evidence: documented
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)", "Virginia Cooperative Extension, Companion Planting in Gardening, SPES-620P (2026-01-08)", "Adeleye, Seal and Liburd 2022, Pepper weevil suppression on jalapeno pepper using non-host insect repellent plants (Crop Protection; abstract seen in search results)"]
+  - guideId: eggplant
+    reason: "UF/IFAS Manatee chart (eggplant row): peppers are a good companion. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+otherNeighbours:
+  - name: "dill"
+    role: good
+    reason: "Virginia Cooperative Extension lists dill and pepper as companions. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Virginia Cooperative Extension, Companion Planting in Gardening, SPES-620P (2026-01-08)"]
+  - name: "marigold"
+    role: good
+    reason: "Florida trial (jalapeno): marigold intercropped with pepper cut pepper weevil adults. Seen in a search-result excerpt, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Adeleye, Seal and Liburd 2022, Pepper weevil suppression on jalapeno pepper using non-host insect repellent plants (Crop Protection; abstract seen in search results)"]
+  - name: "cilantro"
+    role: good
+    reason: "Florida trial (jalapeno): cilantro intercropped with pepper cut pepper weevil adults. Seen in a search-result excerpt, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Adeleye, Seal and Liburd 2022, Pepper weevil suppression on jalapeno pepper using non-host insect repellent plants (Crop Protection; abstract seen in search results)"]
+  - name: "cabbage"
+    role: good
+    reason: "Florida trial (jalapeno): cabbage intercropped with pepper cut pepper weevil adults. Seen in a search-result excerpt, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Adeleye, Seal and Liburd 2022, Pepper weevil suppression on jalapeno pepper using non-host insect repellent plants (Crop Protection; abstract seen in search results)"]
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 3
+revisedOn: 2026-12-26

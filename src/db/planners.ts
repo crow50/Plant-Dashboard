@@ -141,6 +141,19 @@ export function planUpdateArea(
 }
 
 /**
+ * Hides, or shows again, one clash in an Area (issue #82). The pair is two guide ids, whatever order they came
+ * in, so it is the same pair for every Plant of those guides there. Hiding twice is the same as once.
+ */
+export function planSetPairHidden(areas: Area[], id: string, pair: string, hidden: boolean, ctx: PlanContext): Change[] {
+  const area = alive(areas).find(a => a.id === id);
+  if (!area) throw new Error('That Area does not exist');
+  const key = pair.split('|').sort().join('|');
+  if (!/^[^|]+\|[^|]+$/.test(key)) throw new Error('A pair is two guides');
+  const kept = area.dismissedPairs.filter(p => p !== key);
+  return [{ store: 'area', put: { ...area, dismissedPairs: hidden ? [...kept, key] : kept, updatedAt: ctx.now } }];
+}
+
+/**
  * For an Area made by mistake, or one no longer wanted (issue #181): it goes, with its soil tests, as
  * tombstones. An Area that still has Plants (removed ones too, since they keep their history there) or
  * Areas inside it is refused, so nothing is left pointing at nothing.

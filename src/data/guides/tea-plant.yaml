@@ -1,0 +1,90 @@
+# Tea plant (Camellia sinensis), tuned to Florida 9b.
+# Category: Shrubs
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Tea plant
+lifecycle: perennial
+layer: shrub
+uses: [tea, ornamental]
+description: >-
+  Evergreen camellia shrub grown for young tender leaves processed into green, oolong, or black tea.
+careNotes: >-
+  Plant in partial shade (especially afternoon shade in Florida summers) in well-drained acidic soil (pH 5.0–6.0). Keep evenly moist with pine bark mulch.
+advisory: >-
+  Contains caffeine; keep harvested leaves and plants away from pets.
+
+sun: partial-shade
+soilPh: { min: 5.0, max: 6.0 }
+spacing: 48 # inches
+zones: { min: 6a, max: 9b }
+
+plantingWindows:
+  - zones: { min: 8a, max: 9b }
+    method: transplant
+    months: { from: 10, to: 2 }
+
+tasks:
+  water: { everyDays: 5 }
+  feed: { everyDays: 90 }
+  harvest: { everyDays: 14 }
+  inspect: { everyDays: 30 }
+
+risks:
+  - issueId: scale-insects
+  - issueId: spider-mites
+
+toxicity:
+  people: { status: none-found }
+  pets:
+    status: reported
+    animals: [dogs, cats, horses]
+    note: >-
+      Tea leaves contain caffeine and related methylxanthines that can cause vomiting, restlessness, and heart-rate effects in pets if ingested in quantity. Confirm the plant's identity.
+
+sources:
+  - name: NC State Extension, Camellia sinensis
+    url: https://plants.ces.ncsu.edu/plants/camellia-sinensis/
+    accessed: 2026-12-26
+    note: "cultural overview; USDA zones 6a to 9b listed; soil acid (below 6.0); full sun or partial shade (read 2026-12-27)"
+  - name: "Intercropping cover crops for a vital ecosystem service: a review of the biocontrol of insect pests in tea agroecosystems (PMC10304037)"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10304037
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed review; cover crops between tea rows may cut pests through natural enemies; legumes are the most potent cover crops"
+  - name: "Tea intercropping trials in China (green manure raised yield 40 to 50 percent with alfalfa on 40-year-old tea; soybean raised yield and quality; maize shade and pests; camphor roadside trees; seen in search results)"
+    url: https://doi.org/10.3390/plants11141883
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed per the search summaries; full texts not read; Chinese conditions"
+
+otherNeighbours:
+  - name: "soybean"
+    role: good
+    reason: "Chinese tea gardens (seen in search results): intercropping legumes such as soybean raised tea yield and leaf quality. A different climate, not read in full, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Tea intercropping trials in China (green manure raised yield 40 to 50 percent with alfalfa on 40-year-old tea; soybean raised yield and quality; maize shade and pests; camphor roadside trees; seen in search results)"]
+  - name: "alfalfa"
+    role: good
+    reason: "A Chinese green manure trial on old tea plants (seen in search results): alfalfa between tea rows raised yield 40 to 50 percent over clean tillage. Not read, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Tea intercropping trials in China (green manure raised yield 40 to 50 percent with alfalfa on 40-year-old tea; soybean raised yield and quality; maize shade and pests; camphor roadside trees; seen in search results)"]
+  - name: "maize"
+    role: good
+    reason: "A Plants 2022 trial (seen in search results): maize planted between tea rows gave ecological shade and changed insect pest diversity and soil microbes. Result direction not seen, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Tea intercropping trials in China (green manure raised yield 40 to 50 percent with alfalfa on 40-year-old tea; soybean raised yield and quality; maize shade and pests; camphor roadside trees; seen in search results)"]
+  - name: "camphor tree"
+    role: good
+    reason: "Chinese tea orchards shaded by camphor roadside trees (seen in search results) had better tea quality, pest control and soil. Not read, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Tea intercropping trials in China (green manure raised yield 40 to 50 percent with alfalfa on 40-year-old tea; soybean raised yield and quality; maize shade and pests; camphor roadside trees; seen in search results)"]
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 3
+revisedOn: 2026-12-27

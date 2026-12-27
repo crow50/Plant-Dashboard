@@ -1,0 +1,140 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-uf-ifas-gardening-solutions-oregano": {
+      "prov:label": "UF/IFAS Gardening Solutions, Oregano",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-extension-pasco-county-spice-up-your-life-a-beginners-guide-to-growing-oregano-2024": {
+      "prov:label": "UF/IFAS Extension Pasco County, Spice Up Your Life: A Beginners Guide to Growing Oregano (2024)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-extension-santa-rosa-county-oregano-2022": {
+      "prov:label": "UF/IFAS Extension Santa Rosa County, Oregano (2022)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-aspca-animal-poison-control-oregano": {
+      "prov:label": "ASPCA Animal Poison Control, Oregano",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-aspca-animal-poison-control-spanish-thyme-cuban-oregano": {
+      "prov:label": "ASPCA Animal Poison Control, Spanish Thyme (Cuban oregano)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-penn-state-extension-herb-garden-plants-oregano": {
+      "prov:label": "Penn State Extension, Herb Garden Plants: Oregano",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers": {
+      "prov:label": "Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:claim-good-heat-set-tomato": {
+      "prov:label": "good neighbour: heat-set-tomato",
+      "plantdash:evidence": "documented",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-sweet-pepper": {
+      "prov:label": "good neighbour: sweet-pepper",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-datil-pepper": {
+      "prov:label": "good neighbour: datil-pepper",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-eggplant": {
+      "prov:label": "good neighbour: eggplant",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-potato": {
+      "prov:label": "good neighbour: potato",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    }
+  },
+  "activity": {
+    "plantdash:extract-greek-oregano": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id1": {
+      "prov:activity": "plantdash:extract-greek-oregano",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id2": {
+      "prov:entity": "plantdash:claim-good-heat-set-tomato",
+      "prov:activity": "plantdash:extract-greek-oregano"
+    },
+    "_:id5": {
+      "prov:entity": "plantdash:claim-good-sweet-pepper",
+      "prov:activity": "plantdash:extract-greek-oregano"
+    },
+    "_:id7": {
+      "prov:entity": "plantdash:claim-good-datil-pepper",
+      "prov:activity": "plantdash:extract-greek-oregano"
+    },
+    "_:id9": {
+      "prov:entity": "plantdash:claim-good-eggplant",
+      "prov:activity": "plantdash:extract-greek-oregano"
+    },
+    "_:id11": {
+      "prov:entity": "plantdash:claim-good-potato",
+      "prov:activity": "plantdash:extract-greek-oregano"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id3": {
+      "prov:generatedEntity": "plantdash:claim-good-heat-set-tomato",
+      "prov:usedEntity": "plantdash:src-penn-state-extension-herb-garden-plants-oregano"
+    },
+    "_:id4": {
+      "prov:generatedEntity": "plantdash:claim-good-heat-set-tomato",
+      "prov:usedEntity": "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers"
+    },
+    "_:id6": {
+      "prov:generatedEntity": "plantdash:claim-good-sweet-pepper",
+      "prov:usedEntity": "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers"
+    },
+    "_:id8": {
+      "prov:generatedEntity": "plantdash:claim-good-datil-pepper",
+      "prov:usedEntity": "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers"
+    },
+    "_:id10": {
+      "prov:generatedEntity": "plantdash:claim-good-eggplant",
+      "prov:usedEntity": "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers"
+    },
+    "_:id12": {
+      "prov:generatedEntity": "plantdash:claim-good-potato",
+      "prov:usedEntity": "plantdash:src-oregon-state-university-extension-herbs-and-flowers-in-the-vegetable-garden-companion-herbs-and-flowers"
+    }
+  }
+}

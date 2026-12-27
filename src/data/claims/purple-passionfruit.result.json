@@ -1,0 +1,91 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "ifas0",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 0
+    },
+    {
+      "id": "ifas1",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "zones.min",
+      "kind": "category",
+      "guideValue": "10a",
+      "merged": [],
+      "pick": "10a",
+      "support": 0.5,
+      "spread": 2,
+      "voters": [
+        {
+          "source": "ifas0",
+          "value": "9b",
+          "weight": 1,
+          "agrees": false
+        },
+        {
+          "source": "ifas1",
+          "value": "10a",
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "low-support",
+        "tied"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "ifas0",
+        "name": "UF/IFAS Ask IFAS HS1406, The Passion Fruit in Florida",
+        "url": "https://ask.ifas.ufl.edu/publication/HS1406",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-24"
+      },
+      {
+        "id": "ifas1",
+        "name": "UF/IFAS Ask IFAS HS1467, The Emerging Passion Fruit Industry in Florida",
+        "url": "https://ask.ifas.ufl.edu/publication/HS1467",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-24"
+      }
+    ],
+    "claims": [
+      {
+        "source": "ifas0",
+        "object": "zones.min",
+        "value": "9b"
+      },
+      {
+        "source": "ifas1",
+        "object": "zones.min",
+        "value": "10a"
+      }
+    ]
+  }
+}

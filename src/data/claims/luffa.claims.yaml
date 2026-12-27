@@ -1,0 +1,34 @@
+# Claims behind the luffa guide (issue #106), recorded 2026-12-26 from the fact-check batch 4.
+# Only values a source was read for are recorded. `quote` stays empty.
+guide: luffa
+region: { state: FL, zone: 9b }
+
+sources:
+  - id: ifas-hs1285
+    name: "UF/IFAS, Angled Luffa (HS1285)"
+    url: https://edis.ifas.ufl.edu/publication/HS1285/pdf
+    publisher: UF/IFAS Extension
+    tier: region-extension
+    region: { state: FL }
+    accessed: 2026-12-26
+  - id: ncsu-la
+    name: "NC State Extension Gardener Plant Toolbox, Luffa aegyptiaca"
+    url: https://plants.ces.ncsu.edu/plants/luffa-aegyptiaca/
+    publisher: NC State Extension
+    tier: other-extension
+    region: { state: NC }
+    accessed: 2026-12-26
+
+objects:
+  - { id: zones.min, kind: category, path: zones.min }
+  - { id: zones.max, kind: category, path: zones.max }
+  - { id: spacing, kind: number, unit: inches, path: spacing }
+  - { id: soilPh.min, kind: number, unit: pH, path: soilPh.min }
+  - { id: soilPh.max, kind: number, unit: pH, path: soilPh.max }
+
+claims:
+  - { source: ncsu-la, object: zones.min, value: 8a, evidence: "Listed zones 8a to 11b" }
+  - { source: ncsu-la, object: zones.max, value: 11b, evidence: "Listed zones 8a to 11b" }
+  - { source: ifas-hs1285, object: spacing, value: 36, evidence: "Plants usually 3 feet apart in rows 6 feet apart" }
+  - { source: ifas-hs1285, object: soilPh.min, value: 6.0, evidence: "Target soil pH of 6.0 to 6.5" }
+  - { source: ifas-hs1285, object: soilPh.max, value: 6.5, evidence: "Target soil pH of 6.0 to 6.5" }

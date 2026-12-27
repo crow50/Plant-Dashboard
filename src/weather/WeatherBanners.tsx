@@ -55,7 +55,7 @@ export default function WeatherBanners({
 
   return (
     <div className="space-y-2" data-slot="weather">
-      <ColdBanner forecast={forecast} today={today} />
+      <ColdBanner forecast={forecast} now={now} />
       {offers.map(day => (
         <section key={day.date} className="card-sm space-y-2 p-3 text-sm text-garden-100" aria-label={`Rain ${dayName(day.date)}`}>
           <p>

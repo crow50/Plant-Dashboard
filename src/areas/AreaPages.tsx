@@ -10,6 +10,9 @@ import { useSave } from '../supplies/useSave';
 import { isTopLevel, parentChoices } from '../db/nesting';
 import AreaForm from './AreaForm';
 import { effectiveSoil, effectiveZone, kindLabel } from './areas';
+import NeighboursPanel from './NeighboursPanel';
+import { pairsIn } from './neighbours';
+import { useGuides } from '../plants/useGuides';
 import NotFoundNotice, { NotFoundRedirect } from '../components/NotFoundNotice';
 import { quietNotFound } from '../components/notFound';
 import { BackLink } from '../components/BackLink';
@@ -75,6 +78,7 @@ export function AreaPage() {
   const { save, saving, failure } = useSave();
   const navigate = useNavigate();
   const soilTests = useRecords('soilTest');
+  const { guideOf } = useGuides();
   if (!area) return <NotFoundRedirect to="/garden" what="Area" />;
 
   const plants = allPlants.filter(p => p.areaId === area.id);
@@ -128,6 +132,12 @@ export function AreaPage() {
           )}
         </dl>
       </section>
+      <NeighboursPanel
+        pairs={pairsIn(plants, guideOf)}
+        hidden={area.dismissedPairs}
+        onHide={key => void store.setPairHidden(area.id, key, true)}
+        onShowHidden={() => void store.showHiddenPairs(area.id)}
+      />
       <SoilSection area={area} areas={areas} />
       {isTopLevel(area, areas) && (
         <section className="space-y-2">
@@ -137,7 +147,7 @@ export function AreaPage() {
               {child.name}
             </Link>
           ))}
-          <Link to={`/garden/areas/new?parent=${area.id}`} className="btn-secondary block text-center">
+          <Link to={`/garden/areas/new?parent=${area.id}`} className="btn-secondary flex">
             Add an Area inside
           </Link>
         </section>
@@ -146,7 +156,7 @@ export function AreaPage() {
         <h2 className="text-lg font-semibold text-white">Plants</h2>
         {plants.length === 0 && <p className="text-sm text-garden-300">No Plants here yet.</p>}
         <PlantList plants={plants} />
-        <Link to={`/plants/new?area=${area.id}`} className="btn-primary block text-center">
+        <Link to={`/plants/new?area=${area.id}`} className="btn-primary flex">
           Add a Plant
         </Link>
         {plants.some(p => !p.removedOn) &&

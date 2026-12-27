@@ -1,0 +1,182 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "ifas-hs1477",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 2
+    },
+    {
+      "id": "ncsu-zj",
+      "tier": 0.8,
+      "regionFit": 0.4,
+      "prior": 0.32,
+      "reliability": 0.600026,
+      "weight": 0.192008,
+      "counted": 2
+    }
+  ],
+  "objects": [
+    {
+      "id": "zones.min",
+      "kind": "category",
+      "guideValue": "6a",
+      "merged": [],
+      "pick": "5",
+      "support": 0.83892,
+      "spread": 2,
+      "voters": [
+        {
+          "source": "ncsu-zj",
+          "value": "6a",
+          "weight": 0.192008,
+          "agrees": false
+        },
+        {
+          "source": "ifas-hs1477",
+          "value": "5",
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "differs-from-guide"
+      ]
+    },
+    {
+      "id": "zones.max",
+      "kind": "category",
+      "guideValue": "10b",
+      "merged": [],
+      "pick": "10",
+      "support": 0.83892,
+      "spread": 2,
+      "voters": [
+        {
+          "source": "ncsu-zj",
+          "value": "9b",
+          "weight": 0.192008,
+          "agrees": false
+        },
+        {
+          "source": "ifas-hs1477",
+          "value": "10",
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "differs-from-guide"
+      ]
+    },
+    {
+      "id": "toxicity.people.status",
+      "kind": "category",
+      "guideValue": "none-found",
+      "merged": [],
+      "pick": "none-found",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu-zj",
+          "value": "none-found",
+          "weight": 0.192008,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "toxicity.pets.status",
+      "kind": "category",
+      "guideValue": "none-found",
+      "merged": [],
+      "pick": "none-found",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu-zj",
+          "value": "none-found",
+          "weight": 0.192008,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "ifas-hs1477",
+        "name": "UF/IFAS, Jujube as a Florida Fruit Crop (HS1477)",
+        "url": "https://edis.ifas.ufl.edu/publication/HS1477/pdf",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-26"
+      },
+      {
+        "id": "ncsu-zj",
+        "name": "NC State Extension Gardener Plant Toolbox, Ziziphus jujuba",
+        "url": "https://plants.ces.ncsu.edu/plants/ziziphus-jujuba/",
+        "publisher": "NC State Extension",
+        "tier": "other-extension",
+        "region": {
+          "state": "NC"
+        },
+        "accessed": "2026-12-26"
+      }
+    ],
+    "claims": [
+      {
+        "source": "ncsu-zj",
+        "object": "zones.min",
+        "value": "6a",
+        "evidence": "Listed zones 6a to 9b"
+      },
+      {
+        "source": "ncsu-zj",
+        "object": "zones.max",
+        "value": "9b",
+        "evidence": "Listed zones 6a to 9b"
+      },
+      {
+        "source": "ifas-hs1477",
+        "object": "zones.min",
+        "value": "5",
+        "evidence": "Reported to perform well in zones 5 to 10, best in 6 to 9"
+      },
+      {
+        "source": "ifas-hs1477",
+        "object": "zones.max",
+        "value": "10",
+        "evidence": "Reported to perform well in zones 5 to 10, best in 6 to 9"
+      },
+      {
+        "source": "ncsu-zj",
+        "object": "toxicity.people.status",
+        "value": "none-found",
+        "evidence": "No poison tag"
+      },
+      {
+        "source": "ncsu-zj",
+        "object": "toxicity.pets.status",
+        "value": "none-found",
+        "evidence": "No pet tag"
+      }
+    ]
+  }
+}

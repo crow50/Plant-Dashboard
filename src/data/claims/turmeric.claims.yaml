@@ -1,0 +1,19 @@
+# Claims behind the turmeric guide (issue #106), recorded 2026-12-27 from the fact-check batch 8.
+# Only values a source was read for are recorded. `quote` stays empty.
+guide: turmeric
+region: { state: FL, zone: 9b }
+
+sources:
+  - id: uf-gardening-solutions
+    name: "UF/IFAS Gardening Solutions, Turmeric (read 2026-12-27)"
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/turmeric/
+    publisher: UF/IFAS Extension
+    tier: region-extension
+    region: { state: FL }
+    accessed: 2026-12-27
+
+objects:
+  - { id: spacing, kind: number, unit: inches, path: spacing }
+
+claims:
+  - { source: uf-gardening-solutions, object: spacing, value: 15, evidence: "Space them 15 inches in the row and 15 inches between the row" }

@@ -1,0 +1,110 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "ext0",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "zones.min",
+      "kind": "category",
+      "guideValue": "10a",
+      "merged": [],
+      "pick": "10a",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ext0",
+          "value": "10a",
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "zones.max",
+      "kind": "category",
+      "guideValue": "11b",
+      "merged": [],
+      "pick": "11b",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ext0",
+          "value": "11b",
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "spacing",
+      "kind": "number",
+      "guideValue": 30,
+      "merged": [],
+      "pick": 30,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ext0",
+          "value": 30,
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "ext0",
+        "name": "UF/IFAS Extension Santa Rosa County, African Blue Basil (2022)",
+        "url": "https://sfyl.ifas.ufl.edu/media/sfylifasufledu/santa-rosa/docs/pdfs/demo-garden/African-Blue-Basil.pdf",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-24"
+      }
+    ],
+    "claims": [
+      {
+        "source": "ext0",
+        "object": "zones.min",
+        "value": "10a"
+      },
+      {
+        "source": "ext0",
+        "object": "zones.max",
+        "value": "11b"
+      },
+      {
+        "source": "ext0",
+        "object": "spacing",
+        "value": 30,
+        "note": "24 to 36 in, midpoint"
+      }
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-uf-ifas-florida-friendly-butterfly-gardens-mexican-sunflower-tithonia-rotundifolia-plant-details": {
+      "prov:label": "UF/IFAS Florida-Friendly Butterfly Gardens, Mexican Sunflower (Tithonia rotundifolia) plant details",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-extension-wakulla-county-spice-up-the-butterfly-garden-with-mexican-sunflower-2021": {
+      "prov:label": "UF/IFAS Extension Wakulla County, Spice Up the Butterfly Garden with Mexican Sunflower (2021)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-extension-charlotte-county-tithonia-a-sippy-cup-for-butterflies-2024": {
+      "prov:label": "UF/IFAS Extension Charlotte County, Tithonia \u2014 a sippy cup for butterflies (2024)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-assessment-of-non-native-plants-tithonia-diversifolia-2026": {
+      "prov:label": "UF/IFAS Assessment of Non-native Plants, Tithonia diversifolia (2026)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-involvement-of-allelopathy-in-the-invasive-potential-of-tithonia-diversifolia-pmc10073832-seen-in-search-results": {
+      "prov:label": "Involvement of allelopathy in the invasive potential of Tithonia diversifolia (PMC10073832; seen in search results)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:claim-bad-maize": {
+      "prov:label": "bad neighbour: maize",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    }
+  },
+  "activity": {
+    "plantdash:extract-mexican-sunflower": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id1": {
+      "prov:activity": "plantdash:extract-mexican-sunflower",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id2": {
+      "prov:entity": "plantdash:claim-bad-maize",
+      "prov:activity": "plantdash:extract-mexican-sunflower"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id3": {
+      "prov:generatedEntity": "plantdash:claim-bad-maize",
+      "prov:usedEntity": "plantdash:src-involvement-of-allelopathy-in-the-invasive-potential-of-tithonia-diversifolia-pmc10073832-seen-in-search-results"
+    }
+  }
+}

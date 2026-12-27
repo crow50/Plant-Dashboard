@@ -1,0 +1,379 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "gs0",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 3
+    },
+    {
+      "id": "ifas2",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 2
+    },
+    {
+      "id": "clemson3",
+      "tier": 0.8,
+      "regionFit": 0.4,
+      "prior": 0.32,
+      "reliability": 0.375104,
+      "weight": 0.120033,
+      "counted": 5
+    },
+    {
+      "id": "aspca4",
+      "tier": 0.7,
+      "regionFit": 0.4,
+      "prior": 0.28,
+      "reliability": 1,
+      "weight": 0.28,
+      "counted": 2
+    },
+    {
+      "id": "ncsu5",
+      "tier": 0.8,
+      "regionFit": 0.4,
+      "prior": 0.32,
+      "reliability": 1,
+      "weight": 0.32,
+      "counted": 2
+    }
+  ],
+  "objects": [
+    {
+      "id": "minTempF",
+      "kind": "number",
+      "guideValue": 40,
+      "merged": [],
+      "pick": 40,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "gs0",
+          "value": 40,
+          "weight": 1,
+          "agrees": true
+        },
+        {
+          "source": "clemson3",
+          "value": 40,
+          "weight": 0.120033,
+          "agrees": true
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "sun",
+      "kind": "category",
+      "guideValue": "full-sun",
+      "merged": [],
+      "pick": "full-sun",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "gs0",
+          "value": "full-sun",
+          "weight": 1,
+          "agrees": true
+        },
+        {
+          "source": "clemson3",
+          "value": "full-sun",
+          "weight": 0.120033,
+          "agrees": true
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "soilPh.min",
+      "kind": "number",
+      "guideValue": 5.8,
+      "merged": [],
+      "pick": 5.8,
+      "support": 1,
+      "spread": 0.2,
+      "voters": [
+        {
+          "source": "ifas2",
+          "value": 5.8,
+          "weight": 1,
+          "agrees": true
+        },
+        {
+          "source": "clemson3",
+          "value": 6,
+          "weight": 0.120033,
+          "agrees": true
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "soilPh.max",
+      "kind": "number",
+      "guideValue": 6.5,
+      "merged": [],
+      "pick": 6.3,
+      "support": 1,
+      "spread": 0.2,
+      "voters": [
+        {
+          "source": "ifas2",
+          "value": 6.3,
+          "weight": 1,
+          "agrees": true
+        },
+        {
+          "source": "clemson3",
+          "value": 6.5,
+          "weight": 0.120033,
+          "agrees": true
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "spacing",
+      "kind": "number",
+      "guideValue": 10,
+      "merged": [],
+      "pick": 10,
+      "support": 0.892831,
+      "spread": 14,
+      "voters": [
+        {
+          "source": "gs0",
+          "value": 10,
+          "weight": 1,
+          "agrees": true
+        },
+        {
+          "source": "clemson3",
+          "value": 24,
+          "weight": 0.120033,
+          "agrees": false
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "lifecycle",
+      "kind": "category",
+      "guideValue": "annual",
+      "merged": [],
+      "pick": "annual",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "gs0",
+          "value": "annual",
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "toxicity.people.status",
+      "kind": "category",
+      "guideValue": "none-found",
+      "merged": [],
+      "pick": "none-found",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "aspca4",
+          "value": "none-found",
+          "weight": 0.28,
+          "agrees": true
+        },
+        {
+          "source": "ncsu5",
+          "value": "none-found",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "toxicity.pets.status",
+      "kind": "category",
+      "guideValue": "none-found",
+      "merged": [],
+      "pick": "none-found",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "aspca4",
+          "value": "none-found",
+          "weight": 0.28,
+          "agrees": true
+        },
+        {
+          "source": "ncsu5",
+          "value": "none-found",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": []
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "gs0",
+        "name": "UF/IFAS Gardening Solutions, Basil",
+        "url": "https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/basil/",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-20"
+      },
+      {
+        "id": "ifas2",
+        "name": "UF/IFAS, Florida Vegetable Gardening Guide (VH021)",
+        "url": "https://ask.ifas.ufl.edu/publication/VH021",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-20"
+      },
+      {
+        "id": "clemson3",
+        "name": "Clemson HGIC, Basil",
+        "url": "https://hgic.clemson.edu/factsheet/basil/",
+        "publisher": "Clemson HGIC",
+        "tier": "other-extension",
+        "region": {
+          "state": "SC"
+        },
+        "accessed": "2026-12-20"
+      },
+      {
+        "id": "aspca4",
+        "name": "ASPCA Animal Poison Control, Toxic and Non-toxic Plants, Basil",
+        "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/basil",
+        "publisher": "ASPCA",
+        "tier": "garden-or-database",
+        "region": {
+          "state": "US"
+        },
+        "accessed": "2026-12-26"
+      },
+      {
+        "id": "ncsu5",
+        "name": "NC State Extension Gardener Plant Toolbox, Ocimum basilicum",
+        "url": "https://plants.ces.ncsu.edu/plants/ocimum-basilicum/",
+        "publisher": "NC State Extension",
+        "tier": "other-extension",
+        "region": {
+          "state": "NC"
+        },
+        "accessed": "2026-12-26"
+      }
+    ],
+    "claims": [
+      {
+        "source": "gs0",
+        "object": "minTempF",
+        "value": 40
+      },
+      {
+        "source": "clemson3",
+        "object": "minTempF",
+        "value": 40,
+        "note": "cover for frost"
+      },
+      {
+        "source": "gs0",
+        "object": "sun",
+        "value": "full-sun"
+      },
+      {
+        "source": "clemson3",
+        "object": "sun",
+        "value": "full-sun"
+      },
+      {
+        "source": "ifas2",
+        "object": "soilPh.min",
+        "value": 5.8
+      },
+      {
+        "source": "clemson3",
+        "object": "soilPh.min",
+        "value": 6
+      },
+      {
+        "source": "ifas2",
+        "object": "soilPh.max",
+        "value": 6.3
+      },
+      {
+        "source": "clemson3",
+        "object": "soilPh.max",
+        "value": 6.5
+      },
+      {
+        "source": "gs0",
+        "object": "spacing",
+        "value": 10
+      },
+      {
+        "source": "clemson3",
+        "object": "spacing",
+        "value": 24,
+        "note": "2 ft apart"
+      },
+      {
+        "source": "gs0",
+        "object": "lifecycle",
+        "value": "annual"
+      },
+      {
+        "source": "aspca4",
+        "object": "toxicity.people.status",
+        "value": "none-found"
+      },
+      {
+        "source": "ncsu5",
+        "object": "toxicity.people.status",
+        "value": "none-found"
+      },
+      {
+        "source": "aspca4",
+        "object": "toxicity.pets.status",
+        "value": "none-found"
+      },
+      {
+        "source": "ncsu5",
+        "object": "toxicity.pets.status",
+        "value": "none-found"
+      }
+    ]
+  }
+}

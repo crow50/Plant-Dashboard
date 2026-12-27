@@ -1,0 +1,41 @@
+# Claims behind the firebush guide (issue #106), recorded 2026-12-26 from the fact-check batch 3.
+# Only values a source was read for are recorded. `quote` stays empty.
+guide: firebush
+region: { state: FL, zone: 9b }
+
+sources:
+  - id: ifas-gs
+    name: "UF/IFAS Gardening Solutions, Firebush"
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/firebush/
+    publisher: UF/IFAS Extension
+    tier: region-extension
+    region: { state: FL }
+    accessed: 2026-12-26
+  - id: ncsu-hp
+    name: "NC State Extension Gardener Plant Toolbox, Hamelia patens"
+    url: https://plants.ces.ncsu.edu/plants/hamelia-patens/
+    publisher: NC State Extension
+    tier: other-extension
+    region: { state: NC }
+    accessed: 2026-12-26
+  - id: ifas-fp237
+    name: "UF/IFAS, Hamelia patens: Firebush (FP237)"
+    url: https://edis.ifas.ufl.edu/publication/FP237/pdf
+    publisher: UF/IFAS Extension
+    tier: region-extension
+    region: { state: FL }
+    accessed: 2026-12-26
+
+objects:
+  - { id: zones.min, kind: category, path: zones.min }
+  - { id: zones.max, kind: category, path: zones.max }
+  - { id: toxicity.people.status, kind: category, path: toxicity.people.status }
+  - { id: toxicity.pets.status, kind: category, path: toxicity.pets.status }
+
+claims:
+  - { source: ifas-gs, object: zones.min, value: "8", evidence: "USDA Zones 8 to 11" }
+  - { source: ifas-gs, object: zones.max, value: "11", evidence: "USDA Zones 8 to 11" }
+  - { source: ncsu-hp, object: zones.min, value: 9a, evidence: "Listed zones 9a to 10b" }
+  - { source: ncsu-hp, object: zones.max, value: 10b, evidence: "Listed zones 9a to 10b" }
+  - { source: ncsu-hp, object: toxicity.people.status, value: none-found, evidence: "No poison tag" }
+  - { source: ncsu-hp, object: toxicity.pets.status, value: none-found, evidence: "No pet tag" }

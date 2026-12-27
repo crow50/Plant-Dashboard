@@ -1,0 +1,90 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "nkf",
+      "tier": 0.7,
+      "regionFit": 0.4,
+      "prior": 0.28,
+      "reliability": 1,
+      "weight": 0.28,
+      "counted": 1
+    },
+    {
+      "id": "cleveland",
+      "tier": 0.3,
+      "regionFit": 0.4,
+      "prior": 0.12,
+      "reliability": 1,
+      "weight": 0.12,
+      "counted": 1
+    }
+  ],
+  "objects": [
+    {
+      "id": "toxicity.people.status",
+      "kind": "category",
+      "guideValue": "reported",
+      "merged": [],
+      "pick": "reported",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "nkf",
+          "value": "reported",
+          "weight": 0.28,
+          "agrees": true
+        },
+        {
+          "source": "cleveland",
+          "value": "reported",
+          "weight": 0.12,
+          "agrees": true
+        }
+      ],
+      "flags": []
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "nkf",
+        "name": "National Kidney Foundation, Starfruit - Benefits, risks, poisoning",
+        "url": "https://www.kidney.org/kidney-topics/why-you-should-avoid-eating-starfruit",
+        "publisher": "National Kidney Foundation",
+        "tier": "garden-or-database",
+        "region": {
+          "state": "US"
+        },
+        "accessed": "2026-12-26"
+      },
+      {
+        "id": "cleveland",
+        "name": "Cleveland Clinic, Starfruit (2026-11-13)",
+        "url": "https://health.clevelandclinic.org/starfruit",
+        "publisher": "Cleveland Clinic",
+        "tier": "other",
+        "region": {
+          "state": "US"
+        },
+        "accessed": "2026-12-26"
+      }
+    ],
+    "claims": [
+      {
+        "source": "nkf",
+        "object": "toxicity.people.status",
+        "value": "reported",
+        "evidence": "People with kidney disease should avoid starfruit"
+      },
+      {
+        "source": "cleveland",
+        "object": "toxicity.people.status",
+        "value": "reported",
+        "evidence": "Do not eat it with kidney problems unless the healthcare provider says it is safe"
+      }
+    ]
+  }
+}

@@ -1,0 +1,106 @@
+# Cassava (yuca) (Manihot esculenta), tuned to Florida 9b.
+# Category: Roots
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Cassava (yuca)
+lifecycle: perennial
+layer: shrub
+uses: [vegetable]
+description: >-
+  Drought-tolerant woody root crop producing heavy starchy tubers in 8–12 months across hot sandy Florida soils.
+careNotes: >-
+  Plant hardwood stem cuttings in spring after frost in full sun and well-drained sandy soil. Minimal inputs once established; harvest before hard freezes.
+advisory: >-
+  CRITICAL: Raw cassava roots and leaves contain cyanogenic glycosides. Peel the roots, then soak, grate and ferment them or soak and dry them; cooking alone removes only part of the glycosides. Keep raw peels and foliage away from pets.
+
+sun: full-sun
+soilPh: { min: 5.5, max: 6.5 }
+spacing: 36 # inches
+zones: { min: 9a, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: cutting
+    months: { from: 3, to: 5 }
+
+tasks:
+  water: { everyDays: 10 }
+  feed: { everyDays: 90 }
+  harvest: { everyDays: 30 }
+  inspect: { everyDays: 30 }
+
+risks:
+  - issueId: nematodes
+
+toxicity:
+  people:
+    status: reported
+    note: >-
+      Raw cassava roots and leaves contain cyanogenic glycosides. Peel the roots and detoxify them by soaking, grating and fermenting, or soaking and drying, before eating; cooking alone removes only 10 to 75 percent. Never consume raw, and confirm the plant's identity.
+  pets:
+    status: reported
+    animals: [dogs, cats, horses]
+    note: >-
+      Raw cassava roots, peels, and leaves contain cyanogenic glycosides harmful to pets. Keep raw trimmings out of reach and confirm the plant's identity.
+
+sources:
+  - name: "Food Standards Australia New Zealand, Cassava and bamboo shoots (updated 2025-10-02)"
+    url: https://www.foodstandards.gov.au/consumer/prevention-of-foodborne-illness/cassava
+    accessed: 2026-12-26
+    note: cooking methods remove 10 to 75% of cyanogenic glycosides and none is reliable alone; soaking, grating and fermenting, or soaking and drying, work better
+  - name: "EXTOXNET, Natural toxicants: cassava (Oregon State / University of Idaho, 1997)"
+    url: https://extoxnet.orst.edu/faqs/natural/ex3.htm
+    accessed: 2026-12-26
+    note: cyanogenic glycosides reduced by peeling, washing, then cooking and/or fermenting; 1997 document
+  - name: "UF/IFAS Ask IFAS IN1378, Asian Vegetables Nematodes (not readable 2026-12-26, redirect loop; kept only for the Manihot esculenta identification)"
+    url: https://ask.ifas.ufl.edu/publication/IN1378
+    accessed: 2026-12-26
+    note: documents Manihot esculenta in Florida; the toxicity text was not checked
+  - name: "Delaquis, de Haan and Wyckhuys 2018, On-farm diversity offsets environmental pressures in tropical agro-ecosystems: a synthetic review for cassava-based systems (Agriculture, Ecosystems and Environment 251: 226-235)"
+    url: https://cgspace.cgiar.org/server/api/core/bitstreams/becd781f-1237-4bd9-91a9-98a27298cd15/content
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed review of 189 studies and 330 intercrop combinations; read in full"
+  - name: "Fondong, Thresh and Zok 2002, Spatial and temporal spread of cassava mosaic virus disease in cassava grown alone and when intercropped with maize and/or cowpea (Journal of Phytopathology 150: 365-374)"
+    url: https://www.gov.uk/research-for-development-outputs/spatial-and-temporal-spread-of-cassava-mosaic-virus-disease-in-cassava-grown-alone-and-when-intercropped-with-maize-and-or-cowpea
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed, Cameroon; abstract read"
+  - name: "CIAT, Strength in diversity: how cassava intercropping benefits the crops, the farmer, and the environment (2017)"
+    url: https://alliancebioversityciat.org/stories/strength-diversity-how-cassava-intercropping-benefits-crops-farmer-and-environment
+    accessed: 2026-12-26
+    tier: high
+    derivedFrom: "Delaquis, de Haan and Wyckhuys 2018, On-farm diversity offsets environmental pressures in tropical agro-ecosystems: a synthetic review for cassava-based systems (Agriculture, Ecosystems and Environment 251: 226-235)"
+    note: "restates the Delaquis review"
+
+companions:
+  - guideId: cowpea
+    reason: "Review of 330 cassava intercrops: grain legumes had 23 positive effects against 3 negative, and whiteflies fell in most trials. A Cameroon trial found cowpea intercrops cut whitefly adults on cassava by about half and mosaic disease incidence in susceptible varieties. Two high-tier sources."
+    evidence: documented
+    weight: 1
+    sources: ["Delaquis, de Haan and Wyckhuys 2018, On-farm diversity offsets environmental pressures in tropical agro-ecosystems: a synthetic review for cassava-based systems (Agriculture, Ecosystems and Environment 251: 226-235)", "Fondong, Thresh and Zok 2002, Spatial and temporal spread of cassava mosaic virus disease in cassava grown alone and when intercropped with maize and/or cowpea (Journal of Phytopathology 150: 365-374)"]
+badNeighbours:
+  - guideId: pigeon-pea
+    reason: "The review found land equivalent ratio below 1 for cassava with pigeonpea, but all those trials were at a single site in Australia and the authors call it inconclusive. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Delaquis, de Haan and Wyckhuys 2018, On-farm diversity offsets environmental pressures in tropical agro-ecosystems: a synthetic review for cassava-based systems (Agriculture, Ecosystems and Environment 251: 226-235)"]
+otherNeighbours:
+  - name: "maize"
+    role: good
+    reason: "The review: maize intercrops had 25 positive effects against 3 negative on cassava systems, and half the pest results showed no effect. The Cameroon trial found maize intercrops cut whitefly and mosaic disease in susceptible varieties. Two high-tier sources. Maize can lower cassava root yield."
+    evidence: documented
+    weight: 1
+    sources: ["Delaquis, de Haan and Wyckhuys 2018, On-farm diversity offsets environmental pressures in tropical agro-ecosystems: a synthetic review for cassava-based systems (Agriculture, Ecosystems and Environment 251: 226-235)", "Fondong, Thresh and Zok 2002, Spatial and temporal spread of cassava mosaic virus disease in cassava grown alone and when intercropped with maize and/or cowpea (Journal of Phytopathology 150: 365-374)"]
+  - name: "common bean"
+    role: good
+    reason: "The review and CIAT (which restates it) say maize and bean systems performed well. One source counted once, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Delaquis, de Haan and Wyckhuys 2018, On-farm diversity offsets environmental pressures in tropical agro-ecosystems: a synthetic review for cassava-based systems (Agriculture, Ecosystems and Environment 251: 226-235)", "CIAT, Strength in diversity: how cassava intercropping benefits the crops, the farmer, and the environment (2017)"]
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 3
+revisedOn: 2026-12-26

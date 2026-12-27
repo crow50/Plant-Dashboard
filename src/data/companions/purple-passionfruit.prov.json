@@ -1,0 +1,124 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-uf-ifas-ask-ifas-hs1406-the-passion-fruit-in-florida": {
+      "prov:label": "UF/IFAS Ask IFAS HS1406, The Passion Fruit in Florida",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-ask-ifas-hs1467-the-emerging-passion-fruit-industry-in-florida": {
+      "prov:label": "UF/IFAS Ask IFAS HS1467, The Emerging Passion Fruit Industry in Florida",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-ask-ifas-hs1527-passion-fruit-postharvest-handling": {
+      "prov:label": "UF/IFAS Ask IFAS HS1527, Passion Fruit Postharvest Handling",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-embrapa-cerrados-bulletin-and-australian-journal-of-crop-science-2019-cover-crops-and-legume-intercrops-in-passion-fruit-orchards-seen-in-search-results": {
+      "prov:label": "Embrapa Cerrados bulletin and Australian Journal of Crop Science 2019, cover crops and legume intercrops in passion fruit orchards (seen in search results)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:claim-good-sunn-hemp": {
+      "prov:label": "good neighbour: sunn-hemp",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-pigeon-pea": {
+      "prov:label": "good neighbour: pigeon-pea",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-jack-bean": {
+      "prov:label": "good neighbour: jack bean",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-tropical-kudzu": {
+      "prov:label": "good neighbour: tropical kudzu",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-bad-crotalaria-spectabilis": {
+      "prov:label": "bad neighbour: Crotalaria spectabilis",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    }
+  },
+  "activity": {
+    "plantdash:extract-purple-passionfruit": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id1": {
+      "prov:activity": "plantdash:extract-purple-passionfruit",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id2": {
+      "prov:entity": "plantdash:claim-good-sunn-hemp",
+      "prov:activity": "plantdash:extract-purple-passionfruit"
+    },
+    "_:id4": {
+      "prov:entity": "plantdash:claim-good-pigeon-pea",
+      "prov:activity": "plantdash:extract-purple-passionfruit"
+    },
+    "_:id6": {
+      "prov:entity": "plantdash:claim-good-jack-bean",
+      "prov:activity": "plantdash:extract-purple-passionfruit"
+    },
+    "_:id8": {
+      "prov:entity": "plantdash:claim-good-tropical-kudzu",
+      "prov:activity": "plantdash:extract-purple-passionfruit"
+    },
+    "_:id10": {
+      "prov:entity": "plantdash:claim-bad-crotalaria-spectabilis",
+      "prov:activity": "plantdash:extract-purple-passionfruit"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id3": {
+      "prov:generatedEntity": "plantdash:claim-good-sunn-hemp",
+      "prov:usedEntity": "plantdash:src-embrapa-cerrados-bulletin-and-australian-journal-of-crop-science-2019-cover-crops-and-legume-intercrops-in-passion-fruit-orchards-seen-in-search-results"
+    },
+    "_:id5": {
+      "prov:generatedEntity": "plantdash:claim-good-pigeon-pea",
+      "prov:usedEntity": "plantdash:src-embrapa-cerrados-bulletin-and-australian-journal-of-crop-science-2019-cover-crops-and-legume-intercrops-in-passion-fruit-orchards-seen-in-search-results"
+    },
+    "_:id7": {
+      "prov:generatedEntity": "plantdash:claim-good-jack-bean",
+      "prov:usedEntity": "plantdash:src-embrapa-cerrados-bulletin-and-australian-journal-of-crop-science-2019-cover-crops-and-legume-intercrops-in-passion-fruit-orchards-seen-in-search-results"
+    },
+    "_:id9": {
+      "prov:generatedEntity": "plantdash:claim-good-tropical-kudzu",
+      "prov:usedEntity": "plantdash:src-embrapa-cerrados-bulletin-and-australian-journal-of-crop-science-2019-cover-crops-and-legume-intercrops-in-passion-fruit-orchards-seen-in-search-results"
+    },
+    "_:id11": {
+      "prov:generatedEntity": "plantdash:claim-bad-crotalaria-spectabilis",
+      "prov:usedEntity": "plantdash:src-embrapa-cerrados-bulletin-and-australian-journal-of-crop-science-2019-cover-crops-and-legume-intercrops-in-passion-fruit-orchards-seen-in-search-results"
+    }
+  }
+}

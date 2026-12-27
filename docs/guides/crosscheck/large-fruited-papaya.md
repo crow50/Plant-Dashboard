@@ -17,6 +17,8 @@ Sources: UF/IFAS MG054 (home landscape), UF/IFAS Gardening Solutions (GS), Texas
 | Feed small amounts often: 0.25 to 0.5 lb every 2 weeks young, then 1 to 2 lb monthly | MG054 table, GS (frequent small feeds) | MG054 text says every other month after month 8; TAMU 21-0-0 monthly; CTAHR 14-14-14 monthly | MG054 table |
 | Harvest at colour break; ripen indoors | GS, CTAHR (half yellow), TAMU (yellow tinge) | MG054: full yellow to orange | Colour break |
 | Risks: ringspot virus, fruit fly, root rot, nematodes, anthracnose | MG054, GS, TAMU, CTAHR | none | Same |
+| Toxicity: people | MedlinePlus (Dec 26): unripe fruit contains papaya latex and papain; irritates skin, can cause allergic reactions; possibly unsafe by mouth in pregnancy; take care with a latex allergy | none | reported |
+| Toxicity: pets | ASPCA: no papaya entry on page 1 of its P list, where one would sort (between Pansy Orchid and Paper White); **the other six P pages were not read**, so a "pawpaw" entry could still exist. NC State has no papaya page | none | none-found, to be checked against the full ASPCA list |
 
 Shaky points: 9b is the colder edge (GS); MG054 contradicts itself on mature feeding frequency;
 the March to May planting months are mine; I left Solo types for a separate guide.

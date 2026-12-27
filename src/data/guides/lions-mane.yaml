@@ -1,0 +1,69 @@
+# Lion's mane mushroom (Hericium erinaceus), tuned to Florida 9b.
+# A fungus, not a plant: it is started by inoculating hardwood logs, not by planting.
+# It fruits twice a year, so its harvest Task has two seasonal windows.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Lion's mane mushroom
+lifecycle: perennial
+lifecycleNote: >-
+  Saprotrophic hardwood fungus (not a plant) producing cascading white spine-covered fruiting
+  bodies on dead hardwood logs or supplemented sawdust blocks.
+layer: fungus
+uses: [vegetable, medicinal]
+description: >-
+  Distinctive culinary and specialty mushroom (Hericium erinaceus) covered in icicle-like white
+  spines. Often cooked like crab or seared steaks. UF/IFAS Extension Santa Rosa County notes
+  lion's mane fruits well in both spring and fall in Florida.
+careNotes: >-
+  Start from a colonized indoor grow kit or inoculate freshly cut hardwood logs (such as oak)
+  placed in cool, moist shade. Keep ambient humidity high and mist lightly during fruiting.
+  Keep fungal logs well away from living landscape trees.
+advisory: >-
+  UF/IFAS Escambia County warns that if you see lion's mane or other mushrooms growing on a
+  living yard tree, have an arborist inspect it for internal wood decay before hurricane season.
+  Confirm mushroom identity before eating.
+
+sun: full-shade
+zones: { min: 5a, max: 10b }
+
+plantingWindows:
+  - zones: { min: 8a, max: 9b }
+    method: inoculate
+    substrate: logs
+    months: { from: 12, to: 2 }
+
+tasks:
+  water: { everyDays: 5 }
+  # Spring and fall. The source says both seasons but names no months for the fall one: Oct to Nov is a guess.
+  harvest: { everyDays: 7, window: [{ from: 3, to: 5 }, { from: 10, to: 11 }] }
+  inspect: { everyDays: 14 }
+
+harvest:
+  parts:
+    - part: fruiting bodies
+      when: Spring and fall in Florida, when white spines are plump and tender (before yellowing).
+      how: Slice cleanly at the attachment point; brush off debris rather than soaking.
+      afterHarvest: continues
+      amountUnit: oz
+
+toxicity:
+  people: { status: none-found }
+  pets:
+    status: none-found
+    animals: [dogs, cats]
+
+sources:
+  - name: UF/IFAS Extension Santa Rosa County, Growing Mushrooms Outdoors (2026)
+    url: https://blogs.ifas.ufl.edu/santarosaco/2026/09/11/growing-mushrooms-outdoors/
+    accessed: 2026-12-24
+    note: hardwood log cultivation; fruits well in spring and fall in Florida
+  - name: "UF/IFAS Extension Escambia County, Weekly 'What is it?': Lion's Mane (2024)"
+    url: https://blogs.ifas.ufl.edu/escambiaco/2024/05/23/weekly-what-is-it-lions-mane/
+    accessed: 2026-12-24
+    note: spine identification, culinary use, tree-rot/hurricane hazard warning
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-24

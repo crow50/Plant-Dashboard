@@ -1,0 +1,284 @@
+{
+  "actedOnBehalfOf": {
+    "_:id1": {
+      "prov:delegate": "plantdash:drafting-agent",
+      "prov:responsible": "plantdash:owner"
+    }
+  },
+  "activity": {
+    "plantdash:extraction-src-clemson-hgic-blackberry": {
+      "prov:endTime": "2026-12-24T00:00:00+00:00",
+      "prov:type": "plantdash:Extraction"
+    },
+    "plantdash:extraction-src-texas-a-m-agrilife-extension-blackberries-2015": {
+      "prov:endTime": "2026-12-24T00:00:00+00:00",
+      "prov:type": "plantdash:Extraction"
+    },
+    "plantdash:retrieval-src-clemson-hgic-blackberry": {
+      "prov:endTime": "2026-12-24T00:00:00+00:00",
+      "prov:type": "plantdash:Retrieval"
+    },
+    "plantdash:retrieval-src-texas-a-m-agrilife-extension-blackberries-2015": {
+      "prov:endTime": "2026-12-24T00:00:00+00:00",
+      "prov:type": "plantdash:Retrieval"
+    },
+    "plantdash:truth-finding-run": {
+      "plantdash:algorithm": "CRH-style weighted median and vote, shrinkage toward priors",
+      "plantdash:converged": true,
+      "plantdash:rounds": {
+        "$": "2",
+        "type": "xsd:int"
+      },
+      "plantdash:settings": "{\"domains\": [{\"host\": \"ifas.ufl.edu\", \"publisher\": \"UF/IFAS Extension\", \"region\": \"FL\", \"tier\": \"region-extension\"}, {\"host\": \"ces.ncsu.edu\", \"publisher\": \"NC State Extension\", \"region\": \"NC\", \"tier\": \"other-extension\"}, {\"host\": \"clemson.edu\", \"publisher\": \"Clemson HGIC\", \"region\": \"SC\", \"tier\": \"other-extension\"}, {\"host\": \"uga.edu\", \"publisher\": \"UGA Extension\", \"region\": \"GA\", \"tier\": \"other-extension\"}, {\"host\": \"psu.edu\", \"publisher\": \"Penn State Extension\", \"region\": \"PA\", \"tier\": \"other-extension\"}, {\"host\": \"umn.edu\", \"publisher\": \"University of Minnesota Extension\", \"region\": \"MN\", \"tier\": \"other-extension\"}, {\"host\": \"arizona.edu\", \"publisher\": \"University of Arizona Extension\", \"region\": \"AZ\", \"tier\": \"other-extension\"}, {\"host\": \"tamu.edu\", \"publisher\": \"Texas A&M AgriLife\", \"region\": \"TX\", \"tier\": \"other-extension\"}, {\"host\": \"oregonstate.edu\", \"publisher\": \"Oregon State University\", \"region\": \"OR\", \"tier\": \"other-extension\"}, {\"host\": \"msstate.edu\", \"publisher\": \"Mississippi State Extension\", \"region\": \"MS\", \"tier\": \"other-extension\"}, {\"host\": \"ext.vt.edu\", \"publisher\": \"Virginia Cooperative Extension\", \"region\": \"VA\", \"tier\": \"other-extension\"}, {\"host\": \"aspca.org\", \"publisher\": \"ASPCA\", \"region\": \"US\", \"tier\": \"garden-or-database\"}, {\"host\": \"nih.gov\", \"publisher\": \"US National Institutes of Health\", \"region\": \"US\", \"tier\": \"garden-or-database\"}, {\"host\": \"usda.gov\", \"publisher\": \"USDA\", \"region\": \"US\", \"tier\": \"garden-or-database\"}, {\"host\": \"doi.org\", \"publisher\": \"Peer-reviewed\", \"region\": \"INT\", \"tier\": \"region-extension\"}, {\"host\": \"mdpi.com\", \"publisher\": \"Peer-reviewed\", \"region\": \"INT\", \"tier\": \"region-extension\"}], \"guideTiers\": {\"high\": \"other-extension\", \"low\": \"other\", \"middle\": \"nursery-or-grower\"}, \"loop\": {\"confidenceK\": 3, \"epsilon\": 0.001, \"maxRounds\": 20}, \"neighbours\": {\"FL\": [\"GA\", \"AL\"]}, \"regionFit\": {\"elsewhere\": 0.4, \"neighbouring\": 0.7, \"same\": 1.0}, \"thresholds\": {\"lowSupport\": 0.6, \"numberTolerance\": 0.05}, \"tiers\": {\"garden-or-database\": 0.7, \"nursery-or-grower\": 0.5, \"other\": 0.3, \"other-extension\": 0.8, \"region-extension\": 1.0}}",
+      "prov:type": "plantdash:TruthFindingRun"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "plantdash:description": "Claude Code session that read the sources and recorded the claims, acting for the owner",
+      "prov:type": "prov:SoftwareAgent"
+    },
+    "plantdash:owner": {
+      "prov:type": "prov:Person"
+    },
+    "plantdash:truth-finding-script": {
+      "plantdash:algorithm": "CRH-style weighted median and vote, shrinkage toward priors",
+      "plantdash:version": "0.1.0",
+      "prov:type": "prov:SoftwareAgent"
+    }
+  },
+  "entity": {
+    "plantdash:claim-clemson3--soilPh-max": {
+      "plantdash:field": "soilPh.max",
+      "plantdash:value": "6.5",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-clemson3--soilPh-min": {
+      "plantdash:field": "soilPh.min",
+      "plantdash:value": "6",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-tamu4--soilPh-max": {
+      "plantdash:field": "soilPh.max",
+      "plantdash:value": "7.5",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-tamu4--soilPh-min": {
+      "plantdash:field": "soilPh.min",
+      "plantdash:value": "4.5",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:resolved-soilPh-max": {
+      "plantdash:field": "soilPh.max",
+      "plantdash:flags": "low-support,differs-from-guide",
+      "plantdash:spread": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "0",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "7",
+      "plantdash:voterWeights": "{\"clemson3\": 0.32, \"tamu4\": 0.32}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-soilPh-min": {
+      "plantdash:field": "soilPh.min",
+      "plantdash:flags": "low-support,differs-from-guide",
+      "plantdash:spread": {
+        "$": "1.5",
+        "type": "xsd:double"
+      },
+      "plantdash:support": {
+        "$": "0",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "5.25",
+      "plantdash:voterWeights": "{\"clemson3\": 0.32, \"tamu4\": 0.32}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:source-weight-clemson3": {
+      "plantdash:prior": {
+        "$": "0.32",
+        "type": "xsd:double"
+      },
+      "plantdash:reliability": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:weight": {
+        "$": "0.32",
+        "type": "xsd:double"
+      },
+      "prov:type": "plantdash:SourceWeight"
+    },
+    "plantdash:source-weight-tamu4": {
+      "plantdash:prior": {
+        "$": "0.32",
+        "type": "xsd:double"
+      },
+      "plantdash:reliability": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:weight": {
+        "$": "0.32",
+        "type": "xsd:double"
+      },
+      "prov:type": "plantdash:SourceWeight"
+    },
+    "plantdash:src-clemson-hgic-blackberry": {
+      "plantdash:region": "SC",
+      "plantdash:tier": "other-extension",
+      "prov:label": "Clemson HGIC, Blackberry",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "Clemson HGIC",
+      "schema:url": "https://hgic.clemson.edu/factsheet/blackberry/"
+    },
+    "plantdash:src-texas-a-m-agrilife-extension-blackberries-2015": {
+      "plantdash:region": "TX",
+      "plantdash:tier": "other-extension",
+      "prov:label": "Texas A&M AgriLife Extension, Blackberries (2015)",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "Texas A&M AgriLife",
+      "schema:url": "https://aggie-horticulture.tamu.edu/fruit-nut/wp-content/uploads/sites/6/2015/04/blackberries_2015.pdf"
+    }
+  },
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "schema": "https://schema.org/"
+  },
+  "used": {
+    "_:id17": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-clemson3--soilPh-min"
+    },
+    "_:id18": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-tamu4--soilPh-min"
+    },
+    "_:id19": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-clemson3--soilPh-max"
+    },
+    "_:id2": {
+      "prov:activity": "plantdash:retrieval-src-clemson-hgic-blackberry",
+      "prov:entity": "plantdash:src-clemson-hgic-blackberry",
+      "prov:type": "plantdash:read"
+    },
+    "_:id20": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-tamu4--soilPh-max"
+    },
+    "_:id3": {
+      "prov:activity": "plantdash:extraction-src-clemson-hgic-blackberry",
+      "prov:entity": "plantdash:src-clemson-hgic-blackberry"
+    },
+    "_:id5": {
+      "prov:activity": "plantdash:retrieval-src-texas-a-m-agrilife-extension-blackberries-2015",
+      "prov:entity": "plantdash:src-texas-a-m-agrilife-extension-blackberries-2015",
+      "prov:type": "plantdash:read"
+    },
+    "_:id6": {
+      "prov:activity": "plantdash:extraction-src-texas-a-m-agrilife-extension-blackberries-2015",
+      "prov:entity": "plantdash:src-texas-a-m-agrilife-extension-blackberries-2015"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id16": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:agent": "plantdash:truth-finding-script"
+    },
+    "_:id4": {
+      "prov:activity": "plantdash:extraction-src-clemson-hgic-blackberry",
+      "prov:agent": "plantdash:drafting-agent"
+    },
+    "_:id7": {
+      "prov:activity": "plantdash:extraction-src-texas-a-m-agrilife-extension-blackberries-2015",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasAttributedTo": {
+    "_:id22": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-soilPh-min"
+    },
+    "_:id26": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-soilPh-max"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id10": {
+      "prov:generatedEntity": "plantdash:claim-tamu4--soilPh-min",
+      "prov:usedEntity": "plantdash:src-texas-a-m-agrilife-extension-blackberries-2015"
+    },
+    "_:id12": {
+      "prov:generatedEntity": "plantdash:claim-clemson3--soilPh-max",
+      "prov:usedEntity": "plantdash:src-clemson-hgic-blackberry"
+    },
+    "_:id14": {
+      "prov:generatedEntity": "plantdash:claim-tamu4--soilPh-max",
+      "prov:usedEntity": "plantdash:src-texas-a-m-agrilife-extension-blackberries-2015"
+    },
+    "_:id23": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-soilPh-min",
+      "prov:usedEntity": "plantdash:claim-clemson3--soilPh-min"
+    },
+    "_:id24": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-soilPh-min",
+      "prov:usedEntity": "plantdash:claim-tamu4--soilPh-min"
+    },
+    "_:id27": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-soilPh-max",
+      "prov:usedEntity": "plantdash:claim-clemson3--soilPh-max"
+    },
+    "_:id28": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-soilPh-max",
+      "prov:usedEntity": "plantdash:claim-tamu4--soilPh-max"
+    },
+    "_:id8": {
+      "prov:generatedEntity": "plantdash:claim-clemson3--soilPh-min",
+      "prov:usedEntity": "plantdash:src-clemson-hgic-blackberry"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id11": {
+      "prov:activity": "plantdash:extraction-src-texas-a-m-agrilife-extension-blackberries-2015",
+      "prov:entity": "plantdash:claim-tamu4--soilPh-min"
+    },
+    "_:id13": {
+      "prov:activity": "plantdash:extraction-src-clemson-hgic-blackberry",
+      "prov:entity": "plantdash:claim-clemson3--soilPh-max"
+    },
+    "_:id15": {
+      "prov:activity": "plantdash:extraction-src-texas-a-m-agrilife-extension-blackberries-2015",
+      "prov:entity": "plantdash:claim-tamu4--soilPh-max"
+    },
+    "_:id21": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-soilPh-min"
+    },
+    "_:id25": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-soilPh-max"
+    },
+    "_:id29": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:source-weight-clemson3"
+    },
+    "_:id30": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:source-weight-tamu4"
+    },
+    "_:id9": {
+      "prov:activity": "plantdash:extraction-src-clemson-hgic-blackberry",
+      "prov:entity": "plantdash:claim-clemson3--soilPh-min"
+    }
+  }
+}

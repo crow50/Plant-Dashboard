@@ -79,10 +79,23 @@ sources:
     url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/tree-cactus
     accessed: 2026-12-24
     note: Opuntia genus listing (dogs, cats, horses)
+  - name: "Brazilian semi-arid trials of forage cactus (Opuntia, Nopalea) under timber trees and silvopastoral cover (seen in search results)"
+    url: https://link.springer.com/10.1007/s10457-022-00787-y
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed per the search summary; intercropping with timber species lowered cladode and dry matter yield; low-density silvopastoral cover caused no harm"
+
+otherNeighbours:
+  - name: "timber trees"
+    role: bad
+    reason: "Brazilian semi-arid trials (seen in search results): forage cactus grown under timber species gave lower cladode and dry matter yield, so intercropping is not recommended; low-density silvopastoral cover did no harm. Different climate and use, not read, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Brazilian semi-arid trials of forage cactus (Opuntia, Nopalea) under timber trees and silvopastoral cover (seen in search results)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
-revisedOn: 2026-12-24
+revision: 2
+revisedOn: 2026-12-26

@@ -1,0 +1,9 @@
+# Claims behind the pawpaw guide (issue #106), from docs/guides/crosscheck/pawpaw.md.
+# Only what a source that was read says is recorded.
+guide: pawpaw
+region: { state: FL, zone: 9b }
+sources:
+  gs0: "UF/IFAS Gardening Solutions, Pawpaw"
+claims:
+  zones.min: { gs0: "5a" }
+  zones.max: { gs0: "8b" }

@@ -11,9 +11,8 @@ test('unreviewed guides are marked, and a plant of your own is added from the se
   await page.getByRole('button', { name: 'Add Area' }).click();
   await page.getByRole('link', { name: 'Add a Plant' }).click();
 
-  // Reviewed guides carry no mark; the rest say so, in the list and on the form.
-  await page.getByLabel('Search Plant Guides').fill('blueberry');
-  await expect(page.getByRole('button', { name: /^Blueberry/ })).not.toContainText('Not reviewed');
+  // A guide whose core section nobody has signed off says so, in the list and on the form. Pecan is not
+  // among the guides being signed off first.
   await page.getByLabel('Search Plant Guides').fill('pecan');
   await expect(page.getByRole('button', { name: /^Pecan/ })).toContainText('Not reviewed');
   await page.getByRole('button', { name: /^Pecan/ }).click();

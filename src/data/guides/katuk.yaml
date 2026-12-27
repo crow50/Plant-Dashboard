@@ -1,0 +1,79 @@
+# Katuk (sweet leaf bush) (Sauropus androgynus), tuned to Florida 9b.
+# Category: Shrubs
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Katuk (sweet leaf bush)
+lifecycle: perennial
+layer: shrub
+uses: [vegetable]
+description: >-
+  Fast-growing tropical leafy shrub producing nutty, sweet-pea-flavored shoots and leaves through Florida summer heat.
+careNotes: >-
+  Propagate from stem cuttings in moist, fertile, well-drained soil with partial shade. Prune frequently to keep lush tender shoots at waist height.
+advisory: >-
+  Eat cooked in moderate amounts—excessive raw katuk juice has been linked to lung injury (bronchiolitis obliterans) in medical literature.
+
+sun: partial-shade
+spacing: 36 # inches
+zones: { min: 9b, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: cutting
+    months: { from: 3, to: 6 }
+
+tasks:
+  water: { everyDays: 4 }
+  feed: { everyDays: 30 }
+  harvest: { everyDays: 7 }
+  inspect: { everyDays: 30 }
+
+toxicity:
+  people:
+    status: reported
+    note: >-
+      Excessive consumption of raw katuk leaves or juice has been linked to bronchiolitis obliterans (serious lung injury). Consume thoroughly cooked in moderate culinary amounts only and confirm the plant's identity.
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Extension, tropical perennial greens context
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/tropical-spinaches/
+    accessed: 2026-12-26
+    note: Florida summer leafy-green growing context
+  - name: "Outbreak of bronchiolitis obliterans associated with consumption of Sauropus androgynus in Taiwan (The Lancet, 1996)"
+    url: https://doi.org/10.1016/s0140-6736(96)00450-3
+    accessed: 2026-12-26
+    note: "title and record read via Crossref; abstract not available"
+  - name: "CIFOR-ICRAF and IPB studies of katuk in agroforestry and shade (seen in search results; the poster itself returned 401)"
+    url: https://cifor-icraf.org/publications/sea/Publications/files/poster/PO0258-10.pdf
+    accessed: 2026-12-26
+    tier: high
+    note: "poster: katuk, kangkung, amaranth, chili and eggplant as understory vegetables in a timber-banana-annual system, best at medium light; brochure: katuk with cassava in Bogor; IPB: katuk best under about 60 percent shade"
+
+companions:
+  - guideId: cassava
+    reason: "An ICRAF brochure reports katuk intercropped with cassava in Bogor gave a net income of about IDR 16 million per 500 square metres a year. Seen in a search result, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["CIFOR-ICRAF and IPB studies of katuk in agroforestry and shade (seen in search results; the poster itself returned 401)"]
+  - guideId: dessert-banana
+    reason: "A CIFOR-ICRAF poster grew katuk as an understory vegetable in a timber, banana and annual crop system; medium light suited vegetables best. Seen in a search result, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["CIFOR-ICRAF and IPB studies of katuk in agroforestry and shade (seen in search results; the poster itself returned 401)"]
+  - guideId: eggplant
+    reason: "The same CIFOR-ICRAF understory trial grew eggplant beside katuk under medium light. Seen in a search result, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["CIFOR-ICRAF and IPB studies of katuk in agroforestry and shade (seen in search results; the poster itself returned 401)"]
+  - guideId: datil-pepper
+    reason: "The same CIFOR-ICRAF understory trial grew chili beside katuk under medium light. The trial crop was chili, not datil. Seen in a search result, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["CIFOR-ICRAF and IPB studies of katuk in agroforestry and shade (seen in search results; the poster itself returned 401)"]
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 3
+revisedOn: 2026-12-26

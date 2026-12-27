@@ -1,0 +1,68 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-uf-ifas-ask-ifas-hs727-cv125-legume-production": {
+      "prov:label": "UF/IFAS Ask IFAS HS727/CV125, Legume Production",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-review-winged-bean-psophocarpus-tetragonolobus-cropping-systems-agris-record-65dfb9f563b8185d9cae4ff9-abstract-seen-in-search-results": {
+      "prov:label": "Review: Winged bean (Psophocarpus tetragonolobus) cropping systems (AGRIS record 65dfb9f563b8185d9cae4ff9; abstract seen in search results)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:claim-good-heat-set-tomato": {
+      "prov:label": "good neighbour: heat-set-tomato",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-maize": {
+      "prov:label": "good neighbour: maize",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    }
+  },
+  "activity": {
+    "plantdash:extract-winged-bean": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id1": {
+      "prov:activity": "plantdash:extract-winged-bean",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id2": {
+      "prov:entity": "plantdash:claim-good-heat-set-tomato",
+      "prov:activity": "plantdash:extract-winged-bean"
+    },
+    "_:id4": {
+      "prov:entity": "plantdash:claim-good-maize",
+      "prov:activity": "plantdash:extract-winged-bean"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id3": {
+      "prov:generatedEntity": "plantdash:claim-good-heat-set-tomato",
+      "prov:usedEntity": "plantdash:src-review-winged-bean-psophocarpus-tetragonolobus-cropping-systems-agris-record-65dfb9f563b8185d9cae4ff9-abstract-seen-in-search-results"
+    },
+    "_:id5": {
+      "prov:generatedEntity": "plantdash:claim-good-maize",
+      "prov:usedEntity": "plantdash:src-review-winged-bean-psophocarpus-tetragonolobus-cropping-systems-agris-record-65dfb9f563b8185d9cae4ff9-abstract-seen-in-search-results"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+# Pioppino / black poplar mushroom (Cyclocybe aegerita), tuned to Florida 9b.
+# A fungus, not a plant: it is started by inoculating a substrate, not by planting.
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Pioppino mushroom
+lifecycle: perennial
+lifecycleNote: >-
+  Saprotrophic wood-decay fungus (not a plant), also listed under its older synonym Agrocybe
+  aegerita. Cool-season gourmet mushroom suited to Florida's fall-to-spring window.
+layer: fungus
+uses: [vegetable]
+description: >-
+  Elegant slender-stemmed clusters (Cyclocybe aegerita) with smooth brown caps and a rich,
+  peppery-nutty flavor. Popular for culinary versatility and crisp stems that hold texture well
+  when cooked.
+careNotes: >-
+  Grows well on supplemented hardwood sawdust (80:20 sawdust:bran, sterilized at 15 psi for
+  2.5–3 hours). Colonize at 72–79°F for 4–8 weeks, optionally cold-shock at 50–59°F for 24–48
+  hours, then fruit at 55–70°F (57–68°F ideal) with 85–95% relative humidity, CO₂ below 2,000 ppm,
+  and ~12 hours of light.
+advisory: >-
+  Confirm mushroom identity before eating anything grown outdoors—wild look-alikes exist. Always
+  cook thoroughly before eating.
+sun: full-shade
+zones: { min: 6a, max: 9b }
+plantingWindows:
+  - zones: { min: 8a, max: 9b }
+    method: inoculate
+    substrate: sawdust-blocks
+    months: { from: 11, to: 3 }
+tasks:
+  water: { everyDays: 2, window: { from: 11, to: 3 } }
+  harvest: { everyDays: 4, window: { from: 11, to: 3 } }
+  inspect: { everyDays: 14 }
+harvest:
+  parts:
+    - part: fruiting bodies (caps and stems)
+      when: Cool season (55–70°F), just before the partial veil breaks underneath the brown caps.
+      how: Cut the whole cluster cleanly at the base; cook thoroughly before eating.
+      afterHarvest: continues
+      amountUnit: oz
+toxicity:
+  people:
+    status: none-found
+  pets:
+    status: none-found
+    animals: [dogs, cats]
+sources:
+  - name: "Mushroom Almanac, Pioppino Cultivation Guide"
+    url: https://mushroomalmanac.com/mushrooms/pioppino/
+    accessed: 2026-12-26
+    note: 80:20 sawdust:bran sterilized, colonize 72–79°F (4–8 wk), cold-shock 50–59°F 24–48 hr, fruit 57–68°F, 85–95% RH
+  - name: "MycoQR, Growing Pioppino Mushrooms (2026)"
+    url: https://www.mycoqr.com/guides/growing-pioppino-mushrooms
+    accessed: 2026-12-26
+    note: fruit 55–70°F, 85–95% RH, CO₂ <2,000 ppm, 12 hr light
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 1
+revisedOn: 2026-12-26

@@ -1,0 +1,34 @@
+# Claims behind the lemon-balm guide (issue #106), recorded 2026-12-26 from the fact-check batch 4.
+# Only values a source was read for are recorded. `quote` stays empty.
+guide: lemon-balm
+region: { state: FL, zone: 9b }
+
+sources:
+  - id: aspca-lb
+    name: "ASPCA Animal Poison Control, Lemon Balm"
+    url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/lemon-balm
+    publisher: ASPCA
+    tier: garden-or-database
+    region: { state: US }
+    accessed: 2026-12-26
+  - id: ncsu-mo
+    name: "NC State Extension Gardener Plant Toolbox, Melissa officinalis"
+    url: https://plants.ces.ncsu.edu/plants/melissa-officinalis/
+    publisher: NC State Extension
+    tier: other-extension
+    region: { state: NC }
+    accessed: 2026-12-26
+
+objects:
+  - { id: zones.min, kind: category, path: zones.min }
+  - { id: zones.max, kind: category, path: zones.max }
+  - { id: spacing, kind: number, unit: inches, path: spacing }
+  - { id: toxicity.people.status, kind: category, path: toxicity.people.status }
+  - { id: toxicity.pets.status, kind: category, path: toxicity.pets.status }
+
+claims:
+  - { source: ncsu-mo, object: zones.min, value: 3a, evidence: "Listed zones 3a to 7b" }
+  - { source: ncsu-mo, object: zones.max, value: 7b, evidence: "Listed zones 3a to 7b" }
+  - { source: ncsu-mo, object: spacing, value: 24, evidence: "Planting space 12 in to 3 ft; midpoint recorded" }
+  - { source: aspca-lb, object: toxicity.pets.status, value: none-found, evidence: "Non-toxic to dogs, cats and horses" }
+  - { source: ncsu-mo, object: toxicity.people.status, value: none-found, evidence: "No poison tag" }

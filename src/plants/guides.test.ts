@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { everyText, spacingText, guideById, searchGuides, zoneFit } from './guides';
+import { everyText, plantingText, seasonText, spacingText, guideById, searchGuides, zoneFit } from './guides';
 
 describe('guide lookup', () => {
   it('finds a built-in guide by id and by words in its name', () => {
@@ -66,5 +66,28 @@ describe('spacingText', () => {
     expect(spacingText(96)).toBe('8 ft');
     expect(spacingText(480)).toBe('40 ft');
     expect(spacingText(40.5)).toBe('3 ft 4.5 in');
+  });
+});
+
+describe('wording the new guide fields (issues #212, #213)', () => {
+  it('reads one window or two', () => {
+    expect(seasonText(undefined)).toBe('');
+    expect(seasonText({ from: 10, to: 3 })).toBe(' in Oct to Mar');
+    expect(seasonText({ from: 5, to: 5 })).toBe(' in May');
+    expect(seasonText([{ from: 3, to: 5 }, { from: 10, to: 11 }])).toBe(' in Mar to May and Oct to Nov');
+  });
+
+  it('reads a planting window, with its substrate when it has one', () => {
+    const zones = { min: '8a', max: '9b' };
+    expect(plantingText({ zones, method: 'inoculate', substrate: 'logs', months: { from: 12, to: 2 } })).toBe('Dec to Feb: inoculate logs');
+    expect(plantingText({ zones, method: 'inoculate', substrate: 'wood-chips', months: { from: 10, to: 3 } })).toBe('Oct to Mar: inoculate wood chips');
+    expect(plantingText({ zones, method: 'seed', months: { from: 3, to: 5 } })).toBe('Mar to May: sow seed');
+  });
+
+  it('finds the mushrooms by their layer', () => {
+    const found = searchGuides('fungus').map(g => g.id);
+    expect(found).toEqual(expect.arrayContaining(['shiitake', 'oyster-mushroom', 'lions-mane', 'wine-cap']));
+    expect(searchGuides('fungus').every(g => g.layer === 'fungus')).toBe(true);
+    expect(searchGuides('mushroom').length).toBeGreaterThanOrEqual(3);
   });
 });

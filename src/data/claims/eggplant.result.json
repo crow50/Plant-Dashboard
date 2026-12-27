@@ -1,0 +1,170 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "ncsu-sm",
+      "tier": 0.8,
+      "regionFit": 0.4,
+      "prior": 0.32,
+      "reliability": 1,
+      "weight": 0.32,
+      "counted": 1
+    },
+    {
+      "id": "ifas-egg",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 1
+    }
+  ],
+  "objects": [
+    {
+      "id": "zones.min",
+      "kind": "category",
+      "guideValue": "8a",
+      "merged": [],
+      "pick": "9a",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu-sm",
+          "value": "9a",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source",
+        "differs-from-guide"
+      ]
+    },
+    {
+      "id": "zones.max",
+      "kind": "category",
+      "guideValue": "11b",
+      "merged": [],
+      "pick": "12b",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu-sm",
+          "value": "12b",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source",
+        "differs-from-guide"
+      ]
+    },
+    {
+      "id": "toxicity.people.status",
+      "kind": "category",
+      "guideValue": "reported",
+      "merged": [],
+      "pick": "reported",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu-sm",
+          "value": "reported",
+          "weight": 0.32,
+          "agrees": true
+        },
+        {
+          "source": "ifas-egg",
+          "value": "reported",
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "toxicity.pets.status",
+      "kind": "category",
+      "guideValue": "reported",
+      "merged": [],
+      "pick": "reported",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu-sm",
+          "value": "reported",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "ncsu-sm",
+        "name": "NC State Extension Gardener Plant Toolbox, Solanum melongena",
+        "url": "https://plants.ces.ncsu.edu/plants/solanum-melongena/",
+        "publisher": "NC State Extension",
+        "tier": "other-extension",
+        "region": {
+          "state": "NC"
+        },
+        "accessed": "2026-12-26"
+      },
+      {
+        "id": "ifas-egg",
+        "name": "UF/IFAS Gardening Solutions, Eggplant",
+        "url": "https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/eggplant/",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-26"
+      }
+    ],
+    "claims": [
+      {
+        "source": "ncsu-sm",
+        "object": "zones.min",
+        "value": "9a",
+        "evidence": "Listed zones 9a to 12b"
+      },
+      {
+        "source": "ncsu-sm",
+        "object": "zones.max",
+        "value": "12b",
+        "evidence": "Listed zones 9a to 12b"
+      },
+      {
+        "source": "ncsu-sm",
+        "object": "toxicity.people.status",
+        "value": "reported",
+        "evidence": "High-severity poison: leaves, flowers, stems and roots; solanine"
+      },
+      {
+        "source": "ifas-egg",
+        "object": "toxicity.people.status",
+        "value": "reported",
+        "evidence": "Like other Solanaceae, its leaves and flowers are poisonous"
+      },
+      {
+        "source": "ncsu-sm",
+        "object": "toxicity.pets.status",
+        "value": "reported",
+        "evidence": "Problem for cats, dogs and horses"
+      }
+    ]
+  }
+}

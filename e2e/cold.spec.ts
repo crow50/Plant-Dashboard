@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { hourly } from './setup';
 
 // Issue #80: a cold night puts Plants at risk on Today; Got it hides that night.
 function iso(offset: number) {
@@ -11,11 +12,11 @@ test('a cold night warns about a Plant with a cold limit, and Got it hides it', 
     route.fulfill({
       headers: { 'access-control-allow-origin': '*' },
       json: {
+        hourly: hourly(n => (n === 0 ? 20 : undefined)),
         daily: {
           time: [0, 1, 2].map(iso),
           precipitation_sum: [0, 0, 0],
           precipitation_probability_max: [0, 0, 0],
-          temperature_2m_min: [20, 60, 60],
         },
       },
     }),

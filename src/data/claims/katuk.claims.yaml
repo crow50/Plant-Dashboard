@@ -1,0 +1,19 @@
+# Claims behind the katuk guide (issue #106), recorded 2026-12-26 from the fact-check batch 4.
+# Only values a source was read for are recorded. `quote` stays empty.
+guide: katuk
+region: { state: FL, zone: 9b }
+
+sources:
+  - id: lancet96
+    name: "Outbreak of bronchiolitis obliterans associated with consumption of Sauropus androgynus in Taiwan (The Lancet, 1996)"
+    url: https://doi.org/10.1016/s0140-6736(96)00450-3
+    publisher: Peer-reviewed
+    tier: region-extension
+    region: { state: INT }
+    accessed: 2026-12-26
+
+objects:
+  - { id: toxicity.people.status, kind: category, path: toxicity.people.status }
+
+claims:
+  - { source: lancet96, object: toxicity.people.status, value: reported, evidence: "Title: outbreak of bronchiolitis obliterans associated with consumption of Sauropus androgynus in Taiwan (abstract not available through Crossref)" }

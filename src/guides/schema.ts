@@ -7,6 +7,8 @@ import {
   EMPHASES,
   FEEDER_CLASSES,
   LAYERS,
+  PLANTING_METHODS,
+  SUBSTRATES,
   LIFECYCLES,
   STAGES,
   TASK_KINDS,
@@ -35,10 +37,13 @@ const zoneRange = z
   .strictObject({ min: zone, max: zone })
   .refine(...ordered<{ min: string; max: string }>(zoneRank));
 
+/** One seasonal window, or two or more (issue #213): lion's mane fruits in spring and again in fall. */
+const seasonWindows = z.union([monthRange, z.array(monthRange).min(2)]);
+
 const recurrence = z
   .strictObject({
     everyDays: count,
-    window: monthRange.optional(),
+    window: seasonWindows.optional(),
     /** Days between Tasks per Stage. A Stage it leaves out uses `everyDays`. */
     byStage: z.partialRecord(z.enum(STAGES), count).optional(),
     /** Stages with no Task of this kind, such as no feeding while dormant. Water is never paused. */
@@ -70,10 +75,26 @@ const harvest = z.strictObject({
   regrowthAdvice: text.optional(),
 });
 
+/** Evidence for a neighbour (#106 trust tiers): documented = two independent high-tier sources; weak = one source,
+ * or only lower-tier sources (books, seed companies, blogs), shown with a flag; folk = garden lore. */
+const evidence = z.enum(['documented', 'folk', 'weak']);
+/** Weight from the trust tiers, 0 to 1 (high 1.0, middle 0.5, low 0.3), when the record has it. */
+const weight = z.number().min(0).max(1);
 const neighbour = z.strictObject({
   guideId: text,
   reason: text,
-  evidence: z.enum(['documented', 'folk']),
+  evidence,
+  weight: weight.optional(),
+  sources: z.array(text).min(1).optional(),
+});
+/** A good or bad neighbour that has no Plant Guide, recorded by name (issue #82). */
+const otherNeighbour = z.strictObject({
+  name: text,
+  role: z.enum(['good', 'bad']),
+  reason: text,
+  evidence,
+  weight: weight.optional(),
+  sources: z.array(text).min(1).optional(),
 });
 
 /** A guide records what is reported, and never that a plant is safe (issue #128). */
@@ -116,11 +137,15 @@ export const guideContent = z.strictObject({
   minTempF: z.number().optional(),
   plantingWindows: z
     .array(
-      z.strictObject({
-        zones: zoneRange,
-        method: z.enum(['seed', 'transplant', 'cutting', 'division', 'offset']),
-        months: monthRange,
-      }),
+      z
+        .strictObject({
+          zones: zoneRange,
+          method: z.enum(PLANTING_METHODS),
+          /** What it is inoculated into: required for the inoculate method and only for it (issue #212). */
+          substrate: z.enum(SUBSTRATES).optional(),
+          months: monthRange,
+        })
+        .refine((w) => (w.method === 'inoculate') === (w.substrate !== undefined), 'inoculate needs a substrate, and only inoculate has one'),
     )
     .optional(),
   /** The Tasks a new Plant starts with. A kind with no entry has no Task. */
@@ -132,6 +157,8 @@ export const guideContent = z.strictObject({
   harvest: harvest.optional(),
   companions: z.array(neighbour).optional(),
   badNeighbours: z.array(neighbour).optional(),
+  /** Good or bad neighbours that have no Plant Guide, by name. */
+  otherNeighbours: z.array(otherNeighbour).optional(),
   /** Neighbours that have no Plant Guide. */
   neighbourNote: text.optional(),
   risks: z.array(z.strictObject({ issueId: text, note: text.optional() })).optional(),
@@ -155,6 +182,10 @@ export const builtInGuide = guideContent.extend({
         url: z.url().optional(),
         accessed: date.optional(),
         note: text.optional(),
+        /** Trust tier (#106): high = extension or peer-reviewed; middle = books, seed companies; low = blogs. */
+        tier: z.enum(['high', 'middle', 'low']).optional(),
+        /** Set when this source restates another (a copy): the name of the original. Counts once (PROV wasDerivedFrom). */
+        derivedFrom: text.optional(),
       }),
     )
     .min(1),

@@ -1,0 +1,121 @@
+# Galangal (Alpinia galanga), tuned to Florida 9b.
+# Category: Roots
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Galangal
+lifecycle: perennial
+layer: root
+uses: [spice, herb]
+description: >-
+  Tall aromatic ginger relative essential in Thai and Southeast Asian broths, yielding citrusy-peppery rhizomes.
+careNotes: >-
+  Plant rhizomes in spring in partial shade and rich, moist, well-drained soil. Keep heavily mulched through Zone 9b winters.
+advisory: >-
+  Top growth freezes back in hard snaps; protect rhizome crown with deep mulch.
+
+sun: partial-shade
+soilPh: { min: 6.0, max: 6.5 }
+spacing: 18 # inches
+zones: { min: 9a, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: division
+    months: { from: 2, to: 4 }
+
+tasks:
+  water: { everyDays: 4 }
+  feed: { everyDays: 30 }
+  harvest: { everyDays: 30 }
+  inspect: { everyDays: 30 }
+
+risks:
+  - issueId: nematodes
+  - issueId: root-rot
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Ask IFAS IN1378, Asian Vegetables Nematodes
+    url: https://ask.ifas.ufl.edu/publication/IN1378
+    accessed: 2026-12-26
+    note: documents Alpinia galanga among Florida Asian root crops
+  - name: "UF/IFAS, Ginger, Galangal, and Turmeric Production in Florida (EP638)"
+    url: https://edis.ifas.ufl.edu/publication/EP638/pdf
+    accessed: 2026-12-26
+    note: "25 to 40 percent shade in summer; 1.5 ft spacing along rows; too much shade limits rhizomes"
+  - name: "MorningChores (blog), Growing galangal: companion planting list"
+    url: https://morningchores.com/growing-galangal/
+    accessed: 2026-12-26
+    tier: low
+    note: "blog; plant with lemongrass, ginger, mint, cilantro, sweet woodruff; do not plant with tomatoes, eggplant, peppers, cucumber; read 2026-12-26"
+  - name: "Gardener's Path (blog), How to plant and grow galangal"
+    url: https://gardenerspath.com/plants/herbs/grow-galangal/
+    accessed: 2026-12-26
+    tier: low
+    note: "blog; companions cilantro, ginger, lemongrass, mint, red clover, sweet woodruff; avoid eggplant, melons, peppers, tomatoes; read 2026-12-26"
+
+companions:
+  - guideId: lemongrass
+    reason: "Two gardening blogs list lemongrass as a good companion for galangal. Blogs only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["MorningChores (blog), Growing galangal: companion planting list", "Gardener's Path (blog), How to plant and grow galangal"]
+  - guideId: ginger
+    reason: "Two gardening blogs (and a third, Seedy Farm, for ginger and turmeric) list ginger as a good companion for galangal: same family, same needs. Blogs only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["MorningChores (blog), Growing galangal: companion planting list", "Gardener's Path (blog), How to plant and grow galangal"]
+  - guideId: spearmint
+    reason: "Two gardening blogs list mint as a good companion for galangal. Blogs only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["MorningChores (blog), Growing galangal: companion planting list", "Gardener's Path (blog), How to plant and grow galangal"]
+badNeighbours:
+  - guideId: heat-set-tomato
+    reason: "Two gardening blogs say not to plant galangal with tomatoes. Blogs only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["MorningChores (blog), Growing galangal: companion planting list", "Gardener's Path (blog), How to plant and grow galangal"]
+  - guideId: eggplant
+    reason: "Two gardening blogs say not to plant galangal with eggplant. Blogs only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["MorningChores (blog), Growing galangal: companion planting list", "Gardener's Path (blog), How to plant and grow galangal"]
+  - guideId: sweet-pepper
+    reason: "Two gardening blogs say not to plant galangal with peppers. Blogs only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["MorningChores (blog), Growing galangal: companion planting list", "Gardener's Path (blog), How to plant and grow galangal"]
+  - guideId: datil-pepper
+    reason: "Two gardening blogs say not to plant galangal with peppers. Blogs only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["MorningChores (blog), Growing galangal: companion planting list", "Gardener's Path (blog), How to plant and grow galangal"]
+otherNeighbours:
+  - name: "cilantro"
+    role: good
+    reason: "Two gardening blogs list cilantro as a good companion for galangal. Blogs only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["MorningChores (blog), Growing galangal: companion planting list", "Gardener's Path (blog), How to plant and grow galangal"]
+  - name: "cucumber"
+    role: bad
+    reason: "MorningChores says not to plant galangal with cucumber. One blog, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["MorningChores (blog), Growing galangal: companion planting list"]
+  - name: "melon"
+    role: bad
+    reason: "Gardener's Path says not to plant galangal with melons. One blog, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Gardener's Path (blog), How to plant and grow galangal"]
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 3
+revisedOn: 2026-12-26

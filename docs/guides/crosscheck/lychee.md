@@ -19,6 +19,8 @@ CTAHR F&N-2 (1999), UC Cooperative Extension Ventura County (UC). Florida source
 | Prune right after harvest, keep 10 to 15 ft, keep low limbs | MG051, GS (10 to 25 ft) | none | Same |
 | Harvest May to July, cut the stem behind the cluster | MG051, GS | none | Same |
 | Risks: erinose mite, anthracnose, scale, mushroom root rot, nematodes | MG051, GS | none | Same |
+| Toxicity: people | Spencer et al. 2015: heavy eating of the unripe fruit by undernourished children probably has the potential to cause toxic low blood sugar (a proposed cause, by analogy with ackee; the letter itself says the link to the outbreaks is unconfirmed) | none | reported, with the caveat |
+| Toxicity: pets | ASPCA has no lychee entry (the whole L list was read Dec 26); NC State has no lychee page | none | none-found |
 
 Shaky points: 9b is outside UF's range; the chill-hour figure is California's; the weekly
 watering for young trees and the feed window are my reading of "regularly" and "every 8 weeks".

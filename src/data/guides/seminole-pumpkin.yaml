@@ -83,10 +83,97 @@ sources:
     url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/butternut-squash
     accessed: 2026-12-24
     note: Cucurbita maxima cv butternut dogs, cats and horses coverage (no toxicity reported)
+  - name: "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"
+    url: https://mail.growables.org/informationVeg/documents/CompanionGuideUF.pdf
+    accessed: 2026-12-26
+    tier: high
+    derivedFrom: "Texas Agricultural Extension Service, herb companion chart (data courtesy, as credited in the UF/IFAS Manatee chart; not read at source)"
+    note: "county extension charts; the herb chart is credited to the Texas Agricultural Extension Service, so herb rows are a copy and count once with it"
+  - name: "University of Minnesota Extension, Companion planting in home gardens"
+    url: https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/companion-planting-in-home-gardens
+    accessed: 2026-12-26
+    tier: high
+    note: "review of companion practices backed by research; read 2026-12-26"
+  - name: "Lopez and Liburd 2023, Effects of intercropping marigold, cowpea and an insecticidal soap on whiteflies and aphids in organic squash (Journal of Applied Entomology)"
+    url: https://doi.org/10.1111/jen.13141
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed, Florida; abstract read via Crossref"
+  - name: "Cavanagh, Adler and Hazzard 2010, Buttercup squash provides a marketable alternative to Blue Hubbard as a trap crop for control of striped cucumber beetles (Environmental Entomology)"
+    url: https://doi.org/10.1603/en10056
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed; squash perimeter trap crops for striped cucumber beetle"
+  - name: "ECHO, Seminole pumpkin plant sheet (pass 1; interplanted with avocado and grapefruit)"
+    url: https://www.echocommunity.org/
+    accessed: 2026-12-26
+    tier: middle
+    note: "non-profit plant sheet, not extension; read in pass 1, page not fetched again"
+  - name: "UF/IFAS Jefferson County, article with a photo caption of okra intercropped with pumpkin (seen in search results in pass 1)"
+    accessed: 2026-12-26
+    tier: high
+    note: "a photo caption with no data"
+  - name: "Virginia Cooperative Extension, Companion Planting in Gardening, SPES-620P (2026-01-08)"
+    url: https://pubs.ext.vt.edu/SPES/spes-620.html
+    accessed: 2026-12-26
+    tier: high
+    note: "examples: pepper with basil and zinnia, dill with pepper, kale with zinnia, eggplant with celery; collards as a trap crop; read 2026-12-26"
+
+companions:
+  - guideId: nasturtium
+    reason: "UF/IFAS Manatee herb chart and UMN Extension: nasturtium helps cucurbits and cuts squash bug and cucumber beetle damage (UMN cites research). Seminole pumpkin is a squash; none of the sources names it. Two extension sources."
+    evidence: documented
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)", "University of Minnesota Extension, Companion planting in home gardens"]
+  - guideId: cowpea
+    reason: "Lopez and Liburd 2023 (Florida zucchini): cowpea gave marginally higher yield but drew the highest aphid densities; mixed with marigold it is recommended. SARE project: squash gave 27% more fruit with cowpea. Mixed, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Lopez and Liburd 2023, Effects of intercropping marigold, cowpea and an insecticidal soap on whiteflies and aphids in organic squash (Journal of Applied Entomology)"]
+  - guideId: borage
+    reason: "UF/IFAS Manatee herb chart (derived from Texas AgriLife): squash is a good companion for borage. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - guideId: okra
+    reason: "A UF/IFAS Jefferson County article shows okra intercropped with pumpkin in a photo caption, with no data (pass 1, seen in a search result). A caption, not a trial, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Jefferson County, article with a photo caption of okra intercropped with pumpkin (seen in search results in pass 1)"]
+  - guideId: cold-hardy-avocado
+    reason: "ECHO (non-profit, not extension) says Seminole pumpkin is interplanted with avocado and grapefruit as a ground cover. One non-extension source, so weak."
+    evidence: weak
+    weight: 0.5
+    sources: ["ECHO, Seminole pumpkin plant sheet (pass 1; interplanted with avocado and grapefruit)"]
+otherNeighbours:
+  - name: "marigold"
+    role: good
+    reason: "Lopez and Liburd 2023 (Florida zucchini): squash intercropped with marigold gave the highest marketable yields. UMN Extension: an Iowa study found marigold and nasturtium cut squash bug and cucumber beetle damage. Two high-tier sources; the squash was zucchini, not Seminole pumpkin."
+    evidence: documented
+    weight: 1
+    sources: ["Lopez and Liburd 2023, Effects of intercropping marigold, cowpea and an insecticidal soap on whiteflies and aphids in organic squash (Journal of Applied Entomology)", "University of Minnesota Extension, Companion planting in home gardens"]
+  - name: "sweet alyssum"
+    role: good
+    reason: "UMN Extension: in a Florida study African marigold and sweet alyssum planted with squash raised natural enemies of aphids and slightly raised yield. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["University of Minnesota Extension, Companion planting in home gardens"]
+  - name: "blue hubbard squash"
+    role: good
+    reason: "UMN Extension and Virginia Cooperative Extension: blue hubbard squash is a trap crop that draws cucumber beetles, squash bugs and vine borers away from other cucurbits; Cavanagh et al. 2010 tested squash perimeter trap crops against striped cucumber beetle. It must then be treated or removed. Several high-tier sources."
+    evidence: documented
+    weight: 1
+    sources: ["University of Minnesota Extension, Companion planting in home gardens", "Cavanagh, Adler and Hazzard 2010, Buttercup squash provides a marketable alternative to Blue Hubbard as a trap crop for control of striped cucumber beetles (Environmental Entomology)"]
+  - name: "grapefruit"
+    role: good
+    reason: "ECHO (non-profit, not extension) says Seminole pumpkin is interplanted with avocado and grapefruit as a ground cover. One non-extension source, so weak."
+    evidence: weak
+    weight: 0.5
+    sources: ["ECHO, Seminole pumpkin plant sheet (pass 1; interplanted with avocado and grapefruit)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
-revisedOn: 2026-12-24
+revision: 2
+revisedOn: 2026-12-26

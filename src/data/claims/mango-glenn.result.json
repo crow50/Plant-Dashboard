@@ -1,0 +1,119 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "ifas-mango",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 1
+    },
+    {
+      "id": "ifas-sarasota",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 1
+    }
+  ],
+  "objects": [
+    {
+      "id": "zones.min",
+      "kind": "category",
+      "guideValue": "10a",
+      "merged": [],
+      "pick": "10a",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ifas-mango",
+          "value": "10a",
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "spacing",
+      "kind": "number",
+      "unit": "inches",
+      "guideValue": 240,
+      "merged": [],
+      "pick": 315,
+      "support": 1,
+      "spread": 30,
+      "voters": [
+        {
+          "source": "ifas-mango",
+          "value": 300,
+          "weight": 1,
+          "agrees": true
+        },
+        {
+          "source": "ifas-sarasota",
+          "value": 330,
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "differs-from-guide"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "ifas-mango",
+        "name": "UF/IFAS Gardening Solutions, Mango",
+        "url": "https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/mango/",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-26"
+      },
+      {
+        "id": "ifas-sarasota",
+        "name": "UF/IFAS Extension Sarasota County, Summer Mango Mania (2025)",
+        "url": "https://blogs.ifas.ufl.edu/sarasotaco/2025/06/26/suncoast-grown-and-gathered-summer-mango-mania/",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-26"
+      }
+    ],
+    "claims": [
+      {
+        "source": "ifas-mango",
+        "object": "zones.min",
+        "value": "10a",
+        "evidence": "Grows in USDA Hardiness Zones 10A through 11"
+      },
+      {
+        "source": "ifas-mango",
+        "object": "spacing",
+        "value": 300,
+        "evidence": "Leave 20 to 30 feet between the tree and buildings, power lines or other trees; midpoint recorded"
+      },
+      {
+        "source": "ifas-sarasota",
+        "object": "spacing",
+        "value": 330,
+        "evidence": "Standard mangos need about 25 to 30 feet of space; midpoint recorded"
+      }
+    ]
+  }
+}

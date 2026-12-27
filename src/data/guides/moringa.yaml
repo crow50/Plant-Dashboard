@@ -1,0 +1,106 @@
+# Moringa (Moringa oleifera), tuned to Florida 9b.
+# Category: Fruit trees
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Moringa
+lifecycle: perennial
+layer: understory
+uses: [vegetable, biomass]
+description: >-
+  Fast-growing deciduous tropical tree/shrub with feathery foliage, nutrient-dense edible leaves, young pods (drumsticks), and flowers.
+careNotes: >-
+  Plant in full sun in very well-drained sandy soil. Drought-tolerant once established; coppice heavily to keep leaves within picking reach.
+advisory: >-
+  Zone 9b freezes kill top growth to the ground; usually resprouts from established roots in spring. Avoid soggy winter soil.
+
+sun: full-sun
+soilPh: { min: 6.0, max: 7.0 }
+spacing: 120 # inches
+zones: { min: 9a, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: seed
+    months: { from: 3, to: 5 }
+  - zones: { min: 9a, max: 9b }
+    method: transplant
+    months: { from: 3, to: 5 }
+
+tasks:
+  water: { everyDays: 14 }
+  feed: { everyDays: 90 }
+  harvest: { everyDays: 14 }
+  inspect: { everyDays: 30 }
+
+risks:
+  - issueId: root-rot
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Extension Miami-Dade, Fruit Trees
+    url: https://sfyl.ifas.ufl.edu/miami-dade/landscapes--gardening/fruit-trees/
+    accessed: 2026-12-26
+    note: fast feathery tree, wind-tolerant, well-drained soil
+  - name: "Search results: moringa intercropping trials (South Africa legume trial with okra and kale; Nigeria maize and sweet potato; Zimbabwe rape; groundnut aflatoxin; allelopathy test on broad bean and maize)"
+    url: https://ajol.info/index.php/naj/article/view/125611/115147
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed and thesis items seen only as search-result summaries; the full texts were not read"
+
+companions:
+  - guideId: sweet-potato
+    reason: "A Nigerian trial (seen in search results): moringa with sweet potato gave the highest growth and yield of both crops. One study, not read, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Search results: moringa intercropping trials (South Africa legume trial with okra and kale; Nigeria maize and sweet potato; Zimbabwe rape; groundnut aflatoxin; allelopathy test on broad bean and maize)"]
+badNeighbours:
+  - guideId: cowpea
+    reason: "A South African trial (seen in search results): legumes grown under moringa rows (cowpea, jack bean, lablab, pigeon pea) cut moringa leaf yield in the final season. Prune moringa to reduce competition. One study, not read, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Search results: moringa intercropping trials (South Africa legume trial with okra and kale; Nigeria maize and sweet potato; Zimbabwe rape; groundnut aflatoxin; allelopathy test on broad bean and maize)"]
+  - guideId: pigeon-pea
+    reason: "A South African trial (seen in search results): legumes grown under moringa rows (including pigeon pea) cut moringa leaf yield in the final season. One study, not read, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Search results: moringa intercropping trials (South Africa legume trial with okra and kale; Nigeria maize and sweet potato; Zimbabwe rape; groundnut aflatoxin; allelopathy test on broad bean and maize)"]
+otherNeighbours:
+  - name: "maize"
+    role: good
+    reason: "A Nigerian trial found moringa with maize gave high growth and yield; an allelopathy test found moringa leaf extract hurt maize germination, so the intercrop is not recommended. Conflicting, seen in search results, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Search results: moringa intercropping trials (South Africa legume trial with okra and kale; Nigeria maize and sweet potato; Zimbabwe rape; groundnut aflatoxin; allelopathy test on broad bean and maize)"]
+  - name: "maize"
+    role: bad
+    reason: "An allelopathy test (seen in search results): moringa leaf extract affected germination and growth of maize and broad bean; the authors do not recommend those intercrops. A Nigerian trial found moringa with maize did well. Conflicting, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Search results: moringa intercropping trials (South Africa legume trial with okra and kale; Nigeria maize and sweet potato; Zimbabwe rape; groundnut aflatoxin; allelopathy test on broad bean and maize)"]
+  - name: "broad bean"
+    role: bad
+    reason: "An allelopathy test (seen in search results): moringa leaf extract affected broad bean germination and growth; not recommended as an intercrop. One study, not read, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Search results: moringa intercropping trials (South Africa legume trial with okra and kale; Nigeria maize and sweet potato; Zimbabwe rape; groundnut aflatoxin; allelopathy test on broad bean and maize)"]
+  - name: "groundnut"
+    role: good
+    reason: "A groundnut study (seen in search results): moringa intercropping cut fungal colonisation and aflatoxin more than root extract did; the effect varied by groundnut variety. Not read, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Search results: moringa intercropping trials (South Africa legume trial with okra and kale; Nigeria maize and sweet potato; Zimbabwe rape; groundnut aflatoxin; allelopathy test on broad bean and maize)"]
+  - name: "rape"
+    role: good
+    reason: "A Zimbabwe thesis (seen in search results): pruned, low moringa raised rape dry weight 7.3 percent in the mixture. Not read, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Search results: moringa intercropping trials (South Africa legume trial with okra and kale; Nigeria maize and sweet potato; Zimbabwe rape; groundnut aflatoxin; allelopathy test on broad bean and maize)"]
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 2
+revisedOn: 2026-12-26

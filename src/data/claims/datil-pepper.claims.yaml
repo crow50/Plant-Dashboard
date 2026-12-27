@@ -1,0 +1,32 @@
+# Claims behind the datil-pepper guide (issue #106), recorded 2026-12-26 from the fact-check batch 2.
+# Only values a source was read for are recorded. `quote` stays empty.
+guide: datil-pepper
+region: { state: FL, zone: 9b }
+
+sources:
+  - id: ncsu-cc
+    name: "NC State Extension Gardener Plant Toolbox, Capsicum chinense"
+    url: https://plants.ces.ncsu.edu/plants/capsicum-chinense/
+    publisher: NC State Extension
+    tier: other-extension
+    region: { state: NC }
+    accessed: 2026-12-26
+  - id: ifas-datil
+    name: "UF/IFAS Gardening Solutions, Datil Peppers"
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/datil-peppers/
+    publisher: UF/IFAS Extension
+    tier: region-extension
+    region: { state: FL }
+    accessed: 2026-12-26
+
+objects:
+  - { id: zones.min, kind: category, path: zones.min }
+  - { id: zones.max, kind: category, path: zones.max }
+  - { id: spacing, kind: number, unit: inches, path: spacing }
+  - { id: toxicity.pets.status, kind: category, path: toxicity.pets.status }
+
+claims:
+  - { source: ncsu-cc, object: zones.min, value: 10a, evidence: "Listed zones 10a to 11b (perennial range)" }
+  - { source: ncsu-cc, object: zones.max, value: 11b, evidence: "Listed zones 10a to 11b" }
+  - { source: ncsu-cc, object: spacing, value: 24, evidence: "Planting space 12 in to 3 ft; midpoint recorded" }
+  - { source: ifas-datil, object: toxicity.pets.status, value: reported, evidence: "Keep hot pepper plants away from areas easily reached by children and pets" }

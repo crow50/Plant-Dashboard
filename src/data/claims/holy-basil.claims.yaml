@@ -1,0 +1,27 @@
+# Claims behind the holy-basil guide (issue #106), recorded 2026-12-27 from the fact-check batch 7.
+# Only values a source was read for are recorded. `quote` stays empty.
+guide: holy-basil
+region: { state: FL, zone: 9b }
+
+sources:
+  - id: fhi-no
+    name: "Norwegian Institute of Public Health, Risk assessment of holy basil (Ocimum tenuiflorum), 2023"
+    url: https://www.fhi.no/contentassets/f08343d5155e413284f5c31a6b415b51/fhi-report-holy-basil-271123.pdf
+    publisher: Norwegian Institute of Public Health
+    tier: garden-or-database
+    region: { state: INT }
+    accessed: 2026-12-27
+  - id: msd-manual
+    name: "MSD Manual, Holy Basil (last updated July 2025)"
+    url: https://www.msdmanuals.com/home/special-subjects/dietary-supplements-and-vitamins/holy-basil
+    publisher: MSD Manuals (reference book)
+    tier: nursery-or-grower
+    region: { state: INT }
+    accessed: 2026-12-27
+
+objects:
+  - { id: toxicity.people.status, kind: category, path: toxicity.people.status }
+
+claims:
+  - { source: fhi-no, object: toxicity.people.status, value: reported, evidence: "Reproductive toxicity the most critical adverse effect of holy basil teas and supplements; precaution for pregnant women and people wanting to become parents; avoid during lactation and for children" }
+  - { source: msd-manual, object: toxicity.people.status, value: reported, evidence: "Probably safe for most people up to 8 weeks by mouth; might not be safe when pregnant or trying to become pregnant" }

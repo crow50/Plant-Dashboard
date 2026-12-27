@@ -1,0 +1,76 @@
+# Winged bean (Psophocarpus tetragonolobus), tuned to Florida 9b.
+# Category: Vines
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Winged bean
+lifecycle: annual
+layer: vine
+uses: [vegetable, nitrogen-fixer]
+description: >-
+  Tropical nitrogen-fixing climbing vine with four-winged edible pods, flowers, young leaves, and tubers.
+careNotes: >-
+  Plant in spring in full sun on a trellis; most varieties are short-day and bloom mainly in fall in Florida.
+advisory: >-
+  Hard Zone 9b freezes kill top vines; select day-neutral types if available.
+
+sun: full-sun
+soilPh: { min: 6.0, max: 6.8 }
+spacing: 24 # inches
+zones: { min: 9b, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: seed
+    months: { from: 3, to: 5 }
+
+tasks:
+  water: { everyDays: 4 }
+  feed: { everyDays: 60 }
+  harvest: { everyDays: 7 }
+  inspect: { everyDays: 21 }
+
+risks:
+  - issueId: nematodes
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Ask IFAS HS727/CV125, Legume Production
+    url: https://ask.ifas.ufl.edu/publication/CV125
+    accessed: 2026-12-26
+    note: short-day fall flowering vs day-neutral winged bean varieties
+  - name: "UF/IFAS Gardening Solutions, Winged Bean (read 2026-12-27)"
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/winged-bean/
+    accessed: 2026-12-27
+    note: "ideal for hardiness zones 8 to 12; in North and Central Florida plant in the fall; South Florida thrives when grown in winter; Psophocarpus tetragonolobus"
+  - name: "UF/IFAS, Chapter 11 Legume Production (HS727 / CV125; read 2026-12-27)"
+    url: https://ask.ifas.ufl.edu/publication/CV125/pdf
+    accessed: 2026-12-27
+    note: "table of cultivars: winged bean, goa bean listed as annual; winged beans require scarification before planting"
+  - name: "Review: Winged bean (Psophocarpus tetragonolobus) cropping systems (AGRIS record 65dfb9f563b8185d9cae4ff9; abstract seen in search results)"
+    url: https://agris.fao.org/search/en/records/65dfb9f563b8185d9cae4ff9
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed review 2020: Sri Lanka maize with winged bean gave 5 t per hectare of cobs and 27 t of fresh pods; a Kentucky silage trial gave 11 to 18 percent more biomass and 39 to 67 percent more nitrogen than maize alone"
+
+companions:
+  - guideId: heat-set-tomato
+    reason: "A Bogor trial (2019, pass 1; not read again): tomato planted between winged bean rows raised pods per plant. One study, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Review: Winged bean (Psophocarpus tetragonolobus) cropping systems (AGRIS record 65dfb9f563b8185d9cae4ff9; abstract seen in search results)"]
+otherNeighbours:
+  - name: "maize"
+    role: good
+    reason: "A 2020 review: Sri Lanka maize with winged bean gave 5 t per hectare of cobs and 27 t of pods; Kentucky silage maize with winged bean had more biomass and nitrogen. Earlier Kentucky trials found maize lowered winged bean yield. Mixed, seen in a search result, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Review: Winged bean (Psophocarpus tetragonolobus) cropping systems (AGRIS record 65dfb9f563b8185d9cae4ff9; abstract seen in search results)"]
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 3
+revisedOn: 2026-12-27

@@ -1,0 +1,9 @@
+# Claims behind the purple-passionfruit guide (issue #106), from docs/guides/crosscheck/purple-passionfruit.md.
+# Only what a source that was read says is recorded.
+guide: purple-passionfruit
+region: { state: FL, zone: 9b }
+sources:
+  ifas0: "UF/IFAS Ask IFAS HS1406, The Passion Fruit in Florida"
+  ifas1: "UF/IFAS Ask IFAS HS1467, The Emerging Passion Fruit Industry in Florida"
+claims:
+  zones.min: { ifas0: "9b", ifas1: "10a" }

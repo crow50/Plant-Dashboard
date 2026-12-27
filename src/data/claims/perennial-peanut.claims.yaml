@@ -1,0 +1,9 @@
+# Claims behind the perennial-peanut guide (issue #106), from docs/guides/crosscheck/perennial-peanut.md.
+# Only what a source that was read says is recorded.
+guide: perennial-peanut
+region: { state: FL, zone: 9b }
+sources:
+  blog0: "UF/IFAS Extension Gulf County, Perennial Peanut (2016)"
+claims:
+  soilPh.min: { blog0: 5.8 }
+  soilPh.max: { blog0: 7.0 }

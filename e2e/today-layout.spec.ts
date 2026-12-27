@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { hourly } from './setup';
 
 // Issues #179, #180: on a phone (384 x 693, the test phone), with the backup banner, a cold alert and a rain offer all showing, the
 // first Plant of the walk is on screen without scrolling. The rain offer stays above the walk (it is asked
@@ -16,11 +17,11 @@ test('the walk opens on a small screen with every banner showing', async ({ page
     route.fulfill({
       headers: { 'access-control-allow-origin': '*' },
       json: {
+        hourly: hourly(n => (n === 0 ? 20 : n === 1 ? 25 : undefined)),
         daily: {
           time: [-2, -1, 0, 1].map(iso),
           precipitation_sum: [0, 0.6, 0, 0.1],
           precipitation_probability_max: [0, 100, 10, 70],
-          temperature_2m_min: [60, 58, 20, 25],
         },
       },
     }),

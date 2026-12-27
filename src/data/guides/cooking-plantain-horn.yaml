@@ -1,0 +1,117 @@
+# Cooking plantain (horn type) (Musa × paradisiaca (Horn group)), tuned to Florida 9b.
+# Category: Variants
+# Facts from the sources below, in our own words. Only a person sets a review stamp (issue #57).
+name: Cooking plantain (horn type)
+lifecycle: perennial
+layer: canopy
+uses: [fruit, vegetable, biomass]
+description: >-
+  Starchy cooking banana variant (distinct from dessert bananas already in repo) prized for frying, boiling, and roasting (tostones/maduros).
+careNotes: >-
+  Plant in full sun, sheltered from wind, in rich organic soil with consistent water and heavy potassium/nitrogen feeding. Chop-and-drop spent pseudostems for mulch.
+advisory: >-
+  Frost kills top growth in Zone 9b; mulch rhizomes heavily to protect for spring resprouting.
+
+sun: full-sun
+soilPh: { min: 5.5, max: 6.5 }
+spacing: 120 # inches
+zones: { min: 9b, max: 11b }
+
+plantingWindows:
+  - zones: { min: 9a, max: 9b }
+    method: division
+    months: { from: 3, to: 5 }
+
+tasks:
+  water: { everyDays: 4 }
+  feed: { everyDays: 30 }
+  harvest: { everyDays: 30 }
+  inspect: { everyDays: 21 }
+
+risks:
+  - issueId: sigatoka
+  - issueId: banana-weevil
+  - issueId: nematodes
+
+toxicity:
+  people: { status: none-found }
+  pets: { status: none-found }
+
+sources:
+  - name: UF/IFAS Ask IFAS MG040, Banana Growing in the Florida Home Landscape
+    url: https://ask.ifas.ufl.edu/publication/MG040
+    accessed: 2026-12-26
+    note: general Florida banana/plantain culture
+  - name: "Seenivasan, Manoranjitham, Auxilia and Soorianathasundaram 2013, Management of nematodes in banana through bio-rationale approaches (Pest Management in Horticultural Ecosystems 19(1): 38)"
+    url: https://agris.fao.org/search/en/records/65dfe97a0f3e94b9e5dd8237
+    accessed: 2026-12-26
+    tier: high
+    note: "field trial in India; abstract read in the AGRIS record: marigold around the basin cut burrowing and spiral nematodes and raised bunch yield 18 to 25 percent"
+  - name: "Seenivasan 2017, Management of Radopholus similis and Helicotylenchus multicinctus in ratoon banana grown under high density planting systems (International Journal of Fruit Science 17)"
+    url: https://agris.fao.org/search/en/records/65deb66c63b8185d9ca9357a
+    accessed: 2026-12-26
+    tier: high
+    note: "field trial in India; abstract read in the AGRIS record: marigold grown around the basin and incorporated before flowering was among the better nematode treatments"
+  - name: "UF/IFAS, Cover Crop Benefits for South Florida Commercial Vegetable Producers (SL-242 / SS461)"
+    url: https://edis.ifas.ufl.edu/publication/SS461/pdf
+    accessed: 2026-12-26
+    tier: high
+    note: "attempts at intercropping cover crops in a tropical fruit grove were unsuccessful in south Florida; a figure shows Centrosema grown between banana plants in Peru"
+  - name: "CIRAD Fruits (Ayepe, Osun State, Nigeria) and Journal of Agronomy Research 2019 (Akure), plantain and cassava intercrop (read in search results, not in full)"
+    url: https://revues.cirad.fr/index.php/fruits/article/download/35684/35930/39435
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed; the full text could not be fetched; search-result summaries: plantain bunch yield fell 44 and 56 percent at 7,000 and 10,000 cassava per hectare, and was best at 5,000; sole plantain out-yielded intercropped plantain"
+  - name: "Blomme et al. 2020, Sensitivity and tolerance of different annual crops to different levels of banana shade and dry season weather (Frontiers in Sustainable Food Systems 4: 545926)"
+    url: https://doi.org/10.3389/fsufs.2020.545926
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed, open access; abstract read via Crossref: field trials in South Kivu, DR Congo"
+
+companions:
+  - guideId: cassava
+    reason: "Nigerian trials (read in search results): plantain with cassava at 5,000 plants per hectare gave the best return, but plantain bunch yield fell at higher cassava densities and cassava lost yield to shade. Mixed, and not read in full, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["CIRAD Fruits (Ayepe, Osun State, Nigeria) and Journal of Agronomy Research 2019 (Akure), plantain and cassava intercrop (read in search results, not in full)"]
+  - guideId: sweet-potato
+    reason: "DR Congo banana-shade trials: sweet potato grew well under moderate to dense banana (plantain is a banana). One trial, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Blomme et al. 2020, Sensitivity and tolerance of different annual crops to different levels of banana shade and dry season weather (Frontiers in Sustainable Food Systems 4: 545926)"]
+  - guideId: ginger
+    reason: "DR Congo banana-shade trials: ginger grew well under moderate to dense banana. One trial, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Blomme et al. 2020, Sensitivity and tolerance of different annual crops to different levels of banana shade and dry season weather (Frontiers in Sustainable Food Systems 4: 545926)"]
+  - guideId: eggplant
+    reason: "DR Congo banana-shade trials: eggplant did well in sparse banana with moderate shade. One trial, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Blomme et al. 2020, Sensitivity and tolerance of different annual crops to different levels of banana shade and dry season weather (Frontiers in Sustainable Food Systems 4: 545926)"]
+badNeighbours:
+  - guideId: cassava
+    reason: "DR Congo banana-shade trials: cassava showed limited tolerance of banana shade. The Nigerian plantain trials also found cassava lost yield to shade. Weak."
+    evidence: weak
+    weight: 1
+    sources: ["Blomme et al. 2020, Sensitivity and tolerance of different annual crops to different levels of banana shade and dry season weather (Frontiers in Sustainable Food Systems 4: 545926)"]
+otherNeighbours:
+  - name: "marigold"
+    role: good
+    reason: "Two Indian field trials (Seenivasan 2013 and 2017): marigold grown around the banana basin cut burrowing and spiral nematodes, and in 2013 raised bunch yield 18 to 25 percent over untreated. Both on banana, not plantain specifically, same genus. Two high-tier sources, same author."
+    evidence: documented
+    weight: 1
+    sources: ["Seenivasan, Manoranjitham, Auxilia and Soorianathasundaram 2013, Management of nematodes in banana through bio-rationale approaches (Pest Management in Horticultural Ecosystems 19(1): 38)", "Seenivasan 2017, Management of Radopholus similis and Helicotylenchus multicinctus in ratoon banana grown under high density planting systems (International Journal of Fruit Science 17)"]
+  - name: "Centrosema"
+    role: good
+    reason: "UF/IFAS SS461 shows Centrosema grown between banana plants in Peru as a cover-crop example, and says intercropped cover crops were unsuccessful in a tropical fruit grove in south Florida. A figure caption, not a trial, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS, Cover Crop Benefits for South Florida Commercial Vegetable Producers (SL-242 / SS461)"]
+
+reviews:
+  core: null
+  feeding: null
+  companions: null
+revision: 3
+revisedOn: 2026-12-26
