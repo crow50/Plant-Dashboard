@@ -14,7 +14,7 @@ advisory: >-
 
 sun: full-sun
 spacing: 240 # inches
-zones: { min: 9b, max: 11b }
+zones: { min: 10a, max: 11b }
 
 plantingWindows:
   - zones: { min: 9a, max: 9b }
@@ -46,10 +46,14 @@ sources:
     url: https://blogs.ifas.ufl.edu/sarasotaco/2025/06/26/suncoast-grown-and-gathered-summer-mango-mania/
     accessed: 2026-12-26
     note: 15–20 ft size, May–Jun ripening, full sun, light feeding
+  - name: "UF/IFAS Gardening Solutions, Mango"
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/mango/
+    accessed: 2026-12-26
+    note: "zones 10A through 11; leave 20 to 30 ft from buildings, power lines and other trees"
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 2
 revisedOn: 2026-12-26

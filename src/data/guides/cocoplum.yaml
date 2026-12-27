@@ -37,10 +37,14 @@ sources:
     url: https://gardeningsolutions.ifas.ufl.edu/plants/trees-and-shrubs/shrubs/cocoplum/
     accessed: 2026-12-26
     note: zones 10a–12b (protected 9b), <32°F freeze limit, coastal vs inland ecotypes, spacing
+  - name: "UF/IFAS, Chrysobalanus icaco, cocoplum (EP553)"
+    url: https://edis.ifas.ufl.edu/publication/EP553
+    accessed: 2026-12-26
+    note: "human hazards: none; light, salt and wind tolerance; uses"
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 2
 revisedOn: 2026-12-26

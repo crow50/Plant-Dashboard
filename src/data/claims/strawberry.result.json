@@ -1,0 +1,139 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "s0",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 0
+    },
+    {
+      "id": "aspca2",
+      "tier": 0.7,
+      "regionFit": 0.4,
+      "prior": 0.28,
+      "reliability": 1,
+      "weight": 0.28,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "spacing",
+      "kind": "number",
+      "guideValue": 15,
+      "merged": [],
+      "pick": 15.5,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "s0",
+          "value": 15.5,
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "plantingWindows.0.months",
+      "kind": "months",
+      "guideValue": [
+        10
+      ],
+      "merged": [],
+      "pick": [
+        10
+      ],
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "s0",
+          "value": [
+            10
+          ],
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "toxicity.pets.status",
+      "kind": "category",
+      "guideValue": "none-found",
+      "merged": [],
+      "pick": "none-found",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "aspca2",
+          "value": "none-found",
+          "weight": 0.28,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "s0",
+        "name": "UF/IFAS GCREC, University of Florida Strawberry Cultivars",
+        "url": "https://gcrec.ifas.ufl.edu/static/docs/pdf/UF_Strawberry_Cultivars.pdf",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-24"
+      },
+      {
+        "id": "aspca2",
+        "name": "ASPCA Animal Poison Control, Strawberry",
+        "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/strawberry",
+        "publisher": "ASPCA",
+        "tier": "garden-or-database",
+        "region": {
+          "state": "US"
+        },
+        "accessed": "2026-12-24"
+      }
+    ],
+    "claims": [
+      {
+        "source": "s0",
+        "object": "spacing",
+        "value": 15.5,
+        "note": "in-row 15 to 16 in, 'Strawberry Festival'"
+      },
+      {
+        "source": "s0",
+        "object": "plantingWindows.0.months",
+        "value": [
+          10
+        ],
+        "note": "October 10 to 20, 'Strawberry Festival'"
+      },
+      {
+        "source": "aspca2",
+        "object": "toxicity.pets.status",
+        "value": "none-found"
+      }
+    ]
+  }
+}

@@ -99,10 +99,254 @@ sources:
     url: https://aggie-horticulture.tamu.edu/fruit-nut/wp-content/uploads/sites/6/2015/04/blackberries_2015.pdf
     accessed: 2026-12-24
     note: zones 7-9, pH 4.5-7.5, raised beds for drainage, biennial cane cycle, yield 5-10 lb/plant
+  - name: "Penn State Extension, Bramble disease: Verticillium wilt"
+    url: https://extension.psu.edu/bramble-disease-verticillium-wilt
+    accessed: 2026-12-26
+    tier: high
+    note: "avoid land recently planted with tomatoes, potatoes, eggplants, peppers, strawberries, raspberries or stone fruits"
+  - name: "UConn IPM, Root diseases of brambles"
+    url: https://ipm.cahnr.uconn.edu/root-diseases-of-brambles
+    accessed: 2026-12-26
+    tier: high
+    note: "Verticillium wilt hosts include tomato, eggplant, pepper, squash, stone fruits, blueberry and strawberry"
+  - name: "University of Arizona Extension, Brambles (PDF)"
+    url: https://extension.arizona.edu/sites/extension.arizona.edu/files/attachment/Brambles.pdf
+    accessed: 2026-12-26
+    tier: high
+    note: "written for raspberries: avoid sites where strawberries, tomatoes, peppers, eggplant, potatoes or cucurbits grew in the past four years; do not plant raspberries next to blackberries (virus)"
+  - name: "Epic Gardening (blog), 19 Companion Plants to Grow With Blackberries"
+    url: https://www.epicgardening.com/blackberry-companion-plants/
+    accessed: 2026-12-26
+    tier: low
+    note: "blog list, read 2026-12-26"
+  - name: "Epic Gardening (blog), 13 Plants to Avoid Planting Near Blackberries"
+    url: https://www.epicgardening.com/avoid-planting-with-blackberries/
+    accessed: 2026-12-26
+    tier: low
+    note: "blog list, read 2026-12-26"
+
+companions:
+  - guideId: anna-apple
+    reason: "Gardening blog (Epic Gardening): apple trees give dappled shade and leaf mulch. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Epic Gardening (blog), 19 Companion Plants to Grow With Blackberries"]
+  - guideId: muscadine-grape
+    reason: "Gardening blog (Epic Gardening): grapes share growing conditions (the same blog lists grapes as one to avoid in another article). Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Epic Gardening (blog), 19 Companion Plants to Grow With Blackberries"]
+  - guideId: spearmint
+    reason: "Gardening blog (Epic Gardening): mint is listed as a good companion; no reason checked. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Epic Gardening (blog), 19 Companion Plants to Grow With Blackberries"]
+  - guideId: lemon-balm
+    reason: "Gardening blog (Epic Gardening): lemon balm is listed as a good companion; no reason checked. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Epic Gardening (blog), 19 Companion Plants to Grow With Blackberries"]
+  - guideId: spotted-beebalm
+    reason: "Gardening blog (Epic Gardening): bee balm is listed as a good companion; no reason checked. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Epic Gardening (blog), 19 Companion Plants to Grow With Blackberries"]
+  - guideId: borage
+    reason: "Gardening blog (Epic Gardening): borage is listed as a good companion; no reason checked. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Epic Gardening (blog), 19 Companion Plants to Grow With Blackberries"]
+  - guideId: garlic-chives
+    reason: "Gardening blog (Epic Gardening): chives are listed as a good companion; no reason checked. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Epic Gardening (blog), 19 Companion Plants to Grow With Blackberries"]
+  - guideId: common-thyme
+    reason: "Gardening blog (Epic Gardening): thyme is listed as a good companion; no reason checked. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Epic Gardening (blog), 19 Companion Plants to Grow With Blackberries"]
+  - guideId: softneck-garlic
+    reason: "Gardening blog (Epic Gardening): garlic is listed as a good companion; no reason checked. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Epic Gardening (blog), 19 Companion Plants to Grow With Blackberries"]
+  - guideId: blueberry
+    reason: "Gardening blog (Epic Gardening): blueberries are listed as a good companion; no reason checked (UConn lists blueberry as a Verticillium wilt host). Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Epic Gardening (blog), 19 Companion Plants to Grow With Blackberries"]
+  - guideId: strawberry
+    reason: "Gardening blog (Epic Gardening): strawberries are listed as a good companion by the blog, but Penn State and UConn warn against planting after strawberries because of Verticillium wilt. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Epic Gardening (blog), 19 Companion Plants to Grow With Blackberries"]
+badNeighbours:
+  - guideId: eggplant
+    reason: "Verticillium wilt: Penn State says avoid land recently planted with eggplants; UConn lists eggplants as hosts of the fungus. A rotation rule: do not plant brambles where this grew recently. Two extension sources."
+    evidence: documented
+    weight: 1
+    sources: ["Penn State Extension, Bramble disease: Verticillium wilt", "UConn IPM, Root diseases of brambles"]
+  - guideId: heat-set-tomato
+    reason: "Verticillium wilt: Penn State says avoid land recently planted with tomatoes; UConn lists tomatoes as hosts of the fungus. A rotation rule: do not plant brambles where this grew recently. Two extension sources."
+    evidence: documented
+    weight: 1
+    sources: ["Penn State Extension, Bramble disease: Verticillium wilt", "UConn IPM, Root diseases of brambles"]
+  - guideId: sweet-pepper
+    reason: "Verticillium wilt: Penn State says avoid land recently planted with peppers; UConn lists peppers as hosts of the fungus. A rotation rule: do not plant brambles where this grew recently. Two extension sources."
+    evidence: documented
+    weight: 1
+    sources: ["Penn State Extension, Bramble disease: Verticillium wilt", "UConn IPM, Root diseases of brambles"]
+  - guideId: datil-pepper
+    reason: "Verticillium wilt: Penn State says avoid land recently planted with peppers; UConn lists peppers as hosts of the fungus. A rotation rule: do not plant brambles where this grew recently. Two extension sources."
+    evidence: documented
+    weight: 1
+    sources: ["Penn State Extension, Bramble disease: Verticillium wilt", "UConn IPM, Root diseases of brambles"]
+  - guideId: strawberry
+    reason: "Verticillium wilt: Penn State says avoid land recently planted with strawberries; UConn lists strawberries as hosts of the fungus. A rotation rule: do not plant brambles where this grew recently. Three extension sources (Arizona names strawberries for raspberries)."
+    evidence: documented
+    weight: 1
+    sources: ["Penn State Extension, Bramble disease: Verticillium wilt", "UConn IPM, Root diseases of brambles", "University of Arizona Extension, Brambles (PDF)"]
+  - guideId: low-chill-peach
+    reason: "Verticillium wilt: Penn State says avoid land recently planted with stone fruits; UConn lists stone fruits as hosts of the fungus. A rotation rule: do not plant brambles where this grew recently. Two extension sources."
+    evidence: documented
+    weight: 1
+    sources: ["Penn State Extension, Bramble disease: Verticillium wilt", "UConn IPM, Root diseases of brambles"]
+  - guideId: chickasaw-plum
+    reason: "Verticillium wilt: Penn State says avoid land recently planted with stone fruits; UConn lists stone fruits as hosts of the fungus. A rotation rule: do not plant brambles where this grew recently. Two extension sources."
+    evidence: documented
+    weight: 1
+    sources: ["Penn State Extension, Bramble disease: Verticillium wilt", "UConn IPM, Root diseases of brambles"]
+  - guideId: gulf-plum
+    reason: "Verticillium wilt: Penn State says avoid land recently planted with stone fruits; UConn lists stone fruits as hosts of the fungus. A rotation rule: do not plant brambles where this grew recently. Two extension sources."
+    evidence: documented
+    weight: 1
+    sources: ["Penn State Extension, Bramble disease: Verticillium wilt", "UConn IPM, Root diseases of brambles"]
+  - guideId: seminole-pumpkin
+    reason: "UConn lists squash as a Verticillium wilt host, and Arizona (for raspberries) names cucurbits as a bad site history. One source on blackberry, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UConn IPM, Root diseases of brambles"]
+  - guideId: blueberry
+    reason: "UConn lists blueberry as a Verticillium wilt host. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UConn IPM, Root diseases of brambles"]
+  - guideId: rabbiteye-blueberry
+    reason: "UConn lists blueberry as a Verticillium wilt host. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UConn IPM, Root diseases of brambles"]
+  - guideId: cowpea
+    reason: "Gardening blog (Epic Gardening): cowpea is a vigorous spreader that can outcompete blackberries. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Epic Gardening (blog), 13 Plants to Avoid Planting Near Blackberries"]
+  - guideId: muscadine-grape
+    reason: "Gardening blog (Epic Gardening): grapevines outgrow and shade blackberries (the same blog lists grapes as a good companion in another article, so it contradicts itself). Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Epic Gardening (blog), 13 Plants to Avoid Planting Near Blackberries"]
+  - guideId: greek-oregano
+    reason: "Gardening blog (Epic Gardening): oregano spreads, can choke blackberries, and prefers slightly alkaline soil. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Epic Gardening (blog), 13 Plants to Avoid Planting Near Blackberries"]
+otherNeighbours:
+  - name: "potato"
+    role: bad
+    reason: "Penn State: avoid land recently planted with potatoes (Verticillium wilt); Arizona (for raspberries) says the same. Blog adds root competition and harvest damage to blackberry roots."
+    evidence: documented
+    weight: 1
+    sources: ["Penn State Extension, Bramble disease: Verticillium wilt", "University of Arizona Extension, Brambles (PDF)", "Epic Gardening (blog), 13 Plants to Avoid Planting Near Blackberries"]
+  - name: "raspberry"
+    role: bad
+    reason: "Penn State: avoid land recently planted with raspberries (Verticillium wilt); Arizona: do not plant raspberries next to blackberries (virus). Blog: shared pests and diseases. Two extension sources."
+    evidence: documented
+    weight: 1
+    sources: ["Penn State Extension, Bramble disease: Verticillium wilt", "University of Arizona Extension, Brambles (PDF)", "Epic Gardening (blog), 13 Plants to Avoid Planting Near Blackberries"]
+  - name: "artichoke"
+    role: bad
+    reason: "Gardening blog (Epic Gardening): a heavy feeder that crowds and shades blackberries. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Epic Gardening (blog), 13 Plants to Avoid Planting Near Blackberries"]
+  - name: "asparagus"
+    role: bad
+    reason: "Gardening blog (Epic Gardening): a heavy feeder that competes for nutrients and root space. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Epic Gardening (blog), 13 Plants to Avoid Planting Near Blackberries"]
+  - name: "canna lily"
+    role: bad
+    reason: "Gardening blog (Epic Gardening): spreading rhizomes crowd blackberries. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Epic Gardening (blog), 13 Plants to Avoid Planting Near Blackberries"]
+  - name: "carrot"
+    role: bad
+    reason: "Gardening blog (Epic Gardening): carrots need more fertiliser than blackberries, and blackberry roots swamp them. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Epic Gardening (blog), 13 Plants to Avoid Planting Near Blackberries"]
+  - name: "fennel"
+    role: bad
+    reason: "Gardening blog (Epic Gardening): fennel is allelopathic and may inhibit neighbours. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Epic Gardening (blog), 13 Plants to Avoid Planting Near Blackberries"]
+  - name: "hyssop"
+    role: good
+    reason: "Gardening blog (Epic Gardening): listed as a good companion; no reason checked. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Epic Gardening (blog), 19 Companion Plants to Grow With Blackberries"]
+  - name: "tansy"
+    role: good
+    reason: "Gardening blog (Epic Gardening): listed as a good companion; no reason checked. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Epic Gardening (blog), 19 Companion Plants to Grow With Blackberries"]
+  - name: "hazelnut"
+    role: good
+    reason: "Gardening blog (Epic Gardening): listed as a good companion; no reason checked. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Epic Gardening (blog), 19 Companion Plants to Grow With Blackberries"]
+  - name: "serviceberry"
+    role: good
+    reason: "Gardening blog (Epic Gardening): listed as a good companion; no reason checked. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Epic Gardening (blog), 19 Companion Plants to Grow With Blackberries"]
+  - name: "thimbleberry"
+    role: good
+    reason: "Gardening blog (Epic Gardening): listed as a good companion; no reason checked. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Epic Gardening (blog), 19 Companion Plants to Grow With Blackberries"]
+  - name: "rose"
+    role: good
+    reason: "Gardening blog (Epic Gardening): listed as a good companion; no reason checked. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Epic Gardening (blog), 19 Companion Plants to Grow With Blackberries"]
+  - name: "sunflower"
+    role: good
+    reason: "Gardening blog (Epic Gardening): listed as a good companion; no reason checked. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Epic Gardening (blog), 19 Companion Plants to Grow With Blackberries"]
+  - name: "bush beans and peas"
+    role: good
+    reason: "Gardening blog (Epic Gardening): listed as a good companion (nitrogen); no reason checked. Blog only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["Epic Gardening (blog), 19 Companion Plants to Grow With Blackberries"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
-revisedOn: 2026-12-24
+revision: 2
+revisedOn: 2026-12-26

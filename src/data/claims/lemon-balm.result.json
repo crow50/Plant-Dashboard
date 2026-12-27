@@ -1,0 +1,188 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "aspca-lb",
+      "tier": 0.7,
+      "regionFit": 0.4,
+      "prior": 0.28,
+      "reliability": 1,
+      "weight": 0.28,
+      "counted": 0
+    },
+    {
+      "id": "ncsu-mo",
+      "tier": 0.8,
+      "regionFit": 0.4,
+      "prior": 0.32,
+      "reliability": 1,
+      "weight": 0.32,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "zones.min",
+      "kind": "category",
+      "guideValue": "4a",
+      "merged": [],
+      "pick": "3a",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu-mo",
+          "value": "3a",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source",
+        "differs-from-guide"
+      ]
+    },
+    {
+      "id": "zones.max",
+      "kind": "category",
+      "guideValue": "9b",
+      "merged": [],
+      "pick": "7b",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu-mo",
+          "value": "7b",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source",
+        "differs-from-guide"
+      ]
+    },
+    {
+      "id": "spacing",
+      "kind": "number",
+      "unit": "inches",
+      "guideValue": 18,
+      "merged": [],
+      "pick": 24,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ncsu-mo",
+          "value": 24,
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source",
+        "differs-from-guide"
+      ]
+    },
+    {
+      "id": "toxicity.people.status",
+      "kind": "category",
+      "guideValue": "none-found",
+      "merged": [],
+      "pick": "none-found",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu-mo",
+          "value": "none-found",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "toxicity.pets.status",
+      "kind": "category",
+      "guideValue": "none-found",
+      "merged": [],
+      "pick": "none-found",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "aspca-lb",
+          "value": "none-found",
+          "weight": 0.28,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "aspca-lb",
+        "name": "ASPCA Animal Poison Control, Lemon Balm",
+        "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/lemon-balm",
+        "publisher": "ASPCA",
+        "tier": "garden-or-database",
+        "region": {
+          "state": "US"
+        },
+        "accessed": "2026-12-26"
+      },
+      {
+        "id": "ncsu-mo",
+        "name": "NC State Extension Gardener Plant Toolbox, Melissa officinalis",
+        "url": "https://plants.ces.ncsu.edu/plants/melissa-officinalis/",
+        "publisher": "NC State Extension",
+        "tier": "other-extension",
+        "region": {
+          "state": "NC"
+        },
+        "accessed": "2026-12-26"
+      }
+    ],
+    "claims": [
+      {
+        "source": "ncsu-mo",
+        "object": "zones.min",
+        "value": "3a",
+        "evidence": "Listed zones 3a to 7b"
+      },
+      {
+        "source": "ncsu-mo",
+        "object": "zones.max",
+        "value": "7b",
+        "evidence": "Listed zones 3a to 7b"
+      },
+      {
+        "source": "ncsu-mo",
+        "object": "spacing",
+        "value": 24,
+        "evidence": "Planting space 12 in to 3 ft; midpoint recorded"
+      },
+      {
+        "source": "aspca-lb",
+        "object": "toxicity.pets.status",
+        "value": "none-found",
+        "evidence": "Non-toxic to dogs, cats and horses"
+      },
+      {
+        "source": "ncsu-mo",
+        "object": "toxicity.people.status",
+        "value": "none-found",
+        "evidence": "No poison tag"
+      }
+    ]
+  }
+}

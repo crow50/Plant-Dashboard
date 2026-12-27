@@ -1,0 +1,21 @@
+# Claims behind the large-fruited-papaya guide (issue #106), from docs/guides/crosscheck/large-fruited-papaya.md.
+# Only what a source that was read says is recorded.
+guide: large-fruited-papaya
+region: { state: FL, zone: 9b }
+sources:
+  ifas0: "UF/IFAS, Papaya Growing in the Florida Home Landscape (MG054)"
+  gs1: "UF/IFAS Gardening Solutions, Papaya"
+  tamu2: "Texas A&M AgriLife Extension, Papaya fact sheet"
+  ctahr3: "University of Hawaii, Commodity Fact Sheet PA-3(A) Papaya (1989)"
+  medline4: "MedlinePlus, Papaya"
+claims:
+  minTempF: { gs1: 31, ifas0: 31 }
+  zones.min: { gs1: "9b" }
+  zones.max: { gs1: "11b" }
+  soilPh.min: { ifas0: 4.5, ctahr3: { value: 6.0, note: "prefers 6.0 to 7.0" } }
+  soilPh.max: { ifas0: 8.0, ctahr3: { value: 7.0, note: "prefers 6.0 to 7.0" } }
+  spacing: { ifas0: { value: 114, note: "midpoint of 7 to 12 ft" }, tamu2: { value: 108, note: "midpoint of 8 to 10 ft" }, ctahr3: { value: 72, note: "5 to 7 ft, commercial" } }
+  tasks.water.everyDays: { ifas0: { value: 3.5, note: "every 3 to 4 days, on loam" } }
+  tasks.feed.everyDays: { ifas0: { value: 14, note: "every 2 weeks while young" }, tamu2: { value: 30, note: "monthly" }, ctahr3: { value: 30, note: "monthly" } }
+  maxRate.amount: { ifas0: 2 }
+  toxicity.people.status: { medline4: "reported" }

@@ -13,3 +13,17 @@ Sources: UF/IFAS Ask IFAS MG373, Tropical and Subtropical Fruit Crops (https://a
 | Planting window | `transplant Mar–May (9a–9b)` | warm post-frost spring transplant in Zone 9b |
 
 Shaky points / open checks: Commercial production concentrated in southern FL; Zone 9b needs frost protection.
+
+## Batch 1 re-check (2026-12-26)
+
+Records each claim, what the sources read said, and what changed. Revision: revision 2 (people note changed; MG373 not confirmed).
+
+| Claim | What the sources say | Result | Action |
+|---|---|---|---|
+| People reported: kidney disease warning (attributed to UF/IFAS MG373) | MG373 could not be read (redirect loop, 2026-12-26). National Kidney Foundation and Cleveland Clinic both advise people with kidney disease to avoid starfruit unless a doctor says it is safe | Corrected | The note now cites NKF and Cleveland Clinic. The MG373 attribution is removed; MG373 stays listed as unread. |
+| Zones 9b to 11b; spacing 180 in | MG373 not readable | Not confirmed | Left as drafted. |
+| Pets none-found | No pet statement read | Consistent | None-found kept; no pet source read. |
+
+## Not checked
+
+- MG373 needs to be re-read from a browser or another URL.

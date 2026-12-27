@@ -32,18 +32,31 @@ tasks:
   inspect: { everyDays: 30 }
 
 toxicity:
-  people: { status: none-found }
-  pets: { status: none-found }
+  people:
+    status: reported
+    note: >-
+      NC State rates maypop a medium poison severity: eating the leaves can cause severe nausea, vomiting, drowsiness and
+      an irregular heartbeat, and it advises against leaves as an herbal remedy. The ripe fruit is the food. Confirm the
+      plant's identity.
+  pets:
+    status: reported
+    animals: [dogs, cats, horses]
+    note: >-
+      NC State lists maypop as a problem for cats, dogs and horses. Keep pets from eating the vine.
 
 sources:
   - name: UF/IFAS Gardening Solutions, Native Vines / Passionflower context
     url: https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/
     accessed: 2026-12-26
     note: Florida native butterfly host passionvine
+  - name: "NC State Extension Gardener Plant Toolbox, Passiflora incarnata"
+    url: https://plants.ces.ncsu.edu/plants/passiflora-incarnata/
+    accessed: 2026-12-26
+    note: "poisonous to humans (medium); problem for cats, dogs, horses and children; zones 5a to 9b"
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 2
 revisedOn: 2026-12-26

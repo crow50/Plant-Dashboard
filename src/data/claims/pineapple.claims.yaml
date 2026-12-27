@@ -1,0 +1,11 @@
+# Claims behind the pineapple guide (issue #106), from docs/guides/crosscheck/pineapple.md.
+# Only what a source that was read says is recorded.
+guide: pineapple
+region: { state: FL, zone: 9b }
+sources:
+  gs0: "UF/IFAS Gardening Solutions, Pineapple"
+  ifas1: "UF/IFAS Ask IFAS FP039, Ananas comosus: Pineapple"
+claims:
+  zones.min: { ifas1: "10a" }
+  zones.max: { ifas1: "11b" }
+  minTempF: { gs0: { value: 28, note: "freezes below 28 F kill plants" } }

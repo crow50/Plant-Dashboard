@@ -43,10 +43,63 @@ sources:
     url: https://blogs.ifas.ufl.edu/orangeco/2020/04/13/easy-herbs-for-central-florida/
     accessed: 2026-12-26
     note: Central FL basil care and downy mildew context
+  - name: "ASPCA Animal Poison Control, Basil (Ocimum basilicum; common names include Thai basil)"
+    url: https://www.aspca.org/node/49516
+    accessed: 2026-12-27
+    note: "scientific name Ocimum basilicum; common names include Thai Basil and Sweet Basil; non-toxic to dogs and cats (read 2026-12-27)"
+  - name: "Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)"
+    url: https://extension.oregonstate.edu/sites/default/files/documents/12846/companion-herbs-flowers.pdf
+    accessed: 2026-12-26
+    tier: high
+    note: "one-page extension list of what each herb or flower enhances and repels; read 2026-12-26"
+  - name: "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"
+    url: https://mail.growables.org/informationVeg/documents/CompanionGuideUF.pdf
+    accessed: 2026-12-26
+    tier: high
+    derivedFrom: "Texas Agricultural Extension Service, herb companion chart (data courtesy, as credited in the UF/IFAS Manatee chart; not read at source)"
+    note: "county extension charts; the herb chart is credited to the Texas Agricultural Extension Service, so herb rows are a copy and count once with it"
+  - name: "Penn State Extension, Herbs Make Good Plant Partners and Companions (updated 2026-04-22)"
+    url: https://extension.psu.edu/herbs-make-good-plant-partners-and-companions
+    accessed: 2026-12-26
+    tier: high
+    note: "table of herb and vegetable partners with the pest effect; read 2026-12-26"
+  - name: "Adeleye, Seal and Liburd 2022, Pepper weevil suppression on jalapeno pepper using non-host insect repellent plants (Crop Protection; abstract seen in search results)"
+    url: https://doi.org/10.1016/j.cropro.2021.105893
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed, Florida; basil, marigold, cabbage and cilantro intercropped with jalapeno cut pepper weevil adults; closed to read, so the result is from a search-result excerpt"
+  - name: "A study cited in a search result: tropical basil near cabbage cut webworm, diamondback moth and cotton leafworm damage (study not identified)"
+    accessed: 2026-12-26
+    tier: low
+    note: "second-hand; the study itself was not identified or read"
+
+companions:
+  - guideId: heat-set-tomato
+    reason: "Oregon State, Penn State and the UF/IFAS Manatee chart say basil with tomato masks it from thrips and hornworm. They say basil, not Thai basil, which is the same species as sweet basil; weak."
+    evidence: weak
+    weight: 1
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)", "Penn State Extension, Herbs Make Good Plant Partners and Companions (updated 2026-04-22)", "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - guideId: sweet-pepper
+    reason: "UF/IFAS Manatee chart: basil and pepper are good companions; a Florida jalapeno trial found basil cut pepper weevil adults. They say basil, not Thai basil. Weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)", "Adeleye, Seal and Liburd 2022, Pepper weevil suppression on jalapeno pepper using non-host insect repellent plants (Crop Protection; abstract seen in search results)"]
+  - guideId: datil-pepper
+    reason: "UF/IFAS Manatee chart: basil and pepper are good companions; a Florida jalapeno trial found basil cut pepper weevil adults. They say basil, not Thai basil. Weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)", "Adeleye, Seal and Liburd 2022, Pepper weevil suppression on jalapeno pepper using non-host insect repellent plants (Crop Protection; abstract seen in search results)"]
+otherNeighbours:
+  - name: "cabbage"
+    role: good
+    reason: "A cited study (seen in a search result): tropical basil planted near cabbage cut damage by webworm, diamondback moth and cotton leafworm. Not read, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["A study cited in a search result: tropical basil near cabbage cut webworm, diamondback moth and cotton leafworm damage (study not identified)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
-revisedOn: 2026-12-26
+revision: 3
+revisedOn: 2026-12-27

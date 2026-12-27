@@ -1,0 +1,139 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "ncsu-pi",
+      "tier": 0.8,
+      "regionFit": 0.4,
+      "prior": 0.32,
+      "reliability": 1,
+      "weight": 0.32,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "zones.min",
+      "kind": "category",
+      "guideValue": "5a",
+      "merged": [],
+      "pick": "5a",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu-pi",
+          "value": "5a",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "zones.max",
+      "kind": "category",
+      "guideValue": "10b",
+      "merged": [],
+      "pick": "9b",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu-pi",
+          "value": "9b",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source",
+        "differs-from-guide"
+      ]
+    },
+    {
+      "id": "toxicity.people.status",
+      "kind": "category",
+      "guideValue": "reported",
+      "merged": [],
+      "pick": "reported",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu-pi",
+          "value": "reported",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "toxicity.pets.status",
+      "kind": "category",
+      "guideValue": "reported",
+      "merged": [],
+      "pick": "reported",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu-pi",
+          "value": "reported",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "ncsu-pi",
+        "name": "NC State Extension Gardener Plant Toolbox, Passiflora incarnata",
+        "url": "https://plants.ces.ncsu.edu/plants/passiflora-incarnata/",
+        "publisher": "NC State Extension",
+        "tier": "other-extension",
+        "region": {
+          "state": "NC"
+        },
+        "accessed": "2026-12-26"
+      }
+    ],
+    "claims": [
+      {
+        "source": "ncsu-pi",
+        "object": "zones.min",
+        "value": "5a",
+        "evidence": "Listed zones 5a to 9b"
+      },
+      {
+        "source": "ncsu-pi",
+        "object": "zones.max",
+        "value": "9b",
+        "evidence": "Listed zones 5a to 9b"
+      },
+      {
+        "source": "ncsu-pi",
+        "object": "toxicity.people.status",
+        "value": "reported",
+        "evidence": "Poisonous to humans, severity medium: severe nausea, vomiting, drowsiness, irregular heartbeat"
+      },
+      {
+        "source": "ncsu-pi",
+        "object": "toxicity.pets.status",
+        "value": "reported",
+        "evidence": "Problem for cats, dogs and horses"
+      }
+    ]
+  }
+}

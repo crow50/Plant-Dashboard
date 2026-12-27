@@ -13,7 +13,7 @@ advisory: >-
   Zone 9b freezes damage new growth and flowers; protect young trees during cold snaps.
 
 sun: full-sun
-spacing: 240 # inches
+spacing: 264 # inches
 zones: { min: 9b, max: 11b }
 
 plantingWindows:
@@ -36,10 +36,26 @@ sources:
     url: https://ask.ifas.ufl.edu/publication/MG373
     accessed: 2026-12-26
     note: up to 40 ft, sunny well-drained wind-protected site, Jun–Jul harvest, unreliable bearing
+  - name: "UF/IFAS, Longan Growing in the Florida Home Landscape (MG049)"
+    url: https://edis.ifas.ufl.edu/publication/MG049/pdf
+    accessed: 2026-12-26
+    note: "plant 22 to 25 ft or more from other trees and structures; fruit set needs dry cool flowering weather"
+  - name: "UF/IFAS TREC (Carrillo lab), Lychee erinose mite (seen in search results)"
+    url: https://trec.ifas.ufl.edu/people/daniel-carrillo/tropical-fruit-entomology-lab/lychee-erinose-mite
+    accessed: 2026-12-26
+    tier: high
+    note: "the mite is highly host-specific; longan planted beside infested lychee never showed symptoms in Brazil or Florida"
+
+companions:
+  - guideId: lychee
+    reason: "UF/IFAS TREC: the lychee erinose mite is host-specific, and longan planted beside infested lychee never showed symptoms in Brazil or Florida. So longan can sit beside lychee without catching the mite; it is not a benefit. One extension page seen in search results, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS TREC (Carrillo lab), Lychee erinose mite (seen in search results)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 3
 revisedOn: 2026-12-26

@@ -1,0 +1,135 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "ifas-citrus",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 0
+    },
+    {
+      "id": "ifas-gulf",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "spacing",
+      "kind": "number",
+      "unit": "inches",
+      "guideValue": 180,
+      "merged": [],
+      "pick": 180,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ifas-citrus",
+          "value": 180,
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "soilPh.min",
+      "kind": "number",
+      "unit": "pH",
+      "guideValue": 6,
+      "merged": [],
+      "pick": 6,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ifas-gulf",
+          "value": 6,
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "soilPh.max",
+      "kind": "number",
+      "unit": "pH",
+      "guideValue": 6.5,
+      "merged": [],
+      "pick": 6.5,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ifas-gulf",
+          "value": 6.5,
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "ifas-citrus",
+        "name": "UF/IFAS Gardening Solutions, Citrus",
+        "url": "https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/citrus/",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-26"
+      },
+      {
+        "id": "ifas-gulf",
+        "name": "UF/IFAS Extension Gulf County, Kumquat (2016)",
+        "url": "https://blogs.ifas.ufl.edu/gulfco/2016/07/05/the-forgotten-fruit-and-the-forgotten-coast/",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-26"
+      }
+    ],
+    "claims": [
+      {
+        "source": "ifas-citrus",
+        "object": "spacing",
+        "value": 180,
+        "evidence": "Spacing should be a minimum of 15 feet between trees"
+      },
+      {
+        "source": "ifas-gulf",
+        "object": "soilPh.min",
+        "value": 6,
+        "evidence": "Maintain soil pH between 6.0 and 6.5"
+      },
+      {
+        "source": "ifas-gulf",
+        "object": "soilPh.max",
+        "value": 6.5,
+        "evidence": "Maintain soil pH between 6.0 and 6.5"
+      }
+    ]
+  }
+}

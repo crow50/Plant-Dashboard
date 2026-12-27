@@ -1,0 +1,19 @@
+# Claims behind the sweet-basil guide (issue #106), from docs/guides/crosscheck/sweet-basil.md.
+# Only what a source that was read says is recorded.
+guide: sweet-basil
+region: { state: FL, zone: 9b }
+sources:
+  gs0: "UF/IFAS Gardening Solutions, Basil"
+  ifas2: "UF/IFAS, Florida Vegetable Gardening Guide (VH021)"
+  clemson3: "Clemson HGIC, Basil"
+  aspca4: "ASPCA Animal Poison Control, Toxic and Non-toxic Plants, Basil"
+  ncsu5: "NC State Extension Gardener Plant Toolbox, Ocimum basilicum"
+claims:
+  minTempF: { gs0: 40, clemson3: { value: 40, note: "cover for frost" } }
+  sun: { gs0: "full-sun", clemson3: "full-sun" }
+  soilPh.min: { ifas2: 5.8, clemson3: 6.0 }
+  soilPh.max: { ifas2: 6.3, clemson3: 6.5 }
+  spacing: { gs0: 10, clemson3: { value: 24, note: "2 ft apart" } }
+  lifecycle: { gs0: "annual" }
+  toxicity.people.status: { aspca4: "none-found", ncsu5: "none-found" }
+  toxicity.pets.status: { aspca4: "none-found", ncsu5: "none-found" }

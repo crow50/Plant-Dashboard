@@ -14,7 +14,7 @@ advisory: >-
 
 sun: full-sun
 soilPh: { min: 6.0, max: 6.8 }
-spacing: 12 # inches
+spacing: 36 # inches
 zones: { min: 8a, max: 11b }
 
 plantingWindows:
@@ -41,10 +41,80 @@ sources:
     url: https://ask.ifas.ufl.edu/publication/CV125
     accessed: 2026-12-26
     note: lists southernpea/yard-long bean (Vigna unguiculata) in FL
+  - name: "UF/IFAS, Long Bean—an Asian Vegetable Emerging in Florida (HS1268; read 2026-12-27)"
+    url: https://ask.ifas.ufl.edu/publication/HS1268/pdf
+    accessed: 2026-12-27
+    note: "Vigna unguiculata subsp. sesquipedalis, a vigorous annual climbing vine; raised beds with plants 3 feet apart and beds 6 feet apart; spring March to July and fall late July to mid-November in north Florida"
+  - name: "Thai study, yard-long bean intercropped with marigold against sucking insect pests (seen in search results)"
+    url: https://ph02.tci-thaijo.org/index.php/SciTechAsia/article/download/131196/98467/345861
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed per the search summary; one row of yard-long bean with one row of marigold had the lowest sucking pest numbers on the bean; not read in full"
+  - name: "Universiti Putra Malaysia, red dragon fruit intercropped with yard-long bean (seen in search results)"
+    url: https://libmast.utm.my/Record/upm.eprints-645/Description
+    accessed: 2026-12-26
+    tier: high
+    note: "field trial: no effect on dragon fruit yield or fruit quality, more insect damage with the bean, a better profitability index; box test: 87 percent more dragon fruit root volume; not read in full"
+  - name: "University of Minnesota Extension, Companion planting in home gardens"
+    url: https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/companion-planting-in-home-gardens
+    accessed: 2026-12-26
+    tier: high
+    note: "review of companion practices backed by research; read 2026-12-26"
+  - name: "Virginia Cooperative Extension, Companion Planting in Gardening, SPES-620P (2026-01-08)"
+    url: https://pubs.ext.vt.edu/SPES/spes-620.html
+    accessed: 2026-12-26
+    tier: high
+    note: "examples: pepper with basil and zinnia, dill with pepper, kale with zinnia, eggplant with celery; collards as a trap crop; read 2026-12-26"
+  - name: "Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)"
+    url: https://extension.oregonstate.edu/sites/default/files/documents/12846/companion-herbs-flowers.pdf
+    accessed: 2026-12-26
+    tier: high
+    note: "one-page extension list of what each herb or flower enhances and repels; read 2026-12-26"
+  - name: "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"
+    url: https://mail.growables.org/informationVeg/documents/CompanionGuideUF.pdf
+    accessed: 2026-12-26
+    tier: high
+    derivedFrom: "Texas Agricultural Extension Service, herb companion chart (data courtesy, as credited in the UF/IFAS Manatee chart; not read at source)"
+    note: "county extension charts; the herb chart is credited to the Texas Agricultural Extension Service, so herb rows are a copy and count once with it"
+
+companions:
+  - guideId: dragonfruit
+    reason: "A Malaysian field trial (seen in search results): red dragon fruit with yard-long bean showed no change in dragon fruit yield or quality, more insect damage, a better profitability index, and more dragon fruit root volume in a box test. Mixed, one trial, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Universiti Putra Malaysia, red dragon fruit intercropped with yard-long bean (seen in search results)"]
+  - guideId: seminole-pumpkin
+    reason: "UMN Extension and Virginia Cooperative Extension: the Three Sisters pattern (corn, climbing beans, squash) helps each crop. The beans there are common pole beans, not yard-long bean, and the squash is not named as Seminole pumpkin. Two extension sources, but the species differ, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["University of Minnesota Extension, Companion planting in home gardens", "Virginia Cooperative Extension, Companion Planting in Gardening, SPES-620P (2026-01-08)"]
+  - guideId: nasturtium
+    reason: "Oregon State Extension: nasturtium enhances peas and beans. The source says beans, not yard-long bean. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)"]
+  - guideId: culinary-rosemary
+    reason: "UF/IFAS Manatee chart and Oregon State Extension: rosemary enhances beans and repels bean bug and cabbage maggot. They say beans, not yard-long bean. Two extension sources, species differ, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)", "Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)"]
+otherNeighbours:
+  - name: "marigold"
+    role: good
+    reason: "A Thai study (seen in search results): one row of yard-long bean beside one row of marigold had the fewest sucking insect pests (cowpea aphid) on the bean. Not read in full, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Thai study, yard-long bean intercropped with marigold against sucking insect pests (seen in search results)"]
+  - name: "corn"
+    role: good
+    reason: "UMN Extension and Virginia Cooperative Extension: the Three Sisters pattern (corn, climbing beans, squash) helps each crop. The beans there are common pole beans, not yard-long bean. Species differ, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["University of Minnesota Extension, Companion planting in home gardens", "Virginia Cooperative Extension, Companion Planting in Gardening, SPES-620P (2026-01-08)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
-revisedOn: 2026-12-26
+revision: 3
+revisedOn: 2026-12-27

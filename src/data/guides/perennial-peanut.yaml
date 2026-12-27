@@ -52,10 +52,54 @@ sources:
     url: https://blogs.ifas.ufl.edu/nassauco/2017/05/27/fact-sheet-perennial-peanut/
     accessed: 2026-12-24
     note: Arachis glabrata nutrient-buffer use in Florida landscapes
+  - name: "UF/IFAS, Perennial Peanut as a Potential Living Mulch and Nitrogen Source for Citrus and Other Orchard Crops in Florida (HS1474, 2023)"
+    url: https://edis.ifas.ufl.edu/publication/HS1474/pdf
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed extension publication, read: living mulch for citrus and nut orchards; long used under palm, coffee, cacao, plantain and citrus in Central and South America; fixes its own nitrogen"
+  - name: "UF/IFAS, Cover Crop Benefits for South Florida Commercial Vegetable Producers (SL-242 / SS461)"
+    url: https://edis.ifas.ufl.edu/publication/SS461/pdf
+    accessed: 2026-12-26
+    tier: high
+    note: "citrus growers in southwest Florida have successfully used perennial peanut in row middles; read 2026-12-26"
+
+companions:
+  - guideId: satsuma-mandarin
+    reason: "UF/IFAS HS1474: perennial peanut works as a living mulch and nitrogen source in citrus groves (shown in a north Florida grove); UF/IFAS SS461: southwest Florida citrus growers have successfully used it in row middles. Two UF/IFAS sources."
+    evidence: documented
+    weight: 1
+    sources: ["UF/IFAS, Perennial Peanut as a Potential Living Mulch and Nitrogen Source for Citrus and Other Orchard Crops in Florida (HS1474, 2023)", "UF/IFAS, Cover Crop Benefits for South Florida Commercial Vegetable Producers (SL-242 / SS461)"]
+  - guideId: meyer-lemon
+    reason: "UF/IFAS HS1474: perennial peanut works as a living mulch and nitrogen source in citrus groves (shown in a north Florida grove); UF/IFAS SS461: southwest Florida citrus growers have successfully used it in row middles. Two UF/IFAS sources."
+    evidence: documented
+    weight: 1
+    sources: ["UF/IFAS, Perennial Peanut as a Potential Living Mulch and Nitrogen Source for Citrus and Other Orchard Crops in Florida (HS1474, 2023)", "UF/IFAS, Cover Crop Benefits for South Florida Commercial Vegetable Producers (SL-242 / SS461)"]
+  - guideId: nagami-kumquat
+    reason: "UF/IFAS HS1474: perennial peanut works as a living mulch and nitrogen source in citrus groves (shown in a north Florida grove); UF/IFAS SS461: southwest Florida citrus growers have successfully used it in row middles. Two UF/IFAS sources."
+    evidence: documented
+    weight: 1
+    sources: ["UF/IFAS, Perennial Peanut as a Potential Living Mulch and Nitrogen Source for Citrus and Other Orchard Crops in Florida (HS1474, 2023)", "UF/IFAS, Cover Crop Benefits for South Florida Commercial Vegetable Producers (SL-242 / SS461)"]
+  - guideId: pecan
+    reason: "UF/IFAS HS1474: perennial peanut is a living mulch and nitrogen source for citrus and other orchard crops, including nut tree orchards. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS, Perennial Peanut as a Potential Living Mulch and Nitrogen Source for Citrus and Other Orchard Crops in Florida (HS1474, 2023)"]
+  - guideId: cooking-plantain-horn
+    reason: "UF/IFAS HS1474: perennial peanut has long been used as a groundcover under plantain in Central and South America. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS, Perennial Peanut as a Potential Living Mulch and Nitrogen Source for Citrus and Other Orchard Crops in Florida (HS1474, 2023)"]
+otherNeighbours:
+  - name: "palm, coffee and cacao"
+    role: good
+    reason: "UF/IFAS HS1474: perennial peanut has long been used as a groundcover under palm, coffee and cacao plantations in Central and South America. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS, Perennial Peanut as a Potential Living Mulch and Nitrogen Source for Citrus and Other Orchard Crops in Florida (HS1474, 2023)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
-revisedOn: 2026-12-24
+revision: 2
+revisedOn: 2026-12-26

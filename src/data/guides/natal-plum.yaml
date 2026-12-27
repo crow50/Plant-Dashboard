@@ -42,10 +42,18 @@ sources:
     url: https://ask.ifas.ufl.edu/publication/FP108
     accessed: 2026-12-26
     note: zones 9b–11b, 2–20 ft, 36–60 in spacing, high drought/salt tolerance, not invasive
+  - name: "ASPCA Animal Poison Control, Natal Plum"
+    url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/natal-plum
+    accessed: 2026-12-26
+    note: "non-toxic to dogs, cats and horses"
+  - name: "NC State Extension Gardener Plant Toolbox, Carissa macrocarpa"
+    url: https://plants.ces.ncsu.edu/plants/carissa-macrocarpa/
+    accessed: 2026-12-26
+    note: "zones 9a to 10b; poisonous to humans (low): latex sap; ripe fruit edible"
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 2
 revisedOn: 2026-12-26

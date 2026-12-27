@@ -1,0 +1,159 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "ifas-gs",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 0
+    },
+    {
+      "id": "ifas-ep553",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "zones.min",
+      "kind": "category",
+      "guideValue": "10a",
+      "merged": [],
+      "pick": "10a",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ifas-gs",
+          "value": "10a",
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "zones.max",
+      "kind": "category",
+      "guideValue": "12b",
+      "merged": [],
+      "pick": "12b",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ifas-gs",
+          "value": "12b",
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "spacing",
+      "kind": "number",
+      "unit": "inches",
+      "guideValue": 42,
+      "merged": [],
+      "pick": 43,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ifas-gs",
+          "value": 43,
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "toxicity.people.status",
+      "kind": "category",
+      "guideValue": "none-found",
+      "merged": [],
+      "pick": "none-found",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ifas-ep553",
+          "value": "none-found",
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "ifas-gs",
+        "name": "UF/IFAS Gardening Solutions, Cocoplum",
+        "url": "https://gardeningsolutions.ifas.ufl.edu/plants/trees-and-shrubs/shrubs/cocoplum/",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-26"
+      },
+      {
+        "id": "ifas-ep553",
+        "name": "UF/IFAS, Chrysobalanus icaco, cocoplum (EP553)",
+        "url": "https://edis.ifas.ufl.edu/publication/EP553",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-26"
+      }
+    ],
+    "claims": [
+      {
+        "source": "ifas-gs",
+        "object": "zones.min",
+        "value": "10a",
+        "evidence": "Zones 10A to 12B, surviving in protected sites in 9B"
+      },
+      {
+        "source": "ifas-gs",
+        "object": "zones.max",
+        "value": "12b",
+        "evidence": "Zones 10A to 12B"
+      },
+      {
+        "source": "ifas-gs",
+        "object": "spacing",
+        "value": 43,
+        "evidence": "Hedge spacing 36 to 50 inches; midpoint recorded"
+      },
+      {
+        "source": "ifas-ep553",
+        "object": "toxicity.people.status",
+        "value": "none-found",
+        "evidence": "Human hazards: none"
+      }
+    ]
+  }
+}

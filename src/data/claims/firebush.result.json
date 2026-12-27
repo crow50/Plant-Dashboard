@@ -1,0 +1,202 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "ifas-gs",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 2
+    },
+    {
+      "id": "ncsu-hp",
+      "tier": 0.8,
+      "regionFit": 0.4,
+      "prior": 0.32,
+      "reliability": 0.600026,
+      "weight": 0.192008,
+      "counted": 2
+    },
+    {
+      "id": "ifas-fp237",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "zones.min",
+      "kind": "category",
+      "guideValue": "9a",
+      "merged": [],
+      "pick": "8",
+      "support": 0.83892,
+      "spread": 2,
+      "voters": [
+        {
+          "source": "ifas-gs",
+          "value": "8",
+          "weight": 1,
+          "agrees": true
+        },
+        {
+          "source": "ncsu-hp",
+          "value": "9a",
+          "weight": 0.192008,
+          "agrees": false
+        }
+      ],
+      "flags": [
+        "differs-from-guide"
+      ]
+    },
+    {
+      "id": "zones.max",
+      "kind": "category",
+      "guideValue": "11b",
+      "merged": [],
+      "pick": "11",
+      "support": 0.83892,
+      "spread": 2,
+      "voters": [
+        {
+          "source": "ifas-gs",
+          "value": "11",
+          "weight": 1,
+          "agrees": true
+        },
+        {
+          "source": "ncsu-hp",
+          "value": "10b",
+          "weight": 0.192008,
+          "agrees": false
+        }
+      ],
+      "flags": [
+        "differs-from-guide"
+      ]
+    },
+    {
+      "id": "toxicity.people.status",
+      "kind": "category",
+      "guideValue": "none-found",
+      "merged": [],
+      "pick": "none-found",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu-hp",
+          "value": "none-found",
+          "weight": 0.192008,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "toxicity.pets.status",
+      "kind": "category",
+      "guideValue": "none-found",
+      "merged": [],
+      "pick": "none-found",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu-hp",
+          "value": "none-found",
+          "weight": 0.192008,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "ifas-gs",
+        "name": "UF/IFAS Gardening Solutions, Firebush",
+        "url": "https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/firebush/",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-26"
+      },
+      {
+        "id": "ncsu-hp",
+        "name": "NC State Extension Gardener Plant Toolbox, Hamelia patens",
+        "url": "https://plants.ces.ncsu.edu/plants/hamelia-patens/",
+        "publisher": "NC State Extension",
+        "tier": "other-extension",
+        "region": {
+          "state": "NC"
+        },
+        "accessed": "2026-12-26"
+      },
+      {
+        "id": "ifas-fp237",
+        "name": "UF/IFAS, Hamelia patens: Firebush (FP237)",
+        "url": "https://edis.ifas.ufl.edu/publication/FP237/pdf",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-26"
+      }
+    ],
+    "claims": [
+      {
+        "source": "ifas-gs",
+        "object": "zones.min",
+        "value": "8",
+        "evidence": "USDA Zones 8 to 11"
+      },
+      {
+        "source": "ifas-gs",
+        "object": "zones.max",
+        "value": "11",
+        "evidence": "USDA Zones 8 to 11"
+      },
+      {
+        "source": "ncsu-hp",
+        "object": "zones.min",
+        "value": "9a",
+        "evidence": "Listed zones 9a to 10b"
+      },
+      {
+        "source": "ncsu-hp",
+        "object": "zones.max",
+        "value": "10b",
+        "evidence": "Listed zones 9a to 10b"
+      },
+      {
+        "source": "ncsu-hp",
+        "object": "toxicity.people.status",
+        "value": "none-found",
+        "evidence": "No poison tag"
+      },
+      {
+        "source": "ncsu-hp",
+        "object": "toxicity.pets.status",
+        "value": "none-found",
+        "evidence": "No pet tag"
+      }
+    ]
+  }
+}

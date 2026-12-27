@@ -1,0 +1,32 @@
+# Claims behind the cocoplum guide (issue #106), recorded 2026-12-26 from the fact-check batch 2.
+# Only values a source was read for are recorded. `quote` stays empty.
+guide: cocoplum
+region: { state: FL, zone: 9b }
+
+sources:
+  - id: ifas-gs
+    name: "UF/IFAS Gardening Solutions, Cocoplum"
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/trees-and-shrubs/shrubs/cocoplum/
+    publisher: UF/IFAS Extension
+    tier: region-extension
+    region: { state: FL }
+    accessed: 2026-12-26
+  - id: ifas-ep553
+    name: "UF/IFAS, Chrysobalanus icaco, cocoplum (EP553)"
+    url: https://edis.ifas.ufl.edu/publication/EP553
+    publisher: UF/IFAS Extension
+    tier: region-extension
+    region: { state: FL }
+    accessed: 2026-12-26
+
+objects:
+  - { id: zones.min, kind: category, path: zones.min }
+  - { id: zones.max, kind: category, path: zones.max }
+  - { id: spacing, kind: number, unit: inches, path: spacing }
+  - { id: toxicity.people.status, kind: category, path: toxicity.people.status }
+
+claims:
+  - { source: ifas-gs, object: zones.min, value: 10a, evidence: "Zones 10A to 12B, surviving in protected sites in 9B" }
+  - { source: ifas-gs, object: zones.max, value: 12b, evidence: "Zones 10A to 12B" }
+  - { source: ifas-gs, object: spacing, value: 43, evidence: "Hedge spacing 36 to 50 inches; midpoint recorded" }
+  - { source: ifas-ep553, object: toxicity.people.status, value: none-found, evidence: "Human hazards: none" }

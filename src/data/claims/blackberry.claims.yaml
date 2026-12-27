@@ -1,0 +1,10 @@
+# Claims behind the blackberry guide (issue #106), from docs/guides/crosscheck/blackberry.md.
+# Only what a source that was read says is recorded.
+guide: blackberry
+region: { state: FL, zone: 9b }
+sources:
+  clemson3: "Clemson HGIC, Blackberry"
+  tamu4: "Texas A&M AgriLife Extension, Blackberries (2015)"
+claims:
+  soilPh.min: { clemson3: 6.0, tamu4: 4.5 }
+  soilPh.max: { clemson3: 6.5, tamu4: 7.5 }

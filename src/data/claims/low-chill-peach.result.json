@@ -1,0 +1,138 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "ifas1",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 1
+    },
+    {
+      "id": "gs2",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 1
+    },
+    {
+      "id": "aspca3",
+      "tier": 0.7,
+      "regionFit": 0.4,
+      "prior": 0.28,
+      "reliability": 1,
+      "weight": 0.28,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "chillHours",
+      "kind": "number",
+      "guideValue": 150,
+      "merged": [],
+      "pick": 237.5,
+      "support": 0,
+      "spread": 125,
+      "voters": [
+        {
+          "source": "ifas1",
+          "value": 175,
+          "weight": 1,
+          "agrees": false
+        },
+        {
+          "source": "gs2",
+          "value": 300,
+          "weight": 1,
+          "agrees": false
+        }
+      ],
+      "flags": [
+        "low-support",
+        "differs-from-guide"
+      ]
+    },
+    {
+      "id": "toxicity.pets.status",
+      "kind": "category",
+      "guideValue": "reported",
+      "merged": [],
+      "pick": "reported",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "aspca3",
+          "value": "reported",
+          "weight": 0.28,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "ifas1",
+        "name": "UF/IFAS Ask IFAS MG374/Cir1159, Florida Peach and Nectarine Varieties",
+        "url": "https://ask.ifas.ufl.edu/publication/MG374",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-24"
+      },
+      {
+        "id": "gs2",
+        "name": "UF/IFAS Gardening Solutions, Peaches",
+        "url": "https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/peaches/",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-24"
+      },
+      {
+        "id": "aspca3",
+        "name": "ASPCA Animal Poison Control, Peach",
+        "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/peach",
+        "publisher": "ASPCA",
+        "tier": "garden-or-database",
+        "region": {
+          "state": "US"
+        },
+        "accessed": "2026-12-24"
+      }
+    ],
+    "claims": [
+      {
+        "source": "ifas1",
+        "object": "chillHours",
+        "value": 175,
+        "note": "100 to 250 chill units, midpoint"
+      },
+      {
+        "source": "gs2",
+        "object": "chillHours",
+        "value": 300,
+        "note": "about 300 hours"
+      },
+      {
+        "source": "aspca3",
+        "object": "toxicity.pets.status",
+        "value": "reported"
+      }
+    ]
+  }
+}

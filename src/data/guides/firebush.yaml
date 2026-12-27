@@ -43,10 +43,14 @@ sources:
     url: https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/firebush/
     accessed: 2026-12-26
     note: native vs non-native dwarf glabra distinction
+  - name: "NC State Extension Gardener Plant Toolbox, Hamelia patens"
+    url: https://plants.ces.ncsu.edu/plants/hamelia-patens/
+    accessed: 2026-12-26
+    note: "zones 9a to 10b; height 1 to 3 ft in the page; no poison tags"
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 2
 revisedOn: 2026-12-26

@@ -1,0 +1,236 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-uf-ifas-gardening-solutions-seminole-pumpkin": {
+      "prov:label": "UF/IFAS Gardening Solutions, Seminole Pumpkin",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-extension-hillsborough-county-growing-seminole-pumpkin-in-florida": {
+      "prov:label": "UF/IFAS Extension Hillsborough County, Growing Seminole Pumpkin in Florida",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-extension-polk-county-something-to-talk-about-seminole-pumpkins": {
+      "prov:label": "UF/IFAS Extension Polk County, Something to Talk About: Seminole Pumpkins!",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-aspca-animal-poison-control-butternut-squash-cucurbita-reference": {
+      "prov:label": "ASPCA Animal Poison Control, Butternut Squash (Cucurbita reference)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife": {
+      "prov:label": "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-university-of-minnesota-extension-companion-planting-in-home-gardens": {
+      "prov:label": "University of Minnesota Extension, Companion planting in home gardens",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-lopez-and-liburd-2023-effects-of-intercropping-marigold-cowpea-and-an-insecticidal-soap-on-whiteflies-and-aphids-in-organic-squash-journal-of-applied-entomology": {
+      "prov:label": "Lopez and Liburd 2023, Effects of intercropping marigold, cowpea and an insecticidal soap on whiteflies and aphids in organic squash (Journal of Applied Entomology)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-cavanagh-adler-and-hazzard-2010-buttercup-squash-provides-a-marketable-alternative-to-blue-hubbard-as-a-trap-crop-for-control-of-striped-cucumber-beetles-environmental-entomology": {
+      "prov:label": "Cavanagh, Adler and Hazzard 2010, Buttercup squash provides a marketable alternative to Blue Hubbard as a trap crop for control of striped cucumber beetles (Environmental Entomology)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-echo-seminole-pumpkin-plant-sheet-pass-1-interplanted-with-avocado-and-grapefruit": {
+      "prov:label": "ECHO, Seminole pumpkin plant sheet (pass 1; interplanted with avocado and grapefruit)",
+      "plantdash:tier": "middle"
+    },
+    "plantdash:src-uf-ifas-jefferson-county-article-with-a-photo-caption-of-okra-intercropped-with-pumpkin-seen-in-search-results-in-pass-1": {
+      "prov:label": "UF/IFAS Jefferson County, article with a photo caption of okra intercropped with pumpkin (seen in search results in pass 1)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-virginia-cooperative-extension-companion-planting-in-gardening-spes-620p-2026-01-08": {
+      "prov:label": "Virginia Cooperative Extension, Companion Planting in Gardening, SPES-620P (2026-01-08)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-texas-agricultural-extension-service-herb-companion-chart-data-courtesy-as-credited-in-the-uf-ifas-manatee-chart-not-read-at-source": {
+      "prov:label": "Texas Agricultural Extension Service, herb companion chart (data courtesy, as credited in the UF/IFAS Manatee chart; not read at source)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:claim-good-nasturtium": {
+      "prov:label": "good neighbour: nasturtium",
+      "plantdash:evidence": "documented",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-cowpea": {
+      "prov:label": "good neighbour: cowpea",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-borage": {
+      "prov:label": "good neighbour: borage",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-okra": {
+      "prov:label": "good neighbour: okra",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-cold-hardy-avocado": {
+      "prov:label": "good neighbour: cold-hardy-avocado",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.5",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-marigold": {
+      "prov:label": "good neighbour: marigold",
+      "plantdash:evidence": "documented",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-sweet-alyssum": {
+      "prov:label": "good neighbour: sweet alyssum",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-blue-hubbard-squash": {
+      "prov:label": "good neighbour: blue hubbard squash",
+      "plantdash:evidence": "documented",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-grapefruit": {
+      "prov:label": "good neighbour: grapefruit",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.5",
+        "type": "xsd:double"
+      }
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id1": {
+      "prov:generatedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife",
+      "prov:usedEntity": "plantdash:src-texas-agricultural-extension-service-herb-companion-chart-data-courtesy-as-credited-in-the-uf-ifas-manatee-chart-not-read-at-source"
+    },
+    "_:id4": {
+      "prov:generatedEntity": "plantdash:claim-good-nasturtium",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id5": {
+      "prov:generatedEntity": "plantdash:claim-good-nasturtium",
+      "prov:usedEntity": "plantdash:src-university-of-minnesota-extension-companion-planting-in-home-gardens"
+    },
+    "_:id7": {
+      "prov:generatedEntity": "plantdash:claim-good-cowpea",
+      "prov:usedEntity": "plantdash:src-lopez-and-liburd-2023-effects-of-intercropping-marigold-cowpea-and-an-insecticidal-soap-on-whiteflies-and-aphids-in-organic-squash-journal-of-applied-entomology"
+    },
+    "_:id9": {
+      "prov:generatedEntity": "plantdash:claim-good-borage",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id11": {
+      "prov:generatedEntity": "plantdash:claim-good-okra",
+      "prov:usedEntity": "plantdash:src-uf-ifas-jefferson-county-article-with-a-photo-caption-of-okra-intercropped-with-pumpkin-seen-in-search-results-in-pass-1"
+    },
+    "_:id13": {
+      "prov:generatedEntity": "plantdash:claim-good-cold-hardy-avocado",
+      "prov:usedEntity": "plantdash:src-echo-seminole-pumpkin-plant-sheet-pass-1-interplanted-with-avocado-and-grapefruit"
+    },
+    "_:id15": {
+      "prov:generatedEntity": "plantdash:claim-good-marigold",
+      "prov:usedEntity": "plantdash:src-lopez-and-liburd-2023-effects-of-intercropping-marigold-cowpea-and-an-insecticidal-soap-on-whiteflies-and-aphids-in-organic-squash-journal-of-applied-entomology"
+    },
+    "_:id16": {
+      "prov:generatedEntity": "plantdash:claim-good-marigold",
+      "prov:usedEntity": "plantdash:src-university-of-minnesota-extension-companion-planting-in-home-gardens"
+    },
+    "_:id18": {
+      "prov:generatedEntity": "plantdash:claim-good-sweet-alyssum",
+      "prov:usedEntity": "plantdash:src-university-of-minnesota-extension-companion-planting-in-home-gardens"
+    },
+    "_:id20": {
+      "prov:generatedEntity": "plantdash:claim-good-blue-hubbard-squash",
+      "prov:usedEntity": "plantdash:src-university-of-minnesota-extension-companion-planting-in-home-gardens"
+    },
+    "_:id21": {
+      "prov:generatedEntity": "plantdash:claim-good-blue-hubbard-squash",
+      "prov:usedEntity": "plantdash:src-cavanagh-adler-and-hazzard-2010-buttercup-squash-provides-a-marketable-alternative-to-blue-hubbard-as-a-trap-crop-for-control-of-striped-cucumber-beetles-environmental-entomology"
+    },
+    "_:id23": {
+      "prov:generatedEntity": "plantdash:claim-good-grapefruit",
+      "prov:usedEntity": "plantdash:src-echo-seminole-pumpkin-plant-sheet-pass-1-interplanted-with-avocado-and-grapefruit"
+    }
+  },
+  "activity": {
+    "plantdash:extract-seminole-pumpkin": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id2": {
+      "prov:activity": "plantdash:extract-seminole-pumpkin",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id3": {
+      "prov:entity": "plantdash:claim-good-nasturtium",
+      "prov:activity": "plantdash:extract-seminole-pumpkin"
+    },
+    "_:id6": {
+      "prov:entity": "plantdash:claim-good-cowpea",
+      "prov:activity": "plantdash:extract-seminole-pumpkin"
+    },
+    "_:id8": {
+      "prov:entity": "plantdash:claim-good-borage",
+      "prov:activity": "plantdash:extract-seminole-pumpkin"
+    },
+    "_:id10": {
+      "prov:entity": "plantdash:claim-good-okra",
+      "prov:activity": "plantdash:extract-seminole-pumpkin"
+    },
+    "_:id12": {
+      "prov:entity": "plantdash:claim-good-cold-hardy-avocado",
+      "prov:activity": "plantdash:extract-seminole-pumpkin"
+    },
+    "_:id14": {
+      "prov:entity": "plantdash:claim-good-marigold",
+      "prov:activity": "plantdash:extract-seminole-pumpkin"
+    },
+    "_:id17": {
+      "prov:entity": "plantdash:claim-good-sweet-alyssum",
+      "prov:activity": "plantdash:extract-seminole-pumpkin"
+    },
+    "_:id19": {
+      "prov:entity": "plantdash:claim-good-blue-hubbard-squash",
+      "prov:activity": "plantdash:extract-seminole-pumpkin"
+    },
+    "_:id22": {
+      "prov:entity": "plantdash:claim-good-grapefruit",
+      "prov:activity": "plantdash:extract-seminole-pumpkin"
+    }
+  }
+}

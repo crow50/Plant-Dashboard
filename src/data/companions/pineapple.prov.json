@@ -1,0 +1,116 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-uf-ifas-gardening-solutions-pineapple": {
+      "prov:label": "UF/IFAS Gardening Solutions, Pineapple",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-ask-ifas-fp039-ananas-comosus-pineapple": {
+      "prov:label": "UF/IFAS Ask IFAS FP039, Ananas comosus: Pineapple",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-wang-sipes-and-schmitt-intercropping-cover-crops-with-pineapple-for-the-management-of-rotylenchulus-reniformis-journal-of-nematology-hawaii": {
+      "prov:label": "Wang, Sipes and Schmitt, Intercropping cover crops with pineapple for the management of Rotylenchulus reniformis (Journal of Nematology; Hawaii)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-uf-ifas-questions-and-answers-for-using-sunn-hemp-ag443-read-from-the-local-pdf-text-2026-12-26": {
+      "prov:label": "UF/IFAS, Questions and Answers for Using Sunn Hemp (AG443; read from the local PDF text, 2026-12-26)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-embrapa-and-roraima-studies-of-pineapple-with-cowpea-and-cassava-intercropping-studies-in-pineapple-seen-in-search-results": {
+      "prov:label": "Embrapa and Roraima studies of pineapple with cowpea and cassava (Intercropping studies in pineapple; seen in search results)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:claim-good-sunn-hemp": {
+      "prov:label": "good neighbour: sunn-hemp",
+      "plantdash:evidence": "documented",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-cowpea": {
+      "prov:label": "good neighbour: cowpea",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-marigold": {
+      "prov:label": "good neighbour: marigold",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-bad-velvet-bean": {
+      "prov:label": "bad neighbour: velvet bean",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    }
+  },
+  "activity": {
+    "plantdash:extract-pineapple": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id1": {
+      "prov:activity": "plantdash:extract-pineapple",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id2": {
+      "prov:entity": "plantdash:claim-good-sunn-hemp",
+      "prov:activity": "plantdash:extract-pineapple"
+    },
+    "_:id5": {
+      "prov:entity": "plantdash:claim-good-cowpea",
+      "prov:activity": "plantdash:extract-pineapple"
+    },
+    "_:id7": {
+      "prov:entity": "plantdash:claim-good-marigold",
+      "prov:activity": "plantdash:extract-pineapple"
+    },
+    "_:id9": {
+      "prov:entity": "plantdash:claim-bad-velvet-bean",
+      "prov:activity": "plantdash:extract-pineapple"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id3": {
+      "prov:generatedEntity": "plantdash:claim-good-sunn-hemp",
+      "prov:usedEntity": "plantdash:src-uf-ifas-questions-and-answers-for-using-sunn-hemp-ag443-read-from-the-local-pdf-text-2026-12-26"
+    },
+    "_:id4": {
+      "prov:generatedEntity": "plantdash:claim-good-sunn-hemp",
+      "prov:usedEntity": "plantdash:src-wang-sipes-and-schmitt-intercropping-cover-crops-with-pineapple-for-the-management-of-rotylenchulus-reniformis-journal-of-nematology-hawaii"
+    },
+    "_:id6": {
+      "prov:generatedEntity": "plantdash:claim-good-cowpea",
+      "prov:usedEntity": "plantdash:src-embrapa-and-roraima-studies-of-pineapple-with-cowpea-and-cassava-intercropping-studies-in-pineapple-seen-in-search-results"
+    },
+    "_:id8": {
+      "prov:generatedEntity": "plantdash:claim-good-marigold",
+      "prov:usedEntity": "plantdash:src-wang-sipes-and-schmitt-intercropping-cover-crops-with-pineapple-for-the-management-of-rotylenchulus-reniformis-journal-of-nematology-hawaii"
+    },
+    "_:id10": {
+      "prov:generatedEntity": "plantdash:claim-bad-velvet-bean",
+      "prov:usedEntity": "plantdash:src-embrapa-and-roraima-studies-of-pineapple-with-cowpea-and-cassava-intercropping-studies-in-pineapple-seen-in-search-results"
+    }
+  }
+}

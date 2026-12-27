@@ -1,0 +1,9 @@
+# Claims behind the muscadine-grape guide (issue #106), from docs/guides/crosscheck/muscadine-grape.md.
+# Only what a source that was read says is recorded.
+guide: muscadine-grape
+region: { state: FL, zone: 9b }
+sources:
+  aspca1: "ASPCApro, Toxic Component in Grapes and Raisins Identified"
+  s2: "Cornell University College of Veterinary Medicine, Grape and raisin toxicity"
+claims:
+  toxicity.pets.status: { aspca1: { value: "reported", note: "grapes, dogs" }, s2: { value: "reported", note: "grapes, dogs" } }

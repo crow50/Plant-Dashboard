@@ -36,10 +36,38 @@ sources:
     url: https://ask.ifas.ufl.edu/publication/HS1477
     accessed: 2026-12-26
     note: Chinese vs Thai jujube, drought/disease tolerance, cultivar trial notes
+  - name: "NC State Extension Gardener Plant Toolbox, Ziziphus jujuba"
+    url: https://plants.ces.ncsu.edu/plants/ziziphus-jujuba/
+    accessed: 2026-12-26
+    note: "zones 6a to 9b; height 15 to 30 ft; no poison tags"
+  - name: "Effect of intercropping Lolium perenne in Ziziphus jujuba orchards on soil quality in the canopy (PeerJ 2025; seen in search results)"
+    url: https://peerj.com/articles/18710
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed; medium-density ryegrass between jujube rows best improved soil physical traits in arid northern China"
+  - name: "Competitive interaction in a jujube tree/wheat agroforestry system in northwest China's Xinjiang Province (Agroforestry Systems, 2016; seen in search results)"
+    url: https://doi.org/10.1007/s10457-016-9962-7
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed; land equivalent ratio above 1, but intercropping reduced root density in both crops"
+
+otherNeighbours:
+  - name: "ryegrass"
+    role: good
+    reason: "A 2025 PeerJ study in China: perennial ryegrass sown between jujube rows at medium density improved soil physical quality in the tree canopy zone; a related trial found intercropped land equivalent ratios above 1. Arid northern China, seen in search results, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Effect of intercropping Lolium perenne in Ziziphus jujuba orchards on soil quality in the canopy (PeerJ 2025; seen in search results)"]
+  - name: "wheat"
+    role: good
+    reason: "Xinjiang agroforestry trial (2016): jujube with wheat gave land equivalent ratios above 1 but cut root density in both crops. Arid climate, seen in a search result, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Competitive interaction in a jujube tree/wheat agroforestry system in northwest China's Xinjiang Province (Agroforestry Systems, 2016; seen in search results)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 3
 revisedOn: 2026-12-26

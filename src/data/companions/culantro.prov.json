@@ -1,0 +1,52 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-uf-ifas-gardening-solutions-culantro": {
+      "prov:label": "UF/IFAS Gardening Solutions, Culantro",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-waman-bohra-maheswarappa-jerard-and-sumitha-culantro-eryngium-foetidum-as-an-intercrop-in-arecanut-andaman-islands-read-in-search-results": {
+      "prov:label": "Waman, Bohra, Maheswarappa, Jerard and Sumitha, Culantro (Eryngium foetidum) as an intercrop in arecanut, Andaman Islands (read in search results)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:claim-good-areca-nut-palm": {
+      "prov:label": "good neighbour: areca nut palm",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    }
+  },
+  "activity": {
+    "plantdash:extract-culantro": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id1": {
+      "prov:activity": "plantdash:extract-culantro",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id2": {
+      "prov:entity": "plantdash:claim-good-areca-nut-palm",
+      "prov:activity": "plantdash:extract-culantro"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id3": {
+      "prov:generatedEntity": "plantdash:claim-good-areca-nut-palm",
+      "prov:usedEntity": "plantdash:src-waman-bohra-maheswarappa-jerard-and-sumitha-culantro-eryngium-foetidum-as-an-intercrop-in-arecanut-andaman-islands-read-in-search-results"
+    }
+  }
+}

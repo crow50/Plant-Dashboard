@@ -90,4 +90,16 @@ export const SHOTS: Shot[] = [
     open: go('/settings'),
     ready: /Version/,
   },
+  {
+    id: 'guides',
+    what: 'The Guides screen: every built-in guide with what is signed off.',
+    open: go('/guides'),
+    ready: 'Partly signed off',
+  },
+  {
+    id: 'guide',
+    what: 'One built-in guide read on its own (Blueberry).',
+    open: go('/guides/blueberry'),
+    ready: 'Sources',
+  },
 ];

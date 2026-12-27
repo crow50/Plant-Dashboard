@@ -30,6 +30,10 @@ same person under the name they want shown, not a new review.
 - `companions` covers `companions`, `badNeighbours` and `neighbourNote`.
 - `core` covers everything else except `sources`.
 
+To read a guide before stamping it, open the Guides screen in the app (Garden tab, **Browse the built-in guides**). It shows the
+whole guide, its sources and each section's stamp, and links to the file. Stamping is still a change to the file. Feeding
+amounts of an unreviewed section are not shown there either; read those in the file.
+
 ## Toxicity
 
 Every built-in guide records it for people and pets (issue #128). A guide without it gets a build
@@ -94,4 +98,30 @@ Reading the report: **Pick** is the weighted median (numbers) or heaviest vote (
 source, no source, a tie, or a guide value other than the pick. After a run, a source that keeps landing away from
 the picks shows a reliability below 1; one that speaks to few fields stays near its prior.
 
+Record a claim only where the cross-check shows the page was read and what it says. A drafted table that lists
+sources without reading them is not a claim, and a guide with no claims file shows as not compared yet. A page
+about a different species is not recorded either.
+
 To add a guide: write its claims file from the cross-check table, then run both commands and commit the outputs.
+The short form names the guide's own sources, so nothing is recorded twice:
+
+```yaml
+guide: fig
+region: { state: FL, zone: 9b }
+sources:                       # short id: the source's name in the guide's `sources`
+  gs: "UF/IFAS Gardening Solutions, Figs"
+claims:                        # field (its path in the guide): what each source says
+  minTempF: { gs: 18 }
+```
+
+Address, date read and `derivedFrom` come from the guide. Tier and region come from the web address, by the
+`domains` table in `truth.config.yaml`; a source can override them (`{ name: ..., tier: ..., region: { state: FL } }`).
+A list of months is written `[12, 1, 2]`, and a figure worked out from a
+phrase as `{ value: 108, note: "midpoint of 8 to 10 ft" }`. Record only what a source that was read says.
+
+The same flags show on the guide's page in the app (Guides screen), under the section they concern: Facts,
+Feeding or Companions. The build works them out from the claims, so they are never out of date there.
+
+**Neighbour claims** are not copied into claims files. `src/guides/truth/neighbours.ts` scores them straight from the
+guides' `companions`, `badNeighbours` and `otherNeighbours` (issue #82), one question per pair of guides. Nothing from
+that run is checked in; its PROV record is the companion one in `src/data/companions/`, whose source ids match these.

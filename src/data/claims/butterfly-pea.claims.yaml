@@ -1,0 +1,26 @@
+# Claims behind the butterfly-pea guide (issue #106), recorded 2026-12-26 from the fact-check batch 1.
+# Only values a source was read for are recorded. `quote` stays empty.
+guide: butterfly-pea
+region: { state: FL, zone: 9b }
+
+sources:
+  - id: hk-atlas
+    name: "Hospital Authority Toxicology Reference Laboratory, Atlas of Poisonous Plants in Hong Kong: Clitoria ternatea"
+    url: https://www3.ha.org.hk/toxicplant/en/clitoria_ternatea.html
+    publisher: Hospital Authority Toxicology Reference Laboratory
+    tier: other
+    region: { state: HK }
+    accessed: 2026-12-26
+  - id: gs-butterfly-pea
+    name: "UF/IFAS Gardening Solutions, Butterfly Pea"
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/butterfly-pea/
+    publisher: UF/IFAS Extension
+    tier: region-extension
+    region: { state: FL }
+    accessed: 2026-12-26
+
+objects:
+  - { id: toxicity.people.status, kind: category, path: toxicity.people.status }
+
+claims:
+  - { source: hk-atlas, object: toxicity.people.status, value: reported, evidence: "Poisonous parts: roots and seeds; nausea, vomiting and diarrhoea" }

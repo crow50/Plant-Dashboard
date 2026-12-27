@@ -3,7 +3,7 @@
 import type { Plant } from '../db/records';
 import type { GuideView } from '../plants/guides';
 
-export type Evidence = 'documented' | 'folk';
+export type Evidence = 'documented' | 'folk' | 'weak';
 export interface Relation {
   kind: 'good' | 'bad';
   reason: string;
@@ -72,7 +72,8 @@ export function phFit(guide: Pick<GuideView, 'soilPh'>, ph: number | undefined):
   return ph >= guide.soilPh.min && ph <= guide.soilPh.max ? 'ok' : 'off';
 }
 
-/** Folk entries are softer and never say "avoid" (issue #58). */
-export const wordBad = (evidence: Evidence) => (evidence === 'folk' ? 'may not get along' : 'poor neighbours');
-export const wordGood = (evidence: Evidence) => (evidence === 'folk' ? 'often grown together' : 'support each other');
-export const evidenceText = (evidence: Evidence) => (evidence === 'folk' ? 'garden lore' : 'documented');
+/** Folk and weak entries are softer and never say "avoid" (issue #58); weak ones say so (issue #82, pass 2). */
+export const wordBad = (evidence: Evidence) => (evidence === 'documented' ? 'poor neighbours' : 'may not get along');
+export const wordGood = (evidence: Evidence) => (evidence === 'documented' ? 'support each other' : 'often grown together');
+export const evidenceText = (evidence: Evidence) =>
+  evidence === 'documented' ? 'documented' : evidence === 'weak' ? 'weak evidence' : 'garden lore';

@@ -1,4 +1,5 @@
 // What the screens know about Plant Guides: lookup, search and plain words for their fields.
+import { format, parseISO } from 'date-fns';
 import { plantGuides, retiredGuides } from 'virtual:plant-guides';
 import type { CustomPlantGuide, Garden, LogKind, Recurrence, Stage, TaskKind } from '../db/records';
 import type { PLANTING_METHODS, SUBSTRATES } from '../guides/constants';
@@ -152,4 +153,35 @@ export function copyContent(guideId: string): { content: GuideContent; revision:
   if (!guide) return undefined;
   const { id: _id, reviews: _r, revision, revisedOn: _on, sources: _s, ...content } = guide;
   return { content, revision };
+}
+
+export const SECTIONS = ['core', 'feeding', 'companions'] as const;
+export type Section = (typeof SECTIONS)[number];
+export const SECTION_LABELS: Record<Section, string> = { core: 'Facts', feeding: 'Feeding', companions: 'Companions' };
+
+/** Who has checked a section of a guide, in words. */
+export function stampText(guide: GuideView, section: Section): string {
+  if (guide.custom) return 'Your own guide';
+  const s = guide.reviews[section];
+  return s ? `Reviewed by ${s.by} on ${format(parseISO(s.on), 'PP')}` : 'Not reviewed yet';
+}
+
+/** How far a built-in guide's sign-off has got (issue #221). */
+export function signOff(guide: BuiltInGuide): 'none' | 'part' | 'all' {
+  const signed = SECTIONS.filter(section => guide.reviews[section]).length;
+  return signed === 0 ? 'none' : signed === SECTIONS.length ? 'all' : 'part';
+}
+
+/** The short facts of a guide, as term and value. A fact the guide does not have is left undefined. */
+export function factRows(guide: GuideView, layer: string | undefined = guide.layer): [string, string | undefined][] {
+  return [
+    ['Lifecycle', words(guide.lifecycle)],
+    ['Layer', layer && words(layer)],
+    ['Sun', guide.sun && words(guide.sun)],
+    ['Soil pH', guide.soilPh && `${guide.soilPh.min} to ${guide.soilPh.max}`],
+    ['Spacing', guide.spacing !== undefined ? spacingText(guide.spacing) : undefined],
+    ['Days to maturity', guide.daysToMaturity && `${guide.daysToMaturity.min} to ${guide.daysToMaturity.max}`],
+    ['Hardiness Zones', guide.zones && `${guide.zones.min} to ${guide.zones.max}`],
+    ['Lowest temperature', guide.minTempF !== undefined ? `${guide.minTempF}°F` : undefined],
+  ];
 }

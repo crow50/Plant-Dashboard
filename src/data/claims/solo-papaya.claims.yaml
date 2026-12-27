@@ -1,0 +1,23 @@
+# Claims behind the solo-papaya guide (issue #106), recorded 2026-12-26 from the fact-check batch 6.
+# Only values a source was read for are recorded. `quote` stays empty.
+guide: solo-papaya
+region: { state: FL, zone: 9b }
+
+sources:
+  - id: ifas-mg054
+    name: "UF/IFAS, Papaya Growing in the Florida Home Landscape (MG054)"
+    url: https://edis.ifas.ufl.edu/publication/MG054/pdf
+    publisher: UF/IFAS Extension
+    tier: region-extension
+    region: { state: FL }
+    accessed: 2026-12-26
+
+objects:
+  - { id: spacing, kind: number, unit: inches, path: spacing }
+  - { id: soilPh.min, kind: number, unit: pH, path: soilPh.min }
+  - { id: soilPh.max, kind: number, unit: pH, path: soilPh.max }
+
+claims:
+  - { source: ifas-mg054, object: spacing, value: 102, evidence: "Plant at least 7 to 10 ft from other plants, buildings and power lines; midpoint recorded" }
+  - { source: ifas-mg054, object: soilPh.min, value: 4.5, evidence: "Plants do well in sands, loams and rocky soils at pH 4.5 to 8.0" }
+  - { source: ifas-mg054, object: soilPh.max, value: 8.0, evidence: "pH 4.5 to 8.0" }

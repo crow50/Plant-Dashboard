@@ -1,0 +1,23 @@
+# Claims behind the dessert-banana guide (issue #106), from docs/guides/crosscheck/dessert-banana.md.
+# Only what a source that was read says is recorded.
+guide: dessert-banana
+region: { state: FL, zone: 9b }
+sources:
+  ifas0: "UF/IFAS, Banana Growing in the Florida Home Landscape (MG040)"
+  gs2: "UF/IFAS Gardening Solutions, Bananas"
+  s3: "UF/IFAS Northwest District Extension, bananas after a freeze"
+  tamu4: "Texas A&M AgriLife Extension, Banana fact sheet"
+  ctahr5: "University of Hawaii CTAHR, Banana general information"
+  aspca6: "ASPCA Animal Poison Control, Toxic and Non-toxic Plants, Edible Banana"
+  ncsu7: "NC State Extension Gardener Plant Toolbox, Musa acuminata"
+claims:
+  soilPh.min: { ifas0: 5.5, ctahr5: 5.5 }
+  soilPh.max: { ifas0: 7.0, ctahr5: 6.5 }
+  sun: { ifas0: "full-sun", gs2: "full-sun", tamu4: "full-sun" }
+  spacing: { ctahr5: { value: 108, note: "midpoint of 8 to 10 ft" }, tamu4: { value: 108, note: "midpoint of 8 to 10 ft" }, ifas0: { value: 120, note: "dwarf 8 ft, tall 12 ft or more; midpoint" } }
+  minTempF: { ifas0: 32, tamu4: { value: 32, note: "leaves hurt at 32 F" }, gs2: 32 }
+  plantingWindows.0.months: { ifas0: { value: [3, 4, 5], note: "written for South Florida" } }
+  tasks.feed.everyDays: { ifas0: { value: 60, note: "every 2 months" }, gs2: { value: 60, note: "every 2 months" }, s3: { value: 60, note: "every 2 months" }, ctahr5: { value: 120, note: "every 4 months" } }
+  maxRate.amount: { ifas0: { value: 4, note: "3 to 4 lb; top taken" }, gs2: { value: 5, note: "up to 5 lb" } }
+  toxicity.people.status: { aspca6: "none-found", ncsu7: "none-found" }
+  toxicity.pets.status: { aspca6: "none-found", ncsu7: "none-found" }

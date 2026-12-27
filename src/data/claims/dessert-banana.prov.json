@@ -1,0 +1,1184 @@
+{
+  "actedOnBehalfOf": {
+    "_:id1": {
+      "prov:delegate": "plantdash:drafting-agent",
+      "prov:responsible": "plantdash:owner"
+    }
+  },
+  "activity": {
+    "plantdash:extraction-src-aspca-animal-poison-control-toxic-and-non-toxic-plants-edible-banana": {
+      "prov:endTime": "2026-12-26T00:00:00+00:00",
+      "prov:type": "plantdash:Extraction"
+    },
+    "plantdash:extraction-src-nc-state-extension-gardener-plant-toolbox-musa-acuminata": {
+      "prov:endTime": "2026-12-26T00:00:00+00:00",
+      "prov:type": "plantdash:Extraction"
+    },
+    "plantdash:extraction-src-texas-a-m-agrilife-extension-banana-fact-sheet": {
+      "prov:endTime": "2026-12-18T00:00:00+00:00",
+      "prov:type": "plantdash:Extraction"
+    },
+    "plantdash:extraction-src-uf-ifas-banana-growing-in-the-florida-home-landscape-mg040": {
+      "prov:endTime": "2026-12-18T00:00:00+00:00",
+      "prov:type": "plantdash:Extraction"
+    },
+    "plantdash:extraction-src-uf-ifas-gardening-solutions-bananas": {
+      "prov:endTime": "2026-12-18T00:00:00+00:00",
+      "prov:type": "plantdash:Extraction"
+    },
+    "plantdash:extraction-src-uf-ifas-northwest-district-extension-bananas-after-a-freeze": {
+      "prov:endTime": "2026-12-18T00:00:00+00:00",
+      "prov:type": "plantdash:Extraction"
+    },
+    "plantdash:extraction-src-university-of-hawaii-ctahr-banana-general-information": {
+      "prov:endTime": "2026-12-18T00:00:00+00:00",
+      "prov:type": "plantdash:Extraction"
+    },
+    "plantdash:retrieval-src-aspca-animal-poison-control-toxic-and-non-toxic-plants-edible-banana": {
+      "prov:endTime": "2026-12-26T00:00:00+00:00",
+      "prov:type": "plantdash:Retrieval"
+    },
+    "plantdash:retrieval-src-nc-state-extension-gardener-plant-toolbox-musa-acuminata": {
+      "prov:endTime": "2026-12-26T00:00:00+00:00",
+      "prov:type": "plantdash:Retrieval"
+    },
+    "plantdash:retrieval-src-texas-a-m-agrilife-extension-banana-fact-sheet": {
+      "prov:endTime": "2026-12-18T00:00:00+00:00",
+      "prov:type": "plantdash:Retrieval"
+    },
+    "plantdash:retrieval-src-uf-ifas-banana-growing-in-the-florida-home-landscape-mg040": {
+      "prov:endTime": "2026-12-18T00:00:00+00:00",
+      "prov:type": "plantdash:Retrieval"
+    },
+    "plantdash:retrieval-src-uf-ifas-gardening-solutions-bananas": {
+      "prov:endTime": "2026-12-18T00:00:00+00:00",
+      "prov:type": "plantdash:Retrieval"
+    },
+    "plantdash:retrieval-src-uf-ifas-northwest-district-extension-bananas-after-a-freeze": {
+      "prov:endTime": "2026-12-18T00:00:00+00:00",
+      "prov:type": "plantdash:Retrieval"
+    },
+    "plantdash:retrieval-src-university-of-hawaii-ctahr-banana-general-information": {
+      "prov:endTime": "2026-12-18T00:00:00+00:00",
+      "prov:type": "plantdash:Retrieval"
+    },
+    "plantdash:review-feeding": {
+      "prov:endTime": "2026-12-18T00:00:00+00:00",
+      "prov:type": "plantdash:Review"
+    },
+    "plantdash:truth-finding-run": {
+      "plantdash:algorithm": "CRH-style weighted median and vote, shrinkage toward priors",
+      "plantdash:converged": true,
+      "plantdash:rounds": {
+        "$": "3",
+        "type": "xsd:int"
+      },
+      "plantdash:settings": "{\"domains\": [{\"host\": \"ifas.ufl.edu\", \"publisher\": \"UF/IFAS Extension\", \"region\": \"FL\", \"tier\": \"region-extension\"}, {\"host\": \"ces.ncsu.edu\", \"publisher\": \"NC State Extension\", \"region\": \"NC\", \"tier\": \"other-extension\"}, {\"host\": \"clemson.edu\", \"publisher\": \"Clemson HGIC\", \"region\": \"SC\", \"tier\": \"other-extension\"}, {\"host\": \"uga.edu\", \"publisher\": \"UGA Extension\", \"region\": \"GA\", \"tier\": \"other-extension\"}, {\"host\": \"psu.edu\", \"publisher\": \"Penn State Extension\", \"region\": \"PA\", \"tier\": \"other-extension\"}, {\"host\": \"umn.edu\", \"publisher\": \"University of Minnesota Extension\", \"region\": \"MN\", \"tier\": \"other-extension\"}, {\"host\": \"arizona.edu\", \"publisher\": \"University of Arizona Extension\", \"region\": \"AZ\", \"tier\": \"other-extension\"}, {\"host\": \"tamu.edu\", \"publisher\": \"Texas A&M AgriLife\", \"region\": \"TX\", \"tier\": \"other-extension\"}, {\"host\": \"oregonstate.edu\", \"publisher\": \"Oregon State University\", \"region\": \"OR\", \"tier\": \"other-extension\"}, {\"host\": \"msstate.edu\", \"publisher\": \"Mississippi State Extension\", \"region\": \"MS\", \"tier\": \"other-extension\"}, {\"host\": \"ext.vt.edu\", \"publisher\": \"Virginia Cooperative Extension\", \"region\": \"VA\", \"tier\": \"other-extension\"}, {\"host\": \"aspca.org\", \"publisher\": \"ASPCA\", \"region\": \"US\", \"tier\": \"garden-or-database\"}, {\"host\": \"nih.gov\", \"publisher\": \"US National Institutes of Health\", \"region\": \"US\", \"tier\": \"garden-or-database\"}, {\"host\": \"usda.gov\", \"publisher\": \"USDA\", \"region\": \"US\", \"tier\": \"garden-or-database\"}, {\"host\": \"doi.org\", \"publisher\": \"Peer-reviewed\", \"region\": \"INT\", \"tier\": \"region-extension\"}, {\"host\": \"mdpi.com\", \"publisher\": \"Peer-reviewed\", \"region\": \"INT\", \"tier\": \"region-extension\"}], \"guideTiers\": {\"high\": \"other-extension\", \"low\": \"other\", \"middle\": \"nursery-or-grower\"}, \"loop\": {\"confidenceK\": 3, \"epsilon\": 0.001, \"maxRounds\": 20}, \"neighbours\": {\"FL\": [\"GA\", \"AL\"]}, \"regionFit\": {\"elsewhere\": 0.4, \"neighbouring\": 0.7, \"same\": 1.0}, \"thresholds\": {\"lowSupport\": 0.6, \"numberTolerance\": 0.05}, \"tiers\": {\"garden-or-database\": 0.7, \"nursery-or-grower\": 0.5, \"other\": 0.3, \"other-extension\": 0.8, \"region-extension\": 1.0}}",
+      "prov:type": "plantdash:TruthFindingRun"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "plantdash:description": "Claude Code session that read the sources and recorded the claims, acting for the owner",
+      "prov:type": "prov:SoftwareAgent"
+    },
+    "plantdash:owner": {
+      "prov:type": "prov:Person"
+    },
+    "plantdash:truth-finding-script": {
+      "plantdash:algorithm": "CRH-style weighted median and vote, shrinkage toward priors",
+      "plantdash:version": "0.1.0",
+      "prov:type": "prov:SoftwareAgent"
+    }
+  },
+  "entity": {
+    "plantdash:claim-aspca6--toxicity-people-status": {
+      "plantdash:field": "toxicity.people.status",
+      "plantdash:value": "\"none-found\"",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-aspca6--toxicity-pets-status": {
+      "plantdash:field": "toxicity.pets.status",
+      "plantdash:value": "\"none-found\"",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ctahr5--soilPh-max": {
+      "plantdash:field": "soilPh.max",
+      "plantdash:value": "6.5",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ctahr5--soilPh-min": {
+      "plantdash:field": "soilPh.min",
+      "plantdash:value": "5.5",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ctahr5--spacing": {
+      "plantdash:field": "spacing",
+      "plantdash:note": "midpoint of 8 to 10 ft",
+      "plantdash:value": "108",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ctahr5--tasks-feed-everyDays": {
+      "plantdash:field": "tasks.feed.everyDays",
+      "plantdash:note": "every 4 months",
+      "plantdash:value": "120",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-gs2--maxRate-amount": {
+      "plantdash:field": "maxRate.amount",
+      "plantdash:note": "up to 5 lb",
+      "plantdash:value": "5",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-gs2--minTempF": {
+      "plantdash:field": "minTempF",
+      "plantdash:value": "32",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-gs2--sun": {
+      "plantdash:field": "sun",
+      "plantdash:value": "\"full-sun\"",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-gs2--tasks-feed-everyDays": {
+      "plantdash:field": "tasks.feed.everyDays",
+      "plantdash:note": "every 2 months",
+      "plantdash:value": "60",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ifas0--maxRate-amount": {
+      "plantdash:field": "maxRate.amount",
+      "plantdash:note": "3 to 4 lb; top taken",
+      "plantdash:value": "4",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ifas0--minTempF": {
+      "plantdash:field": "minTempF",
+      "plantdash:value": "32",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ifas0--plantingWindows-0-months": {
+      "plantdash:field": "plantingWindows.0.months",
+      "plantdash:note": "written for South Florida",
+      "plantdash:value": "[3, 4, 5]",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ifas0--soilPh-max": {
+      "plantdash:field": "soilPh.max",
+      "plantdash:value": "7",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ifas0--soilPh-min": {
+      "plantdash:field": "soilPh.min",
+      "plantdash:value": "5.5",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ifas0--spacing": {
+      "plantdash:field": "spacing",
+      "plantdash:note": "dwarf 8 ft, tall 12 ft or more; midpoint",
+      "plantdash:value": "120",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ifas0--sun": {
+      "plantdash:field": "sun",
+      "plantdash:value": "\"full-sun\"",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ifas0--tasks-feed-everyDays": {
+      "plantdash:field": "tasks.feed.everyDays",
+      "plantdash:note": "every 2 months",
+      "plantdash:value": "60",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ncsu7--toxicity-people-status": {
+      "plantdash:field": "toxicity.people.status",
+      "plantdash:value": "\"none-found\"",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ncsu7--toxicity-pets-status": {
+      "plantdash:field": "toxicity.pets.status",
+      "plantdash:value": "\"none-found\"",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-s3--tasks-feed-everyDays": {
+      "plantdash:field": "tasks.feed.everyDays",
+      "plantdash:note": "every 2 months",
+      "plantdash:value": "60",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-tamu4--minTempF": {
+      "plantdash:field": "minTempF",
+      "plantdash:note": "leaves hurt at 32 F",
+      "plantdash:value": "32",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-tamu4--spacing": {
+      "plantdash:field": "spacing",
+      "plantdash:note": "midpoint of 8 to 10 ft",
+      "plantdash:value": "108",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-tamu4--sun": {
+      "plantdash:field": "sun",
+      "plantdash:value": "\"full-sun\"",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:resolved-maxRate-amount": {
+      "plantdash:field": "maxRate.amount",
+      "plantdash:flags": "differs-from-guide",
+      "plantdash:spread": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "0.698185",
+        "type": "xsd:double"
+      },
+      "plantdash:value": "5",
+      "plantdash:voterWeights": "{\"ifas0\": 0.432285, \"gs2\": 1}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-minTempF": {
+      "plantdash:field": "minTempF",
+      "plantdash:flags": "",
+      "plantdash:spread": {
+        "$": "0",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "32",
+      "plantdash:voterWeights": "{\"ifas0\": 0.432285, \"tamu4\": 0.190237, \"gs2\": 1}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-plantingWindows-0-months": {
+      "plantdash:field": "plantingWindows.0.months",
+      "plantdash:flags": "single-source",
+      "plantdash:spread": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "[3, 4, 5]",
+      "plantdash:voterWeights": "{\"ifas0\": 0.432285}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-soilPh-max": {
+      "plantdash:field": "soilPh.max",
+      "plantdash:flags": "",
+      "plantdash:spread": {
+        "$": "0.5",
+        "type": "xsd:double"
+      },
+      "plantdash:support": {
+        "$": "0.886131",
+        "type": "xsd:double"
+      },
+      "plantdash:value": "7",
+      "plantdash:voterWeights": "{\"ifas0\": 0.432285, \"ctahr5\": 0.055549}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-soilPh-min": {
+      "plantdash:field": "soilPh.min",
+      "plantdash:flags": "",
+      "plantdash:spread": {
+        "$": "0",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "5.5",
+      "plantdash:voterWeights": "{\"ifas0\": 0.432285, \"ctahr5\": 0.055549}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-spacing": {
+      "plantdash:field": "spacing",
+      "plantdash:flags": "",
+      "plantdash:spread": {
+        "$": "12",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "0.637522",
+        "type": "xsd:double"
+      },
+      "plantdash:value": "120",
+      "plantdash:voterWeights": "{\"ctahr5\": 0.055549, \"tamu4\": 0.190237, \"ifas0\": 0.432285}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-sun": {
+      "plantdash:field": "sun",
+      "plantdash:flags": "",
+      "plantdash:spread": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "\"full-sun\"",
+      "plantdash:voterWeights": "{\"ifas0\": 0.432285, \"gs2\": 1, \"tamu4\": 0.190237}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-tasks-feed-everyDays": {
+      "plantdash:field": "tasks.feed.everyDays",
+      "plantdash:flags": "",
+      "plantdash:spread": {
+        "$": "60",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "0.977672",
+        "type": "xsd:double"
+      },
+      "plantdash:value": "60",
+      "plantdash:voterWeights": "{\"ifas0\": 0.432285, \"gs2\": 1, \"s3\": 1, \"ctahr5\": 0.055549}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-toxicity-people-status": {
+      "plantdash:field": "toxicity.people.status",
+      "plantdash:flags": "",
+      "plantdash:spread": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "\"none-found\"",
+      "plantdash:voterWeights": "{\"aspca6\": 0.28, \"ncsu7\": 0.32}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-toxicity-pets-status": {
+      "plantdash:field": "toxicity.pets.status",
+      "plantdash:flags": "",
+      "plantdash:spread": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "\"none-found\"",
+      "plantdash:voterWeights": "{\"aspca6\": 0.28, \"ncsu7\": 0.32}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:source-weight-aspca6": {
+      "plantdash:prior": {
+        "$": "0.28",
+        "type": "xsd:double"
+      },
+      "plantdash:reliability": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:weight": {
+        "$": "0.28",
+        "type": "xsd:double"
+      },
+      "prov:type": "plantdash:SourceWeight"
+    },
+    "plantdash:source-weight-ctahr5": {
+      "plantdash:prior": {
+        "$": "0.12",
+        "type": "xsd:double"
+      },
+      "plantdash:reliability": {
+        "$": "0.462909",
+        "type": "xsd:double"
+      },
+      "plantdash:weight": {
+        "$": "0.055549",
+        "type": "xsd:double"
+      },
+      "prov:type": "plantdash:SourceWeight"
+    },
+    "plantdash:source-weight-gs2": {
+      "plantdash:prior": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:reliability": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "prov:type": "plantdash:SourceWeight"
+    },
+    "plantdash:source-weight-ifas0": {
+      "plantdash:prior": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:reliability": {
+        "$": "0.432285",
+        "type": "xsd:double"
+      },
+      "plantdash:weight": {
+        "$": "0.432285",
+        "type": "xsd:double"
+      },
+      "prov:type": "plantdash:SourceWeight"
+    },
+    "plantdash:source-weight-ncsu7": {
+      "plantdash:prior": {
+        "$": "0.32",
+        "type": "xsd:double"
+      },
+      "plantdash:reliability": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:weight": {
+        "$": "0.32",
+        "type": "xsd:double"
+      },
+      "prov:type": "plantdash:SourceWeight"
+    },
+    "plantdash:source-weight-s3": {
+      "plantdash:prior": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:reliability": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "prov:type": "plantdash:SourceWeight"
+    },
+    "plantdash:source-weight-tamu4": {
+      "plantdash:prior": {
+        "$": "0.32",
+        "type": "xsd:double"
+      },
+      "plantdash:reliability": {
+        "$": "0.59449",
+        "type": "xsd:double"
+      },
+      "plantdash:weight": {
+        "$": "0.190237",
+        "type": "xsd:double"
+      },
+      "prov:type": "plantdash:SourceWeight"
+    },
+    "plantdash:src-aspca-animal-poison-control-toxic-and-non-toxic-plants-edible-banana": {
+      "plantdash:region": "US",
+      "plantdash:tier": "garden-or-database",
+      "prov:label": "ASPCA Animal Poison Control, Toxic and Non-toxic Plants, Edible Banana",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "ASPCA",
+      "schema:url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/edible-banana"
+    },
+    "plantdash:src-nc-state-extension-gardener-plant-toolbox-musa-acuminata": {
+      "plantdash:region": "NC",
+      "plantdash:tier": "other-extension",
+      "prov:label": "NC State Extension Gardener Plant Toolbox, Musa acuminata",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "NC State Extension",
+      "schema:url": "https://plants.ces.ncsu.edu/plants/musa-acuminata/"
+    },
+    "plantdash:src-texas-a-m-agrilife-extension-banana-fact-sheet": {
+      "plantdash:region": "TX",
+      "plantdash:tier": "other-extension",
+      "prov:label": "Texas A&M AgriLife Extension, Banana fact sheet",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "Texas A&M AgriLife",
+      "schema:url": "https://aggie-horticulture.tamu.edu/fruit-nut/fact-sheets/banana"
+    },
+    "plantdash:src-uf-ifas-banana-growing-in-the-florida-home-landscape-mg040": {
+      "plantdash:region": "FL",
+      "plantdash:tier": "region-extension",
+      "prov:label": "UF/IFAS, Banana Growing in the Florida Home Landscape (MG040)",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "UF/IFAS Extension",
+      "schema:url": "https://ask.ifas.ufl.edu/publication/MG040"
+    },
+    "plantdash:src-uf-ifas-gardening-solutions-bananas": {
+      "plantdash:region": "FL",
+      "plantdash:tier": "region-extension",
+      "prov:label": "UF/IFAS Gardening Solutions, Bananas",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "UF/IFAS Extension",
+      "schema:url": "https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/bananas/"
+    },
+    "plantdash:src-uf-ifas-northwest-district-extension-bananas-after-a-freeze": {
+      "plantdash:region": "FL",
+      "plantdash:tier": "region-extension",
+      "prov:label": "UF/IFAS Northwest District Extension, bananas after a freeze",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "UF/IFAS Extension",
+      "schema:url": "https://nwdistrict.ifas.ufl.edu/hort/?p=13163"
+    },
+    "plantdash:src-university-of-hawaii-ctahr-banana-general-information": {
+      "plantdash:region": "INT",
+      "plantdash:tier": "other",
+      "prov:label": "University of Hawaii CTAHR, Banana general information",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "",
+      "schema:url": "https://cms.ctahr.hawaii.edu/ckm/Home/Crops/Fruits-and-Nuts/Banana/Banana-General-Information"
+    },
+    "plantdash:stamp-feeding": {
+      "plantdash:by": "crow50",
+      "plantdash:revision": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:section": "feeding",
+      "prov:type": "plantdash:ReviewStamp"
+    }
+  },
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "schema": "https://schema.org/"
+  },
+  "used": {
+    "_:id11": {
+      "prov:activity": "plantdash:retrieval-src-texas-a-m-agrilife-extension-banana-fact-sheet",
+      "prov:entity": "plantdash:src-texas-a-m-agrilife-extension-banana-fact-sheet",
+      "prov:type": "plantdash:read"
+    },
+    "_:id12": {
+      "prov:activity": "plantdash:extraction-src-texas-a-m-agrilife-extension-banana-fact-sheet",
+      "prov:entity": "plantdash:src-texas-a-m-agrilife-extension-banana-fact-sheet"
+    },
+    "_:id14": {
+      "prov:activity": "plantdash:retrieval-src-university-of-hawaii-ctahr-banana-general-information",
+      "prov:entity": "plantdash:src-university-of-hawaii-ctahr-banana-general-information",
+      "prov:type": "plantdash:read"
+    },
+    "_:id15": {
+      "prov:activity": "plantdash:extraction-src-university-of-hawaii-ctahr-banana-general-information",
+      "prov:entity": "plantdash:src-university-of-hawaii-ctahr-banana-general-information"
+    },
+    "_:id17": {
+      "prov:activity": "plantdash:retrieval-src-aspca-animal-poison-control-toxic-and-non-toxic-plants-edible-banana",
+      "prov:entity": "plantdash:src-aspca-animal-poison-control-toxic-and-non-toxic-plants-edible-banana",
+      "prov:type": "plantdash:read"
+    },
+    "_:id18": {
+      "prov:activity": "plantdash:extraction-src-aspca-animal-poison-control-toxic-and-non-toxic-plants-edible-banana",
+      "prov:entity": "plantdash:src-aspca-animal-poison-control-toxic-and-non-toxic-plants-edible-banana"
+    },
+    "_:id2": {
+      "prov:activity": "plantdash:retrieval-src-uf-ifas-banana-growing-in-the-florida-home-landscape-mg040",
+      "prov:entity": "plantdash:src-uf-ifas-banana-growing-in-the-florida-home-landscape-mg040",
+      "prov:type": "plantdash:read"
+    },
+    "_:id20": {
+      "prov:activity": "plantdash:retrieval-src-nc-state-extension-gardener-plant-toolbox-musa-acuminata",
+      "prov:entity": "plantdash:src-nc-state-extension-gardener-plant-toolbox-musa-acuminata",
+      "prov:type": "plantdash:read"
+    },
+    "_:id21": {
+      "prov:activity": "plantdash:extraction-src-nc-state-extension-gardener-plant-toolbox-musa-acuminata",
+      "prov:entity": "plantdash:src-nc-state-extension-gardener-plant-toolbox-musa-acuminata"
+    },
+    "_:id3": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-banana-growing-in-the-florida-home-landscape-mg040",
+      "prov:entity": "plantdash:src-uf-ifas-banana-growing-in-the-florida-home-landscape-mg040"
+    },
+    "_:id5": {
+      "prov:activity": "plantdash:retrieval-src-uf-ifas-gardening-solutions-bananas",
+      "prov:entity": "plantdash:src-uf-ifas-gardening-solutions-bananas",
+      "prov:type": "plantdash:read"
+    },
+    "_:id6": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-gardening-solutions-bananas",
+      "prov:entity": "plantdash:src-uf-ifas-gardening-solutions-bananas"
+    },
+    "_:id72": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ifas0--soilPh-min"
+    },
+    "_:id73": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ctahr5--soilPh-min"
+    },
+    "_:id74": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ifas0--soilPh-max"
+    },
+    "_:id75": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ctahr5--soilPh-max"
+    },
+    "_:id76": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ifas0--sun"
+    },
+    "_:id77": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-gs2--sun"
+    },
+    "_:id78": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-tamu4--sun"
+    },
+    "_:id79": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ctahr5--spacing"
+    },
+    "_:id8": {
+      "prov:activity": "plantdash:retrieval-src-uf-ifas-northwest-district-extension-bananas-after-a-freeze",
+      "prov:entity": "plantdash:src-uf-ifas-northwest-district-extension-bananas-after-a-freeze",
+      "prov:type": "plantdash:read"
+    },
+    "_:id80": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-tamu4--spacing"
+    },
+    "_:id81": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ifas0--spacing"
+    },
+    "_:id82": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ifas0--minTempF"
+    },
+    "_:id83": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-tamu4--minTempF"
+    },
+    "_:id84": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-gs2--minTempF"
+    },
+    "_:id85": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ifas0--plantingWindows-0-months"
+    },
+    "_:id86": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ifas0--tasks-feed-everyDays"
+    },
+    "_:id87": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-gs2--tasks-feed-everyDays"
+    },
+    "_:id88": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-s3--tasks-feed-everyDays"
+    },
+    "_:id89": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ctahr5--tasks-feed-everyDays"
+    },
+    "_:id9": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-northwest-district-extension-bananas-after-a-freeze",
+      "prov:entity": "plantdash:src-uf-ifas-northwest-district-extension-bananas-after-a-freeze"
+    },
+    "_:id90": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ifas0--maxRate-amount"
+    },
+    "_:id91": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-gs2--maxRate-amount"
+    },
+    "_:id92": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-aspca6--toxicity-people-status"
+    },
+    "_:id93": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ncsu7--toxicity-people-status"
+    },
+    "_:id94": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-aspca6--toxicity-pets-status"
+    },
+    "_:id95": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ncsu7--toxicity-pets-status"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id10": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-northwest-district-extension-bananas-after-a-freeze",
+      "prov:agent": "plantdash:drafting-agent"
+    },
+    "_:id13": {
+      "prov:activity": "plantdash:extraction-src-texas-a-m-agrilife-extension-banana-fact-sheet",
+      "prov:agent": "plantdash:drafting-agent"
+    },
+    "_:id148": {
+      "prov:activity": "plantdash:review-feeding",
+      "prov:agent": "plantdash:owner"
+    },
+    "_:id16": {
+      "prov:activity": "plantdash:extraction-src-university-of-hawaii-ctahr-banana-general-information",
+      "prov:agent": "plantdash:drafting-agent"
+    },
+    "_:id19": {
+      "prov:activity": "plantdash:extraction-src-aspca-animal-poison-control-toxic-and-non-toxic-plants-edible-banana",
+      "prov:agent": "plantdash:drafting-agent"
+    },
+    "_:id22": {
+      "prov:activity": "plantdash:extraction-src-nc-state-extension-gardener-plant-toolbox-musa-acuminata",
+      "prov:agent": "plantdash:drafting-agent"
+    },
+    "_:id4": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-banana-growing-in-the-florida-home-landscape-mg040",
+      "prov:agent": "plantdash:drafting-agent"
+    },
+    "_:id7": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-gardening-solutions-bananas",
+      "prov:agent": "plantdash:drafting-agent"
+    },
+    "_:id71": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:agent": "plantdash:truth-finding-script"
+    }
+  },
+  "wasAttributedTo": {
+    "_:id101": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-soilPh-max"
+    },
+    "_:id105": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-sun"
+    },
+    "_:id110": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-spacing"
+    },
+    "_:id115": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-minTempF"
+    },
+    "_:id120": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-plantingWindows-0-months"
+    },
+    "_:id123": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-tasks-feed-everyDays"
+    },
+    "_:id129": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-maxRate-amount"
+    },
+    "_:id133": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-toxicity-people-status"
+    },
+    "_:id137": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-toxicity-pets-status"
+    },
+    "_:id149": {
+      "prov:agent": "plantdash:owner",
+      "prov:entity": "plantdash:stamp-feeding"
+    },
+    "_:id97": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-soilPh-min"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id102": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-soilPh-max",
+      "prov:usedEntity": "plantdash:claim-ifas0--soilPh-max"
+    },
+    "_:id103": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-soilPh-max",
+      "prov:usedEntity": "plantdash:claim-ctahr5--soilPh-max"
+    },
+    "_:id106": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-sun",
+      "prov:usedEntity": "plantdash:claim-ifas0--sun"
+    },
+    "_:id107": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-sun",
+      "prov:usedEntity": "plantdash:claim-gs2--sun"
+    },
+    "_:id108": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-sun",
+      "prov:usedEntity": "plantdash:claim-tamu4--sun"
+    },
+    "_:id111": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-spacing",
+      "prov:usedEntity": "plantdash:claim-ctahr5--spacing"
+    },
+    "_:id112": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-spacing",
+      "prov:usedEntity": "plantdash:claim-tamu4--spacing"
+    },
+    "_:id113": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-spacing",
+      "prov:usedEntity": "plantdash:claim-ifas0--spacing"
+    },
+    "_:id116": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-minTempF",
+      "prov:usedEntity": "plantdash:claim-ifas0--minTempF"
+    },
+    "_:id117": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-minTempF",
+      "prov:usedEntity": "plantdash:claim-tamu4--minTempF"
+    },
+    "_:id118": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-minTempF",
+      "prov:usedEntity": "plantdash:claim-gs2--minTempF"
+    },
+    "_:id121": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-plantingWindows-0-months",
+      "prov:usedEntity": "plantdash:claim-ifas0--plantingWindows-0-months"
+    },
+    "_:id124": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-tasks-feed-everyDays",
+      "prov:usedEntity": "plantdash:claim-ifas0--tasks-feed-everyDays"
+    },
+    "_:id125": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-tasks-feed-everyDays",
+      "prov:usedEntity": "plantdash:claim-gs2--tasks-feed-everyDays"
+    },
+    "_:id126": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-tasks-feed-everyDays",
+      "prov:usedEntity": "plantdash:claim-s3--tasks-feed-everyDays"
+    },
+    "_:id127": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-tasks-feed-everyDays",
+      "prov:usedEntity": "plantdash:claim-ctahr5--tasks-feed-everyDays"
+    },
+    "_:id130": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-maxRate-amount",
+      "prov:usedEntity": "plantdash:claim-ifas0--maxRate-amount"
+    },
+    "_:id131": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-maxRate-amount",
+      "prov:usedEntity": "plantdash:claim-gs2--maxRate-amount"
+    },
+    "_:id134": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-toxicity-people-status",
+      "prov:usedEntity": "plantdash:claim-aspca6--toxicity-people-status"
+    },
+    "_:id135": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-toxicity-people-status",
+      "prov:usedEntity": "plantdash:claim-ncsu7--toxicity-people-status"
+    },
+    "_:id138": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-toxicity-pets-status",
+      "prov:usedEntity": "plantdash:claim-aspca6--toxicity-pets-status"
+    },
+    "_:id139": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-toxicity-pets-status",
+      "prov:usedEntity": "plantdash:claim-ncsu7--toxicity-pets-status"
+    },
+    "_:id23": {
+      "prov:generatedEntity": "plantdash:claim-ifas0--soilPh-min",
+      "prov:usedEntity": "plantdash:src-uf-ifas-banana-growing-in-the-florida-home-landscape-mg040"
+    },
+    "_:id25": {
+      "prov:generatedEntity": "plantdash:claim-ctahr5--soilPh-min",
+      "prov:usedEntity": "plantdash:src-university-of-hawaii-ctahr-banana-general-information"
+    },
+    "_:id27": {
+      "prov:generatedEntity": "plantdash:claim-ifas0--soilPh-max",
+      "prov:usedEntity": "plantdash:src-uf-ifas-banana-growing-in-the-florida-home-landscape-mg040"
+    },
+    "_:id29": {
+      "prov:generatedEntity": "plantdash:claim-ctahr5--soilPh-max",
+      "prov:usedEntity": "plantdash:src-university-of-hawaii-ctahr-banana-general-information"
+    },
+    "_:id31": {
+      "prov:generatedEntity": "plantdash:claim-ifas0--sun",
+      "prov:usedEntity": "plantdash:src-uf-ifas-banana-growing-in-the-florida-home-landscape-mg040"
+    },
+    "_:id33": {
+      "prov:generatedEntity": "plantdash:claim-gs2--sun",
+      "prov:usedEntity": "plantdash:src-uf-ifas-gardening-solutions-bananas"
+    },
+    "_:id35": {
+      "prov:generatedEntity": "plantdash:claim-tamu4--sun",
+      "prov:usedEntity": "plantdash:src-texas-a-m-agrilife-extension-banana-fact-sheet"
+    },
+    "_:id37": {
+      "prov:generatedEntity": "plantdash:claim-ctahr5--spacing",
+      "prov:usedEntity": "plantdash:src-university-of-hawaii-ctahr-banana-general-information"
+    },
+    "_:id39": {
+      "prov:generatedEntity": "plantdash:claim-tamu4--spacing",
+      "prov:usedEntity": "plantdash:src-texas-a-m-agrilife-extension-banana-fact-sheet"
+    },
+    "_:id41": {
+      "prov:generatedEntity": "plantdash:claim-ifas0--spacing",
+      "prov:usedEntity": "plantdash:src-uf-ifas-banana-growing-in-the-florida-home-landscape-mg040"
+    },
+    "_:id43": {
+      "prov:generatedEntity": "plantdash:claim-ifas0--minTempF",
+      "prov:usedEntity": "plantdash:src-uf-ifas-banana-growing-in-the-florida-home-landscape-mg040"
+    },
+    "_:id45": {
+      "prov:generatedEntity": "plantdash:claim-tamu4--minTempF",
+      "prov:usedEntity": "plantdash:src-texas-a-m-agrilife-extension-banana-fact-sheet"
+    },
+    "_:id47": {
+      "prov:generatedEntity": "plantdash:claim-gs2--minTempF",
+      "prov:usedEntity": "plantdash:src-uf-ifas-gardening-solutions-bananas"
+    },
+    "_:id49": {
+      "prov:generatedEntity": "plantdash:claim-ifas0--plantingWindows-0-months",
+      "prov:usedEntity": "plantdash:src-uf-ifas-banana-growing-in-the-florida-home-landscape-mg040"
+    },
+    "_:id51": {
+      "prov:generatedEntity": "plantdash:claim-ifas0--tasks-feed-everyDays",
+      "prov:usedEntity": "plantdash:src-uf-ifas-banana-growing-in-the-florida-home-landscape-mg040"
+    },
+    "_:id53": {
+      "prov:generatedEntity": "plantdash:claim-gs2--tasks-feed-everyDays",
+      "prov:usedEntity": "plantdash:src-uf-ifas-gardening-solutions-bananas"
+    },
+    "_:id55": {
+      "prov:generatedEntity": "plantdash:claim-s3--tasks-feed-everyDays",
+      "prov:usedEntity": "plantdash:src-uf-ifas-northwest-district-extension-bananas-after-a-freeze"
+    },
+    "_:id57": {
+      "prov:generatedEntity": "plantdash:claim-ctahr5--tasks-feed-everyDays",
+      "prov:usedEntity": "plantdash:src-university-of-hawaii-ctahr-banana-general-information"
+    },
+    "_:id59": {
+      "prov:generatedEntity": "plantdash:claim-ifas0--maxRate-amount",
+      "prov:usedEntity": "plantdash:src-uf-ifas-banana-growing-in-the-florida-home-landscape-mg040"
+    },
+    "_:id61": {
+      "prov:generatedEntity": "plantdash:claim-gs2--maxRate-amount",
+      "prov:usedEntity": "plantdash:src-uf-ifas-gardening-solutions-bananas"
+    },
+    "_:id63": {
+      "prov:generatedEntity": "plantdash:claim-aspca6--toxicity-people-status",
+      "prov:usedEntity": "plantdash:src-aspca-animal-poison-control-toxic-and-non-toxic-plants-edible-banana"
+    },
+    "_:id65": {
+      "prov:generatedEntity": "plantdash:claim-ncsu7--toxicity-people-status",
+      "prov:usedEntity": "plantdash:src-nc-state-extension-gardener-plant-toolbox-musa-acuminata"
+    },
+    "_:id67": {
+      "prov:generatedEntity": "plantdash:claim-aspca6--toxicity-pets-status",
+      "prov:usedEntity": "plantdash:src-aspca-animal-poison-control-toxic-and-non-toxic-plants-edible-banana"
+    },
+    "_:id69": {
+      "prov:generatedEntity": "plantdash:claim-ncsu7--toxicity-pets-status",
+      "prov:usedEntity": "plantdash:src-nc-state-extension-gardener-plant-toolbox-musa-acuminata"
+    },
+    "_:id98": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-soilPh-min",
+      "prov:usedEntity": "plantdash:claim-ifas0--soilPh-min"
+    },
+    "_:id99": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-soilPh-min",
+      "prov:usedEntity": "plantdash:claim-ctahr5--soilPh-min"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id100": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-soilPh-max"
+    },
+    "_:id104": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-sun"
+    },
+    "_:id109": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-spacing"
+    },
+    "_:id114": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-minTempF"
+    },
+    "_:id119": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-plantingWindows-0-months"
+    },
+    "_:id122": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-tasks-feed-everyDays"
+    },
+    "_:id128": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-maxRate-amount"
+    },
+    "_:id132": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-toxicity-people-status"
+    },
+    "_:id136": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-toxicity-pets-status"
+    },
+    "_:id140": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:source-weight-ifas0"
+    },
+    "_:id141": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:source-weight-gs2"
+    },
+    "_:id142": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:source-weight-s3"
+    },
+    "_:id143": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:source-weight-tamu4"
+    },
+    "_:id144": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:source-weight-ctahr5"
+    },
+    "_:id145": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:source-weight-aspca6"
+    },
+    "_:id146": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:source-weight-ncsu7"
+    },
+    "_:id147": {
+      "prov:activity": "plantdash:review-feeding",
+      "prov:entity": "plantdash:stamp-feeding"
+    },
+    "_:id24": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-banana-growing-in-the-florida-home-landscape-mg040",
+      "prov:entity": "plantdash:claim-ifas0--soilPh-min"
+    },
+    "_:id26": {
+      "prov:activity": "plantdash:extraction-src-university-of-hawaii-ctahr-banana-general-information",
+      "prov:entity": "plantdash:claim-ctahr5--soilPh-min"
+    },
+    "_:id28": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-banana-growing-in-the-florida-home-landscape-mg040",
+      "prov:entity": "plantdash:claim-ifas0--soilPh-max"
+    },
+    "_:id30": {
+      "prov:activity": "plantdash:extraction-src-university-of-hawaii-ctahr-banana-general-information",
+      "prov:entity": "plantdash:claim-ctahr5--soilPh-max"
+    },
+    "_:id32": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-banana-growing-in-the-florida-home-landscape-mg040",
+      "prov:entity": "plantdash:claim-ifas0--sun"
+    },
+    "_:id34": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-gardening-solutions-bananas",
+      "prov:entity": "plantdash:claim-gs2--sun"
+    },
+    "_:id36": {
+      "prov:activity": "plantdash:extraction-src-texas-a-m-agrilife-extension-banana-fact-sheet",
+      "prov:entity": "plantdash:claim-tamu4--sun"
+    },
+    "_:id38": {
+      "prov:activity": "plantdash:extraction-src-university-of-hawaii-ctahr-banana-general-information",
+      "prov:entity": "plantdash:claim-ctahr5--spacing"
+    },
+    "_:id40": {
+      "prov:activity": "plantdash:extraction-src-texas-a-m-agrilife-extension-banana-fact-sheet",
+      "prov:entity": "plantdash:claim-tamu4--spacing"
+    },
+    "_:id42": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-banana-growing-in-the-florida-home-landscape-mg040",
+      "prov:entity": "plantdash:claim-ifas0--spacing"
+    },
+    "_:id44": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-banana-growing-in-the-florida-home-landscape-mg040",
+      "prov:entity": "plantdash:claim-ifas0--minTempF"
+    },
+    "_:id46": {
+      "prov:activity": "plantdash:extraction-src-texas-a-m-agrilife-extension-banana-fact-sheet",
+      "prov:entity": "plantdash:claim-tamu4--minTempF"
+    },
+    "_:id48": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-gardening-solutions-bananas",
+      "prov:entity": "plantdash:claim-gs2--minTempF"
+    },
+    "_:id50": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-banana-growing-in-the-florida-home-landscape-mg040",
+      "prov:entity": "plantdash:claim-ifas0--plantingWindows-0-months"
+    },
+    "_:id52": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-banana-growing-in-the-florida-home-landscape-mg040",
+      "prov:entity": "plantdash:claim-ifas0--tasks-feed-everyDays"
+    },
+    "_:id54": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-gardening-solutions-bananas",
+      "prov:entity": "plantdash:claim-gs2--tasks-feed-everyDays"
+    },
+    "_:id56": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-northwest-district-extension-bananas-after-a-freeze",
+      "prov:entity": "plantdash:claim-s3--tasks-feed-everyDays"
+    },
+    "_:id58": {
+      "prov:activity": "plantdash:extraction-src-university-of-hawaii-ctahr-banana-general-information",
+      "prov:entity": "plantdash:claim-ctahr5--tasks-feed-everyDays"
+    },
+    "_:id60": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-banana-growing-in-the-florida-home-landscape-mg040",
+      "prov:entity": "plantdash:claim-ifas0--maxRate-amount"
+    },
+    "_:id62": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-gardening-solutions-bananas",
+      "prov:entity": "plantdash:claim-gs2--maxRate-amount"
+    },
+    "_:id64": {
+      "prov:activity": "plantdash:extraction-src-aspca-animal-poison-control-toxic-and-non-toxic-plants-edible-banana",
+      "prov:entity": "plantdash:claim-aspca6--toxicity-people-status"
+    },
+    "_:id66": {
+      "prov:activity": "plantdash:extraction-src-nc-state-extension-gardener-plant-toolbox-musa-acuminata",
+      "prov:entity": "plantdash:claim-ncsu7--toxicity-people-status"
+    },
+    "_:id68": {
+      "prov:activity": "plantdash:extraction-src-aspca-animal-poison-control-toxic-and-non-toxic-plants-edible-banana",
+      "prov:entity": "plantdash:claim-aspca6--toxicity-pets-status"
+    },
+    "_:id70": {
+      "prov:activity": "plantdash:extraction-src-nc-state-extension-gardener-plant-toolbox-musa-acuminata",
+      "prov:entity": "plantdash:claim-ncsu7--toxicity-pets-status"
+    },
+    "_:id96": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-soilPh-min"
+    }
+  }
+}

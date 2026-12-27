@@ -91,10 +91,54 @@ sources:
     url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/lemon-grass
     accessed: 2026-12-24
     note: Cymbopogon citratus toxicity to dogs, cats, and horses
+  - name: "Calumpang et al. 2013, Impact of intercropping lemon grass on infestation of eggplant fruit and shoot borer in eggplant (University of the Philippines Los Banos; AGRIS record, abstract read)"
+    url: https://agris.fao.org/search/en/records/64738d4a68b4c299a3f883c9
+    accessed: 2026-12-26
+    tier: high
+    note: "field and laboratory trials; eggplant with lemon grass had less shoot borer, leafhopper and aphid damage and a higher marketable yield; no difference for whitefly"
+  - name: "Egyptian trial, cowpea intercropped with lemongrass (journals.ekb.eg article 83739; seen in search results, page returned 429)"
+    url: https://journals.ekb.eg/article_83739.html
+    accessed: 2026-12-26
+    tier: high
+    note: "fewer insect pests on cowpea with lemongrass; the effect varied with the number of cowpea rows; not read"
+  - name: "MorningChores (blog), Growing galangal: companion planting list"
+    url: https://morningchores.com/growing-galangal/
+    accessed: 2026-12-26
+    tier: low
+    note: "blog; plant with lemongrass, ginger, mint, cilantro, sweet woodruff; do not plant with tomatoes, eggplant, peppers, cucumber; read 2026-12-26"
+  - name: "Gardener's Path (blog), How to plant and grow galangal"
+    url: https://gardenerspath.com/plants/herbs/grow-galangal/
+    accessed: 2026-12-26
+    tier: low
+    note: "blog; companions cilantro, ginger, lemongrass, mint, red clover, sweet woodruff; avoid eggplant, melons, peppers, tomatoes; read 2026-12-26"
+
+companions:
+  - guideId: eggplant
+    reason: "Philippine field and lab trials (Calumpang 2013): eggplant intercropped with lemon grass had less fruit and shoot borer damage, fewer leafhoppers and aphids, and a higher marketable yield than monoculture. No effect on whitefly. One study, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Calumpang et al. 2013, Impact of intercropping lemon grass on infestation of eggplant fruit and shoot borer in eggplant (University of the Philippines Los Banos; AGRIS record, abstract read)"]
+  - guideId: cowpea
+    reason: "An Egyptian trial (seen in search results, page returned 429): cowpea intercropped with lemongrass had fewer insect pests. Not read, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Egyptian trial, cowpea intercropped with lemongrass (journals.ekb.eg article 83739; seen in search results, page returned 429)"]
+  - guideId: galangal
+    reason: "Two gardening blogs list lemongrass as a good companion for galangal. Blogs only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["MorningChores (blog), Growing galangal: companion planting list", "Gardener's Path (blog), How to plant and grow galangal"]
+otherNeighbours:
+  - name: "chives"
+    role: good
+    reason: "Calumpang 2013: the eggplant, chives and lemon grass garden had no shoot borer damage. One trial, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Calumpang et al. 2013, Impact of intercropping lemon grass on infestation of eggplant fruit and shoot borer in eggplant (University of the Philippines Los Banos; AGRIS record, abstract read)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
-revisedOn: 2026-12-24
+revision: 2
+revisedOn: 2026-12-26

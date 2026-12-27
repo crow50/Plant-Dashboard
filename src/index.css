@@ -33,15 +33,16 @@
   .card-sm {
     @apply bg-garden-800 rounded-lg border border-garden-700 shadow-md;
   }
-  /* Every control is at least 44 px high to tap (issue #186). */
+  /* Every control is at least 44 px high to tap (issue #186). Flex-centred, because a link (unlike a <button>) leaves its label at the
+     top of a taller box. Do not add block or inline-block to a button class: use flex for full width. */
   .btn-primary {
-    @apply bg-garden-550 hover:bg-garden-600 text-white font-medium px-4 py-2 min-h-11 rounded-lg transition-colors;
+    @apply inline-flex items-center justify-center text-center bg-garden-550 hover:bg-garden-600 text-white font-medium px-4 py-2 min-h-11 rounded-lg transition-colors;
   }
   .btn-secondary {
-    @apply bg-garden-700 hover:bg-garden-600 text-garden-100 font-medium px-4 py-2 min-h-11 rounded-lg transition-colors;
+    @apply inline-flex items-center justify-center text-center bg-garden-700 hover:bg-garden-600 text-garden-100 font-medium px-4 py-2 min-h-11 rounded-lg transition-colors;
   }
   .btn-danger {
-    @apply bg-red-700 hover:bg-red-600 text-white font-medium px-4 py-2 min-h-11 rounded-lg transition-colors;
+    @apply inline-flex items-center justify-center text-center bg-red-700 hover:bg-red-600 text-white font-medium px-4 py-2 min-h-11 rounded-lg transition-colors;
   }
   .input {
     @apply bg-garden-700 border border-garden-600 text-gray-100 rounded-lg px-3 py-2 min-h-11 w-full focus:outline-none focus:ring-2 focus:ring-garden-400 placeholder-garden-400;

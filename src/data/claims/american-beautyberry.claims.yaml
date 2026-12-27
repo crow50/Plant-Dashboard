@@ -1,0 +1,9 @@
+# Claims behind the american-beautyberry guide (issue #106), from docs/guides/crosscheck/american-beautyberry.md.
+# Only what a source that was read says is recorded.
+guide: american-beautyberry
+region: { state: FL, zone: 9b }
+sources:
+  blog1: "UF/IFAS Extension Hernando County, American Beautyberry (2021)"
+claims:
+  zones.min: { blog1: "8a" }
+  zones.max: { blog1: "10b" }

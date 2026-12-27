@@ -101,10 +101,61 @@ sources:
     url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/spanish-thyme
     accessed: 2026-12-24
     note: Coleus amboinicus toxic to dogs, cats and horses (vomiting, diarrhea, depression, anorexia)
+  - name: "University of Minnesota Extension, Companion planting in home gardens"
+    url: https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/companion-planting-in-home-gardens
+    accessed: 2026-12-26
+    tier: high
+    note: "review of companion practices backed by research; read 2026-12-26"
+  - name: "Dover 1986, The effect of labiate herbs and white clover on Plutella xylostella oviposition (Entomologia Experimentalis et Applicata 42: 243-247)"
+    url: https://doi.org/10.1111/j.1570-7458.1986.tb01029.x
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed; abstract read via Crossref: greenhouse trial, sage and thyme beside Brussels sprouts cut diamondback moth egg-laying"
+  - name: "Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)"
+    url: https://extension.oregonstate.edu/sites/default/files/documents/12846/companion-herbs-flowers.pdf
+    accessed: 2026-12-26
+    tier: high
+    note: "one-page extension list of what each herb or flower enhances and repels; read 2026-12-26"
+  - name: "Penn State Extension, Herbs Make Good Plant Partners and Companions (updated 2026-04-22)"
+    url: https://extension.psu.edu/herbs-make-good-plant-partners-and-companions
+    accessed: 2026-12-26
+    tier: high
+    note: "table of herb and vegetable partners with the pest effect; read 2026-12-26"
+  - name: "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"
+    url: https://mail.growables.org/informationVeg/documents/CompanionGuideUF.pdf
+    accessed: 2026-12-26
+    tier: high
+    derivedFrom: "Texas Agricultural Extension Service, herb companion chart (data courtesy, as credited in the UF/IFAS Manatee chart; not read at source)"
+    note: "county extension charts; the herb chart is credited to the Texas Agricultural Extension Service, so herb rows are a copy and count once with it"
+
+companions:
+  - guideId: collards
+    reason: "Oregon State Extension and Penn State Extension: thyme helps cole crops (it deters cabbageworm, cabbage looper or cabbage moth egg-laying); UF/IFAS Manatee chart (derived from Texas AgriLife) lists thyme and the cabbage family as good companions; a greenhouse trial (Dover 1986) found thyme cut diamondback moth egg-laying on Brussels sprouts. Collards and kale are cole crops, though no source names them. Three extension sources."
+    evidence: documented
+    weight: 1
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)", "Penn State Extension, Herbs Make Good Plant Partners and Companions (updated 2026-04-22)", "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)", "Dover 1986, The effect of labiate herbs and white clover on Plutella xylostella oviposition (Entomologia Experimentalis et Applicata 42: 243-247)"]
+  - guideId: kale
+    reason: "Oregon State Extension and Penn State Extension: thyme helps cole crops (it deters cabbageworm, cabbage looper or cabbage moth egg-laying); UF/IFAS Manatee chart (derived from Texas AgriLife) lists thyme and the cabbage family as good companions; a greenhouse trial (Dover 1986) found thyme cut diamondback moth egg-laying on Brussels sprouts. Collards and kale are cole crops, though no source names them. Three extension sources."
+    evidence: documented
+    weight: 1
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)", "Penn State Extension, Herbs Make Good Plant Partners and Companions (updated 2026-04-22)", "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)", "Dover 1986, The effect of labiate herbs and white clover on Plutella xylostella oviposition (Entomologia Experimentalis et Applicata 42: 243-247)"]
+otherNeighbours:
+  - name: "Brussels sprouts"
+    role: good
+    reason: "Greenhouse trial (Dover 1986): thyme beside Brussels sprouts cut diamondback moth egg-laying; UMN Extension repeats it. A Minnesota field study found little effect. One study, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["University of Minnesota Extension, Companion planting in home gardens", "Dover 1986, The effect of labiate herbs and white clover on Plutella xylostella oviposition (Entomologia Experimentalis et Applicata 42: 243-247)"]
+  - name: "broccoli"
+    role: good
+    reason: "UMN Extension: in an Iowa study thyme helped cut cabbage looper and imported cabbageworm damage in broccoli. The Iowa study was not read, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["University of Minnesota Extension, Companion planting in home gardens"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
-revisedOn: 2026-12-24
+revision: 3
+revisedOn: 2026-12-26

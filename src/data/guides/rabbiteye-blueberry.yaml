@@ -13,8 +13,8 @@ advisory: >-
   Distinct from southern highbush blueberry (already in repo); requires more chill hours.
 
 sun: full-sun
-soilPh: { min: 4.5, max: 5.5 }
-spacing: 72 # inches
+soilPh: { min: 4.0, max: 5.5 }
+spacing: 120 # inches
 zones: { min: 7a, max: 9b }
 
 plantingWindows:
@@ -41,10 +41,38 @@ sources:
     url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/blueberries/
     accessed: 2026-12-26
     note: Florida blueberry types and acidic soil needs
+  - name: "NC State Extension Gardener Plant Toolbox, Vaccinium virgatum"
+    url: https://plants.ces.ncsu.edu/plants/vaccinium-virgatum/
+    accessed: 2026-12-26
+    note: "zones 3a to 8b; planting space 6 to 12 ft; no poison tags"
+  - name: "UF/IFAS Gardening Solutions, Blueberries"
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/blueberries/
+    accessed: 2026-12-26
+    tier: high
+    note: "blueberries thrive when planted next to pine trees; avoid other tree roots; covers rabbiteye and southern highbush; read 2026-12-26"
+  - name: "Konrad, M. Special Companions: Rhododendrons and Blueberries (Journal of the American Rhododendron Society 55(1))"
+    url: https://scholar-dev.cloud.lib.vt.edu/ejournals/JARS/v55n1/v55n1-konrad.html
+    accessed: 2026-12-26
+    tier: middle
+    note: "practitioner article in a plant-society journal; blueberries shade young rhododendrons"
+
+otherNeighbours:
+  - name: "pine tree"
+    role: good
+    reason: "UF/IFAS Gardening Solutions: rabbiteye and southern highbush blueberries thrive when planted next to pine trees; avoid other tree roots. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Gardening Solutions, Blueberries"]
+  - name: "rhododendron and deciduous azalea"
+    role: good
+    reason: "A rhododendron-society article: blueberries make a shade companion for young rhododendrons, and deciduous azaleas work equally well; both are ericaceous. Practitioner article, one source, so weak."
+    evidence: weak
+    weight: 0.5
+    sources: ["Konrad, M. Special Companions: Rhododendrons and Blueberries (Journal of the American Rhododendron Society 55(1))"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 3
 revisedOn: 2026-12-26

@@ -68,10 +68,35 @@ sources:
     url: https://www.fungaia.it/en/pages/guida-fungo-del-vino
     accessed: 2026-12-24
     note: harvest convex caps, key ID traits (wine-colored cap, grey-violet gills, ring), cook thoroughly
+  - name: "Southern/North Central SARE FNC20-1208 final report (Field and Forest Products, Wine Cap with vegetables, 2020 to 2023)"
+    url: https://projects.sare.org/project-reports/fnc20-1208/
+    accessed: 2026-12-26
+    tier: middle
+    note: "farmer-led grant trial with university collaborators, not peer reviewed; read: tomato, corn and black bean plants were larger and healthier in plots with Wine Cap, and tomato yield was higher than in straw-only and control plots"
+
+companions:
+  - guideId: heat-set-tomato
+    reason: "A three-year farm trial (SARE FNC20-1208): tomato plants grown beside straw beds colonised by Wine Cap were larger and healthier and yielded more than tomato in straw-only or control plots. A Southeast greenhouse trial found no yield gain. One farm trial, not peer reviewed, so weak."
+    evidence: weak
+    weight: 0.5
+    sources: ["Southern/North Central SARE FNC20-1208 final report (Field and Forest Products, Wine Cap with vegetables, 2020 to 2023)"]
+otherNeighbours:
+  - name: "corn"
+    role: good
+    reason: "SARE FNC20-1208: corn plants were larger and healthier in plots with Wine Cap over three years. One farm trial, so weak."
+    evidence: weak
+    weight: 0.5
+    sources: ["Southern/North Central SARE FNC20-1208 final report (Field and Forest Products, Wine Cap with vegetables, 2020 to 2023)"]
+  - name: "black bean"
+    role: good
+    reason: "SARE FNC20-1208: black bean plants were larger and healthier in plots with Wine Cap over three years. One farm trial, so weak."
+    evidence: weak
+    weight: 0.5
+    sources: ["Southern/North Central SARE FNC20-1208 final report (Field and Forest Products, Wine Cap with vegetables, 2020 to 2023)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
-revisedOn: 2026-12-24
+revision: 2
+revisedOn: 2026-12-26

@@ -1,0 +1,84 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-uf-ifas-gardening-solutions-citrus": {
+      "prov:label": "UF/IFAS Gardening Solutions, Citrus",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-extension-gulf-county-kumquat-2016": {
+      "prov:label": "UF/IFAS Extension Gulf County, Kumquat (2016)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-insects-2025-pmc12563739-orange-jasmine-murraya-paniculata-shoots-as-a-trap-for-asian-citrus-psyllid": {
+      "prov:label": "Insects 2025 (PMC12563739), orange jasmine (Murraya paniculata) shoots as a trap for Asian citrus psyllid",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-usda-ars-subtropical-insects-and-horticulture-research-fort-pierce-project-449041-snap-plants-for-asian-citrus-psyllid-natural-enemies": {
+      "prov:label": "USDA ARS, Subtropical Insects and Horticulture Research (Fort Pierce) project 449041: SNAP plants for Asian citrus psyllid natural enemies",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-usda-nifa-cris-project-efficacy-of-interplanting-citrus-with-guava-as-a-control-strategy-for-huanglongbing-seen-in-search-results-page-returned-404": {
+      "prov:label": "USDA NIFA CRIS project, Efficacy of interplanting citrus with guava as a control strategy for huanglongbing (seen in search results; page returned 404)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:claim-bad-orange-jasmine": {
+      "prov:label": "bad neighbour: orange jasmine",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-guava": {
+      "prov:label": "good neighbour: guava",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    }
+  },
+  "activity": {
+    "plantdash:extract-nagami-kumquat": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id1": {
+      "prov:activity": "plantdash:extract-nagami-kumquat",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id2": {
+      "prov:entity": "plantdash:claim-bad-orange-jasmine",
+      "prov:activity": "plantdash:extract-nagami-kumquat"
+    },
+    "_:id5": {
+      "prov:entity": "plantdash:claim-good-guava",
+      "prov:activity": "plantdash:extract-nagami-kumquat"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id3": {
+      "prov:generatedEntity": "plantdash:claim-bad-orange-jasmine",
+      "prov:usedEntity": "plantdash:src-insects-2025-pmc12563739-orange-jasmine-murraya-paniculata-shoots-as-a-trap-for-asian-citrus-psyllid"
+    },
+    "_:id4": {
+      "prov:generatedEntity": "plantdash:claim-bad-orange-jasmine",
+      "prov:usedEntity": "plantdash:src-usda-ars-subtropical-insects-and-horticulture-research-fort-pierce-project-449041-snap-plants-for-asian-citrus-psyllid-natural-enemies"
+    },
+    "_:id6": {
+      "prov:generatedEntity": "plantdash:claim-good-guava",
+      "prov:usedEntity": "plantdash:src-usda-nifa-cris-project-efficacy-of-interplanting-citrus-with-guava-as-a-control-strategy-for-huanglongbing-seen-in-search-results-page-returned-404"
+    }
+  }
+}

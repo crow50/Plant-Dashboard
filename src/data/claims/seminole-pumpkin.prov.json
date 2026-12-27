@@ -1,0 +1,403 @@
+{
+  "actedOnBehalfOf": {
+    "_:id1": {
+      "prov:delegate": "plantdash:drafting-agent",
+      "prov:responsible": "plantdash:owner"
+    }
+  },
+  "activity": {
+    "plantdash:extraction-src-uf-ifas-extension-hillsborough-county-growing-seminole-pumpkin-in-florida": {
+      "prov:endTime": "2026-12-24T00:00:00+00:00",
+      "prov:type": "plantdash:Extraction"
+    },
+    "plantdash:extraction-src-uf-ifas-extension-polk-county-something-to-talk-about-seminole-pumpkins": {
+      "prov:endTime": "2026-12-24T00:00:00+00:00",
+      "prov:type": "plantdash:Extraction"
+    },
+    "plantdash:extraction-src-uf-ifas-gardening-solutions-seminole-pumpkin": {
+      "prov:endTime": "2026-12-24T00:00:00+00:00",
+      "prov:type": "plantdash:Extraction"
+    },
+    "plantdash:retrieval-src-uf-ifas-extension-hillsborough-county-growing-seminole-pumpkin-in-florida": {
+      "prov:endTime": "2026-12-24T00:00:00+00:00",
+      "prov:type": "plantdash:Retrieval"
+    },
+    "plantdash:retrieval-src-uf-ifas-extension-polk-county-something-to-talk-about-seminole-pumpkins": {
+      "prov:endTime": "2026-12-24T00:00:00+00:00",
+      "prov:type": "plantdash:Retrieval"
+    },
+    "plantdash:retrieval-src-uf-ifas-gardening-solutions-seminole-pumpkin": {
+      "prov:endTime": "2026-12-24T00:00:00+00:00",
+      "prov:type": "plantdash:Retrieval"
+    },
+    "plantdash:truth-finding-run": {
+      "plantdash:algorithm": "CRH-style weighted median and vote, shrinkage toward priors",
+      "plantdash:converged": true,
+      "plantdash:rounds": {
+        "$": "2",
+        "type": "xsd:int"
+      },
+      "plantdash:settings": "{\"domains\": [{\"host\": \"ifas.ufl.edu\", \"publisher\": \"UF/IFAS Extension\", \"region\": \"FL\", \"tier\": \"region-extension\"}, {\"host\": \"ces.ncsu.edu\", \"publisher\": \"NC State Extension\", \"region\": \"NC\", \"tier\": \"other-extension\"}, {\"host\": \"clemson.edu\", \"publisher\": \"Clemson HGIC\", \"region\": \"SC\", \"tier\": \"other-extension\"}, {\"host\": \"uga.edu\", \"publisher\": \"UGA Extension\", \"region\": \"GA\", \"tier\": \"other-extension\"}, {\"host\": \"psu.edu\", \"publisher\": \"Penn State Extension\", \"region\": \"PA\", \"tier\": \"other-extension\"}, {\"host\": \"umn.edu\", \"publisher\": \"University of Minnesota Extension\", \"region\": \"MN\", \"tier\": \"other-extension\"}, {\"host\": \"arizona.edu\", \"publisher\": \"University of Arizona Extension\", \"region\": \"AZ\", \"tier\": \"other-extension\"}, {\"host\": \"tamu.edu\", \"publisher\": \"Texas A&M AgriLife\", \"region\": \"TX\", \"tier\": \"other-extension\"}, {\"host\": \"oregonstate.edu\", \"publisher\": \"Oregon State University\", \"region\": \"OR\", \"tier\": \"other-extension\"}, {\"host\": \"msstate.edu\", \"publisher\": \"Mississippi State Extension\", \"region\": \"MS\", \"tier\": \"other-extension\"}, {\"host\": \"ext.vt.edu\", \"publisher\": \"Virginia Cooperative Extension\", \"region\": \"VA\", \"tier\": \"other-extension\"}, {\"host\": \"aspca.org\", \"publisher\": \"ASPCA\", \"region\": \"US\", \"tier\": \"garden-or-database\"}, {\"host\": \"nih.gov\", \"publisher\": \"US National Institutes of Health\", \"region\": \"US\", \"tier\": \"garden-or-database\"}, {\"host\": \"usda.gov\", \"publisher\": \"USDA\", \"region\": \"US\", \"tier\": \"garden-or-database\"}, {\"host\": \"doi.org\", \"publisher\": \"Peer-reviewed\", \"region\": \"INT\", \"tier\": \"region-extension\"}, {\"host\": \"mdpi.com\", \"publisher\": \"Peer-reviewed\", \"region\": \"INT\", \"tier\": \"region-extension\"}], \"guideTiers\": {\"high\": \"other-extension\", \"low\": \"other\", \"middle\": \"nursery-or-grower\"}, \"loop\": {\"confidenceK\": 3, \"epsilon\": 0.001, \"maxRounds\": 20}, \"neighbours\": {\"FL\": [\"GA\", \"AL\"]}, \"regionFit\": {\"elsewhere\": 0.4, \"neighbouring\": 0.7, \"same\": 1.0}, \"thresholds\": {\"lowSupport\": 0.6, \"numberTolerance\": 0.05}, \"tiers\": {\"garden-or-database\": 0.7, \"nursery-or-grower\": 0.5, \"other\": 0.3, \"other-extension\": 0.8, \"region-extension\": 1.0}}",
+      "prov:type": "plantdash:TruthFindingRun"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "plantdash:description": "Claude Code session that read the sources and recorded the claims, acting for the owner",
+      "prov:type": "prov:SoftwareAgent"
+    },
+    "plantdash:owner": {
+      "prov:type": "prov:Person"
+    },
+    "plantdash:truth-finding-script": {
+      "plantdash:algorithm": "CRH-style weighted median and vote, shrinkage toward priors",
+      "plantdash:version": "0.1.0",
+      "prov:type": "prov:SoftwareAgent"
+    }
+  },
+  "entity": {
+    "plantdash:claim-blog1--plantingWindows-0-months": {
+      "plantdash:field": "plantingWindows.0.months",
+      "plantdash:value": "[3, 4, 5, 6]",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-blog1--spacing": {
+      "plantdash:field": "spacing",
+      "plantdash:note": "3 ft mounds",
+      "plantdash:value": "36",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-blog2--minTempF": {
+      "plantdash:field": "minTempF",
+      "plantdash:note": "freezing weather not tolerated",
+      "plantdash:value": "32",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-blog2--plantingWindows-0-months": {
+      "plantdash:field": "plantingWindows.0.months",
+      "plantdash:note": "optimal months",
+      "plantdash:value": "[3, 4]",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-gs0--plantingWindows-0-months": {
+      "plantdash:field": "plantingWindows.0.months",
+      "plantdash:note": "north and central Florida",
+      "plantdash:value": "[2, 3, 4]",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-gs0--spacing": {
+      "plantdash:field": "spacing",
+      "plantdash:value": "48",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:resolved-minTempF": {
+      "plantdash:field": "minTempF",
+      "plantdash:flags": "single-source",
+      "plantdash:spread": {
+        "$": "0",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "32",
+      "plantdash:voterWeights": "{\"blog2\": 1}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-plantingWindows-0-months": {
+      "plantdash:field": "plantingWindows.0.months",
+      "plantdash:flags": "low-support,differs-from-guide,tied",
+      "plantdash:spread": {
+        "$": "3",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "0.333333",
+        "type": "xsd:double"
+      },
+      "plantdash:value": "[2, 3, 4]",
+      "plantdash:voterWeights": "{\"gs0\": 1, \"blog1\": 1, \"blog2\": 1}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-spacing": {
+      "plantdash:field": "spacing",
+      "plantdash:flags": "low-support,differs-from-guide",
+      "plantdash:spread": {
+        "$": "12",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "0",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "42",
+      "plantdash:voterWeights": "{\"gs0\": 1, \"blog1\": 1}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:source-weight-blog1": {
+      "plantdash:prior": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:reliability": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "prov:type": "plantdash:SourceWeight"
+    },
+    "plantdash:source-weight-blog2": {
+      "plantdash:prior": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:reliability": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "prov:type": "plantdash:SourceWeight"
+    },
+    "plantdash:source-weight-gs0": {
+      "plantdash:prior": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:reliability": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "prov:type": "plantdash:SourceWeight"
+    },
+    "plantdash:src-uf-ifas-extension-hillsborough-county-growing-seminole-pumpkin-in-florida": {
+      "plantdash:region": "FL",
+      "plantdash:tier": "region-extension",
+      "prov:label": "UF/IFAS Extension Hillsborough County, Growing Seminole Pumpkin in Florida",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "UF/IFAS Extension",
+      "schema:url": "https://blogs.ifas.ufl.edu/hillsboroughco/2025/04/27/growing-seminole-pumpkin-in-florida/"
+    },
+    "plantdash:src-uf-ifas-extension-polk-county-something-to-talk-about-seminole-pumpkins": {
+      "plantdash:region": "FL",
+      "plantdash:tier": "region-extension",
+      "prov:label": "UF/IFAS Extension Polk County, Something to Talk About: Seminole Pumpkins!",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "UF/IFAS Extension",
+      "schema:url": "https://blogs.ifas.ufl.edu/polkco/2022/10/25/something-to-talk-about-seminole-pumpkins/"
+    },
+    "plantdash:src-uf-ifas-gardening-solutions-seminole-pumpkin": {
+      "plantdash:region": "FL",
+      "plantdash:tier": "region-extension",
+      "prov:label": "UF/IFAS Gardening Solutions, Seminole Pumpkin",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "UF/IFAS Extension",
+      "schema:url": "https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/seminole-pumpkin/"
+    }
+  },
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "schema": "https://schema.org/"
+  },
+  "used": {
+    "_:id2": {
+      "prov:activity": "plantdash:retrieval-src-uf-ifas-gardening-solutions-seminole-pumpkin",
+      "prov:entity": "plantdash:src-uf-ifas-gardening-solutions-seminole-pumpkin",
+      "prov:type": "plantdash:read"
+    },
+    "_:id24": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-gs0--spacing"
+    },
+    "_:id25": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-blog1--spacing"
+    },
+    "_:id26": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-gs0--plantingWindows-0-months"
+    },
+    "_:id27": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-blog1--plantingWindows-0-months"
+    },
+    "_:id28": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-blog2--plantingWindows-0-months"
+    },
+    "_:id29": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-blog2--minTempF"
+    },
+    "_:id3": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-gardening-solutions-seminole-pumpkin",
+      "prov:entity": "plantdash:src-uf-ifas-gardening-solutions-seminole-pumpkin"
+    },
+    "_:id5": {
+      "prov:activity": "plantdash:retrieval-src-uf-ifas-extension-hillsborough-county-growing-seminole-pumpkin-in-florida",
+      "prov:entity": "plantdash:src-uf-ifas-extension-hillsborough-county-growing-seminole-pumpkin-in-florida",
+      "prov:type": "plantdash:read"
+    },
+    "_:id6": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-extension-hillsborough-county-growing-seminole-pumpkin-in-florida",
+      "prov:entity": "plantdash:src-uf-ifas-extension-hillsborough-county-growing-seminole-pumpkin-in-florida"
+    },
+    "_:id8": {
+      "prov:activity": "plantdash:retrieval-src-uf-ifas-extension-polk-county-something-to-talk-about-seminole-pumpkins",
+      "prov:entity": "plantdash:src-uf-ifas-extension-polk-county-something-to-talk-about-seminole-pumpkins",
+      "prov:type": "plantdash:read"
+    },
+    "_:id9": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-extension-polk-county-something-to-talk-about-seminole-pumpkins",
+      "prov:entity": "plantdash:src-uf-ifas-extension-polk-county-something-to-talk-about-seminole-pumpkins"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id10": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-extension-polk-county-something-to-talk-about-seminole-pumpkins",
+      "prov:agent": "plantdash:drafting-agent"
+    },
+    "_:id23": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:agent": "plantdash:truth-finding-script"
+    },
+    "_:id4": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-gardening-solutions-seminole-pumpkin",
+      "prov:agent": "plantdash:drafting-agent"
+    },
+    "_:id7": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-extension-hillsborough-county-growing-seminole-pumpkin-in-florida",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasAttributedTo": {
+    "_:id31": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-spacing"
+    },
+    "_:id35": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-plantingWindows-0-months"
+    },
+    "_:id40": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-minTempF"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id11": {
+      "prov:generatedEntity": "plantdash:claim-gs0--spacing",
+      "prov:usedEntity": "plantdash:src-uf-ifas-gardening-solutions-seminole-pumpkin"
+    },
+    "_:id13": {
+      "prov:generatedEntity": "plantdash:claim-blog1--spacing",
+      "prov:usedEntity": "plantdash:src-uf-ifas-extension-hillsborough-county-growing-seminole-pumpkin-in-florida"
+    },
+    "_:id15": {
+      "prov:generatedEntity": "plantdash:claim-gs0--plantingWindows-0-months",
+      "prov:usedEntity": "plantdash:src-uf-ifas-gardening-solutions-seminole-pumpkin"
+    },
+    "_:id17": {
+      "prov:generatedEntity": "plantdash:claim-blog1--plantingWindows-0-months",
+      "prov:usedEntity": "plantdash:src-uf-ifas-extension-hillsborough-county-growing-seminole-pumpkin-in-florida"
+    },
+    "_:id19": {
+      "prov:generatedEntity": "plantdash:claim-blog2--plantingWindows-0-months",
+      "prov:usedEntity": "plantdash:src-uf-ifas-extension-polk-county-something-to-talk-about-seminole-pumpkins"
+    },
+    "_:id21": {
+      "prov:generatedEntity": "plantdash:claim-blog2--minTempF",
+      "prov:usedEntity": "plantdash:src-uf-ifas-extension-polk-county-something-to-talk-about-seminole-pumpkins"
+    },
+    "_:id32": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-spacing",
+      "prov:usedEntity": "plantdash:claim-gs0--spacing"
+    },
+    "_:id33": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-spacing",
+      "prov:usedEntity": "plantdash:claim-blog1--spacing"
+    },
+    "_:id36": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-plantingWindows-0-months",
+      "prov:usedEntity": "plantdash:claim-gs0--plantingWindows-0-months"
+    },
+    "_:id37": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-plantingWindows-0-months",
+      "prov:usedEntity": "plantdash:claim-blog1--plantingWindows-0-months"
+    },
+    "_:id38": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-plantingWindows-0-months",
+      "prov:usedEntity": "plantdash:claim-blog2--plantingWindows-0-months"
+    },
+    "_:id41": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-minTempF",
+      "prov:usedEntity": "plantdash:claim-blog2--minTempF"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id12": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-gardening-solutions-seminole-pumpkin",
+      "prov:entity": "plantdash:claim-gs0--spacing"
+    },
+    "_:id14": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-extension-hillsborough-county-growing-seminole-pumpkin-in-florida",
+      "prov:entity": "plantdash:claim-blog1--spacing"
+    },
+    "_:id16": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-gardening-solutions-seminole-pumpkin",
+      "prov:entity": "plantdash:claim-gs0--plantingWindows-0-months"
+    },
+    "_:id18": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-extension-hillsborough-county-growing-seminole-pumpkin-in-florida",
+      "prov:entity": "plantdash:claim-blog1--plantingWindows-0-months"
+    },
+    "_:id20": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-extension-polk-county-something-to-talk-about-seminole-pumpkins",
+      "prov:entity": "plantdash:claim-blog2--plantingWindows-0-months"
+    },
+    "_:id22": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-extension-polk-county-something-to-talk-about-seminole-pumpkins",
+      "prov:entity": "plantdash:claim-blog2--minTempF"
+    },
+    "_:id30": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-spacing"
+    },
+    "_:id34": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-plantingWindows-0-months"
+    },
+    "_:id39": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-minTempF"
+    },
+    "_:id42": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:source-weight-gs0"
+    },
+    "_:id43": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:source-weight-blog1"
+    },
+    "_:id44": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:source-weight-blog2"
+    }
+  }
+}

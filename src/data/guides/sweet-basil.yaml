@@ -109,10 +109,74 @@ sources:
     url: https://plants.ces.ncsu.edu/plants/ocimum-basilicum/
     accessed: 2026-12-26
     note: tagged non-toxic for cats and dogs; no horse tag; leaves and flowers used as flavoring
+  - name: "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"
+    url: https://mail.growables.org/informationVeg/documents/CompanionGuideUF.pdf
+    accessed: 2026-12-26
+    note: basil row lists pepper, tomato and marigold as good companions; herb chart lists rue as a bad companion of sweet basil
+  - name: "Penn State Extension, Herbs Make Good Plant Partners and Companions (updated 2026-04-22)"
+    url: https://extension.psu.edu/herbs-make-good-plant-partners-and-companions
+    accessed: 2026-12-26
+    note: interplant basil with tomatoes; basil masks tomatoes from thrips; surrounding tomatoes with basil reduces tomato hornworm egg-laying
+  - name: "Virginia Cooperative Extension, Companion Planting in Gardening, SPES-620P (2026-01-08)"
+    url: https://pubs.ext.vt.edu/SPES/spes-620.html
+    accessed: 2026-12-26
+    note: examples of companions include pepper and basil (Fig. 2)
+  - name: "Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)"
+    url: https://extension.oregonstate.edu/sites/default/files/documents/12846/companion-herbs-flowers.pdf
+    accessed: 2026-12-26
+    tier: high
+    note: "one-page extension list of what each herb or flower enhances and repels; read 2026-12-26"
+  - name: "UF/IFAS, Push-pull Technology and Companion Planting: A Dual Strategy for Insect Pest Management in High Tunnel Vegetable Production and Organic Systems (HS1486, 2024)"
+    url: https://edis.ifas.ufl.edu/publication/HS1486/pdf
+    accessed: 2026-12-26
+    tier: high
+    note: "read: FAMU Quincy high-tunnel demonstrations; society garlic, citronella and lemongrass as push plants in tomato, French marigold and African Blue basil as refuge plants; low whitefly, aphid and thrips numbers; sweet alyssum drew many beneficial insects in Citra; preliminary demonstrations, no effect size"
+  - name: "Adeleye, Seal and Liburd 2022, Pepper weevil suppression on jalapeno pepper using non-host insect repellent plants (Crop Protection; abstract seen in search results)"
+    url: https://doi.org/10.1016/j.cropro.2021.105893
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed, Florida; basil, marigold, cabbage and cilantro intercropped with jalapeno cut pepper weevil adults; closed to read, so the result is from a search-result excerpt"
+  - name: "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"
+    url: https://mail.growables.org/informationVeg/documents/CompanionGuideUF.pdf
+    accessed: 2026-12-26
+    tier: high
+    derivedFrom: "Texas Agricultural Extension Service, herb companion chart (data courtesy, as credited in the UF/IFAS Manatee chart; not read at source)"
+    note: "county extension charts; the herb chart is credited to the Texas Agricultural Extension Service, so herb rows are a copy and count once with it"
+  - name: "Virginia Cooperative Extension, Companion Planting in Gardening, SPES-620P (2026-01-08)"
+    url: https://pubs.ext.vt.edu/SPES/spes-620.html
+    accessed: 2026-12-26
+    tier: high
+    note: "examples: pepper with basil and zinnia, dill with pepper, kale with zinnia, eggplant with celery; collards as a trap crop; read 2026-12-26"
+
+companions:
+  - guideId: heat-set-tomato
+    reason: "Basil interplanted with tomatoes can mask tomato plants from thrips and reduce tomato hornworm egg-laying (Penn State Extension; the same pairing is in the UF/IFAS Manatee chart)."
+    evidence: documented
+  - guideId: sweet-pepper
+    reason: "Pepper is a listed good companion for basil in the UF/IFAS Manatee vegetable chart and in Virginia Cooperative Extension SPES-620P."
+    evidence: documented
+  - guideId: datil-pepper
+    reason: "UF/IFAS Manatee chart: basil and pepper are good companions. Virginia Cooperative Extension shows pepper with basil. A Florida jalapeno trial found basil intercropped with pepper cut pepper weevil adults. The sources say pepper, not datil specifically. Two extension sources plus a trial."
+    evidence: documented
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)", "Virginia Cooperative Extension, Companion Planting in Gardening, SPES-620P (2026-01-08)", "Adeleye, Seal and Liburd 2022, Pepper weevil suppression on jalapeno pepper using non-host insect repellent plants (Crop Protection; abstract seen in search results)"]
+otherNeighbours:
+  - name: "marigold"
+    role: good
+    reason: "UF/IFAS Manatee chart (basil row): marigold is a good companion for basil. The Florida high-tunnel demonstration (HS1486) used marigold and basil together as refuge plants beside tomato. Two UF/IFAS sources, but a chart and a demonstration, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)", "UF/IFAS, Push-pull Technology and Companion Planting: A Dual Strategy for Insect Pest Management in High Tunnel Vegetable Production and Organic Systems (HS1486, 2024)"]
+  - name: "rue"
+    role: bad
+    reason: "UF/IFAS Manatee herb chart (derived from Texas AgriLife): rue is a bad companion for sweet basil. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
 
 reviews:
   core: null
   feeding: { by: crow50, on: 2026-12-20, revision: 1 }
   companions: null
-revision: 2
+revision: 4
 revisedOn: 2026-12-26

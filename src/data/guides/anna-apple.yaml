@@ -6,7 +6,7 @@ lifecycle: perennial
 layer: canopy
 uses: [fruit]
 description: >-
-  Sub-200–300 chill-hour apple widely grown in Central and North-Central Florida. Pairs with 'Dorsett Golden' for reliable cross-pollination.
+  250–300 chill-hour apple widely grown in Central and North-Central Florida. Pairs with 'Dorsett Golden' for reliable cross-pollination.
 careNotes: >-
   Plant bare-root in winter in full sun with well-drained soil. Thin developing fruit and maintain balanced airflow pruning.
 advisory: >-
@@ -44,10 +44,49 @@ sources:
     url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/
     accessed: 2026-12-26
     note: Florida low-chill fruit guidance
+  - name: "UF/IFAS HS764 (formerly MG368), Low-Chill Apple Cultivars for North Florida and North Central Florida"
+    url: https://ask.ifas.ufl.edu/publication/MG368/pdf
+    accessed: 2026-12-27
+    tier: high
+    note: "read 2026-12-27 as PDF text: chilling requirement 250 to 300 hours; 'Anna', 'Dorsett Golden' and 'TropicSweet' pollinize each other; no spacing given"
+  - name: "ASPCA Animal Poison Control, Apple (Malus; includes crabapples)"
+    url: https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/apple
+    accessed: 2026-12-27
+    note: "toxic to dogs, cats and horses; cyanogenic glycosides in stems, leaves and seeds; the ASPCA entry is Malus sylvestris"
+  - name: "Mississippi State University Extension, Mayhaw Diseases (P2916)"
+    url: https://extension.msstate.edu/sites/default/files/publications/P2916_web.pdf
+    accessed: 2026-12-26
+    tier: high
+    note: "mayhaws get quince rust and cedar apple rust, which need a juniper or red cedar; Table 1 lists apple, pear, hawthorn/mayhaw, quince and other Rosaceae as hosts; read 2026-12-26"
+  - name: "University of Minnesota Extension, Cedar apple rust"
+    url: https://extension.umn.edu/plant-diseases/cedar-apple-rust
+    accessed: 2026-12-26
+    tier: high
+    note: "do not plant eastern red cedar and juniper within a few hundred yards of apples, hawthorns and other Rosaceae; read 2026-12-26"
+
+otherNeighbours:
+  - name: Dorsett Golden apple
+    role: good
+    reason: "UF/IFAS HS764: pollinizer for Anna (Anna, Dorsett Golden and TropicSweet pollinize each other). Cultivar, not a guide. Read in full 2026-12-27."
+    evidence: documented
+    weight: 1.0
+    sources: ["UF/IFAS HS764 (formerly MG368), Low-Chill Apple Cultivars for North Florida and North Central Florida"]
+  - name: TropicSweet apple
+    role: good
+    reason: "UF/IFAS HS764: pollinizer for Anna (all three pollinize each other). Cultivar, not a guide. Read in full 2026-12-27."
+    evidence: documented
+    weight: 1.0
+    sources: ["UF/IFAS HS764 (formerly MG368), Low-Chill Apple Cultivars for North Florida and North Central Florida"]
+  - name: "juniper and eastern red cedar"
+    role: bad
+    reason: "Mississippi State Extension: apple (Table 1 of the mayhaw publication) gets quince rust and cedar apple rust, which need a juniper or red cedar nearby to complete their life cycle. UMN Extension: do not plant eastern red cedar and juniper within a few hundred yards of apples, hawthorns and other Rosaceae. Two extension sources."
+    evidence: documented
+    weight: 1
+    sources: ["Mississippi State University Extension, Mayhaw Diseases (P2916)", "University of Minnesota Extension, Cedar apple rust"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
-revisedOn: 2026-12-26
+revision: 4
+revisedOn: 2026-12-27

@@ -15,7 +15,7 @@ advisory: >-
 sun: full-sun
 soilPh: { min: 6.0, max: 7.0 }
 spacing: 72 # inches
-zones: { min: 8a, max: 10b }
+zones: { min: 8b, max: 10b }
 
 plantingWindows:
   - zones: { min: 8a, max: 9b }
@@ -33,7 +33,11 @@ risks:
   - issueId: root-rot
 
 toxicity:
-  people: { status: none-found }
+  people:
+    status: reported
+    note: >-
+      Low-severity poison: vomiting and diarrhoea, and a large ingestion of whole leaves can cause
+      an obstruction. The leaves are sharp and should not be eaten. Confirm the plant's identity.
   pets:
     status: reported
     animals: [dogs, cats, horses]
@@ -41,14 +45,50 @@ toxicity:
       Eugenol and essential oils in bay leaves can irritate the GI tract of pets if chewed or ingested in quantity. Confirm the plant's identity.
 
 sources:
+  - name: "ASPCA Animal Poison Control, Bay Laurel"
+    url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/bay-laurel
+    accessed: 2026-12-26
+    note: toxic to dogs, cats and horses; eugenol and essential oils; vomiting and diarrhea; large ingestion of whole leaves can cause obstruction
   - name: NC State Extension, Laurus nobilis
     url: https://plants.ces.ncsu.edu/plants/laurus-nobilis/
     accessed: 2026-12-26
     note: zones 8–10, evergreen culinary herb, well-drained soil
+  - name: "Monrovia plant catalogue companion lists (nursery; read in search results, 2026-12-26)"
+    url: https://monrovia.com/sweet-bay.html
+    accessed: 2026-12-26
+    tier: middle
+    note: "nursery catalogue"
+
+companions:
+  - guideId: pomegranate
+    reason: "Monrovia catalogue lists pomegranate as a companion. Nursery list, weak."
+    evidence: weak
+    weight: 0.5
+    sources: ["Monrovia plant catalogue companion lists (nursery; read in search results, 2026-12-26)"]
+  - guideId: culinary-rosemary
+    reason: "Monrovia catalogue lists rosemary as a companion. Nursery list, weak."
+    evidence: weak
+    weight: 0.5
+    sources: ["Monrovia plant catalogue companion lists (nursery; read in search results, 2026-12-26)"]
+  - guideId: spanish-lavender
+    reason: "Monrovia catalogue lists lavender as a companion. Nursery list, weak."
+    evidence: weak
+    weight: 0.5
+    sources: ["Monrovia plant catalogue companion lists (nursery; read in search results, 2026-12-26)"]
+  - guideId: arbequina-olive
+    reason: "Monrovia catalogue lists olive as a companion. Nursery list, weak."
+    evidence: weak
+    weight: 0.5
+    sources: ["Monrovia plant catalogue companion lists (nursery; read in search results, 2026-12-26)"]
+  - guideId: meyer-lemon
+    reason: "Monrovia catalogue lists Meyer lemon as a companion. Nursery list, weak."
+    evidence: weak
+    weight: 0.5
+    sources: ["Monrovia plant catalogue companion lists (nursery; read in search results, 2026-12-26)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 3
 revisedOn: 2026-12-26

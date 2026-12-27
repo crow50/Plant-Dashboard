@@ -1,0 +1,160 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-uf-ifas-gardening-solutions-datil-peppers": {
+      "prov:label": "UF/IFAS Gardening Solutions, Datil Peppers",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-extension-flagler-county-datil-fest-2025": {
+      "prov:label": "UF/IFAS Extension Flagler County, Datil Fest (2025)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife": {
+      "prov:label": "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-virginia-cooperative-extension-companion-planting-in-gardening-spes-620p-2026-01-08": {
+      "prov:label": "Virginia Cooperative Extension, Companion Planting in Gardening, SPES-620P (2026-01-08)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-adeleye-seal-and-liburd-2022-pepper-weevil-suppression-on-jalapeno-pepper-using-non-host-insect-repellent-plants-crop-protection-abstract-seen-in-search-results": {
+      "prov:label": "Adeleye, Seal and Liburd 2022, Pepper weevil suppression on jalapeno pepper using non-host insect repellent plants (Crop Protection; abstract seen in search results)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-texas-agricultural-extension-service-herb-companion-chart-data-courtesy-as-credited-in-the-uf-ifas-manatee-chart-not-read-at-source": {
+      "prov:label": "Texas Agricultural Extension Service, herb companion chart (data courtesy, as credited in the UF/IFAS Manatee chart; not read at source)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:claim-good-sweet-basil": {
+      "prov:label": "good neighbour: sweet-basil",
+      "plantdash:evidence": "documented",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-eggplant": {
+      "prov:label": "good neighbour: eggplant",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-dill": {
+      "prov:label": "good neighbour: dill",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-marigold": {
+      "prov:label": "good neighbour: marigold",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-cilantro": {
+      "prov:label": "good neighbour: cilantro",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-cabbage": {
+      "prov:label": "good neighbour: cabbage",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id1": {
+      "prov:generatedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife",
+      "prov:usedEntity": "plantdash:src-texas-agricultural-extension-service-herb-companion-chart-data-courtesy-as-credited-in-the-uf-ifas-manatee-chart-not-read-at-source"
+    },
+    "_:id4": {
+      "prov:generatedEntity": "plantdash:claim-good-sweet-basil",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id5": {
+      "prov:generatedEntity": "plantdash:claim-good-sweet-basil",
+      "prov:usedEntity": "plantdash:src-virginia-cooperative-extension-companion-planting-in-gardening-spes-620p-2026-01-08"
+    },
+    "_:id6": {
+      "prov:generatedEntity": "plantdash:claim-good-sweet-basil",
+      "prov:usedEntity": "plantdash:src-adeleye-seal-and-liburd-2022-pepper-weevil-suppression-on-jalapeno-pepper-using-non-host-insect-repellent-plants-crop-protection-abstract-seen-in-search-results"
+    },
+    "_:id8": {
+      "prov:generatedEntity": "plantdash:claim-good-eggplant",
+      "prov:usedEntity": "plantdash:src-uf-ifas-manatee-county-vegetable-and-herb-companion-planting-charts-undated-herb-chart-data-courtesy-texas-agrilife"
+    },
+    "_:id10": {
+      "prov:generatedEntity": "plantdash:claim-good-dill",
+      "prov:usedEntity": "plantdash:src-virginia-cooperative-extension-companion-planting-in-gardening-spes-620p-2026-01-08"
+    },
+    "_:id12": {
+      "prov:generatedEntity": "plantdash:claim-good-marigold",
+      "prov:usedEntity": "plantdash:src-adeleye-seal-and-liburd-2022-pepper-weevil-suppression-on-jalapeno-pepper-using-non-host-insect-repellent-plants-crop-protection-abstract-seen-in-search-results"
+    },
+    "_:id14": {
+      "prov:generatedEntity": "plantdash:claim-good-cilantro",
+      "prov:usedEntity": "plantdash:src-adeleye-seal-and-liburd-2022-pepper-weevil-suppression-on-jalapeno-pepper-using-non-host-insect-repellent-plants-crop-protection-abstract-seen-in-search-results"
+    },
+    "_:id16": {
+      "prov:generatedEntity": "plantdash:claim-good-cabbage",
+      "prov:usedEntity": "plantdash:src-adeleye-seal-and-liburd-2022-pepper-weevil-suppression-on-jalapeno-pepper-using-non-host-insect-repellent-plants-crop-protection-abstract-seen-in-search-results"
+    }
+  },
+  "activity": {
+    "plantdash:extract-datil-pepper": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id2": {
+      "prov:activity": "plantdash:extract-datil-pepper",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id3": {
+      "prov:entity": "plantdash:claim-good-sweet-basil",
+      "prov:activity": "plantdash:extract-datil-pepper"
+    },
+    "_:id7": {
+      "prov:entity": "plantdash:claim-good-eggplant",
+      "prov:activity": "plantdash:extract-datil-pepper"
+    },
+    "_:id9": {
+      "prov:entity": "plantdash:claim-good-dill",
+      "prov:activity": "plantdash:extract-datil-pepper"
+    },
+    "_:id11": {
+      "prov:entity": "plantdash:claim-good-marigold",
+      "prov:activity": "plantdash:extract-datil-pepper"
+    },
+    "_:id13": {
+      "prov:entity": "plantdash:claim-good-cilantro",
+      "prov:activity": "plantdash:extract-datil-pepper"
+    },
+    "_:id15": {
+      "prov:entity": "plantdash:claim-good-cabbage",
+      "prov:activity": "plantdash:extract-datil-pepper"
+    }
+  }
+}

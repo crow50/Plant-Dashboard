@@ -1,0 +1,171 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "ncsu-as",
+      "tier": 0.8,
+      "regionFit": 0.4,
+      "prior": 0.32,
+      "reliability": 1,
+      "weight": 0.32,
+      "counted": 1
+    },
+    {
+      "id": "aspca-garlic",
+      "tier": 0.7,
+      "regionFit": 0.4,
+      "prior": 0.28,
+      "reliability": 1,
+      "weight": 0.28,
+      "counted": 1
+    }
+  ],
+  "objects": [
+    {
+      "id": "zones.min",
+      "kind": "category",
+      "guideValue": "7a",
+      "merged": [],
+      "pick": "4a",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu-as",
+          "value": "4a",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source",
+        "differs-from-guide"
+      ]
+    },
+    {
+      "id": "zones.max",
+      "kind": "category",
+      "guideValue": "10b",
+      "merged": [],
+      "pick": "9b",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu-as",
+          "value": "9b",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source",
+        "differs-from-guide"
+      ]
+    },
+    {
+      "id": "toxicity.people.status",
+      "kind": "category",
+      "guideValue": "none-found",
+      "merged": [],
+      "pick": "reported",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu-as",
+          "value": "reported",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source",
+        "differs-from-guide"
+      ]
+    },
+    {
+      "id": "toxicity.pets.status",
+      "kind": "category",
+      "guideValue": "reported",
+      "merged": [],
+      "pick": "reported",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu-as",
+          "value": "reported",
+          "weight": 0.32,
+          "agrees": true
+        },
+        {
+          "source": "aspca-garlic",
+          "value": "reported",
+          "weight": 0.28,
+          "agrees": true
+        }
+      ],
+      "flags": []
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "ncsu-as",
+        "name": "NC State Extension Gardener Plant Toolbox, Allium sativum",
+        "url": "https://plants.ces.ncsu.edu/plants/allium-sativum/",
+        "publisher": "NC State Extension",
+        "tier": "other-extension",
+        "region": {
+          "state": "NC"
+        },
+        "accessed": "2026-12-26"
+      },
+      {
+        "id": "aspca-garlic",
+        "name": "ASPCA Animal Poison Control, Garlic",
+        "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/garlic",
+        "publisher": "ASPCA",
+        "tier": "garden-or-database",
+        "region": {
+          "state": "US"
+        },
+        "accessed": "2026-12-26"
+      }
+    ],
+    "claims": [
+      {
+        "source": "ncsu-as",
+        "object": "zones.min",
+        "value": "4a",
+        "evidence": "Listed zones 4a to 9b"
+      },
+      {
+        "source": "ncsu-as",
+        "object": "zones.max",
+        "value": "9b",
+        "evidence": "Listed zones 4a to 9b"
+      },
+      {
+        "source": "ncsu-as",
+        "object": "toxicity.people.status",
+        "value": "reported",
+        "evidence": "Poisonous to humans, severity low; contact dermatitis"
+      },
+      {
+        "source": "ncsu-as",
+        "object": "toxicity.pets.status",
+        "value": "reported",
+        "evidence": "Problem for cats, dogs and horses"
+      },
+      {
+        "source": "aspca-garlic",
+        "object": "toxicity.pets.status",
+        "value": "reported",
+        "evidence": "Garlic (Allium sativum): toxic to dogs, cats and horses"
+      }
+    ]
+  }
+}

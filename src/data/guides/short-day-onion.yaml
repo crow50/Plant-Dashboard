@@ -41,10 +41,167 @@ sources:
     url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/onion
     accessed: 2026-12-26
     note: N-propyl disulfide toxicity in dogs, cats, horses
+  - name: "NC State Extension Gardener Plant Toolbox, Allium cepa"
+    url: https://plants.ces.ncsu.edu/plants/allium-cepa/
+    accessed: 2026-12-26
+    note: "zones 5a to 10b; poisonous to humans (low); problem for cats, dogs and horses"
+  - name: "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"
+    url: https://mail.growables.org/informationVeg/documents/CompanionGuideUF.pdf
+    accessed: 2026-12-26
+    tier: high
+    derivedFrom: "Texas Agricultural Extension Service, herb companion chart (data courtesy, as credited in the UF/IFAS Manatee chart; not read at source)"
+    note: "county extension charts; the herb chart is credited to the Texas Agricultural Extension Service, so herb rows are a copy and count once with it"
+  - name: "Uvah and Coaker 1984, Effect of mixed cropping on some insect pests of carrots and onions (Entomologia Experimentalis et Applicata)"
+    url: https://agris.fao.org/search/en/records/65deb2ea0f3e94b9e5d08c14
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed; AGRIS abstract read: carrots mixed with onions had fewer carrot fly and onion thrips; the effect was strongest with young onions and ended once they bulbed; French marigold was ineffective"
+  - name: "Ramert and Ekbom 1996, Intercropping as a management strategy against carrot rust fly (AGRIS record, abstract read)"
+    url: https://agris.fao.org/search/en/records/65df81c463b8185d9cad0af2
+    accessed: 2026-12-26
+    tier: high
+    note: "carrots with lucerne: damage was always lower with the intercrop; companion was lucerne, not onion"
+  - name: "Penn State Extension, Herb Garden Plants: Dill (updated 2026-04-22)"
+    url: https://extension.psu.edu/herb-garden-plants-dill
+    accessed: 2026-12-26
+    tier: high
+    note: "dill is said to grow well with onions; not with carrots"
+  - name: "Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)"
+    url: https://extension.oregonstate.edu/sites/default/files/documents/12846/companion-herbs-flowers.pdf
+    accessed: 2026-12-26
+    tier: high
+    note: "one-page extension list of what each herb or flower enhances and repels; read 2026-12-26"
+  - name: "Henderson County Master Gardeners (Texas A&M AgriLife Extension), Plant library: Collard greens"
+    url: https://txmg.org/hendersonmg/plant-library/collard-greens/
+    accessed: 2026-12-26
+    tier: high
+    note: "county Master Gardener page, not an AgriLife publication; read 2026-12-26"
+
+companions:
+  - guideId: dill
+    reason: "Penn State Extension: dill is said to grow well with onions. Oregon State Extension: dill enhances lettuce, spinach, onion, garlic, cole crops. Two extension sources."
+    evidence: documented
+    weight: 1
+    sources: ["Penn State Extension, Herb Garden Plants: Dill (updated 2026-04-22)", "Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)"]
+  - guideId: collards
+    reason: "Henderson County Master Gardeners (AgriLife): collards grow well with onions. UF/IFAS Manatee chart: onions are good companions for the cabbage family. Two extension sources."
+    evidence: documented
+    weight: 1
+    sources: ["Henderson County Master Gardeners (Texas A&M AgriLife Extension), Plant library: Collard greens", "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - guideId: kale
+    reason: "UF/IFAS Manatee chart: onions are good companions for the cabbage family. Kale is not named. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - guideId: heat-set-tomato
+    reason: "UF/IFAS Manatee chart (onion and tomato rows): onion and tomato are good companions. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - guideId: sweet-pepper
+    reason: "UF/IFAS Manatee chart: pepper is a good companion for onion. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - guideId: datil-pepper
+    reason: "UF/IFAS Manatee chart: pepper is a good companion for onion. The chart says pepper, not datil. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - guideId: strawberry
+    reason: "UF/IFAS Manatee chart (onion and strawberry rows): onion and strawberry are good companions. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+badNeighbours:
+  - guideId: garden-sage
+    reason: "UF/IFAS Manatee chart: sage is a bad companion for onion. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+otherNeighbours:
+  - name: "carrot"
+    role: good
+    reason: "Uvah and Coaker 1984 (peer-reviewed): carrots mixed with onions had fewer carrot fly and onion thrips attacks, most with young onions, ending once the onions bulbed. UF/IFAS Manatee chart: onion and carrot are good companions. Two high-tier sources."
+    evidence: documented
+    weight: 1
+    sources: ["Uvah and Coaker 1984, Effect of mixed cropping on some insect pests of carrots and onions (Entomologia Experimentalis et Applicata)", "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - name: "beet"
+    role: good
+    reason: "UF/IFAS Manatee chart: beets are good companions for onion. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - name: "lettuce"
+    role: good
+    reason: "UF/IFAS Manatee chart: lettuce is a good companion for onion. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - name: "celery"
+    role: good
+    reason: "UF/IFAS Manatee chart: celery is a good companion for onion. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - name: "cucumber"
+    role: good
+    reason: "UF/IFAS Manatee chart: cucumber is a good companion for onion. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - name: "spinach"
+    role: good
+    reason: "UF/IFAS Manatee chart: spinach is a good companion for onion. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - name: "squash"
+    role: good
+    reason: "UF/IFAS Manatee chart: squash is a good companion for onion. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - name: "turnip"
+    role: good
+    reason: "UF/IFAS Manatee chart: turnip is a good companion for onion. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - name: "lavender"
+    role: good
+    reason: "Oregon State Extension: lavender enhances onion (and lettuce, spinach, tomatoes, squashes, cole crops). One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)"]
+  - name: "summer savory"
+    role: good
+    reason: "UF/IFAS Manatee chart and Oregon State Extension: savory is a good companion for onion. Two extension sources."
+    evidence: documented
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)", "Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)"]
+  - name: "asparagus"
+    role: bad
+    reason: "UF/IFAS Manatee chart: asparagus is a bad companion for onion. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - name: "beans"
+    role: bad
+    reason: "UF/IFAS Manatee chart: beans are a bad companion for onion. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - name: "peas"
+    role: bad
+    reason: "UF/IFAS Manatee chart: peas are a bad companion for onion. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 3
 revisedOn: 2026-12-26

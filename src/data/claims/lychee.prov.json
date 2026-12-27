@@ -1,0 +1,931 @@
+{
+  "actedOnBehalfOf": {
+    "_:id1": {
+      "prov:delegate": "plantdash:drafting-agent",
+      "prov:responsible": "plantdash:owner"
+    }
+  },
+  "activity": {
+    "plantdash:extraction-src-spencer-palmer-and-mazumder-emerging-infectious-diseases-21-5-2015-probable-toxic-cause-for-suspected-lychee-linked-viral-encephalitis": {
+      "prov:endTime": "2026-12-26T00:00:00+00:00",
+      "prov:type": "plantdash:Extraction"
+    },
+    "plantdash:extraction-src-uc-cooperative-extension-ventura-county-lychee": {
+      "prov:endTime": "2026-12-18T00:00:00+00:00",
+      "prov:type": "plantdash:Extraction"
+    },
+    "plantdash:extraction-src-uf-ifas-gardening-solutions-lychee": {
+      "prov:endTime": "2026-12-18T00:00:00+00:00",
+      "prov:type": "plantdash:Extraction"
+    },
+    "plantdash:extraction-src-uf-ifas-lychee-growing-in-the-florida-home-landscape-mg051": {
+      "prov:endTime": "2026-12-18T00:00:00+00:00",
+      "prov:type": "plantdash:Extraction"
+    },
+    "plantdash:extraction-src-university-of-hawaii-ctahr-growing-lychee-in-hawaii-f-n-2": {
+      "prov:endTime": "2026-12-18T00:00:00+00:00",
+      "prov:type": "plantdash:Extraction"
+    },
+    "plantdash:retrieval-src-spencer-palmer-and-mazumder-emerging-infectious-diseases-21-5-2015-probable-toxic-cause-for-suspected-lychee-linked-viral-encephalitis": {
+      "prov:endTime": "2026-12-26T00:00:00+00:00",
+      "prov:type": "plantdash:Retrieval"
+    },
+    "plantdash:retrieval-src-uc-cooperative-extension-ventura-county-lychee": {
+      "prov:endTime": "2026-12-18T00:00:00+00:00",
+      "prov:type": "plantdash:Retrieval"
+    },
+    "plantdash:retrieval-src-uf-ifas-gardening-solutions-lychee": {
+      "prov:endTime": "2026-12-18T00:00:00+00:00",
+      "prov:type": "plantdash:Retrieval"
+    },
+    "plantdash:retrieval-src-uf-ifas-lychee-growing-in-the-florida-home-landscape-mg051": {
+      "prov:endTime": "2026-12-18T00:00:00+00:00",
+      "prov:type": "plantdash:Retrieval"
+    },
+    "plantdash:retrieval-src-university-of-hawaii-ctahr-growing-lychee-in-hawaii-f-n-2": {
+      "prov:endTime": "2026-12-18T00:00:00+00:00",
+      "prov:type": "plantdash:Retrieval"
+    },
+    "plantdash:review-feeding": {
+      "prov:endTime": "2026-12-18T00:00:00+00:00",
+      "prov:type": "plantdash:Review"
+    },
+    "plantdash:truth-finding-run": {
+      "plantdash:algorithm": "CRH-style weighted median and vote, shrinkage toward priors",
+      "plantdash:converged": true,
+      "plantdash:rounds": {
+        "$": "3",
+        "type": "xsd:int"
+      },
+      "plantdash:settings": "{\"domains\": [{\"host\": \"ifas.ufl.edu\", \"publisher\": \"UF/IFAS Extension\", \"region\": \"FL\", \"tier\": \"region-extension\"}, {\"host\": \"ces.ncsu.edu\", \"publisher\": \"NC State Extension\", \"region\": \"NC\", \"tier\": \"other-extension\"}, {\"host\": \"clemson.edu\", \"publisher\": \"Clemson HGIC\", \"region\": \"SC\", \"tier\": \"other-extension\"}, {\"host\": \"uga.edu\", \"publisher\": \"UGA Extension\", \"region\": \"GA\", \"tier\": \"other-extension\"}, {\"host\": \"psu.edu\", \"publisher\": \"Penn State Extension\", \"region\": \"PA\", \"tier\": \"other-extension\"}, {\"host\": \"umn.edu\", \"publisher\": \"University of Minnesota Extension\", \"region\": \"MN\", \"tier\": \"other-extension\"}, {\"host\": \"arizona.edu\", \"publisher\": \"University of Arizona Extension\", \"region\": \"AZ\", \"tier\": \"other-extension\"}, {\"host\": \"tamu.edu\", \"publisher\": \"Texas A&M AgriLife\", \"region\": \"TX\", \"tier\": \"other-extension\"}, {\"host\": \"oregonstate.edu\", \"publisher\": \"Oregon State University\", \"region\": \"OR\", \"tier\": \"other-extension\"}, {\"host\": \"msstate.edu\", \"publisher\": \"Mississippi State Extension\", \"region\": \"MS\", \"tier\": \"other-extension\"}, {\"host\": \"ext.vt.edu\", \"publisher\": \"Virginia Cooperative Extension\", \"region\": \"VA\", \"tier\": \"other-extension\"}, {\"host\": \"aspca.org\", \"publisher\": \"ASPCA\", \"region\": \"US\", \"tier\": \"garden-or-database\"}, {\"host\": \"nih.gov\", \"publisher\": \"US National Institutes of Health\", \"region\": \"US\", \"tier\": \"garden-or-database\"}, {\"host\": \"usda.gov\", \"publisher\": \"USDA\", \"region\": \"US\", \"tier\": \"garden-or-database\"}, {\"host\": \"doi.org\", \"publisher\": \"Peer-reviewed\", \"region\": \"INT\", \"tier\": \"region-extension\"}, {\"host\": \"mdpi.com\", \"publisher\": \"Peer-reviewed\", \"region\": \"INT\", \"tier\": \"region-extension\"}], \"guideTiers\": {\"high\": \"other-extension\", \"low\": \"other\", \"middle\": \"nursery-or-grower\"}, \"loop\": {\"confidenceK\": 3, \"epsilon\": 0.001, \"maxRounds\": 20}, \"neighbours\": {\"FL\": [\"GA\", \"AL\"]}, \"regionFit\": {\"elsewhere\": 0.4, \"neighbouring\": 0.7, \"same\": 1.0}, \"thresholds\": {\"lowSupport\": 0.6, \"numberTolerance\": 0.05}, \"tiers\": {\"garden-or-database\": 0.7, \"nursery-or-grower\": 0.5, \"other\": 0.3, \"other-extension\": 0.8, \"region-extension\": 1.0}}",
+      "prov:type": "plantdash:TruthFindingRun"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "plantdash:description": "Claude Code session that read the sources and recorded the claims, acting for the owner",
+      "prov:type": "prov:SoftwareAgent"
+    },
+    "plantdash:owner": {
+      "prov:type": "prov:Person"
+    },
+    "plantdash:truth-finding-script": {
+      "plantdash:algorithm": "CRH-style weighted median and vote, shrinkage toward priors",
+      "plantdash:version": "0.1.0",
+      "prov:type": "prov:SoftwareAgent"
+    }
+  },
+  "entity": {
+    "plantdash:claim-ctahr2--soilPh-max": {
+      "plantdash:field": "soilPh.max",
+      "plantdash:value": "5.5",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ctahr2--soilPh-min": {
+      "plantdash:field": "soilPh.min",
+      "plantdash:value": "5",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ctahr2--spacing": {
+      "plantdash:field": "spacing",
+      "plantdash:note": "18 to 36 ft by variety, midpoint",
+      "plantdash:value": "324",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-gs1--spacing": {
+      "plantdash:field": "spacing",
+      "plantdash:value": "300",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-gs1--zones-max": {
+      "plantdash:field": "zones.max",
+      "plantdash:value": "\"11b\"",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-gs1--zones-min": {
+      "plantdash:field": "zones.min",
+      "plantdash:value": "\"10a\"",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ifas0--maxRate-amount": {
+      "plantdash:field": "maxRate.amount",
+      "plantdash:value": "3",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ifas0--minTempF": {
+      "plantdash:field": "minTempF",
+      "plantdash:note": "young trees hurt at 28 to 32 F",
+      "plantdash:value": "32",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ifas0--soilPh-min": {
+      "plantdash:field": "soilPh.min",
+      "plantdash:note": "acid sands",
+      "plantdash:value": "5",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ifas0--spacing": {
+      "plantdash:field": "spacing",
+      "plantdash:note": "midpoint of 25 to 30 ft",
+      "plantdash:value": "330",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ifas0--tasks-feed-everyDays": {
+      "plantdash:field": "tasks.feed.everyDays",
+      "plantdash:note": "every 8 weeks while young",
+      "plantdash:value": "56",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-pmc4--toxicity-people-status": {
+      "plantdash:field": "toxicity.people.status",
+      "plantdash:value": "\"reported\"",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ucanr3--chillHours": {
+      "plantdash:field": "chillHours",
+      "plantdash:note": "100 to 200 chill hours",
+      "plantdash:value": "150",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ucanr3--minTempF": {
+      "plantdash:field": "minTempF",
+      "plantdash:note": "protect while young",
+      "plantdash:value": "32",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ucanr3--soilPh-max": {
+      "plantdash:field": "soilPh.max",
+      "plantdash:value": "7.5",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ucanr3--soilPh-min": {
+      "plantdash:field": "soilPh.min",
+      "plantdash:value": "6",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ucanr3--spacing": {
+      "plantdash:field": "spacing",
+      "plantdash:note": "midpoint of 20 to 30 ft",
+      "plantdash:value": "300",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:resolved-chillHours": {
+      "plantdash:field": "chillHours",
+      "plantdash:flags": "single-source,differs-from-guide",
+      "plantdash:spread": {
+        "$": "0",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "150",
+      "plantdash:voterWeights": "{\"ucanr3\": 0.056772}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-maxRate-amount": {
+      "plantdash:field": "maxRate.amount",
+      "plantdash:flags": "single-source",
+      "plantdash:spread": {
+        "$": "0",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "3",
+      "plantdash:voterWeights": "{\"ifas0\": 0.580973}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-minTempF": {
+      "plantdash:field": "minTempF",
+      "plantdash:flags": "",
+      "plantdash:spread": {
+        "$": "0",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "32",
+      "plantdash:voterWeights": "{\"ifas0\": 0.580973, \"ucanr3\": 0.056772}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-soilPh-max": {
+      "plantdash:field": "soilPh.max",
+      "plantdash:flags": "low-support,differs-from-guide",
+      "plantdash:spread": {
+        "$": "2",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "0.556853",
+        "type": "xsd:double"
+      },
+      "plantdash:value": "5.5",
+      "plantdash:voterWeights": "{\"ctahr2\": 0.071339, \"ucanr3\": 0.056772}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-soilPh-min": {
+      "plantdash:field": "soilPh.min",
+      "plantdash:flags": "",
+      "plantdash:spread": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "0.919936",
+        "type": "xsd:double"
+      },
+      "plantdash:value": "5",
+      "plantdash:voterWeights": "{\"ifas0\": 0.580973, \"ctahr2\": 0.071339, \"ucanr3\": 0.056772}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-spacing": {
+      "plantdash:field": "spacing",
+      "plantdash:flags": "",
+      "plantdash:spread": {
+        "$": "30",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "0.618327",
+        "type": "xsd:double"
+      },
+      "plantdash:value": "300",
+      "plantdash:voterWeights": "{\"ifas0\": 0.580973, \"gs1\": 1, \"ucanr3\": 0.056772, \"ctahr2\": 0.071339}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-tasks-feed-everyDays": {
+      "plantdash:field": "tasks.feed.everyDays",
+      "plantdash:flags": "single-source",
+      "plantdash:spread": {
+        "$": "0",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "56",
+      "plantdash:voterWeights": "{\"ifas0\": 0.580973}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-toxicity-people-status": {
+      "plantdash:field": "toxicity.people.status",
+      "plantdash:flags": "single-source",
+      "plantdash:spread": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "\"reported\"",
+      "plantdash:voterWeights": "{\"pmc4\": 0.28}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-zones-max": {
+      "plantdash:field": "zones.max",
+      "plantdash:flags": "single-source",
+      "plantdash:spread": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "\"11b\"",
+      "plantdash:voterWeights": "{\"gs1\": 1}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-zones-min": {
+      "plantdash:field": "zones.min",
+      "plantdash:flags": "single-source",
+      "plantdash:spread": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "\"10a\"",
+      "plantdash:voterWeights": "{\"gs1\": 1}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:source-weight-ctahr2": {
+      "plantdash:prior": {
+        "$": "0.12",
+        "type": "xsd:double"
+      },
+      "plantdash:reliability": {
+        "$": "0.594492",
+        "type": "xsd:double"
+      },
+      "plantdash:weight": {
+        "$": "0.071339",
+        "type": "xsd:double"
+      },
+      "prov:type": "plantdash:SourceWeight"
+    },
+    "plantdash:source-weight-gs1": {
+      "plantdash:prior": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:reliability": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "prov:type": "plantdash:SourceWeight"
+    },
+    "plantdash:source-weight-ifas0": {
+      "plantdash:prior": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:reliability": {
+        "$": "0.580973",
+        "type": "xsd:double"
+      },
+      "plantdash:weight": {
+        "$": "0.580973",
+        "type": "xsd:double"
+      },
+      "prov:type": "plantdash:SourceWeight"
+    },
+    "plantdash:source-weight-pmc4": {
+      "plantdash:prior": {
+        "$": "0.28",
+        "type": "xsd:double"
+      },
+      "plantdash:reliability": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:weight": {
+        "$": "0.28",
+        "type": "xsd:double"
+      },
+      "prov:type": "plantdash:SourceWeight"
+    },
+    "plantdash:source-weight-ucanr3": {
+      "plantdash:prior": {
+        "$": "0.12",
+        "type": "xsd:double"
+      },
+      "plantdash:reliability": {
+        "$": "0.473101",
+        "type": "xsd:double"
+      },
+      "plantdash:weight": {
+        "$": "0.056772",
+        "type": "xsd:double"
+      },
+      "prov:type": "plantdash:SourceWeight"
+    },
+    "plantdash:src-spencer-palmer-and-mazumder-emerging-infectious-diseases-21-5-2015-probable-toxic-cause-for-suspected-lychee-linked-viral-encephalitis": {
+      "plantdash:region": "US",
+      "plantdash:tier": "garden-or-database",
+      "prov:label": "Spencer, Palmer and Mazumder, Emerging Infectious Diseases 21(5), 2015: Probable toxic cause for suspected lychee-linked viral encephalitis",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "US National Institutes of Health",
+      "schema:url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4412228"
+    },
+    "plantdash:src-uc-cooperative-extension-ventura-county-lychee": {
+      "plantdash:region": "INT",
+      "plantdash:tier": "other",
+      "prov:label": "UC Cooperative Extension Ventura County, Lychee",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "",
+      "schema:url": "https://ucanr.edu/county/cooperative-extension-ventura-county/lychee"
+    },
+    "plantdash:src-uf-ifas-gardening-solutions-lychee": {
+      "plantdash:region": "FL",
+      "plantdash:tier": "region-extension",
+      "prov:label": "UF/IFAS Gardening Solutions, Lychee",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "UF/IFAS Extension",
+      "schema:url": "https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/lychee/"
+    },
+    "plantdash:src-uf-ifas-lychee-growing-in-the-florida-home-landscape-mg051": {
+      "plantdash:region": "FL",
+      "plantdash:tier": "region-extension",
+      "prov:label": "UF/IFAS, Lychee Growing in the Florida Home Landscape (MG051)",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "UF/IFAS Extension",
+      "schema:url": "https://ask.ifas.ufl.edu/publication/MG051"
+    },
+    "plantdash:src-university-of-hawaii-ctahr-growing-lychee-in-hawaii-f-n-2": {
+      "plantdash:region": "INT",
+      "plantdash:tier": "other",
+      "prov:label": "University of Hawaii CTAHR, Growing Lychee in Hawaii (F&N-2)",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "",
+      "schema:url": "https://www3.ctahr.hawaii.edu/oc/freepubs/pdf/f_n-2.pdf"
+    },
+    "plantdash:stamp-feeding": {
+      "plantdash:by": "crow50",
+      "plantdash:revision": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:section": "feeding",
+      "prov:type": "plantdash:ReviewStamp"
+    }
+  },
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "schema": "https://schema.org/"
+  },
+  "used": {
+    "_:id11": {
+      "prov:activity": "plantdash:retrieval-src-uc-cooperative-extension-ventura-county-lychee",
+      "prov:entity": "plantdash:src-uc-cooperative-extension-ventura-county-lychee",
+      "prov:type": "plantdash:read"
+    },
+    "_:id12": {
+      "prov:activity": "plantdash:extraction-src-uc-cooperative-extension-ventura-county-lychee",
+      "prov:entity": "plantdash:src-uc-cooperative-extension-ventura-county-lychee"
+    },
+    "_:id14": {
+      "prov:activity": "plantdash:retrieval-src-spencer-palmer-and-mazumder-emerging-infectious-diseases-21-5-2015-probable-toxic-cause-for-suspected-lychee-linked-viral-encephalitis",
+      "prov:entity": "plantdash:src-spencer-palmer-and-mazumder-emerging-infectious-diseases-21-5-2015-probable-toxic-cause-for-suspected-lychee-linked-viral-encephalitis",
+      "prov:type": "plantdash:read"
+    },
+    "_:id15": {
+      "prov:activity": "plantdash:extraction-src-spencer-palmer-and-mazumder-emerging-infectious-diseases-21-5-2015-probable-toxic-cause-for-suspected-lychee-linked-viral-encephalitis",
+      "prov:entity": "plantdash:src-spencer-palmer-and-mazumder-emerging-infectious-diseases-21-5-2015-probable-toxic-cause-for-suspected-lychee-linked-viral-encephalitis"
+    },
+    "_:id2": {
+      "prov:activity": "plantdash:retrieval-src-uf-ifas-lychee-growing-in-the-florida-home-landscape-mg051",
+      "prov:entity": "plantdash:src-uf-ifas-lychee-growing-in-the-florida-home-landscape-mg051",
+      "prov:type": "plantdash:read"
+    },
+    "_:id3": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-lychee-growing-in-the-florida-home-landscape-mg051",
+      "prov:entity": "plantdash:src-uf-ifas-lychee-growing-in-the-florida-home-landscape-mg051"
+    },
+    "_:id5": {
+      "prov:activity": "plantdash:retrieval-src-uf-ifas-gardening-solutions-lychee",
+      "prov:entity": "plantdash:src-uf-ifas-gardening-solutions-lychee",
+      "prov:type": "plantdash:read"
+    },
+    "_:id52": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-gs1--zones-min"
+    },
+    "_:id53": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-gs1--zones-max"
+    },
+    "_:id54": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ifas0--minTempF"
+    },
+    "_:id55": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ucanr3--minTempF"
+    },
+    "_:id56": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ucanr3--chillHours"
+    },
+    "_:id57": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ifas0--soilPh-min"
+    },
+    "_:id58": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ctahr2--soilPh-min"
+    },
+    "_:id59": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ucanr3--soilPh-min"
+    },
+    "_:id6": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-gardening-solutions-lychee",
+      "prov:entity": "plantdash:src-uf-ifas-gardening-solutions-lychee"
+    },
+    "_:id60": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ctahr2--soilPh-max"
+    },
+    "_:id61": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ucanr3--soilPh-max"
+    },
+    "_:id62": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ifas0--spacing"
+    },
+    "_:id63": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-gs1--spacing"
+    },
+    "_:id64": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ucanr3--spacing"
+    },
+    "_:id65": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ctahr2--spacing"
+    },
+    "_:id66": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ifas0--tasks-feed-everyDays"
+    },
+    "_:id67": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ifas0--maxRate-amount"
+    },
+    "_:id68": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-pmc4--toxicity-people-status"
+    },
+    "_:id8": {
+      "prov:activity": "plantdash:retrieval-src-university-of-hawaii-ctahr-growing-lychee-in-hawaii-f-n-2",
+      "prov:entity": "plantdash:src-university-of-hawaii-ctahr-growing-lychee-in-hawaii-f-n-2",
+      "prov:type": "plantdash:read"
+    },
+    "_:id9": {
+      "prov:activity": "plantdash:extraction-src-university-of-hawaii-ctahr-growing-lychee-in-hawaii-f-n-2",
+      "prov:entity": "plantdash:src-university-of-hawaii-ctahr-growing-lychee-in-hawaii-f-n-2"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id10": {
+      "prov:activity": "plantdash:extraction-src-university-of-hawaii-ctahr-growing-lychee-in-hawaii-f-n-2",
+      "prov:agent": "plantdash:drafting-agent"
+    },
+    "_:id112": {
+      "prov:activity": "plantdash:review-feeding",
+      "prov:agent": "plantdash:owner"
+    },
+    "_:id13": {
+      "prov:activity": "plantdash:extraction-src-uc-cooperative-extension-ventura-county-lychee",
+      "prov:agent": "plantdash:drafting-agent"
+    },
+    "_:id16": {
+      "prov:activity": "plantdash:extraction-src-spencer-palmer-and-mazumder-emerging-infectious-diseases-21-5-2015-probable-toxic-cause-for-suspected-lychee-linked-viral-encephalitis",
+      "prov:agent": "plantdash:drafting-agent"
+    },
+    "_:id4": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-lychee-growing-in-the-florida-home-landscape-mg051",
+      "prov:agent": "plantdash:drafting-agent"
+    },
+    "_:id51": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:agent": "plantdash:truth-finding-script"
+    },
+    "_:id7": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-gardening-solutions-lychee",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasAttributedTo": {
+    "_:id101": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-maxRate-amount"
+    },
+    "_:id104": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-toxicity-people-status"
+    },
+    "_:id113": {
+      "prov:agent": "plantdash:owner",
+      "prov:entity": "plantdash:stamp-feeding"
+    },
+    "_:id70": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-zones-min"
+    },
+    "_:id73": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-zones-max"
+    },
+    "_:id76": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-minTempF"
+    },
+    "_:id80": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-chillHours"
+    },
+    "_:id83": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-soilPh-min"
+    },
+    "_:id88": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-soilPh-max"
+    },
+    "_:id92": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-spacing"
+    },
+    "_:id98": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-tasks-feed-everyDays"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id102": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-maxRate-amount",
+      "prov:usedEntity": "plantdash:claim-ifas0--maxRate-amount"
+    },
+    "_:id105": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-toxicity-people-status",
+      "prov:usedEntity": "plantdash:claim-pmc4--toxicity-people-status"
+    },
+    "_:id17": {
+      "prov:generatedEntity": "plantdash:claim-gs1--zones-min",
+      "prov:usedEntity": "plantdash:src-uf-ifas-gardening-solutions-lychee"
+    },
+    "_:id19": {
+      "prov:generatedEntity": "plantdash:claim-gs1--zones-max",
+      "prov:usedEntity": "plantdash:src-uf-ifas-gardening-solutions-lychee"
+    },
+    "_:id21": {
+      "prov:generatedEntity": "plantdash:claim-ifas0--minTempF",
+      "prov:usedEntity": "plantdash:src-uf-ifas-lychee-growing-in-the-florida-home-landscape-mg051"
+    },
+    "_:id23": {
+      "prov:generatedEntity": "plantdash:claim-ucanr3--minTempF",
+      "prov:usedEntity": "plantdash:src-uc-cooperative-extension-ventura-county-lychee"
+    },
+    "_:id25": {
+      "prov:generatedEntity": "plantdash:claim-ucanr3--chillHours",
+      "prov:usedEntity": "plantdash:src-uc-cooperative-extension-ventura-county-lychee"
+    },
+    "_:id27": {
+      "prov:generatedEntity": "plantdash:claim-ifas0--soilPh-min",
+      "prov:usedEntity": "plantdash:src-uf-ifas-lychee-growing-in-the-florida-home-landscape-mg051"
+    },
+    "_:id29": {
+      "prov:generatedEntity": "plantdash:claim-ctahr2--soilPh-min",
+      "prov:usedEntity": "plantdash:src-university-of-hawaii-ctahr-growing-lychee-in-hawaii-f-n-2"
+    },
+    "_:id31": {
+      "prov:generatedEntity": "plantdash:claim-ucanr3--soilPh-min",
+      "prov:usedEntity": "plantdash:src-uc-cooperative-extension-ventura-county-lychee"
+    },
+    "_:id33": {
+      "prov:generatedEntity": "plantdash:claim-ctahr2--soilPh-max",
+      "prov:usedEntity": "plantdash:src-university-of-hawaii-ctahr-growing-lychee-in-hawaii-f-n-2"
+    },
+    "_:id35": {
+      "prov:generatedEntity": "plantdash:claim-ucanr3--soilPh-max",
+      "prov:usedEntity": "plantdash:src-uc-cooperative-extension-ventura-county-lychee"
+    },
+    "_:id37": {
+      "prov:generatedEntity": "plantdash:claim-ifas0--spacing",
+      "prov:usedEntity": "plantdash:src-uf-ifas-lychee-growing-in-the-florida-home-landscape-mg051"
+    },
+    "_:id39": {
+      "prov:generatedEntity": "plantdash:claim-gs1--spacing",
+      "prov:usedEntity": "plantdash:src-uf-ifas-gardening-solutions-lychee"
+    },
+    "_:id41": {
+      "prov:generatedEntity": "plantdash:claim-ucanr3--spacing",
+      "prov:usedEntity": "plantdash:src-uc-cooperative-extension-ventura-county-lychee"
+    },
+    "_:id43": {
+      "prov:generatedEntity": "plantdash:claim-ctahr2--spacing",
+      "prov:usedEntity": "plantdash:src-university-of-hawaii-ctahr-growing-lychee-in-hawaii-f-n-2"
+    },
+    "_:id45": {
+      "prov:generatedEntity": "plantdash:claim-ifas0--tasks-feed-everyDays",
+      "prov:usedEntity": "plantdash:src-uf-ifas-lychee-growing-in-the-florida-home-landscape-mg051"
+    },
+    "_:id47": {
+      "prov:generatedEntity": "plantdash:claim-ifas0--maxRate-amount",
+      "prov:usedEntity": "plantdash:src-uf-ifas-lychee-growing-in-the-florida-home-landscape-mg051"
+    },
+    "_:id49": {
+      "prov:generatedEntity": "plantdash:claim-pmc4--toxicity-people-status",
+      "prov:usedEntity": "plantdash:src-spencer-palmer-and-mazumder-emerging-infectious-diseases-21-5-2015-probable-toxic-cause-for-suspected-lychee-linked-viral-encephalitis"
+    },
+    "_:id71": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-zones-min",
+      "prov:usedEntity": "plantdash:claim-gs1--zones-min"
+    },
+    "_:id74": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-zones-max",
+      "prov:usedEntity": "plantdash:claim-gs1--zones-max"
+    },
+    "_:id77": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-minTempF",
+      "prov:usedEntity": "plantdash:claim-ifas0--minTempF"
+    },
+    "_:id78": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-minTempF",
+      "prov:usedEntity": "plantdash:claim-ucanr3--minTempF"
+    },
+    "_:id81": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-chillHours",
+      "prov:usedEntity": "plantdash:claim-ucanr3--chillHours"
+    },
+    "_:id84": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-soilPh-min",
+      "prov:usedEntity": "plantdash:claim-ifas0--soilPh-min"
+    },
+    "_:id85": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-soilPh-min",
+      "prov:usedEntity": "plantdash:claim-ctahr2--soilPh-min"
+    },
+    "_:id86": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-soilPh-min",
+      "prov:usedEntity": "plantdash:claim-ucanr3--soilPh-min"
+    },
+    "_:id89": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-soilPh-max",
+      "prov:usedEntity": "plantdash:claim-ctahr2--soilPh-max"
+    },
+    "_:id90": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-soilPh-max",
+      "prov:usedEntity": "plantdash:claim-ucanr3--soilPh-max"
+    },
+    "_:id93": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-spacing",
+      "prov:usedEntity": "plantdash:claim-ifas0--spacing"
+    },
+    "_:id94": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-spacing",
+      "prov:usedEntity": "plantdash:claim-gs1--spacing"
+    },
+    "_:id95": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-spacing",
+      "prov:usedEntity": "plantdash:claim-ucanr3--spacing"
+    },
+    "_:id96": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-spacing",
+      "prov:usedEntity": "plantdash:claim-ctahr2--spacing"
+    },
+    "_:id99": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-tasks-feed-everyDays",
+      "prov:usedEntity": "plantdash:claim-ifas0--tasks-feed-everyDays"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id100": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-maxRate-amount"
+    },
+    "_:id103": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-toxicity-people-status"
+    },
+    "_:id106": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:source-weight-ifas0"
+    },
+    "_:id107": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:source-weight-gs1"
+    },
+    "_:id108": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:source-weight-ctahr2"
+    },
+    "_:id109": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:source-weight-ucanr3"
+    },
+    "_:id110": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:source-weight-pmc4"
+    },
+    "_:id111": {
+      "prov:activity": "plantdash:review-feeding",
+      "prov:entity": "plantdash:stamp-feeding"
+    },
+    "_:id18": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-gardening-solutions-lychee",
+      "prov:entity": "plantdash:claim-gs1--zones-min"
+    },
+    "_:id20": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-gardening-solutions-lychee",
+      "prov:entity": "plantdash:claim-gs1--zones-max"
+    },
+    "_:id22": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-lychee-growing-in-the-florida-home-landscape-mg051",
+      "prov:entity": "plantdash:claim-ifas0--minTempF"
+    },
+    "_:id24": {
+      "prov:activity": "plantdash:extraction-src-uc-cooperative-extension-ventura-county-lychee",
+      "prov:entity": "plantdash:claim-ucanr3--minTempF"
+    },
+    "_:id26": {
+      "prov:activity": "plantdash:extraction-src-uc-cooperative-extension-ventura-county-lychee",
+      "prov:entity": "plantdash:claim-ucanr3--chillHours"
+    },
+    "_:id28": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-lychee-growing-in-the-florida-home-landscape-mg051",
+      "prov:entity": "plantdash:claim-ifas0--soilPh-min"
+    },
+    "_:id30": {
+      "prov:activity": "plantdash:extraction-src-university-of-hawaii-ctahr-growing-lychee-in-hawaii-f-n-2",
+      "prov:entity": "plantdash:claim-ctahr2--soilPh-min"
+    },
+    "_:id32": {
+      "prov:activity": "plantdash:extraction-src-uc-cooperative-extension-ventura-county-lychee",
+      "prov:entity": "plantdash:claim-ucanr3--soilPh-min"
+    },
+    "_:id34": {
+      "prov:activity": "plantdash:extraction-src-university-of-hawaii-ctahr-growing-lychee-in-hawaii-f-n-2",
+      "prov:entity": "plantdash:claim-ctahr2--soilPh-max"
+    },
+    "_:id36": {
+      "prov:activity": "plantdash:extraction-src-uc-cooperative-extension-ventura-county-lychee",
+      "prov:entity": "plantdash:claim-ucanr3--soilPh-max"
+    },
+    "_:id38": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-lychee-growing-in-the-florida-home-landscape-mg051",
+      "prov:entity": "plantdash:claim-ifas0--spacing"
+    },
+    "_:id40": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-gardening-solutions-lychee",
+      "prov:entity": "plantdash:claim-gs1--spacing"
+    },
+    "_:id42": {
+      "prov:activity": "plantdash:extraction-src-uc-cooperative-extension-ventura-county-lychee",
+      "prov:entity": "plantdash:claim-ucanr3--spacing"
+    },
+    "_:id44": {
+      "prov:activity": "plantdash:extraction-src-university-of-hawaii-ctahr-growing-lychee-in-hawaii-f-n-2",
+      "prov:entity": "plantdash:claim-ctahr2--spacing"
+    },
+    "_:id46": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-lychee-growing-in-the-florida-home-landscape-mg051",
+      "prov:entity": "plantdash:claim-ifas0--tasks-feed-everyDays"
+    },
+    "_:id48": {
+      "prov:activity": "plantdash:extraction-src-uf-ifas-lychee-growing-in-the-florida-home-landscape-mg051",
+      "prov:entity": "plantdash:claim-ifas0--maxRate-amount"
+    },
+    "_:id50": {
+      "prov:activity": "plantdash:extraction-src-spencer-palmer-and-mazumder-emerging-infectious-diseases-21-5-2015-probable-toxic-cause-for-suspected-lychee-linked-viral-encephalitis",
+      "prov:entity": "plantdash:claim-pmc4--toxicity-people-status"
+    },
+    "_:id69": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-zones-min"
+    },
+    "_:id72": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-zones-max"
+    },
+    "_:id75": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-minTempF"
+    },
+    "_:id79": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-chillHours"
+    },
+    "_:id82": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-soilPh-min"
+    },
+    "_:id87": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-soilPh-max"
+    },
+    "_:id91": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-spacing"
+    },
+    "_:id97": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-tasks-feed-everyDays"
+    }
+  }
+}

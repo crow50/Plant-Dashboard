@@ -1,0 +1,110 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "blog0",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "zones.min",
+      "kind": "category",
+      "guideValue": "9a",
+      "merged": [],
+      "pick": "9a",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "blog0",
+          "value": "9a",
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "zones.max",
+      "kind": "category",
+      "guideValue": "11b",
+      "merged": [],
+      "pick": "11b",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "blog0",
+          "value": "11b",
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "minTempF",
+      "kind": "number",
+      "guideValue": 30,
+      "merged": [],
+      "pick": 30,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "blog0",
+          "value": 30,
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "blog0",
+        "name": "UF/IFAS Extension St. Lucie County, Growing Barbados Cherry in Florida (2025)",
+        "url": "https://blogs.ifas.ufl.edu/stlucieco/2025/08/20/growing-barbados-cherry-in-florida/",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-24"
+      }
+    ],
+    "claims": [
+      {
+        "source": "blog0",
+        "object": "zones.min",
+        "value": "9a"
+      },
+      {
+        "source": "blog0",
+        "object": "zones.max",
+        "value": "11b"
+      },
+      {
+        "source": "blog0",
+        "object": "minTempF",
+        "value": 30,
+        "note": "damaged below 30 F"
+      }
+    ]
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "ifas-citrus",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 0
+    },
+    {
+      "id": "aspca-lemon",
+      "tier": 0.7,
+      "regionFit": 0.4,
+      "prior": 0.28,
+      "reliability": 1,
+      "weight": 0.28,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "spacing",
+      "kind": "number",
+      "unit": "inches",
+      "guideValue": 180,
+      "merged": [],
+      "pick": 180,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ifas-citrus",
+          "value": 180,
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "toxicity.pets.status",
+      "kind": "category",
+      "guideValue": "reported",
+      "merged": [],
+      "pick": "reported",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "aspca-lemon",
+          "value": "reported",
+          "weight": 0.28,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "ifas-citrus",
+        "name": "UF/IFAS Gardening Solutions, Citrus",
+        "url": "https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/citrus/",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-26"
+      },
+      {
+        "id": "aspca-lemon",
+        "name": "ASPCA Animal Poison Control, Lemon",
+        "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/lemon",
+        "publisher": "ASPCA",
+        "tier": "garden-or-database",
+        "region": {
+          "state": "US"
+        },
+        "accessed": "2026-12-26"
+      }
+    ],
+    "claims": [
+      {
+        "source": "ifas-citrus",
+        "object": "spacing",
+        "value": 180,
+        "evidence": "Spacing should be a minimum of 15 feet between trees"
+      },
+      {
+        "source": "aspca-lemon",
+        "object": "toxicity.pets.status",
+        "value": "reported",
+        "evidence": "Lemon (Citrus limon): toxic to dogs, cats and horses"
+      }
+    ]
+  }
+}

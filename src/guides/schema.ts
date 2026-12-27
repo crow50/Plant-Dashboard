@@ -75,10 +75,26 @@ const harvest = z.strictObject({
   regrowthAdvice: text.optional(),
 });
 
+/** Evidence for a neighbour (#106 trust tiers): documented = two independent high-tier sources; weak = one source,
+ * or only lower-tier sources (books, seed companies, blogs), shown with a flag; folk = garden lore. */
+const evidence = z.enum(['documented', 'folk', 'weak']);
+/** Weight from the trust tiers, 0 to 1 (high 1.0, middle 0.5, low 0.3), when the record has it. */
+const weight = z.number().min(0).max(1);
 const neighbour = z.strictObject({
   guideId: text,
   reason: text,
-  evidence: z.enum(['documented', 'folk']),
+  evidence,
+  weight: weight.optional(),
+  sources: z.array(text).min(1).optional(),
+});
+/** A good or bad neighbour that has no Plant Guide, recorded by name (issue #82). */
+const otherNeighbour = z.strictObject({
+  name: text,
+  role: z.enum(['good', 'bad']),
+  reason: text,
+  evidence,
+  weight: weight.optional(),
+  sources: z.array(text).min(1).optional(),
 });
 
 /** A guide records what is reported, and never that a plant is safe (issue #128). */
@@ -141,6 +157,8 @@ export const guideContent = z.strictObject({
   harvest: harvest.optional(),
   companions: z.array(neighbour).optional(),
   badNeighbours: z.array(neighbour).optional(),
+  /** Good or bad neighbours that have no Plant Guide, by name. */
+  otherNeighbours: z.array(otherNeighbour).optional(),
   /** Neighbours that have no Plant Guide. */
   neighbourNote: text.optional(),
   risks: z.array(z.strictObject({ issueId: text, note: text.optional() })).optional(),
@@ -164,6 +182,10 @@ export const builtInGuide = guideContent.extend({
         url: z.url().optional(),
         accessed: date.optional(),
         note: text.optional(),
+        /** Trust tier (#106): high = extension or peer-reviewed; middle = books, seed companies; low = blogs. */
+        tier: z.enum(['high', 'middle', 'low']).optional(),
+        /** Set when this source restates another (a copy): the name of the original. Counts once (PROV wasDerivedFrom). */
+        derivedFrom: text.optional(),
       }),
     )
     .min(1),

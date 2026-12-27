@@ -1,0 +1,173 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "ifas-hs1519",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 1
+    },
+    {
+      "id": "ncsu-pcau",
+      "tier": 0.8,
+      "regionFit": 0.4,
+      "prior": 0.32,
+      "reliability": 0.750036,
+      "weight": 0.240012,
+      "counted": 1
+    }
+  ],
+  "objects": [
+    {
+      "id": "zones.min",
+      "kind": "category",
+      "guideValue": "9b",
+      "merged": [],
+      "pick": "9a",
+      "support": 0.806444,
+      "spread": 2,
+      "voters": [
+        {
+          "source": "ifas-hs1519",
+          "value": "9a",
+          "weight": 1,
+          "agrees": true
+        },
+        {
+          "source": "ncsu-pcau",
+          "value": "10a",
+          "weight": 0.240012,
+          "agrees": false
+        }
+      ],
+      "flags": [
+        "differs-from-guide"
+      ]
+    },
+    {
+      "id": "spacing",
+      "kind": "number",
+      "unit": "inches",
+      "guideValue": 120,
+      "merged": [],
+      "pick": 120,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ifas-hs1519",
+          "value": 120,
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "soilPh.min",
+      "kind": "number",
+      "unit": "pH",
+      "guideValue": 5,
+      "merged": [],
+      "pick": 5,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ifas-hs1519",
+          "value": 5,
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "soilPh.max",
+      "kind": "number",
+      "unit": "pH",
+      "guideValue": 6,
+      "merged": [],
+      "pick": 6,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ifas-hs1519",
+          "value": 6,
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "ifas-hs1519",
+        "name": "UF/IFAS, Jaboticaba (Plinia cauliflora) growing in Florida (HS1519)",
+        "url": "https://edis.ifas.ufl.edu/publication/HS1519/pdf",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-26"
+      },
+      {
+        "id": "ncsu-pcau",
+        "name": "NC State Extension Gardener Plant Toolbox, Plinia cauliflora",
+        "url": "https://plants.ces.ncsu.edu/plants/plinia-cauliflora/",
+        "publisher": "NC State Extension",
+        "tier": "other-extension",
+        "region": {
+          "state": "NC"
+        },
+        "accessed": "2026-12-26"
+      }
+    ],
+    "claims": [
+      {
+        "source": "ifas-hs1519",
+        "object": "zones.min",
+        "value": "9a",
+        "evidence": "Thrives in USDA zones 9a to 11"
+      },
+      {
+        "source": "ncsu-pcau",
+        "object": "zones.min",
+        "value": "10a",
+        "evidence": "Listed zones 10a to 12b"
+      },
+      {
+        "source": "ifas-hs1519",
+        "object": "spacing",
+        "value": 120,
+        "evidence": "Space trees about 10 feet apart"
+      },
+      {
+        "source": "ifas-hs1519",
+        "object": "soilPh.min",
+        "value": 5,
+        "evidence": "Prefers acidic soils, pH 5 to 6"
+      },
+      {
+        "source": "ifas-hs1519",
+        "object": "soilPh.max",
+        "value": 6,
+        "evidence": "Prefers acidic soils, pH 5 to 6"
+      }
+    ]
+  }
+}

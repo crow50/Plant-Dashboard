@@ -331,5 +331,241 @@
       ],
       "flags": []
     }
-  ]
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "ifas-mg359",
+        "name": "UF/IFAS, Blueberry Gardener's Guide (CIR1192/MG359)",
+        "url": "https://ask.ifas.ufl.edu/publication/MG359",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-18"
+      },
+      {
+        "id": "ifas-gs",
+        "name": "UF/IFAS Gardening Solutions, Blueberries",
+        "url": "https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/blueberries/",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-18",
+        "derivedFrom": "ifas-mg359"
+      },
+      {
+        "id": "uga-c946",
+        "name": "UGA Extension, Home Garden Blueberries (Circular 946)",
+        "url": "https://fieldreport.caes.uga.edu/publications/C946/home-garden-blueberries/",
+        "publisher": "University of Georgia Extension",
+        "tier": "other-extension",
+        "region": {
+          "state": "GA"
+        },
+        "accessed": "2026-12-18"
+      },
+      {
+        "id": "clemson-hgic",
+        "name": "Clemson HGIC, Blueberry",
+        "url": "https://hgic.clemson.edu/factsheet/blueberry/",
+        "publisher": "Clemson Cooperative Extension",
+        "tier": "other-extension",
+        "region": {
+          "state": "SC"
+        },
+        "accessed": "2026-12-18"
+      },
+      {
+        "id": "ncsu-freeze",
+        "name": "NC State Extension, Blueberry Freeze Damage and Protection Measures",
+        "url": "https://content.ces.ncsu.edu/blueberry-freeze-damage-and-protection-measures",
+        "publisher": "NC State Extension",
+        "tier": "other-extension",
+        "region": {
+          "state": "NC"
+        },
+        "accessed": "2026-12-18"
+      },
+      {
+        "id": "msu-spring",
+        "name": "MSU Extension, Critical Spring Temperatures for Blueberry",
+        "url": "https://www.canr.msu.edu/blueberries/weather/critical-spring-temperatures",
+        "publisher": "Michigan State University Extension",
+        "tier": "other-extension",
+        "region": {
+          "state": "MI"
+        },
+        "accessed": "2026-12-18"
+      }
+    ],
+    "claims": [
+      {
+        "source": "ifas-mg359",
+        "object": "soilPh.min",
+        "value": 4,
+        "evidence": "Agrees with the guide's 4.0 to 5.5 (cross-check)"
+      },
+      {
+        "source": "ifas-gs",
+        "object": "soilPh.min",
+        "value": 4,
+        "evidence": "Agrees with 4.0 to 5.5 (cross-check)"
+      },
+      {
+        "source": "uga-c946",
+        "object": "soilPh.min",
+        "value": 4.5,
+        "evidence": "UGA says 4.5 to 5.2 is best (cross-check)"
+      },
+      {
+        "source": "ifas-mg359",
+        "object": "soilPh.max",
+        "value": 5.5,
+        "evidence": "Agrees with 4.0 to 5.5 (cross-check)"
+      },
+      {
+        "source": "ifas-gs",
+        "object": "soilPh.max",
+        "value": 5.5,
+        "evidence": "Agrees with 4.0 to 5.5 (cross-check)"
+      },
+      {
+        "source": "uga-c946",
+        "object": "soilPh.max",
+        "value": 5.2,
+        "evidence": "UGA says 4.5 to 5.2 is best (cross-check)"
+      },
+      {
+        "source": "clemson-hgic",
+        "object": "soilPh.max",
+        "value": 6,
+        "evidence": "Clemson only says avoid above 6.0 (cross-check)",
+        "note": "A ceiling to avoid, read as the top of the range."
+      },
+      {
+        "source": "ifas-mg359",
+        "object": "spacing",
+        "value": 48,
+        "evidence": "4 x 4 ft area, 3 ft hedgerow (cross-check)"
+      },
+      {
+        "source": "uga-c946",
+        "object": "spacing",
+        "value": 48,
+        "evidence": "4 ft (cross-check)"
+      },
+      {
+        "source": "clemson-hgic",
+        "object": "spacing",
+        "value": 54,
+        "evidence": "4 to 5 ft (cross-check)",
+        "note": "The midpoint of 4 to 5 ft."
+      },
+      {
+        "source": "ifas-gs",
+        "object": "spacing",
+        "value": 72,
+        "evidence": "GS gives a 6 ft circle per plant (cross-check)"
+      },
+      {
+        "source": "ncsu-freeze",
+        "object": "minTempF",
+        "value": 28,
+        "evidence": "Petal fall and green fruit 28 F, open flower 27 F (cross-check)"
+      },
+      {
+        "source": "msu-spring",
+        "object": "minTempF",
+        "value": 28,
+        "evidence": "Full bloom tolerates 28 F (cross-check)"
+      },
+      {
+        "source": "ifas-mg359",
+        "object": "maxRate.amount",
+        "value": 3,
+        "evidence": "12-4-8 with magnesium; 1, 2, then 3 oz (cross-check)"
+      },
+      {
+        "source": "uga-c946",
+        "object": "maxRate.amount",
+        "value": 6,
+        "evidence": "UGA allows up to 6 oz on bushes 6 ft or taller (cross-check)"
+      },
+      {
+        "source": "clemson-hgic",
+        "object": "tasks.harvest.everyDays",
+        "value": 6,
+        "evidence": "Pick every 5 to 7 days (cross-check)",
+        "note": "The midpoint of 5 to 7 days."
+      },
+      {
+        "source": "ifas-mg359",
+        "object": "feed.timing",
+        "value": "april-june-august-october",
+        "evidence": "Feed April, June, August, October; none at bud break (cross-check)"
+      },
+      {
+        "source": "ifas-gs",
+        "object": "feed.timing",
+        "value": "april-june-august-october",
+        "evidence": "Same four months (cross-check)"
+      },
+      {
+        "source": "uga-c946",
+        "object": "feed.timing",
+        "value": "at-bud-break",
+        "evidence": "UGA feeds at bud break, Georgia timing (cross-check)"
+      },
+      {
+        "source": "clemson-hgic",
+        "object": "feed.timing",
+        "value": "at-bud-break",
+        "evidence": "Clemson feeds at bud break, South Carolina timing (cross-check)"
+      },
+      {
+        "source": "ifas-mg359",
+        "object": "plantingWindows.0.months",
+        "value": [
+          12,
+          1,
+          2
+        ],
+        "evidence": "Mid-December to mid-February (cross-check)"
+      },
+      {
+        "source": "ifas-gs",
+        "object": "plantingWindows.0.months",
+        "value": [
+          12,
+          1,
+          2
+        ],
+        "evidence": "Plant December to February (cross-check)"
+      },
+      {
+        "source": "uga-c946",
+        "object": "plantingWindows.0.months",
+        "value": [
+          12,
+          1,
+          2
+        ],
+        "evidence": "UGA says winter (cross-check)",
+        "note": "Read as December to February, as the cross-check did."
+      },
+      {
+        "source": "clemson-hgic",
+        "object": "plantingWindows.0.months",
+        "value": [
+          2,
+          3
+        ],
+        "evidence": "Clemson says February to March, South Carolina, bare-root (cross-check)"
+      }
+    ]
+  }
 }

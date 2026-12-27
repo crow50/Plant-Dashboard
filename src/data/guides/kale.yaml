@@ -43,10 +43,186 @@ sources:
     url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/
     accessed: 2026-12-26
     note: Florida cool-season brassica context
+  - name: "UF/IFAS Gardening Solutions, Kale"
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/kale/
+    accessed: 2026-12-26
+    note: "6 hours of direct sun; tolerant of light frost; cabbage looper control"
+  - name: "NC State Extension Gardener Plant Toolbox, Brassica oleracea"
+    url: https://plants.ces.ncsu.edu/plants/brassica-oleracea/
+    accessed: 2026-12-26
+    note: "zones 6a to 9b; planting space 12 in to 3 ft; no poison tags"
+  - name: "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"
+    url: https://mail.growables.org/informationVeg/documents/CompanionGuideUF.pdf
+    accessed: 2026-12-26
+    tier: high
+    derivedFrom: "Texas Agricultural Extension Service, herb companion chart (data courtesy, as credited in the UF/IFAS Manatee chart; not read at source)"
+    note: "county extension charts; the herb chart is credited to the Texas Agricultural Extension Service, so herb rows are a copy and count once with it"
+  - name: "Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)"
+    url: https://extension.oregonstate.edu/sites/default/files/documents/12846/companion-herbs-flowers.pdf
+    accessed: 2026-12-26
+    tier: high
+    note: "one-page extension list of what each herb or flower enhances and repels; read 2026-12-26"
+  - name: "Penn State Extension, Herbs Make Good Plant Partners and Companions (updated 2026-04-22)"
+    url: https://extension.psu.edu/herbs-make-good-plant-partners-and-companions
+    accessed: 2026-12-26
+    tier: high
+    note: "table of herb and vegetable partners with the pest effect; read 2026-12-26"
+  - name: "Virginia Cooperative Extension, Companion Planting in Gardening, SPES-620P (2026-01-08)"
+    url: https://pubs.ext.vt.edu/SPES/spes-620.html
+    accessed: 2026-12-26
+    tier: high
+    note: "examples: pepper with basil and zinnia, dill with pepper, kale with zinnia, eggplant with celery; collards as a trap crop; read 2026-12-26"
+  - name: "University of Minnesota Extension, Companion planting in home gardens"
+    url: https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/companion-planting-in-home-gardens
+    accessed: 2026-12-26
+    tier: high
+    note: "review of companion practices backed by research; read 2026-12-26"
+  - name: "icipe push-pull with kale and tomato, Kenya (seen in search results, 2024 to 2025)"
+    url: https://thehive.icipe.org/all-prp/1697
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed per the search summary; not read"
+
+companions:
+  - guideId: dill
+    reason: "Penn State Extension and Oregon State Extension: dill deters cabbageworm and cabbage looper on cole crops; UF/IFAS Manatee chart: dill and the cabbage family are good companions. Kale is a cole crop. Three extension sources."
+    evidence: documented
+    weight: 1
+    sources: ["Penn State Extension, Herbs Make Good Plant Partners and Companions (updated 2026-04-22)", "Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)", "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - guideId: common-thyme
+    reason: "Oregon State Extension, Penn State Extension and the UF/IFAS Manatee chart (derived from Texas AgriLife): thyme helps cole crops. Kale is a cole crop; the sources name the cabbage family. Three extension sources."
+    evidence: documented
+    weight: 1
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)", "Penn State Extension, Herbs Make Good Plant Partners and Companions (updated 2026-04-22)", "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - guideId: garden-sage
+    reason: "Oregon State Extension, Penn State Extension and the UF/IFAS Manatee chart (derived from Texas AgriLife): sage helps cole crops. Kale is a cole crop; the sources name the cabbage family. Three extension sources."
+    evidence: documented
+    weight: 1
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)", "Penn State Extension, Herbs Make Good Plant Partners and Companions (updated 2026-04-22)", "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - guideId: culinary-rosemary
+    reason: "Oregon State Extension and the UF/IFAS Manatee chart (derived from Texas AgriLife): rosemary helps cole crops and repels cabbage moth and maggot. Two extension sources; kale is a cole crop and is not named."
+    evidence: documented
+    weight: 1
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)", "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - guideId: spearmint
+    reason: "Oregon State Extension (mints) and the UF/IFAS Manatee chart (mint): mint helps cole crops and repels cabbage looper, maggot and moth. Mint is aggressive. Two extension sources; kale is not named."
+    evidence: documented
+    weight: 1
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)", "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - guideId: nasturtium
+    reason: "Oregon State Extension and the UF/IFAS Manatee chart: nasturtium helps cole crops and repels cabbage looper. Two extension sources; kale is not named."
+    evidence: documented
+    weight: 1
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)", "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - guideId: short-day-onion
+    reason: "UF/IFAS Manatee chart: onions are good companions for the cabbage family. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - guideId: garlic-chives
+    reason: "Oregon State Extension: chives enhance cole crops and repel cabbage looper and cabbage maggot (the source says chives, a relative of garlic chives). One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)"]
+  - guideId: heat-set-tomato
+    reason: "A push-pull trial in Kenya (seen in search results) found fewer aphids and diamondback moth on kale grown with tomato. The UF/IFAS Manatee chart says the opposite (tomato is a bad companion for the cabbage family). Conflicting, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["icipe push-pull with kale and tomato, Kenya (seen in search results, 2024 to 2025)"]
+badNeighbours:
+  - guideId: strawberry
+    reason: "UF/IFAS Manatee chart: strawberry is a bad companion for the cabbage family. Henderson County Master Gardeners say the same for collards. One chart for kale, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - guideId: heat-set-tomato
+    reason: "UF/IFAS Manatee chart: tomato is a bad companion for the cabbage family. Push-pull work (Kenya, search results) pairs kale and tomato, so sources conflict; one chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+otherNeighbours:
+  - name: "hyssop"
+    role: good
+    reason: "Oregon State Extension: hyssop enhances cole crops and distracts cabbage loopers; Penn State Extension: hyssop deters cabbageworm egg-laying on cole crops. Two extension sources."
+    evidence: documented
+    weight: 1
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)", "Penn State Extension, Herbs Make Good Plant Partners and Companions (updated 2026-04-22)"]
+  - name: "chamomile"
+    role: good
+    reason: "Oregon State Extension: chamomile enhances cole crops; Penn State Extension: chamomile deters cabbageworm egg-laying on cole crops. Two extension sources."
+    evidence: documented
+    weight: 1
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)", "Penn State Extension, Herbs Make Good Plant Partners and Companions (updated 2026-04-22)"]
+  - name: "marigold"
+    role: good
+    reason: "Oregon State Extension (marigold enhances all crops) and the UF/IFAS Manatee chart (marigold is good for the cabbage family). Two extension sources; marigold evidence for pests is mixed (UMN found little research support against flea beetles)."
+    evidence: documented
+    weight: 1
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)", "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - name: "zinnia"
+    role: good
+    reason: "Virginia Cooperative Extension lists kale and zinnia as companions; Oregon State Extension says zinnia enhances all crops and repels whitefly. Two extension sources."
+    evidence: documented
+    weight: 1
+    sources: ["Virginia Cooperative Extension, Companion Planting in Gardening, SPES-620P (2026-01-08)", "Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)"]
+  - name: "bush beans"
+    role: good
+    reason: "UF/IFAS Manatee chart: bush beans are good companions for the cabbage family. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - name: "beet"
+    role: good
+    reason: "UF/IFAS Manatee chart: beets are good companions for the cabbage family. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - name: "carrot"
+    role: good
+    reason: "UF/IFAS Manatee chart: carrot is a good companion for the cabbage family. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - name: "celery"
+    role: good
+    reason: "UF/IFAS Manatee chart: celery is a good companion for the cabbage family. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - name: "cucumber"
+    role: good
+    reason: "UF/IFAS Manatee chart: cucumber is a good companion for the cabbage family. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - name: "lettuce"
+    role: good
+    reason: "UF/IFAS Manatee chart: lettuce is a good companion for the cabbage family. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - name: "spinach"
+    role: good
+    reason: "UF/IFAS Manatee chart: spinach is a good companion for the cabbage family. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - name: "pole beans"
+    role: bad
+    reason: "UF/IFAS Manatee chart: pole beans are a bad companion for the cabbage family. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - name: "arugula, mustard, rapeseed and napa cabbage"
+    role: good
+    reason: "UMN Extension: these spicier brassicas work as trap crops for flea beetles on brassicas; three or more species together work better than one. One review, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["University of Minnesota Extension, Companion planting in home gardens"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 3
 revisedOn: 2026-12-26

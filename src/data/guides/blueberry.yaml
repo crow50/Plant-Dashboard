@@ -133,10 +133,29 @@ sources:
     url: https://ask.ifas.ufl.edu/publication/HS1356
     accessed: 2026-12-18
     note: little feeding needed in spring
+  - name: "Konrad, M. Special Companions: Rhododendrons and Blueberries (Journal of the American Rhododendron Society 55(1))"
+    url: https://scholar-dev.cloud.lib.vt.edu/ejournals/JARS/v55n1/v55n1-konrad.html
+    accessed: 2026-12-26
+    tier: middle
+    note: "practitioner article in a plant-society journal; blueberries shade young rhododendrons"
+
+otherNeighbours:
+  - name: "pine tree"
+    role: good
+    reason: "UF/IFAS: blueberries thrive when planted next to pine trees; avoid other tree roots. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Gardening Solutions, Blueberries"]
+  - name: "rhododendron and deciduous azalea"
+    role: good
+    reason: "A rhododendron-society article: blueberries make a shade companion for young rhododendrons, and deciduous azaleas work equally well; both are ericaceous. Practitioner article, one source, so weak."
+    evidence: weak
+    weight: 0.5
+    sources: ["Konrad, M. Special Companions: Rhododendrons and Blueberries (Journal of the American Rhododendron Society 55(1))"]
 
 reviews:
   core: null
   feeding: { by: crow50, on: 2026-12-18, revision: 2 }
   companions: null
-revision: 3
+revision: 4
 revisedOn: 2026-12-26

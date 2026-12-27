@@ -1,0 +1,38 @@
+# Claims behind the cooking-plantain-horn guide (issue #106), recorded 2026-12-26 from the fact-check batch 2.
+# Only values a source was read for are recorded. `quote` stays empty.
+guide: cooking-plantain-horn
+region: { state: FL, zone: 9b }
+
+sources:
+  - id: ncsu-musa
+    name: "NC State Extension Gardener Plant Toolbox, Musa x paradisiaca"
+    url: https://plants.ces.ncsu.edu/plants/musa-paradisiaca/
+    publisher: NC State Extension
+    tier: other-extension
+    region: { state: NC }
+    accessed: 2026-12-26
+  - id: ifas-mg040
+    name: "UF/IFAS, Banana Growing in the Florida Home Landscape (MG040)"
+    url: https://edis.ifas.ufl.edu/publication/MG040/pdf
+    publisher: UF/IFAS Extension
+    tier: region-extension
+    region: { state: FL }
+    accessed: 2026-12-26
+
+objects:
+  - { id: zones.min, kind: category, path: zones.min }
+  - { id: zones.max, kind: category, path: zones.max }
+  - { id: spacing, kind: number, unit: inches, path: spacing }
+  - { id: soilPh.min, kind: number, unit: pH, path: soilPh.min }
+  - { id: soilPh.max, kind: number, unit: pH, path: soilPh.max }
+  - { id: toxicity.people.status, kind: category, path: toxicity.people.status }
+  - { id: toxicity.pets.status, kind: category, path: toxicity.pets.status }
+
+claims:
+  - { source: ncsu-musa, object: zones.min, value: 9a, evidence: "Listed zones 9a to 11b" }
+  - { source: ncsu-musa, object: zones.max, value: 11b, evidence: "Listed zones 9a to 11b" }
+  - { source: ifas-mg040, object: soilPh.min, value: 5.5, evidence: "pH of 5.5 to 7.0" }
+  - { source: ifas-mg040, object: soilPh.max, value: 7.0, evidence: "pH of 5.5 to 7.0" }
+  - { source: ifas-mg040, object: spacing, value: 96, evidence: "Dwarf bananas as close as 8 ft from other dwarf bananas; 20 ft or more from other plants" }
+  - { source: ncsu-musa, object: toxicity.people.status, value: none-found, evidence: "No poison tag" }
+  - { source: ncsu-musa, object: toxicity.pets.status, value: none-found, evidence: "No pet tag" }

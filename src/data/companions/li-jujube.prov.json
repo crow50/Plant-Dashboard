@@ -1,0 +1,72 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-uf-ifas-ask-ifas-hs1477-jujube-as-a-florida-fruit-crop": {
+      "prov:label": "UF/IFAS Ask IFAS HS1477, Jujube as a Florida Fruit Crop",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-effect-of-intercropping-lolium-perenne-in-ziziphus-jujuba-orchards-on-soil-quality-in-the-canopy-peerj-2025-seen-in-search-results": {
+      "prov:label": "Effect of intercropping Lolium perenne in Ziziphus jujuba orchards on soil quality in the canopy (PeerJ 2025; seen in search results)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-competitive-interaction-in-a-jujube-tree-wheat-agroforestry-system-in-northwest-china-s-xinjiang-province-agroforestry-systems-2016-seen-in-search-results": {
+      "prov:label": "Competitive interaction in a jujube tree/wheat agroforestry system in northwest China's Xinjiang Province (Agroforestry Systems, 2016; seen in search results)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:claim-good-ryegrass": {
+      "prov:label": "good neighbour: ryegrass",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-wheat": {
+      "prov:label": "good neighbour: wheat",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    }
+  },
+  "activity": {
+    "plantdash:extract-li-jujube": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id1": {
+      "prov:activity": "plantdash:extract-li-jujube",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id2": {
+      "prov:entity": "plantdash:claim-good-ryegrass",
+      "prov:activity": "plantdash:extract-li-jujube"
+    },
+    "_:id4": {
+      "prov:entity": "plantdash:claim-good-wheat",
+      "prov:activity": "plantdash:extract-li-jujube"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id3": {
+      "prov:generatedEntity": "plantdash:claim-good-ryegrass",
+      "prov:usedEntity": "plantdash:src-effect-of-intercropping-lolium-perenne-in-ziziphus-jujuba-orchards-on-soil-quality-in-the-canopy-peerj-2025-seen-in-search-results"
+    },
+    "_:id5": {
+      "prov:generatedEntity": "plantdash:claim-good-wheat",
+      "prov:usedEntity": "plantdash:src-competitive-interaction-in-a-jujube-tree-wheat-agroforestry-system-in-northwest-china-s-xinjiang-province-agroforestry-systems-2016-seen-in-search-results"
+    }
+  }
+}

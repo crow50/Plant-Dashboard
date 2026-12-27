@@ -1,0 +1,380 @@
+{
+  "actedOnBehalfOf": {
+    "_:id1": {
+      "prov:delegate": "plantdash:drafting-agent",
+      "prov:responsible": "plantdash:owner"
+    }
+  },
+  "activity": {
+    "plantdash:extraction-src-aspca-animal-poison-control-lemon-balm": {
+      "prov:endTime": "2026-12-26T00:00:00+00:00",
+      "prov:type": "plantdash:Extraction"
+    },
+    "plantdash:extraction-src-nc-state-extension-gardener-plant-toolbox-melissa-officinalis": {
+      "prov:endTime": "2026-12-26T00:00:00+00:00",
+      "prov:type": "plantdash:Extraction"
+    },
+    "plantdash:retrieval-src-aspca-animal-poison-control-lemon-balm": {
+      "prov:endTime": "2026-12-26T00:00:00+00:00",
+      "prov:type": "plantdash:Retrieval"
+    },
+    "plantdash:retrieval-src-nc-state-extension-gardener-plant-toolbox-melissa-officinalis": {
+      "prov:endTime": "2026-12-26T00:00:00+00:00",
+      "prov:type": "plantdash:Retrieval"
+    },
+    "plantdash:truth-finding-run": {
+      "plantdash:algorithm": "CRH-style weighted median and vote, shrinkage toward priors",
+      "plantdash:converged": true,
+      "plantdash:rounds": {
+        "$": "2",
+        "type": "xsd:int"
+      },
+      "plantdash:settings": "{\"domains\": [{\"host\": \"ifas.ufl.edu\", \"publisher\": \"UF/IFAS Extension\", \"region\": \"FL\", \"tier\": \"region-extension\"}, {\"host\": \"ces.ncsu.edu\", \"publisher\": \"NC State Extension\", \"region\": \"NC\", \"tier\": \"other-extension\"}, {\"host\": \"clemson.edu\", \"publisher\": \"Clemson HGIC\", \"region\": \"SC\", \"tier\": \"other-extension\"}, {\"host\": \"uga.edu\", \"publisher\": \"UGA Extension\", \"region\": \"GA\", \"tier\": \"other-extension\"}, {\"host\": \"psu.edu\", \"publisher\": \"Penn State Extension\", \"region\": \"PA\", \"tier\": \"other-extension\"}, {\"host\": \"umn.edu\", \"publisher\": \"University of Minnesota Extension\", \"region\": \"MN\", \"tier\": \"other-extension\"}, {\"host\": \"arizona.edu\", \"publisher\": \"University of Arizona Extension\", \"region\": \"AZ\", \"tier\": \"other-extension\"}, {\"host\": \"tamu.edu\", \"publisher\": \"Texas A&M AgriLife\", \"region\": \"TX\", \"tier\": \"other-extension\"}, {\"host\": \"oregonstate.edu\", \"publisher\": \"Oregon State University\", \"region\": \"OR\", \"tier\": \"other-extension\"}, {\"host\": \"msstate.edu\", \"publisher\": \"Mississippi State Extension\", \"region\": \"MS\", \"tier\": \"other-extension\"}, {\"host\": \"ext.vt.edu\", \"publisher\": \"Virginia Cooperative Extension\", \"region\": \"VA\", \"tier\": \"other-extension\"}, {\"host\": \"aspca.org\", \"publisher\": \"ASPCA\", \"region\": \"US\", \"tier\": \"garden-or-database\"}, {\"host\": \"nih.gov\", \"publisher\": \"US National Institutes of Health\", \"region\": \"US\", \"tier\": \"garden-or-database\"}, {\"host\": \"usda.gov\", \"publisher\": \"USDA\", \"region\": \"US\", \"tier\": \"garden-or-database\"}, {\"host\": \"doi.org\", \"publisher\": \"Peer-reviewed\", \"region\": \"INT\", \"tier\": \"region-extension\"}, {\"host\": \"mdpi.com\", \"publisher\": \"Peer-reviewed\", \"region\": \"INT\", \"tier\": \"region-extension\"}], \"guideTiers\": {\"high\": \"other-extension\", \"low\": \"other\", \"middle\": \"nursery-or-grower\"}, \"loop\": {\"confidenceK\": 3, \"epsilon\": 0.001, \"maxRounds\": 20}, \"neighbours\": {\"FL\": [\"GA\", \"AL\"]}, \"regionFit\": {\"elsewhere\": 0.4, \"neighbouring\": 0.7, \"same\": 1.0}, \"thresholds\": {\"lowSupport\": 0.6, \"numberTolerance\": 0.05}, \"tiers\": {\"garden-or-database\": 0.7, \"nursery-or-grower\": 0.5, \"other\": 0.3, \"other-extension\": 0.8, \"region-extension\": 1.0}}",
+      "prov:type": "plantdash:TruthFindingRun"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "plantdash:description": "Claude Code session that read the sources and recorded the claims, acting for the owner",
+      "prov:type": "prov:SoftwareAgent"
+    },
+    "plantdash:owner": {
+      "prov:type": "prov:Person"
+    },
+    "plantdash:truth-finding-script": {
+      "plantdash:algorithm": "CRH-style weighted median and vote, shrinkage toward priors",
+      "plantdash:version": "0.1.0",
+      "prov:type": "prov:SoftwareAgent"
+    }
+  },
+  "entity": {
+    "plantdash:claim-aspca-lb--toxicity-pets-status": {
+      "plantdash:evidence": "Non-toxic to dogs, cats and horses",
+      "plantdash:field": "toxicity.pets.status",
+      "plantdash:value": "\"none-found\"",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ncsu-mo--spacing": {
+      "plantdash:evidence": "Planting space 12 in to 3 ft; midpoint recorded",
+      "plantdash:field": "spacing",
+      "plantdash:value": "24",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ncsu-mo--toxicity-people-status": {
+      "plantdash:evidence": "No poison tag",
+      "plantdash:field": "toxicity.people.status",
+      "plantdash:value": "\"none-found\"",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ncsu-mo--zones-max": {
+      "plantdash:evidence": "Listed zones 3a to 7b",
+      "plantdash:field": "zones.max",
+      "plantdash:value": "\"7b\"",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:claim-ncsu-mo--zones-min": {
+      "plantdash:evidence": "Listed zones 3a to 7b",
+      "plantdash:field": "zones.min",
+      "plantdash:value": "\"3a\"",
+      "prov:type": "plantdash:Claim"
+    },
+    "plantdash:resolved-spacing": {
+      "plantdash:field": "spacing",
+      "plantdash:flags": "single-source,differs-from-guide",
+      "plantdash:spread": {
+        "$": "0",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "24",
+      "plantdash:voterWeights": "{\"ncsu-mo\": 0.32}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-toxicity-people-status": {
+      "plantdash:field": "toxicity.people.status",
+      "plantdash:flags": "single-source",
+      "plantdash:spread": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "\"none-found\"",
+      "plantdash:voterWeights": "{\"ncsu-mo\": 0.32}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-toxicity-pets-status": {
+      "plantdash:field": "toxicity.pets.status",
+      "plantdash:flags": "single-source",
+      "plantdash:spread": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "\"none-found\"",
+      "plantdash:voterWeights": "{\"aspca-lb\": 0.28}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-zones-max": {
+      "plantdash:field": "zones.max",
+      "plantdash:flags": "single-source,differs-from-guide",
+      "plantdash:spread": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "\"7b\"",
+      "plantdash:voterWeights": "{\"ncsu-mo\": 0.32}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:resolved-zones-min": {
+      "plantdash:field": "zones.min",
+      "plantdash:flags": "single-source,differs-from-guide",
+      "plantdash:spread": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:support": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:value": "\"3a\"",
+      "plantdash:voterWeights": "{\"ncsu-mo\": 0.32}",
+      "prov:type": "plantdash:ResolvedValue"
+    },
+    "plantdash:source-weight-aspca-lb": {
+      "plantdash:prior": {
+        "$": "0.28",
+        "type": "xsd:double"
+      },
+      "plantdash:reliability": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:weight": {
+        "$": "0.28",
+        "type": "xsd:double"
+      },
+      "prov:type": "plantdash:SourceWeight"
+    },
+    "plantdash:source-weight-ncsu-mo": {
+      "plantdash:prior": {
+        "$": "0.32",
+        "type": "xsd:double"
+      },
+      "plantdash:reliability": {
+        "$": "1",
+        "type": "xsd:int"
+      },
+      "plantdash:weight": {
+        "$": "0.32",
+        "type": "xsd:double"
+      },
+      "prov:type": "plantdash:SourceWeight"
+    },
+    "plantdash:src-aspca-animal-poison-control-lemon-balm": {
+      "plantdash:region": "US",
+      "plantdash:tier": "garden-or-database",
+      "prov:label": "ASPCA Animal Poison Control, Lemon Balm",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "ASPCA",
+      "schema:url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/lemon-balm"
+    },
+    "plantdash:src-nc-state-extension-gardener-plant-toolbox-melissa-officinalis": {
+      "plantdash:region": "NC",
+      "plantdash:tier": "other-extension",
+      "prov:label": "NC State Extension Gardener Plant Toolbox, Melissa officinalis",
+      "prov:type": "schema:WebPage",
+      "schema:publisher": "NC State Extension",
+      "schema:url": "https://plants.ces.ncsu.edu/plants/melissa-officinalis/"
+    }
+  },
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "schema": "https://schema.org/"
+  },
+  "used": {
+    "_:id19": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ncsu-mo--zones-min"
+    },
+    "_:id2": {
+      "prov:activity": "plantdash:retrieval-src-aspca-animal-poison-control-lemon-balm",
+      "prov:entity": "plantdash:src-aspca-animal-poison-control-lemon-balm",
+      "prov:type": "plantdash:read"
+    },
+    "_:id20": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ncsu-mo--zones-max"
+    },
+    "_:id21": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ncsu-mo--spacing"
+    },
+    "_:id22": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-aspca-lb--toxicity-pets-status"
+    },
+    "_:id23": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:claim-ncsu-mo--toxicity-people-status"
+    },
+    "_:id3": {
+      "prov:activity": "plantdash:extraction-src-aspca-animal-poison-control-lemon-balm",
+      "prov:entity": "plantdash:src-aspca-animal-poison-control-lemon-balm"
+    },
+    "_:id5": {
+      "prov:activity": "plantdash:retrieval-src-nc-state-extension-gardener-plant-toolbox-melissa-officinalis",
+      "prov:entity": "plantdash:src-nc-state-extension-gardener-plant-toolbox-melissa-officinalis",
+      "prov:type": "plantdash:read"
+    },
+    "_:id6": {
+      "prov:activity": "plantdash:extraction-src-nc-state-extension-gardener-plant-toolbox-melissa-officinalis",
+      "prov:entity": "plantdash:src-nc-state-extension-gardener-plant-toolbox-melissa-officinalis"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id18": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:agent": "plantdash:truth-finding-script"
+    },
+    "_:id4": {
+      "prov:activity": "plantdash:extraction-src-aspca-animal-poison-control-lemon-balm",
+      "prov:agent": "plantdash:drafting-agent"
+    },
+    "_:id7": {
+      "prov:activity": "plantdash:extraction-src-nc-state-extension-gardener-plant-toolbox-melissa-officinalis",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasAttributedTo": {
+    "_:id25": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-zones-min"
+    },
+    "_:id28": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-zones-max"
+    },
+    "_:id31": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-spacing"
+    },
+    "_:id34": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-toxicity-people-status"
+    },
+    "_:id37": {
+      "prov:agent": "plantdash:truth-finding-script",
+      "prov:entity": "plantdash:resolved-toxicity-pets-status"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id10": {
+      "prov:generatedEntity": "plantdash:claim-ncsu-mo--zones-max",
+      "prov:usedEntity": "plantdash:src-nc-state-extension-gardener-plant-toolbox-melissa-officinalis"
+    },
+    "_:id12": {
+      "prov:generatedEntity": "plantdash:claim-ncsu-mo--spacing",
+      "prov:usedEntity": "plantdash:src-nc-state-extension-gardener-plant-toolbox-melissa-officinalis"
+    },
+    "_:id14": {
+      "prov:generatedEntity": "plantdash:claim-aspca-lb--toxicity-pets-status",
+      "prov:usedEntity": "plantdash:src-aspca-animal-poison-control-lemon-balm"
+    },
+    "_:id16": {
+      "prov:generatedEntity": "plantdash:claim-ncsu-mo--toxicity-people-status",
+      "prov:usedEntity": "plantdash:src-nc-state-extension-gardener-plant-toolbox-melissa-officinalis"
+    },
+    "_:id26": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-zones-min",
+      "prov:usedEntity": "plantdash:claim-ncsu-mo--zones-min"
+    },
+    "_:id29": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-zones-max",
+      "prov:usedEntity": "plantdash:claim-ncsu-mo--zones-max"
+    },
+    "_:id32": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-spacing",
+      "prov:usedEntity": "plantdash:claim-ncsu-mo--spacing"
+    },
+    "_:id35": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-toxicity-people-status",
+      "prov:usedEntity": "plantdash:claim-ncsu-mo--toxicity-people-status"
+    },
+    "_:id38": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:generatedEntity": "plantdash:resolved-toxicity-pets-status",
+      "prov:usedEntity": "plantdash:claim-aspca-lb--toxicity-pets-status"
+    },
+    "_:id8": {
+      "prov:generatedEntity": "plantdash:claim-ncsu-mo--zones-min",
+      "prov:usedEntity": "plantdash:src-nc-state-extension-gardener-plant-toolbox-melissa-officinalis"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id11": {
+      "prov:activity": "plantdash:extraction-src-nc-state-extension-gardener-plant-toolbox-melissa-officinalis",
+      "prov:entity": "plantdash:claim-ncsu-mo--zones-max"
+    },
+    "_:id13": {
+      "prov:activity": "plantdash:extraction-src-nc-state-extension-gardener-plant-toolbox-melissa-officinalis",
+      "prov:entity": "plantdash:claim-ncsu-mo--spacing"
+    },
+    "_:id15": {
+      "prov:activity": "plantdash:extraction-src-aspca-animal-poison-control-lemon-balm",
+      "prov:entity": "plantdash:claim-aspca-lb--toxicity-pets-status"
+    },
+    "_:id17": {
+      "prov:activity": "plantdash:extraction-src-nc-state-extension-gardener-plant-toolbox-melissa-officinalis",
+      "prov:entity": "plantdash:claim-ncsu-mo--toxicity-people-status"
+    },
+    "_:id24": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-zones-min"
+    },
+    "_:id27": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-zones-max"
+    },
+    "_:id30": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-spacing"
+    },
+    "_:id33": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-toxicity-people-status"
+    },
+    "_:id36": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:resolved-toxicity-pets-status"
+    },
+    "_:id39": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:source-weight-aspca-lb"
+    },
+    "_:id40": {
+      "prov:activity": "plantdash:truth-finding-run",
+      "prov:entity": "plantdash:source-weight-ncsu-mo"
+    },
+    "_:id9": {
+      "prov:activity": "plantdash:extraction-src-nc-state-extension-gardener-plant-toolbox-melissa-officinalis",
+      "prov:entity": "plantdash:claim-ncsu-mo--zones-min"
+    }
+  }
+}

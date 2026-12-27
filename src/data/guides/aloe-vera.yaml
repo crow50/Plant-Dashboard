@@ -116,10 +116,46 @@ sources:
     url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/barbados-aloe
     accessed: 2026-12-26
     note: toxic to dogs, cats and horses; saponins, anthraquinones; vomiting (not horses), lethargy, diarrhoea
+  - name: "Blog companion lists (aloe; read in search results, 2026-12-26)"
+    url: https://www.homesandgardens.com/gardens/companion-planting-mistakes
+    accessed: 2026-12-26
+    tier: low
+
+companions:
+  - guideId: prickly-pear
+    reason: "Commercial and blog lists name succulents such as prickly pear as neighbours with similar care. Weak, blog-only."
+    evidence: weak
+    weight: 0.3
+    sources: ["Blog companion lists (aloe; read in search results, 2026-12-26)"]
+otherNeighbours:
+  - name: carrot
+    role: bad
+    reason: "Blog lists: different water needs and competition. Weak, blog-only."
+    evidence: weak
+    weight: 0.3
+    sources: ["Blog companion lists (aloe; read in search results, 2026-12-26)"]
+  - name: bush beans
+    role: bad
+    reason: "Blog lists: different water needs and shading. Weak, blog-only."
+    evidence: weak
+    weight: 0.3
+    sources: ["Blog companion lists (aloe; read in search results, 2026-12-26)"]
+  - name: cucumber
+    role: bad
+    reason: "Blog lists: different water needs. Weak, blog-only."
+    evidence: weak
+    weight: 0.3
+    sources: ["Blog companion lists (aloe; read in search results, 2026-12-26)"]
+  - name: lettuce
+    role: bad
+    reason: "Blog lists: different soil and watering needs. Weak, blog-only."
+    evidence: weak
+    weight: 0.3
+    sources: ["Blog companion lists (aloe; read in search results, 2026-12-26)"]
 
 reviews:
   core: null
   feeding: { by: crow50, on: 2026-12-20, revision: 1 }
   companions: null
-revision: 2
+revision: 3
 revisedOn: 2026-12-26

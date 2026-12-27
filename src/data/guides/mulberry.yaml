@@ -85,10 +85,34 @@ sources:
     url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/mulberry-tree
     accessed: 2026-12-24
     note: Morus sp. dogs, cats and horses coverage (no toxicity reported)
+  - name: "Belango 1985, Intercropping selected vegetable crops with mulberry trees (AGRIS record, abstract seen in search results)"
+    url: https://agris.fao.org/search/en/records/6471bd1f77fd37171a6e025b
+    accessed: 2026-12-26
+    tier: high
+    note: "mulberry leaf weight and branch length were higher with intercropping; Chinese cabbage gave the highest yield among the intercrops"
+  - name: "Influence of poultry manure amendment and different tree spacings on the growth and yield of cabbage intercropped with mulberry (Northeast India; seen in search results)"
+    url: https://arccjournals.com/journal/agricultural-science-digest/D-6562
+    accessed: 2026-12-26
+    tier: high
+    note: "land equivalent ratio and returns for cabbage between mulberry trees; results not seen"
+
+otherNeighbours:
+  - name: "Chinese cabbage"
+    role: good
+    reason: "Belango 1985: Chinese cabbage planted between mulberry rows gave the best yield of the vegetable intercrops and raised mulberry leaf weight. Seen in a search result, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Belango 1985, Intercropping selected vegetable crops with mulberry trees (AGRIS record, abstract seen in search results)"]
+  - name: "cabbage"
+    role: good
+    reason: "A Northeast India study measured land equivalent ratio and returns for cabbage grown between mulberry trees at different spacings. Results not seen, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Influence of poultry manure amendment and different tree spacings on the growth and yield of cabbage intercropped with mulberry (Northeast India; seen in search results)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
-revisedOn: 2026-12-24
+revision: 2
+revisedOn: 2026-12-26

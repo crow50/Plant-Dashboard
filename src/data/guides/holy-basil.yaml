@@ -32,7 +32,10 @@ tasks:
   inspect: { everyDays: 21 }
 
 toxicity:
-  people: { status: none-found }
+  people:
+    status: reported
+    note: >-
+      The Norwegian Institute of Public Health (2023) finds reproductive toxicity to be the main concern with holy basil teas and supplements: take precautions when pregnant or trying to become a parent, and avoid it during breastfeeding and for children.
   pets: { status: none-found }
 
 sources:
@@ -40,10 +43,51 @@ sources:
     url: https://blogs.ifas.ufl.edu/orangeco/2020/04/13/easy-herbs-for-central-florida/
     accessed: 2026-12-26
     note: 3 ft sturdy bush, loves heat, reseeds freely, green/red forms
+  - name: "Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)"
+    url: https://extension.oregonstate.edu/sites/default/files/documents/12846/companion-herbs-flowers.pdf
+    accessed: 2026-12-26
+    tier: high
+    note: "one-page extension list of what each herb or flower enhances and repels; read 2026-12-26"
+  - name: "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"
+    url: https://mail.growables.org/informationVeg/documents/CompanionGuideUF.pdf
+    accessed: 2026-12-26
+    tier: high
+    derivedFrom: "Texas Agricultural Extension Service, herb companion chart (data courtesy, as credited in the UF/IFAS Manatee chart; not read at source)"
+    note: "county extension charts; the herb chart is credited to the Texas Agricultural Extension Service, so herb rows are a copy and count once with it"
+  - name: "Penn State Extension, Herbs Make Good Plant Partners and Companions (updated 2026-04-22)"
+    url: https://extension.psu.edu/herbs-make-good-plant-partners-and-companions
+    accessed: 2026-12-26
+    tier: high
+    note: "table of herb and vegetable partners with the pest effect; read 2026-12-26"
+  - name: "Norwegian Institute of Public Health, Risk assessment of holy basil (Ocimum tenuiflorum), 2023"
+    url: https://www.fhi.no/contentassets/f08343d5155e413284f5c31a6b415b51/fhi-report-holy-basil-271123.pdf
+    accessed: 2026-12-27
+    note: "reproductive toxicity the most critical adverse effect; precaution for pregnant women and people trying to become parents; concern is with teas and supplements"
+  - name: "MSD Manual, Holy Basil (last updated July 2025)"
+    url: https://www.msdmanuals.com/home/special-subjects/dietary-supplements-and-vitamins/holy-basil
+    accessed: 2026-12-27
+    note: "probably safe for most people up to 8 weeks by mouth; might not be safe when pregnant or trying to become pregnant"
+
+companions:
+  - guideId: heat-set-tomato
+    reason: "Oregon State Extension, Penn State Extension and the UF/IFAS Manatee chart say basil with tomato masks it from thrips and hornworm. They say basil, not holy basil (Ocimum tenuiflorum), a different species, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Oregon State University Extension, Herbs and Flowers in the Vegetable Garden (companion herbs and flowers)", "Penn State Extension, Herbs Make Good Plant Partners and Companions (updated 2026-04-22)", "UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - guideId: sweet-pepper
+    reason: "UF/IFAS Manatee chart: basil and pepper are good companions. The chart says basil, not holy basil. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
+  - guideId: datil-pepper
+    reason: "UF/IFAS Manatee chart: basil and pepper are good companions. The chart says basil, not holy basil. One chart, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS Manatee County, Vegetable and Herb Companion Planting Charts (undated; herb chart data courtesy Texas AgriLife)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
-revisedOn: 2026-12-26
+revision: 3
+revisedOn: 2026-12-27

@@ -1,0 +1,8 @@
+# Claims behind the loquat guide (issue #106), from docs/guides/crosscheck/loquat.md.
+# Only what a source that was read says is recorded.
+guide: loquat
+region: { state: FL, zone: 9b }
+sources:
+  ifas0: "UF/IFAS Ask IFAS MG050/HS5, Loquat Growing in the Florida Home Landscape"
+claims:
+  minTempF: { ifas0: { value: 27, note: "flowers and fruit killed below 27 F; the tree survives 8 to 10 F" } }

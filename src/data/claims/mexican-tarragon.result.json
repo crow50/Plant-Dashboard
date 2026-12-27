@@ -1,0 +1,171 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "ncsu-tl",
+      "tier": 0.8,
+      "regionFit": 0.4,
+      "prior": 0.32,
+      "reliability": 1,
+      "weight": 0.32,
+      "counted": 1
+    },
+    {
+      "id": "ifas-mt",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 1
+    }
+  ],
+  "objects": [
+    {
+      "id": "zones.min",
+      "kind": "category",
+      "guideValue": "8b",
+      "merged": [],
+      "pick": "8a",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu-tl",
+          "value": "8a",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source",
+        "differs-from-guide"
+      ]
+    },
+    {
+      "id": "zones.max",
+      "kind": "category",
+      "guideValue": "11b",
+      "merged": [],
+      "pick": "11b",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu-tl",
+          "value": "11b",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "spacing",
+      "kind": "number",
+      "unit": "inches",
+      "guideValue": 18,
+      "merged": [],
+      "pick": 24,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ncsu-tl",
+          "value": 24,
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source",
+        "differs-from-guide"
+      ]
+    },
+    {
+      "id": "toxicity.people.status",
+      "kind": "category",
+      "guideValue": "reported",
+      "merged": [],
+      "pick": "reported",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ifas-mt",
+          "value": "reported",
+          "weight": 1,
+          "agrees": true
+        },
+        {
+          "source": "ncsu-tl",
+          "value": "reported",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": []
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "ncsu-tl",
+        "name": "NC State Extension Gardener Plant Toolbox, Tagetes lucida",
+        "url": "https://plants.ces.ncsu.edu/plants/tagetes-lucida/",
+        "publisher": "NC State Extension",
+        "tier": "other-extension",
+        "region": {
+          "state": "NC"
+        },
+        "accessed": "2026-12-26"
+      },
+      {
+        "id": "ifas-mt",
+        "name": "UF/IFAS Gardening Solutions, Mexican Tarragon",
+        "url": "https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/mexican-tarragon/",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-26"
+      }
+    ],
+    "claims": [
+      {
+        "source": "ncsu-tl",
+        "object": "zones.min",
+        "value": "8a",
+        "evidence": "Listed zones 8a to 11b"
+      },
+      {
+        "source": "ncsu-tl",
+        "object": "zones.max",
+        "value": "11b",
+        "evidence": "Listed zones 8a to 11b"
+      },
+      {
+        "source": "ncsu-tl",
+        "object": "spacing",
+        "value": 24,
+        "evidence": "Planting space 12 in to 3 ft; midpoint recorded"
+      },
+      {
+        "source": "ifas-mt",
+        "object": "toxicity.people.status",
+        "value": "reported",
+        "evidence": "Some individuals develop contact dermatitis from certain plants in this family"
+      },
+      {
+        "source": "ncsu-tl",
+        "object": "toxicity.people.status",
+        "value": "reported",
+        "evidence": "Poisonous to humans, severity low"
+      }
+    ]
+  }
+}

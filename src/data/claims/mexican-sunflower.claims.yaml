@@ -1,0 +1,13 @@
+# Claims behind the mexican-sunflower guide (issue #106), from docs/guides/crosscheck/mexican-sunflower.md.
+# Only what a source that was read says is recorded.
+guide: mexican-sunflower
+region: { state: FL, zone: 9b }
+sources:
+  s0: "UF/IFAS Florida-Friendly Butterfly Gardens, Mexican Sunflower (Tithonia rotundifolia) plant details"
+  blog1: "UF/IFAS Extension Wakulla County, Spice Up the Butterfly Garden with Mexican Sunflower (2021)"
+  blog2: "UF/IFAS Extension Charlotte County, Tithonia \u2014 a sippy cup for butterflies (2024)"
+claims:
+  zones.min: { s0: "8a" }
+  zones.max: { s0: "10b" }
+  sun: { s0: "full-sun" }
+  lifecycle: { s0: "annual", blog1: "annual", blog2: "annual" }

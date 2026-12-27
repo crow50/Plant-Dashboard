@@ -14,7 +14,7 @@ advisory: >-
 
 sun: partial-shade
 soilPh: { min: 6.0, max: 6.5 }
-spacing: 12 # inches
+spacing: 15 # inches
 zones: { min: 8b, max: 11b }
 
 plantingWindows:
@@ -40,10 +40,59 @@ sources:
     url: https://blogs.ifas.ufl.edu/marionco/2023/09/01/growing-turmeric-ginger-in-florida-part-1-of-2/
     accessed: 2026-12-26
     note: selecting firm plump rhizomes for Florida
+  - name: "UF/IFAS Gardening Solutions, Turmeric (read 2026-12-27)"
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/turmeric/
+    accessed: 2026-12-27
+    note: "space 15 inches in the row and 15 inches between rows; partial to full shade; early spring is the best time to plant; dies back in winter freezes"
+  - name: "Indian turmeric intercrop trials (turmeric with maize: yield down 9 to 25 percent; turmeric with pigeonpea 10:2: close to sole turmeric; coconut and banana systems in Kerala; seen in search results)"
+    url: https://core.ac.uk/download/236021234.pdf
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed per the search summaries; full texts not read"
+  - name: "MorningChores (blog), Growing galangal: companion planting list"
+    url: https://morningchores.com/growing-galangal/
+    accessed: 2026-12-26
+    tier: low
+    note: "blog; plant with lemongrass, ginger, mint, cilantro, sweet woodruff; do not plant with tomatoes, eggplant, peppers, cucumber; read 2026-12-26"
+  - name: "Gardener's Path (blog), How to plant and grow galangal"
+    url: https://gardenerspath.com/plants/herbs/grow-galangal/
+    accessed: 2026-12-26
+    tier: low
+    note: "blog; companions cilantro, ginger, lemongrass, mint, red clover, sweet woodruff; avoid eggplant, melons, peppers, tomatoes; read 2026-12-26"
+
+companions:
+  - guideId: pigeon-pea
+    reason: "An Indian rainfed trial (seen in search results): turmeric with pigeonpea in a 10:2 replacement series gave a dry rhizome yield close to sole turmeric (19.9 against 21.2 q per hectare) and added pigeonpea. Level yield, one study, not read, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Indian turmeric intercrop trials (turmeric with maize: yield down 9 to 25 percent; turmeric with pigeonpea 10:2: close to sole turmeric; coconut and banana systems in Kerala; seen in search results)"]
+  - guideId: dessert-banana
+    reason: "A Kerala study (seen in search results): coconut intercropped with banana and turmeric gave the highest bunch yield. A coconut-based system, not banana alone; one study, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Indian turmeric intercrop trials (turmeric with maize: yield down 9 to 25 percent; turmeric with pigeonpea 10:2: close to sole turmeric; coconut and banana systems in Kerala; seen in search results)"]
+  - guideId: galangal
+    reason: "Gardening blogs list galangal, ginger and turmeric as companions with the same needs (Seedy Farm, MorningChores, Gardener's Path). Blogs only, so weak."
+    evidence: weak
+    weight: 0.3
+    sources: ["MorningChores (blog), Growing galangal: companion planting list", "Gardener's Path (blog), How to plant and grow galangal"]
+otherNeighbours:
+  - name: "maize"
+    role: bad
+    reason: "Indian field trials (seen in search results): turmeric intercropped with maize lost 9 to 25 percent of its yield through fewer tillers and rhizomes, though maize yield rose. Not read in full, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Indian turmeric intercrop trials (turmeric with maize: yield down 9 to 25 percent; turmeric with pigeonpea 10:2: close to sole turmeric; coconut and banana systems in Kerala; seen in search results)"]
+  - name: "coconut palm"
+    role: good
+    reason: "A Kerala study (seen in search results): coconut with banana and turmeric gave the highest bunch yield; turmeric tolerates 25 to 30 percent shade in coconut gardens. Not read in full, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Indian turmeric intercrop trials (turmeric with maize: yield down 9 to 25 percent; turmeric with pigeonpea 10:2: close to sole turmeric; coconut and banana systems in Kerala; seen in search results)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
-revisedOn: 2026-12-26
+revision: 3
+revisedOn: 2026-12-27

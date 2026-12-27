@@ -1,0 +1,8 @@
+# Claims behind the arbequina-olive guide (issue #106), from docs/guides/crosscheck/arbequina-olive.md.
+# Only what a source that was read says is recorded.
+guide: arbequina-olive
+region: { state: FL, zone: 9b }
+sources:
+  gs0: "UF/IFAS Gardening Solutions, Olives"
+claims:
+  sun: { gs0: { value: "full-sun", note: "a 'sunny spot'" } }

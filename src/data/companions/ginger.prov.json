@@ -1,0 +1,148 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-uf-ifas-gardening-solutions-ginger": {
+      "prov:label": "UF/IFAS Gardening Solutions, Ginger",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-assessment-of-non-native-plants-zingiber-officinale-2026": {
+      "prov:label": "UF/IFAS Assessment of Non-native Plants, Zingiber officinale (2026)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-uf-ifas-extension-marion-county-growing-turmeric-ginger-in-florida-part-1-2023": {
+      "prov:label": "UF/IFAS Extension Marion County, Growing Turmeric & Ginger in Florida, Part 1 (2023)",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-rymbai-et-al-2021-ginger-based-intercropping-systems-for-enhancing-productivity-and-income-a-farmers-participatory-approach-indian-journal-of-agricultural-sciences-91-7-956-960": {
+      "prov:label": "Rymbai et al. 2021, Ginger-based intercropping systems for enhancing productivity and income, a farmers' participatory approach (Indian Journal of Agricultural Sciences 91(7): 956-960)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-nigerian-2024-study-ginger-and-pigeon-pea-intercrop-land-equivalent-ratio-above-1-2-seen-in-search-results": {
+      "prov:label": "Nigerian 2024 study, ginger and pigeon pea intercrop (land equivalent ratio above 1.2; seen in search results)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-kerala-trials-of-ginger-under-coconut-shade-20-and-40-percent-shade-gave-higher-dry-ginger-yield-seen-in-search-results": {
+      "prov:label": "Kerala trials of ginger under coconut shade (20 and 40 percent shade gave higher dry ginger yield; seen in search results)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:src-morningchores-blog-growing-galangal-companion-planting-list": {
+      "prov:label": "MorningChores (blog), Growing galangal: companion planting list",
+      "plantdash:tier": "low"
+    },
+    "plantdash:src-gardener-s-path-blog-how-to-plant-and-grow-galangal": {
+      "prov:label": "Gardener's Path (blog), How to plant and grow galangal",
+      "plantdash:tier": "low"
+    },
+    "plantdash:src-blomme-et-al-2020-sensitivity-and-tolerance-of-different-annual-crops-to-different-levels-of-banana-shade-and-dry-season-weather-frontiers-in-sustainable-food-systems-4-545926": {
+      "prov:label": "Blomme et al. 2020, Sensitivity and tolerance of different annual crops to different levels of banana shade and dry season weather (Frontiers in Sustainable Food Systems 4: 545926)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:claim-good-pigeon-pea": {
+      "prov:label": "good neighbour: pigeon-pea",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-dessert-banana": {
+      "prov:label": "good neighbour: dessert-banana",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-galangal": {
+      "prov:label": "good neighbour: galangal",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-coconut-palm": {
+      "prov:label": "good neighbour: coconut palm",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-soybean": {
+      "prov:label": "good neighbour: soybean",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    }
+  },
+  "activity": {
+    "plantdash:extract-ginger": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id1": {
+      "prov:activity": "plantdash:extract-ginger",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id2": {
+      "prov:entity": "plantdash:claim-good-pigeon-pea",
+      "prov:activity": "plantdash:extract-ginger"
+    },
+    "_:id4": {
+      "prov:entity": "plantdash:claim-good-dessert-banana",
+      "prov:activity": "plantdash:extract-ginger"
+    },
+    "_:id6": {
+      "prov:entity": "plantdash:claim-good-galangal",
+      "prov:activity": "plantdash:extract-ginger"
+    },
+    "_:id9": {
+      "prov:entity": "plantdash:claim-good-coconut-palm",
+      "prov:activity": "plantdash:extract-ginger"
+    },
+    "_:id11": {
+      "prov:entity": "plantdash:claim-good-soybean",
+      "prov:activity": "plantdash:extract-ginger"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id3": {
+      "prov:generatedEntity": "plantdash:claim-good-pigeon-pea",
+      "prov:usedEntity": "plantdash:src-nigerian-2024-study-ginger-and-pigeon-pea-intercrop-land-equivalent-ratio-above-1-2-seen-in-search-results"
+    },
+    "_:id5": {
+      "prov:generatedEntity": "plantdash:claim-good-dessert-banana",
+      "prov:usedEntity": "plantdash:src-blomme-et-al-2020-sensitivity-and-tolerance-of-different-annual-crops-to-different-levels-of-banana-shade-and-dry-season-weather-frontiers-in-sustainable-food-systems-4-545926"
+    },
+    "_:id7": {
+      "prov:generatedEntity": "plantdash:claim-good-galangal",
+      "prov:usedEntity": "plantdash:src-morningchores-blog-growing-galangal-companion-planting-list"
+    },
+    "_:id8": {
+      "prov:generatedEntity": "plantdash:claim-good-galangal",
+      "prov:usedEntity": "plantdash:src-gardener-s-path-blog-how-to-plant-and-grow-galangal"
+    },
+    "_:id10": {
+      "prov:generatedEntity": "plantdash:claim-good-coconut-palm",
+      "prov:usedEntity": "plantdash:src-kerala-trials-of-ginger-under-coconut-shade-20-and-40-percent-shade-gave-higher-dry-ginger-yield-seen-in-search-results"
+    },
+    "_:id12": {
+      "prov:generatedEntity": "plantdash:claim-good-soybean",
+      "prov:usedEntity": "plantdash:src-rymbai-et-al-2021-ginger-based-intercropping-systems-for-enhancing-productivity-and-income-a-farmers-participatory-approach-indian-journal-of-agricultural-sciences-91-7-956-960"
+    }
+  }
+}

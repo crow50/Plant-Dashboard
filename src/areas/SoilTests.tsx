@@ -93,7 +93,7 @@ export function SoilSection({ area, areas }: { area: Area; areas: readonly Area[
           </ul>
         </div>
       )}
-      <Link to={`/garden/areas/${area.id}/soil/new`} className="btn-secondary block text-center">
+      <Link to={`/garden/areas/${area.id}/soil/new`} className="btn-secondary flex">
         Add a soil test
       </Link>
     </section>

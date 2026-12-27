@@ -1,0 +1,10 @@
+# Claims behind the african-blue-basil guide (issue #106), from docs/guides/crosscheck/african-blue-basil.md.
+# Only what a source that was read says is recorded.
+guide: african-blue-basil
+region: { state: FL, zone: 9b }
+sources:
+  ext0: "UF/IFAS Extension Santa Rosa County, African Blue Basil (2022)"
+claims:
+  zones.min: { ext0: "10a" }
+  zones.max: { ext0: "11b" }
+  spacing: { ext0: { value: 30, note: "24 to 36 in, midpoint" } }

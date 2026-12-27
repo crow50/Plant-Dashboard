@@ -13,3 +13,17 @@ Sources: UF/IFAS Gardening Solutions, Datil Peppers (https://gardeningsolutions.
 | Planting window | `transplant Feb–Apr (9a–9b); seed Jan–Feb (9a–9b)` | FL spring transplant |
 
 Shaky points / open checks: Can overwinter as short-lived perennial in frost-free Zone 9b spots.
+
+## Fact-check batch 2 re-check (2026-12-26)
+
+Records each claim, what the sources read said, and what changed. Revision: revision 3 (values changed).
+
+| Claim | What the sources say | Result | Action |
+|---|---|---|---|
+| Zones 8b to 11b | NC State: 10a to 11b, where it lives through winter; UF/IFAS grows it as a spring annual, planted after the last frost in February or March | Differs for a perennial, fits an annual | Kept; flagged |
+| Spacing 24 in | NC State: planting space 12 in to 3 ft | Consistent | Kept |
+| Pets: reported | UF/IFAS Gardening Solutions: place the plant away from areas easily accessible to children and pets | Supports caution | Kept |
+
+## Not checked
+
+- The skin and eye irritation wording rests on general UF/IFAS hot pepper advice, not on a line read on this page.

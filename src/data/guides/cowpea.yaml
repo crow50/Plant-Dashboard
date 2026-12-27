@@ -62,10 +62,66 @@ sources:
     url: https://erec.ifas.ufl.edu/weed-id/cowpea/
     accessed: 2026-12-24
     note: botanical description, annual trailing/vining habit, 20 in–10 ft stems
+  - name: "SARE project LS17-279 (Dingha et al.), Intercropping cowpea with okra, squash and watermelon (final report; read in search results)"
+    url: https://projects.sare.org/project-reports/ls17-279/
+    accessed: 2026-12-26
+    tier: high
+    note: "USDA-funded; North Carolina A&T and Fort Valley State; okra +7%, squash +27%, watermelon +54% more fruit than the control; cowpea must flower with the main crop; also published in Sustainability 13(17): 9612 (2021), counted once"
+  - name: "Lopez and Liburd 2023, Effects of intercropping marigold, cowpea and an insecticidal soap on whiteflies and aphids in organic squash (Journal of Applied Entomology)"
+    url: https://doi.org/10.1111/jen.13141
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed, Florida; abstract read via Crossref"
+  - name: "University of Minnesota Extension, Companion planting in home gardens"
+    url: https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/companion-planting-in-home-gardens
+    accessed: 2026-12-26
+    tier: high
+    note: "review of companion practices backed by research; read 2026-12-26"
+  - name: "Delaquis, de Haan and Wyckhuys 2018, On-farm diversity offsets environmental pressures in tropical agro-ecosystems: a synthetic review for cassava-based systems (Agriculture, Ecosystems and Environment 251: 226-235)"
+    url: https://cgspace.cgiar.org/server/api/core/bitstreams/becd781f-1237-4bd9-91a9-98a27298cd15/content
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed review of cassava intercrops; read in full"
+  - name: "Fondong, Thresh and Zok 2002, Spatial and temporal spread of cassava mosaic virus disease in cassava grown alone and when intercropped with maize and/or cowpea (Journal of Phytopathology 150: 365-374)"
+    url: https://www.gov.uk/research-for-development-outputs/spatial-and-temporal-spread-of-cassava-mosaic-virus-disease-in-cassava-grown-alone-and-when-intercropped-with-maize-and-or-cowpea
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed, Cameroon; abstract read"
+
+companions:
+  - guideId: okra
+    reason: "A SARE project (cowpea intercropped with okra) found 7% more okra fruit and about 50% more pollinators, once cowpea planting was staggered to flower with the okra. One project, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["SARE project LS17-279 (Dingha et al.), Intercropping cowpea with okra, squash and watermelon (final report; read in search results)"]
+  - guideId: cassava
+    reason: "Review of 330 cassava intercrops: grain legumes had 23 positive effects against 3 negative, and whiteflies fell in most trials. A Cameroon trial found cowpea intercrops cut whitefly adults on cassava by about half. Two high-tier sources (see the cassava guide)."
+    evidence: documented
+    weight: 1
+    sources: ["Delaquis, de Haan and Wyckhuys 2018, On-farm diversity offsets environmental pressures in tropical agro-ecosystems: a synthetic review for cassava-based systems (Agriculture, Ecosystems and Environment 251: 226-235)", "Fondong, Thresh and Zok 2002, Spatial and temporal spread of cassava mosaic virus disease in cassava grown alone and when intercropped with maize and/or cowpea (Journal of Phytopathology 150: 365-374)"]
+otherNeighbours:
+  - name: "squash"
+    role: good
+    reason: "SARE project: squash gave 27% more fruit with cowpea. A Florida trial (Journal of Applied Entomology 2023) found cowpea beside zucchini gave marginally higher yield but drew the most aphids; a marigold and cowpea mix is recommended. Mixed, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["SARE project LS17-279 (Dingha et al.), Intercropping cowpea with okra, squash and watermelon (final report; read in search results)", "Lopez and Liburd 2023, Effects of intercropping marigold, cowpea and an insecticidal soap on whiteflies and aphids in organic squash (Journal of Applied Entomology)"]
+  - name: "watermelon"
+    role: good
+    reason: "SARE project: watermelon gave 54% more fruit with cowpea intercropped (the harvest was cut short by rain). One project, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["SARE project LS17-279 (Dingha et al.), Intercropping cowpea with okra, squash and watermelon (final report; read in search results)"]
+  - name: "sweet corn"
+    role: good
+    reason: "UMN Extension: flowering plants including cowpea, buckwheat and sunn hemp planted with sweet corn increased predators and parasitoids of the corn earworm. One extension source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["University of Minnesota Extension, Companion planting in home gardens"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
-revisedOn: 2026-12-24
+revision: 2
+revisedOn: 2026-12-26

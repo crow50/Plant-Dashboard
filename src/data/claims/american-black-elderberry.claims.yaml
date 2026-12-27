@@ -1,0 +1,8 @@
+# Claims behind the american-black-elderberry guide (issue #106), from docs/guides/crosscheck/american-black-elderberry.md.
+# Only what a source that was read says is recorded.
+guide: american-black-elderberry
+region: { state: FL, zone: 9b }
+sources:
+  s1: "UF/IFAS Plant Directory, Sambucus nigra subsp. canadensis"
+claims:
+  toxicity.people.status: { s1: { value: "reported", note: "berries toxic raw, edible cooked" } }

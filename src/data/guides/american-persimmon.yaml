@@ -14,7 +14,7 @@ advisory: >-
 
 sun: full-sun
 spacing: 240 # inches
-zones: { min: 5a, max: 9b }
+zones: { min: 4b, max: 9b }
 
 plantingWindows:
   - zones: { min: 8a, max: 9b }
@@ -36,10 +36,14 @@ sources:
     url: https://sfyl.ifas.ufl.edu/miami-dade/landscapes--gardening/fruit-trees/
     accessed: 2026-12-26
     note: native deciduous, up to 50 ft, full sun, female 2-in sweet fruits
+  - name: "UF/IFAS, Common Persimmon, Diospyros virginiana (ENH390; read as PDF text)"
+    url: https://ask.ifas.ufl.edu/publication/ST231/pdf
+    accessed: 2026-12-27
+    note: "USDA hardiness zones 4B through 9B in the fact box (the introduction says 4 through 8a); male and female trees needed for fruit; no spacing given"
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
-revisedOn: 2026-12-26
+revision: 2
+revisedOn: 2026-12-27

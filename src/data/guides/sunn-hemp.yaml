@@ -27,7 +27,11 @@ tasks:
   inspect: { everyDays: 30 }
 
 toxicity:
-  people: { status: none-found }
+  people:
+    status: reported
+    note: >-
+      NC State rates sunn hemp a medium poison severity: eating large numbers of the seeds can damage the liver, lungs,
+      heart and nervous system (pyrrolizidine alkaloids). Do not eat any part. Confirm the plant's identity.
   pets:
     status: reported
     animals: [dogs, cats, horses]
@@ -39,10 +43,130 @@ sources:
     url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/okra/
     accessed: 2026-12-26
     note: cites sunn hemp (Crotalaria juncea) for root-knot nematode suppression
+  - name: "NC State Extension Gardener Plant Toolbox, Crotalaria juncea"
+    url: https://plants.ces.ncsu.edu/plants/crotalaria-juncea/
+    accessed: 2026-12-26
+    note: "zones 6a to 10b; poisonous to humans (medium): seeds; pyrrolizidine alkaloids"
+  - name: "UF/IFAS, Questions and Answers for Using Sunn Hemp (AG443; read from the local PDF text)"
+    url: https://ask.ifas.ufl.edu/publication/AG443
+    accessed: 2026-12-26
+    tier: high
+    note: "Q10: sunn hemp intercropped in aisles or row middles in carambola, coffee, citrus, papaya and pineapple systems; figure 3 shows it with carambola"
+  - name: "Vincent et al. 2017, Sunn hemp intercrop and mulch increases papaya growth and reduces wind speed and virus damage (Scientia Horticulturae 218: 304-315)"
+    url: https://doi.org/10.1016/j.scienta.2017.02.042
+    accessed: 2026-12-26
+    tier: high
+    note: "Peer-reviewed field trial at Homestead, Florida. The paper is closed access (Elsevier refused the page; no open copy in Unpaywall, CORE or Semantic Scholar), so the full text was not read. Read in full: the authors' 2015 ASHS poster of the same trial, plus the paper's title and a search-result excerpt of its abstract. AG443 restates the study, so the two count as one source."
+  - name: "Vincent, Schaffer and Rowland 2015, Sunn hemp intercrop and mulch reduces wind stress and increases growth and development of papaya (ASHS poster, read in full)"
+    url: https://treephysiologylab.com/wp-content/uploads/2015/08/civ-ashs-aug-20151.pdf
+    accessed: 2026-12-26
+    tier: high
+    derivedFrom: "Vincent et al. 2017, Sunn hemp intercrop and mulch increases papaya growth and reduces wind speed and virus damage (Scientia Horticulturae 218: 304-315)"
+    note: "Interim results of the same trial: wind speed down, weeding time 29 to 30 minutes per plot against 74.5 without sunn hemp, growth better after mowing, but left standing too long the sunn hemp shaded the papaya and cut its growth"
+  - name: "Freidenreich et al. 2022, Influence of Leguminous Cover Crops on Soil Chemical and Biological Properties in a No-Till Tropical Fruit Orchard (Land 11(6): 932)"
+    url: https://www.mdpi.com/2073-445X/11/6/932
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed, open access; read: sunn hemp between young carambola trees for two 90-day seasons"
+  - name: "Wang et al. 2005, Influence of cover crops in rotation on improving okra yield and suppressing parasitic nematodes (Proceedings of the Florida State Horticultural Society 118)"
+    url: https://journals.flvc.org/fshs/article/view/85994
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed field and pot trials at Homestead, Florida; abstract read"
+  - name: "Wang, Sipes and Schmitt, Intercropping cover crops with pineapple for the management of Rotylenchulus reniformis (Journal of Nematology; Hawaii)"
+    url: https://journals.flvc.org/jon/article/view/69459
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed; abstract read: sunn hemp or rapeseed beside pineapple gave lower reniform nematode than African marigold, weeds or pineapple alone; heavier fruit after sunn hemp"
+  - name: "UF/IFAS, Cover Crops for Managing Root-Knot Nematodes (IN892 / ENY063)"
+    url: https://edis.ifas.ufl.edu/publication/IN892/pdf
+    accessed: 2026-12-26
+    tier: high
+    note: "read: cowpea, sunn hemp, sorghum-sudangrass, marigold, jointvetch and sesame are the usual summer cover crops"
+  - name: "University of Minnesota Extension, Companion planting in home gardens"
+    url: https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/companion-planting-in-home-gardens
+    accessed: 2026-12-26
+    tier: high
+    note: "review of companion practices backed by research; read 2026-12-26"
+  - name: "Achievements of Banana (Musa sp.)-Based Intercropping Systems in Improving Crop Sustainability (Horticulturae 10(9): 956, 2024)"
+    url: https://www.mdpi.com/2311-7524/10/9/956
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed review, open access; read 2026-12-26"
+  - name: "Blomme et al. 2020, Sensitivity and tolerance of different annual crops to different levels of banana shade and dry season weather (Frontiers in Sustainable Food Systems 4: 545926)"
+    url: https://doi.org/10.3389/fsufs.2020.545926
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed, open access; abstract read via Crossref: field trials in South Kivu, DR Congo"
+  - name: "Indian sugarcane intercrop trials (soybean 122.8 and sunn hemp 117.3 t per hectare of cane against 74.3 for sole cane; AGRIS record seen in search results)"
+    url: https://agris.fao.org/search/en/records/647127703c73b155c849946e
+    accessed: 2026-12-26
+    tier: high
+    note: "peer-reviewed per the search summary; yield trial, no nematode counts; not read in full"
+  - name: "Embrapa Cerrados bulletin and Australian Journal of Crop Science 2019, cover crops and legume intercrops in passion fruit orchards (seen in search results)"
+    url: https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/559908/1/bolpd55.pdf
+    accessed: 2026-12-26
+    tier: high
+    note: "Embrapa: four legume cover crops in yellow passion fruit interrows; AJCS 2019: sunn hemp, pigeon pea and jack bean intercropped in an irrigated orchard"
+
+companions:
+  - guideId: carambola
+    reason: "UF/IFAS AG443: sunn hemp is used as an intercrop in carambola systems, grown in aisles or row middles. A peer-reviewed trial (Land 2022) grew it between young carambola trees for two seasons: most biomass, soil carbon and nitrogen, and weeds cut by up to 81 percent against fallow. Two high-tier sources; AG443 shares an author with the trial."
+    evidence: documented
+    weight: 1
+    sources: ["UF/IFAS, Questions and Answers for Using Sunn Hemp (AG443; read from the local PDF text)", "Freidenreich et al. 2022, Influence of Leguminous Cover Crops on Soil Chemical and Biological Properties in a No-Till Tropical Fruit Orchard (Land 11(6): 932)"]
+  - guideId: pineapple
+    reason: "UF/IFAS AG443: sunn hemp has been used as an intercrop in pineapple systems, grown in row middles. A Hawaii field trial (Journal of Nematology): sunn hemp intercropped with pineapple cut reniform nematode and gave heavier fruit. Two high-tier sources."
+    evidence: documented
+    weight: 1
+    sources: ["UF/IFAS, Questions and Answers for Using Sunn Hemp (AG443; read from the local PDF text)", "Wang, Sipes and Schmitt, Intercropping cover crops with pineapple for the management of Rotylenchulus reniformis (Journal of Nematology; Hawaii)"]
+  - guideId: solo-papaya
+    reason: "Field trial at Homestead (Vincent et al. 2017; AG443 restates it, so one source): sunn hemp between papaya rows cut wind speed and weeding time, and papaya grew better after the sunn hemp was mown and used as mulch. The abstract (seen in a search result) also reports less virus damage. Left standing too long it shades the papaya and cuts growth, so mow it on time. Single study, so weak, though the trial is peer-reviewed."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS, Questions and Answers for Using Sunn Hemp (AG443; read from the local PDF text)", "Vincent et al. 2017, Sunn hemp intercrop and mulch increases papaya growth and reduces wind speed and virus damage (Scientia Horticulturae 218: 304-315)", "Vincent, Schaffer and Rowland 2015, Sunn hemp intercrop and mulch reduces wind stress and increases growth and development of papaya (ASHS poster, read in full)"]
+  - guideId: large-fruited-papaya
+    reason: "Field trial at Homestead (Vincent et al. 2017; AG443 restates it, so one source): sunn hemp between papaya rows cut wind speed and weeding time, and papaya grew better after the sunn hemp was mown and used as mulch. The abstract (seen in a search result) also reports less virus damage. Left standing too long it shades the papaya and cuts growth, so mow it on time. Single study, so weak, though the trial is peer-reviewed."
+    evidence: weak
+    weight: 1
+    sources: ["UF/IFAS, Questions and Answers for Using Sunn Hemp (AG443; read from the local PDF text)", "Vincent et al. 2017, Sunn hemp intercrop and mulch increases papaya growth and reduces wind speed and virus damage (Scientia Horticulturae 218: 304-315)", "Vincent, Schaffer and Rowland 2015, Sunn hemp intercrop and mulch reduces wind stress and increases growth and development of papaya (ASHS poster, read in full)"]
+  - guideId: okra
+    reason: "Florida field and pot trials at Homestead (Wang et al. 2005): okra after sunn hemp yielded more than after sorghum-sudangrass and far more than okra after okra; sunn hemp suppressed root-knot nematode most and the effect lasted into the next okra crop. UF/IFAS IN892 lists sunn hemp as a standard cover crop for root-knot nematode. Grow it before okra, not beside it. Two high-tier sources."
+    evidence: documented
+    weight: 1
+    sources: ["Wang et al. 2005, Influence of cover crops in rotation on improving okra yield and suppressing parasitic nematodes (Proceedings of the Florida State Horticultural Society 118)", "UF/IFAS, Cover Crops for Managing Root-Knot Nematodes (IN892 / ENY063)"]
+  - guideId: purple-passionfruit
+    reason: "Australian Journal of Crop Science 2019 (seen in search results): sunn hemp, pigeon pea and jack bean intercropped in an irrigated passion fruit orchard added nitrogen. One study, not read, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Embrapa Cerrados bulletin and Australian Journal of Crop Science 2019, cover crops and legume intercrops in passion fruit orchards (seen in search results)"]
+  - guideId: dessert-banana
+    reason: "A review (Horticulturae 2024) cites a study in which sunn hemp and pigeon pea green manures gave greater banana growth; a DR Congo trial found Crotalaria did well in sparse banana. Weak."
+    evidence: weak
+    weight: 1
+    sources: ["Achievements of Banana (Musa sp.)-Based Intercropping Systems in Improving Crop Sustainability (Horticulturae 10(9): 956, 2024)", "Blomme et al. 2020, Sensitivity and tolerance of different annual crops to different levels of banana shade and dry season weather (Frontiers in Sustainable Food Systems 4: 545926)"]
+  - guideId: pigeon-pea
+    reason: "A review (Horticulturae 2024) cites a study in which sunn hemp and pigeon pea green manures together gave greater banana growth. Weak."
+    evidence: weak
+    weight: 1
+    sources: ["Achievements of Banana (Musa sp.)-Based Intercropping Systems in Improving Crop Sustainability (Horticulturae 10(9): 956, 2024)"]
+otherNeighbours:
+  - name: "sweet corn"
+    role: good
+    reason: "UMN Extension: flowering plants including cowpea, buckwheat and sunn hemp planted with sweet corn increased the predators and parasitoids of the corn earworm. One source, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["University of Minnesota Extension, Companion planting in home gardens"]
+  - name: "sugarcane"
+    role: good
+    reason: "An Indian sugarcane trial (seen in search results): sunn hemp intercropped with sugarcane gave 117 t per hectare of cane against 74 for sole cane. Yield trial, not read in full, so weak."
+    evidence: weak
+    weight: 1
+    sources: ["Indian sugarcane intercrop trials (soybean 122.8 and sunn hemp 117.3 t per hectare of cane against 74.3 for sole cane; AGRIS record seen in search results)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 5
 revisedOn: 2026-12-26

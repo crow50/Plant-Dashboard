@@ -85,10 +85,28 @@ sources:
     url: https://vetmed.illinois.edu/poisonplants/wp-content/uploads/sites/186/2024/10/Updated-Community-Booklet.pdf
     accessed: 2026-12-24
     note: Sambucus spp. cyanide compound toxicity risk
+  - name: "Better Homes and Gardens elderberry note (read in search results, 2026-12-26)"
+    url: https://www.bhg.com/
+    accessed: 2026-12-26
+    tier: low
+
+otherNeighbours:
+  - name: red-osier dogwood
+    role: good
+    reason: "Better Homes and Gardens (popular press): a suitable partner in a native shrub planting. Weak, blog-only."
+    evidence: weak
+    weight: 0.3
+    sources: ["Better Homes and Gardens elderberry note (read in search results, 2026-12-26)"]
+  - name: pagoda dogwood
+    role: good
+    reason: "Better Homes and Gardens (popular press): a suitable partner in a native shrub planting. Weak, blog-only."
+    evidence: weak
+    weight: 0.3
+    sources: ["Better Homes and Gardens elderberry note (read in search results, 2026-12-26)"]
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 2
 revisedOn: 2026-12-24

@@ -1,0 +1,164 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-uf-ifas-extension-miami-dade-fruit-trees": {
+      "prov:label": "UF/IFAS Extension Miami-Dade, Fruit Trees",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-search-results-moringa-intercropping-trials-south-africa-legume-trial-with-okra-and-kale-nigeria-maize-and-sweet-potato-zimbabwe-rape-groundnut-aflatoxin-allelopathy-test-on-broad-bean-and-maize": {
+      "prov:label": "Search results: moringa intercropping trials (South Africa legume trial with okra and kale; Nigeria maize and sweet potato; Zimbabwe rape; groundnut aflatoxin; allelopathy test on broad bean and maize)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:claim-good-sweet-potato": {
+      "prov:label": "good neighbour: sweet-potato",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-bad-cowpea": {
+      "prov:label": "bad neighbour: cowpea",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-bad-pigeon-pea": {
+      "prov:label": "bad neighbour: pigeon-pea",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-maize": {
+      "prov:label": "good neighbour: maize",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-bad-maize": {
+      "prov:label": "bad neighbour: maize",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-bad-broad-bean": {
+      "prov:label": "bad neighbour: broad bean",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-groundnut": {
+      "prov:label": "good neighbour: groundnut",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    },
+    "plantdash:claim-good-rape": {
+      "prov:label": "good neighbour: rape",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "1",
+        "type": "xsd:int"
+      }
+    }
+  },
+  "activity": {
+    "plantdash:extract-moringa": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id1": {
+      "prov:activity": "plantdash:extract-moringa",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id2": {
+      "prov:entity": "plantdash:claim-good-sweet-potato",
+      "prov:activity": "plantdash:extract-moringa"
+    },
+    "_:id4": {
+      "prov:entity": "plantdash:claim-bad-cowpea",
+      "prov:activity": "plantdash:extract-moringa"
+    },
+    "_:id6": {
+      "prov:entity": "plantdash:claim-bad-pigeon-pea",
+      "prov:activity": "plantdash:extract-moringa"
+    },
+    "_:id8": {
+      "prov:entity": "plantdash:claim-good-maize",
+      "prov:activity": "plantdash:extract-moringa"
+    },
+    "_:id10": {
+      "prov:entity": "plantdash:claim-bad-maize",
+      "prov:activity": "plantdash:extract-moringa"
+    },
+    "_:id12": {
+      "prov:entity": "plantdash:claim-bad-broad-bean",
+      "prov:activity": "plantdash:extract-moringa"
+    },
+    "_:id14": {
+      "prov:entity": "plantdash:claim-good-groundnut",
+      "prov:activity": "plantdash:extract-moringa"
+    },
+    "_:id16": {
+      "prov:entity": "plantdash:claim-good-rape",
+      "prov:activity": "plantdash:extract-moringa"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id3": {
+      "prov:generatedEntity": "plantdash:claim-good-sweet-potato",
+      "prov:usedEntity": "plantdash:src-search-results-moringa-intercropping-trials-south-africa-legume-trial-with-okra-and-kale-nigeria-maize-and-sweet-potato-zimbabwe-rape-groundnut-aflatoxin-allelopathy-test-on-broad-bean-and-maize"
+    },
+    "_:id5": {
+      "prov:generatedEntity": "plantdash:claim-bad-cowpea",
+      "prov:usedEntity": "plantdash:src-search-results-moringa-intercropping-trials-south-africa-legume-trial-with-okra-and-kale-nigeria-maize-and-sweet-potato-zimbabwe-rape-groundnut-aflatoxin-allelopathy-test-on-broad-bean-and-maize"
+    },
+    "_:id7": {
+      "prov:generatedEntity": "plantdash:claim-bad-pigeon-pea",
+      "prov:usedEntity": "plantdash:src-search-results-moringa-intercropping-trials-south-africa-legume-trial-with-okra-and-kale-nigeria-maize-and-sweet-potato-zimbabwe-rape-groundnut-aflatoxin-allelopathy-test-on-broad-bean-and-maize"
+    },
+    "_:id9": {
+      "prov:generatedEntity": "plantdash:claim-good-maize",
+      "prov:usedEntity": "plantdash:src-search-results-moringa-intercropping-trials-south-africa-legume-trial-with-okra-and-kale-nigeria-maize-and-sweet-potato-zimbabwe-rape-groundnut-aflatoxin-allelopathy-test-on-broad-bean-and-maize"
+    },
+    "_:id11": {
+      "prov:generatedEntity": "plantdash:claim-bad-maize",
+      "prov:usedEntity": "plantdash:src-search-results-moringa-intercropping-trials-south-africa-legume-trial-with-okra-and-kale-nigeria-maize-and-sweet-potato-zimbabwe-rape-groundnut-aflatoxin-allelopathy-test-on-broad-bean-and-maize"
+    },
+    "_:id13": {
+      "prov:generatedEntity": "plantdash:claim-bad-broad-bean",
+      "prov:usedEntity": "plantdash:src-search-results-moringa-intercropping-trials-south-africa-legume-trial-with-okra-and-kale-nigeria-maize-and-sweet-potato-zimbabwe-rape-groundnut-aflatoxin-allelopathy-test-on-broad-bean-and-maize"
+    },
+    "_:id15": {
+      "prov:generatedEntity": "plantdash:claim-good-groundnut",
+      "prov:usedEntity": "plantdash:src-search-results-moringa-intercropping-trials-south-africa-legume-trial-with-okra-and-kale-nigeria-maize-and-sweet-potato-zimbabwe-rape-groundnut-aflatoxin-allelopathy-test-on-broad-bean-and-maize"
+    },
+    "_:id17": {
+      "prov:generatedEntity": "plantdash:claim-good-rape",
+      "prov:usedEntity": "plantdash:src-search-results-moringa-intercropping-trials-south-africa-legume-trial-with-okra-and-kale-nigeria-maize-and-sweet-potato-zimbabwe-rape-groundnut-aflatoxin-allelopathy-test-on-broad-bean-and-maize"
+    }
+  }
+}

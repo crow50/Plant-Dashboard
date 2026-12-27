@@ -1,0 +1,232 @@
+{
+  "prefix": {
+    "plantdash": "https://plants.ernestbaker.me/prov/",
+    "default": "https://plants.ernestbaker.me/prov/"
+  },
+  "entity": {
+    "plantdash:src-uf-ifas-extension-spring-herbs": {
+      "prov:label": "UF/IFAS Extension, Spring Herbs",
+      "plantdash:tier": "unset"
+    },
+    "plantdash:src-gardening-know-how-blog-companions-for-lemon-balm": {
+      "prov:label": "Gardening Know How (blog), Companions for lemon balm",
+      "plantdash:tier": "low"
+    },
+    "plantdash:src-penn-state-extension-herbs-make-good-plant-partners-and-companions-updated-2026-04-22": {
+      "prov:label": "Penn State Extension, Herbs Make Good Plant Partners and Companions (updated 2026-04-22)",
+      "plantdash:tier": "high"
+    },
+    "plantdash:claim-good-heat-set-tomato": {
+      "prov:label": "good neighbour: heat-set-tomato",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-kale": {
+      "prov:label": "good neighbour: kale",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-collards": {
+      "prov:label": "good neighbour: collards",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-anna-apple": {
+      "prov:label": "good neighbour: anna-apple",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-short-day-onion": {
+      "prov:label": "good neighbour: short-day-onion",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-sweet-basil": {
+      "prov:label": "good neighbour: sweet-basil",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-culinary-rosemary": {
+      "prov:label": "good neighbour: culinary-rosemary",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-garden-sage": {
+      "prov:label": "good neighbour: garden-sage",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-squash": {
+      "prov:label": "good neighbour: squash",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-melon": {
+      "prov:label": "good neighbour: melon",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-kiwi": {
+      "prov:label": "good neighbour: kiwi",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    },
+    "plantdash:claim-good-fennel": {
+      "prov:label": "good neighbour: fennel",
+      "plantdash:evidence": "weak",
+      "plantdash:weight": {
+        "$": "0.3",
+        "type": "xsd:double"
+      }
+    }
+  },
+  "activity": {
+    "plantdash:extract-lemon-balm": {
+      "prov:label": "companion data extracted from sources"
+    }
+  },
+  "agent": {
+    "plantdash:drafting-agent": {
+      "prov:label": "Claude (drafting agent)"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:id1": {
+      "prov:activity": "plantdash:extract-lemon-balm",
+      "prov:agent": "plantdash:drafting-agent"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:id2": {
+      "prov:entity": "plantdash:claim-good-heat-set-tomato",
+      "prov:activity": "plantdash:extract-lemon-balm"
+    },
+    "_:id4": {
+      "prov:entity": "plantdash:claim-good-kale",
+      "prov:activity": "plantdash:extract-lemon-balm"
+    },
+    "_:id6": {
+      "prov:entity": "plantdash:claim-good-collards",
+      "prov:activity": "plantdash:extract-lemon-balm"
+    },
+    "_:id8": {
+      "prov:entity": "plantdash:claim-good-anna-apple",
+      "prov:activity": "plantdash:extract-lemon-balm"
+    },
+    "_:id10": {
+      "prov:entity": "plantdash:claim-good-short-day-onion",
+      "prov:activity": "plantdash:extract-lemon-balm"
+    },
+    "_:id12": {
+      "prov:entity": "plantdash:claim-good-sweet-basil",
+      "prov:activity": "plantdash:extract-lemon-balm"
+    },
+    "_:id14": {
+      "prov:entity": "plantdash:claim-good-culinary-rosemary",
+      "prov:activity": "plantdash:extract-lemon-balm"
+    },
+    "_:id16": {
+      "prov:entity": "plantdash:claim-good-garden-sage",
+      "prov:activity": "plantdash:extract-lemon-balm"
+    },
+    "_:id18": {
+      "prov:entity": "plantdash:claim-good-squash",
+      "prov:activity": "plantdash:extract-lemon-balm"
+    },
+    "_:id20": {
+      "prov:entity": "plantdash:claim-good-melon",
+      "prov:activity": "plantdash:extract-lemon-balm"
+    },
+    "_:id22": {
+      "prov:entity": "plantdash:claim-good-kiwi",
+      "prov:activity": "plantdash:extract-lemon-balm"
+    },
+    "_:id24": {
+      "prov:entity": "plantdash:claim-good-fennel",
+      "prov:activity": "plantdash:extract-lemon-balm"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:id3": {
+      "prov:generatedEntity": "plantdash:claim-good-heat-set-tomato",
+      "prov:usedEntity": "plantdash:src-gardening-know-how-blog-companions-for-lemon-balm"
+    },
+    "_:id5": {
+      "prov:generatedEntity": "plantdash:claim-good-kale",
+      "prov:usedEntity": "plantdash:src-gardening-know-how-blog-companions-for-lemon-balm"
+    },
+    "_:id7": {
+      "prov:generatedEntity": "plantdash:claim-good-collards",
+      "prov:usedEntity": "plantdash:src-gardening-know-how-blog-companions-for-lemon-balm"
+    },
+    "_:id9": {
+      "prov:generatedEntity": "plantdash:claim-good-anna-apple",
+      "prov:usedEntity": "plantdash:src-gardening-know-how-blog-companions-for-lemon-balm"
+    },
+    "_:id11": {
+      "prov:generatedEntity": "plantdash:claim-good-short-day-onion",
+      "prov:usedEntity": "plantdash:src-gardening-know-how-blog-companions-for-lemon-balm"
+    },
+    "_:id13": {
+      "prov:generatedEntity": "plantdash:claim-good-sweet-basil",
+      "prov:usedEntity": "plantdash:src-gardening-know-how-blog-companions-for-lemon-balm"
+    },
+    "_:id15": {
+      "prov:generatedEntity": "plantdash:claim-good-culinary-rosemary",
+      "prov:usedEntity": "plantdash:src-gardening-know-how-blog-companions-for-lemon-balm"
+    },
+    "_:id17": {
+      "prov:generatedEntity": "plantdash:claim-good-garden-sage",
+      "prov:usedEntity": "plantdash:src-gardening-know-how-blog-companions-for-lemon-balm"
+    },
+    "_:id19": {
+      "prov:generatedEntity": "plantdash:claim-good-squash",
+      "prov:usedEntity": "plantdash:src-gardening-know-how-blog-companions-for-lemon-balm"
+    },
+    "_:id21": {
+      "prov:generatedEntity": "plantdash:claim-good-melon",
+      "prov:usedEntity": "plantdash:src-gardening-know-how-blog-companions-for-lemon-balm"
+    },
+    "_:id23": {
+      "prov:generatedEntity": "plantdash:claim-good-kiwi",
+      "prov:usedEntity": "plantdash:src-gardening-know-how-blog-companions-for-lemon-balm"
+    },
+    "_:id25": {
+      "prov:generatedEntity": "plantdash:claim-good-fennel",
+      "prov:usedEntity": "plantdash:src-gardening-know-how-blog-companions-for-lemon-balm"
+    }
+  }
+}

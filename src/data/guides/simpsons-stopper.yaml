@@ -14,7 +14,8 @@ advisory: >-
 
 sun: partial-shade
 spacing: 60 # inches
-zones: { min: 9a, max: 11b }
+zones: { min: 8b, max: 11b }
+minTempF: 25
 
 plantingWindows:
   - zones: { min: 9a, max: 9b }
@@ -44,5 +45,5 @@ reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 2
 revisedOn: 2026-12-26

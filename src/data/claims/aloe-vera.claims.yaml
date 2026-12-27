@@ -1,0 +1,17 @@
+# Claims behind the aloe-vera guide (issue #106), from docs/guides/crosscheck/aloe-vera.md.
+# Only what a source that was read says is recorded.
+guide: aloe-vera
+region: { state: FL, zone: 9b }
+sources:
+  ncsu0: "NC State Extension Gardener Plant Toolbox, Aloe vera"
+  unf1: "University of North Florida Botanical Garden, Aloe vera"
+  nccih5: "NIH National Center for Complementary and Integrative Health, Aloe vera"
+  ua8: "University of Arizona Cooperative Extension, Aloe Vera (Backyard Gardener, 2024)"
+  aspca9: "ASPCA Animal Poison Control, Toxic and Non-toxic Plants, Barbados Aloe"
+claims:
+  minTempF: { ncsu0: { value: 32, note: "\"frost hurts leaves\"" }, ua8: { value: 32, note: "no chance of freezing" }, unf1: { value: 25, note: "\"survives the mid 20s\" in Jacksonville" } }
+  sun: { ncsu0: "full-sun", unf1: "full-sun" }
+  spacing: { ncsu0: 24 }
+  tasks.feed.everyDays: { ua8: { value: 365, note: "one light spring feed" } }
+  toxicity.people.status: { nccih5: "reported" }
+  toxicity.pets.status: { aspca9: "reported", ncsu0: "reported" }

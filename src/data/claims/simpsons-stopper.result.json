@@ -1,0 +1,115 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "ifas-ss",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "zones.min",
+      "kind": "category",
+      "guideValue": "8b",
+      "merged": [],
+      "pick": "8b",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ifas-ss",
+          "value": "8b",
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "spacing",
+      "kind": "number",
+      "unit": "inches",
+      "guideValue": 60,
+      "merged": [],
+      "pick": 48,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ifas-ss",
+          "value": 48,
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source",
+        "differs-from-guide"
+      ]
+    },
+    {
+      "id": "minTempF",
+      "kind": "number",
+      "unit": "°F",
+      "guideValue": 25,
+      "merged": [],
+      "pick": 25,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ifas-ss",
+          "value": 25,
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "ifas-ss",
+        "name": "UF/IFAS Gardening Solutions, Simpson's Stopper",
+        "url": "https://gardeningsolutions.ifas.ufl.edu/plants/trees-and-shrubs/shrubs/simpsons-stopper/",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-26"
+      }
+    ],
+    "claims": [
+      {
+        "source": "ifas-ss",
+        "object": "zones.min",
+        "value": "8b",
+        "evidence": "Recommended for zones 8b to 11"
+      },
+      {
+        "source": "ifas-ss",
+        "object": "spacing",
+        "value": 48,
+        "evidence": "Space hedge plants 3 to 5 feet apart; midpoint recorded"
+      },
+      {
+        "source": "ifas-ss",
+        "object": "minTempF",
+        "value": 25,
+        "evidence": "Cold hardy down to 25 F (maybe lower)"
+      }
+    ]
+  }
+}

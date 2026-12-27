@@ -1,0 +1,167 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "gs0",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 2
+    },
+    {
+      "id": "blog2",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 2
+    },
+    {
+      "id": "aspca3",
+      "tier": 0.7,
+      "regionFit": 0.4,
+      "prior": 0.28,
+      "reliability": 1,
+      "weight": 0.28,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "zones.min",
+      "kind": "category",
+      "guideValue": "10a",
+      "merged": [],
+      "pick": "10a",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "gs0",
+          "value": "10a",
+          "weight": 1,
+          "agrees": true
+        },
+        {
+          "source": "blog2",
+          "value": "10a",
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "zones.max",
+      "kind": "category",
+      "guideValue": "11b",
+      "merged": [],
+      "pick": "11b",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "gs0",
+          "value": "11b",
+          "weight": 1,
+          "agrees": true
+        },
+        {
+          "source": "blog2",
+          "value": "11b",
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "toxicity.pets.status",
+      "kind": "category",
+      "guideValue": "reported",
+      "merged": [],
+      "pick": "reported",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "aspca3",
+          "value": "reported",
+          "weight": 0.28,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "gs0",
+        "name": "UF/IFAS Gardening Solutions, Lemongrass",
+        "url": "https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/lemongrass/",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-24"
+      },
+      {
+        "id": "blog2",
+        "name": "UF/IFAS Extension Sarasota County, Low-Maintenance Landscaping Ornamental Grasses (2023)",
+        "url": "https://blogs.ifas.ufl.edu/sarasotaco/2023/12/21/low-maintenance-landscaping-ornamental-grasses/",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-24"
+      },
+      {
+        "id": "aspca3",
+        "name": "ASPCA Animal Poison Control, Lemon Grass",
+        "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/lemon-grass",
+        "publisher": "ASPCA",
+        "tier": "garden-or-database",
+        "region": {
+          "state": "US"
+        },
+        "accessed": "2026-12-24"
+      }
+    ],
+    "claims": [
+      {
+        "source": "gs0",
+        "object": "zones.min",
+        "value": "10a"
+      },
+      {
+        "source": "blog2",
+        "object": "zones.min",
+        "value": "10a"
+      },
+      {
+        "source": "gs0",
+        "object": "zones.max",
+        "value": "11b"
+      },
+      {
+        "source": "blog2",
+        "object": "zones.max",
+        "value": "11b"
+      },
+      {
+        "source": "aspca3",
+        "object": "toxicity.pets.status",
+        "value": "reported"
+      }
+    ]
+  }
+}

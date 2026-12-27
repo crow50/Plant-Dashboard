@@ -1,0 +1,8 @@
+# Claims behind the common-thyme guide (issue #106), from docs/guides/crosscheck/common-thyme.md.
+# Only what a source that was read says is recorded.
+guide: common-thyme
+region: { state: FL, zone: 9b }
+sources:
+  aspca3: "ASPCA Animal Poison Control, Thyme"
+claims:
+  toxicity.pets.status: { aspca3: "none-found" }
