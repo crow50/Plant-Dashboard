@@ -47,7 +47,7 @@ export default function AddPlantPage() {
       <div className="space-y-4">
         <h1 className="text-2xl font-semibold text-white">Add a Plant</h1>
         <p className="text-garden-200">A Plant lives in an Area, so make one first.</p>
-        <Link to="/garden/areas/new" className="btn-primary inline-block">
+        <Link to="/garden/areas/new" className="btn-primary">
           Add an Area
         </Link>
       </div>
@@ -112,12 +112,12 @@ export default function AddPlantPage() {
         {typed && !found.some(g => g.name.toLowerCase() === typed.toLowerCase()) && (
           <Link
             to={`/guides/new?quick=1&name=${encodeURIComponent(typed)}${areaId ? `&area=${encodeURIComponent(areaId)}` : ''}`}
-            className="btn-primary block text-center"
+            className="btn-primary flex"
           >
             Add “{typed}” as my own plant
           </Link>
         )}
-        <Link to="/guides/new" className="btn-secondary block text-center">
+        <Link to="/guides/new" className="btn-secondary flex">
           Make my own Plant Guide
         </Link>
       </div>

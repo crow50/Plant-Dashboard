@@ -147,7 +147,7 @@ export function AreaPage() {
               {child.name}
             </Link>
           ))}
-          <Link to={`/garden/areas/new?parent=${area.id}`} className="btn-secondary block text-center">
+          <Link to={`/garden/areas/new?parent=${area.id}`} className="btn-secondary flex">
             Add an Area inside
           </Link>
         </section>
@@ -156,7 +156,7 @@ export function AreaPage() {
         <h2 className="text-lg font-semibold text-white">Plants</h2>
         {plants.length === 0 && <p className="text-sm text-garden-300">No Plants here yet.</p>}
         <PlantList plants={plants} />
-        <Link to={`/plants/new?area=${area.id}`} className="btn-primary block text-center">
+        <Link to={`/plants/new?area=${area.id}`} className="btn-primary flex">
           Add a Plant
         </Link>
         {plants.some(p => !p.removedOn) &&
