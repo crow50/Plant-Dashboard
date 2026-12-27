@@ -2,7 +2,7 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, describe, expect, it } from 'vitest';
 import { plantGuides } from 'virtual:plant-guides';
-import { signOff } from './guides';
+import { signOff, tagLine } from './guides';
 import GuidePage from './GuidePage';
 import GuidesPage from './GuidesPage';
 
@@ -36,6 +36,25 @@ describe('the Guides screen', () => {
     // The filters stay.
     expect(screen.getByRole('button', { name: /^Partly signed off/ })).toBeTruthy();
   });
+
+  it('shows the same tags, layer first, on the list card and on the guide page', () => {
+    // The page once left the layer out of the line and put it in a tile ("Vine" vanished from Butterfly pea).
+    const butterfly = plantGuides.find(g => g.id === 'butterfly-pea')!;
+    expect(tagLine(butterfly)).toBe('Vine · Tea · Nitrogen fixer · Ornamental');
+    at('/guides');
+    const tagsOnCard = new Map(rows().map(row => [row.querySelector('span.font-medium')!.textContent, row.querySelectorAll('span.block')[1].textContent]));
+    cleanup();
+    for (const guide of plantGuides.filter((_, i) => i % 9 === 0).concat(butterfly)) {
+      at(`/guides/${guide.id}`);
+      const onPage = screen.getByRole('heading', { level: 1, name: guide.name }).parentElement!.querySelector('p')!.textContent;
+      expect(onPage, guide.id).toBe(tagLine(guide));
+      expect(tagsOnCard.get(guide.name), guide.id).toBe(onPage);
+      expect(onPage!.startsWith(`${guide.layer[0].toUpperCase()}${guide.layer.slice(1).replace(/-/g, ' ')}`), guide.id).toBe(true);
+      // The layer is in the tags, so it is not a second time in the facts grid.
+      expect(document.querySelector('dl')!.textContent, guide.id).not.toContain('Layer');
+      cleanup();
+    }
+  }, 60_000);
 
   it('narrows by sign-off state and by search', () => {
     at('/guides');

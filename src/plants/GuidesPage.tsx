@@ -3,7 +3,7 @@ import { useLayoutEffect } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { BackLink } from '../components/BackLink';
 import SearchInput from '../components/SearchInput';
-import { reviewedCount, searchGuides, SECTIONS, signOff, words } from './guides';
+import { reviewedCount, searchGuides, SECTIONS, signOff, tagLine } from './guides';
 
 const FILTERS = [
   ['', 'All'],
@@ -75,7 +75,7 @@ export default function GuidesPage() {
               className="card-sm block p-3 text-white"
             >
               <span className="block font-medium">{g.name}</span>
-              <span className="block text-sm text-garden-300">{[words(g.layer), ...g.uses.map(words)].join(' · ')}</span>
+              <span className="block text-sm text-garden-300">{tagLine(g)}</span>
               {reviewedCount(g) > 0 && (
                 <span className="mt-1 block text-sm text-garden-200">
                   Reviewed {reviewedCount(g)} of {SECTIONS.length} sections
