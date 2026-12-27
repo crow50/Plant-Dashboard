@@ -1,0 +1,29 @@
+# Claims behind the mango-glenn guide (issue #106), recorded 2026-12-26 from the fact-check batch 4.
+# Only values a source was read for are recorded. `quote` stays empty.
+guide: mango-glenn
+region: { state: FL, zone: 9b }
+
+sources:
+  - id: ifas-mango
+    name: "UF/IFAS Gardening Solutions, Mango"
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/mango/
+    publisher: UF/IFAS Extension
+    tier: region-extension
+    region: { state: FL }
+    accessed: 2026-12-26
+  - id: ifas-sarasota
+    name: "UF/IFAS Extension Sarasota County, Summer Mango Mania (2025)"
+    url: https://blogs.ifas.ufl.edu/sarasotaco/2025/06/26/suncoast-grown-and-gathered-summer-mango-mania/
+    publisher: UF/IFAS Extension
+    tier: region-extension
+    region: { state: FL }
+    accessed: 2026-12-26
+
+objects:
+  - { id: zones.min, kind: category, path: zones.min }
+  - { id: spacing, kind: number, unit: inches, path: spacing }
+
+claims:
+  - { source: ifas-mango, object: zones.min, value: 10a, evidence: "Grows in USDA Hardiness Zones 10A through 11" }
+  - { source: ifas-mango, object: spacing, value: 300, evidence: "Leave 20 to 30 feet between the tree and buildings, power lines or other trees; midpoint recorded" }
+  - { source: ifas-sarasota, object: spacing, value: 330, evidence: "Standard mangos need about 25 to 30 feet of space; midpoint recorded" }

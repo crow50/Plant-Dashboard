@@ -13,3 +13,17 @@ Sources: UF/IFAS Gardening Solutions, Tropical Spinaches (https://gardeningsolut
 | Planting window | `cutting Mar–Jun (9a–9b)` | warm-season stem cuttings |
 
 Shaky points / open checks: Zone 9b winter dieback; take backup cuttings.
+
+## Fact-check batch 4 re-check (2026-12-26)
+
+Records each claim, what the sources read said, and what changed. Revision: revision 1 (no value changed).
+
+| Claim | What the sources say | Result | Action |
+|---|---|---|---|
+| Zones 9b to 11b | UF/IFAS Gardening Solutions: zones 9 to 11; cold kills the plants | Confirmed | Kept |
+| Spacing 21 in | UF/IFAS Gardening Solutions: 18 to 24 in apart | Confirmed | Kept |
+| Sun: partial shade | UF/IFAS: full sun to partial shade | Consistent | Kept |
+
+## Not checked
+
+- Toxicity: no source read.

@@ -36,6 +36,10 @@ sources:
     url: https://ask.ifas.ufl.edu/publication/HS1477
     accessed: 2026-12-26
     note: Chinese vs Thai jujube, drought/disease tolerance, cultivar trial notes
+  - name: "NC State Extension Gardener Plant Toolbox, Ziziphus jujuba"
+    url: https://plants.ces.ncsu.edu/plants/ziziphus-jujuba/
+    accessed: 2026-12-26
+    note: "zones 6a to 9b; height 15 to 30 ft; no poison tags"
   - name: "Effect of intercropping Lolium perenne in Ziziphus jujuba orchards on soil quality in the canopy (PeerJ 2025; seen in search results)"
     url: https://peerj.com/articles/18710
     accessed: 2026-12-26
@@ -65,5 +69,5 @@ reviews:
   core: null
   feeding: null
   companions: null
-revision: 2
+revision: 3
 revisedOn: 2026-12-26

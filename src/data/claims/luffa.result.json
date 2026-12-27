@@ -1,0 +1,187 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "ifas-hs1285",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 0
+    },
+    {
+      "id": "ncsu-la",
+      "tier": 0.8,
+      "regionFit": 0.4,
+      "prior": 0.32,
+      "reliability": 1,
+      "weight": 0.32,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "zones.min",
+      "kind": "category",
+      "guideValue": "8a",
+      "merged": [],
+      "pick": "8a",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu-la",
+          "value": "8a",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "zones.max",
+      "kind": "category",
+      "guideValue": "11b",
+      "merged": [],
+      "pick": "11b",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu-la",
+          "value": "11b",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "spacing",
+      "kind": "number",
+      "unit": "inches",
+      "guideValue": 36,
+      "merged": [],
+      "pick": 36,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ifas-hs1285",
+          "value": 36,
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "soilPh.min",
+      "kind": "number",
+      "unit": "pH",
+      "guideValue": 6,
+      "merged": [],
+      "pick": 6,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ifas-hs1285",
+          "value": 6,
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "soilPh.max",
+      "kind": "number",
+      "unit": "pH",
+      "guideValue": 6.8,
+      "merged": [],
+      "pick": 6.5,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ifas-hs1285",
+          "value": 6.5,
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "ifas-hs1285",
+        "name": "UF/IFAS, Angled Luffa (HS1285)",
+        "url": "https://edis.ifas.ufl.edu/publication/HS1285/pdf",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-26"
+      },
+      {
+        "id": "ncsu-la",
+        "name": "NC State Extension Gardener Plant Toolbox, Luffa aegyptiaca",
+        "url": "https://plants.ces.ncsu.edu/plants/luffa-aegyptiaca/",
+        "publisher": "NC State Extension",
+        "tier": "other-extension",
+        "region": {
+          "state": "NC"
+        },
+        "accessed": "2026-12-26"
+      }
+    ],
+    "claims": [
+      {
+        "source": "ncsu-la",
+        "object": "zones.min",
+        "value": "8a",
+        "evidence": "Listed zones 8a to 11b"
+      },
+      {
+        "source": "ncsu-la",
+        "object": "zones.max",
+        "value": "11b",
+        "evidence": "Listed zones 8a to 11b"
+      },
+      {
+        "source": "ifas-hs1285",
+        "object": "spacing",
+        "value": 36,
+        "evidence": "Plants usually 3 feet apart in rows 6 feet apart"
+      },
+      {
+        "source": "ifas-hs1285",
+        "object": "soilPh.min",
+        "value": 6,
+        "evidence": "Target soil pH of 6.0 to 6.5"
+      },
+      {
+        "source": "ifas-hs1285",
+        "object": "soilPh.max",
+        "value": 6.5,
+        "evidence": "Target soil pH of 6.0 to 6.5"
+      }
+    ]
+  }
+}
