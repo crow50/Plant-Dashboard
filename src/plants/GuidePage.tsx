@@ -21,6 +21,7 @@ import {
   seasonText,
   STAGE_LABELS,
   stampText,
+  tagLine,
   words,
   type Section,
 } from './guides';
@@ -85,7 +86,7 @@ function BuiltInGuidePage({ guide }: { guide: BuiltInGuide }) {
       <BackLink to={`/guides${list}`}>Plant Guides</BackLink>
       <header className="space-y-2">
         <h1 className="text-2xl font-semibold text-white">{guide.name}</h1>
-        <p className="text-sm text-garden-300">{guide.uses.map(words).join(' · ')}</p>
+        <p className="text-sm text-garden-300">{tagLine(guide)}</p>
         <Link to={`/plants/new?guide=${guide.id}`} className="btn-secondary">
           Add a Plant
         </Link>
@@ -133,7 +134,6 @@ function KeyFacts({ guide }: { guide: BuiltInGuide }) {
     { term: 'Spacing', value: facts.Spacing, slot: 'spacing' },
     { term: 'Soil pH', value: guide.soilPh && `${guide.soilPh.min} to ${guide.soilPh.max}`, slot: 'soilPh' },
     { term: 'Lifecycle', value: words(guide.lifecycle), slot: 'lifecycle' },
-    { term: 'Layer', value: guide.layer && words(guide.layer) },
     { term: 'Lowest temperature', value: guide.minTempF !== undefined ? `${guide.minTempF}°F` : undefined, slot: 'minTempF' },
     { term: 'Days to maturity', value: guide.daysToMaturity && `${guide.daysToMaturity.min} to ${guide.daysToMaturity.max}`, slot: 'maturity' },
     { term: 'Chill hours', value: guide.chillHours !== undefined ? String(guide.chillHours) : undefined, slot: 'chillHours' },

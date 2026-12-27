@@ -7,7 +7,7 @@ import { STAGES } from '../guides/constants';
 import Toxicity from '../guides/Toxicity';
 import Failure from '../supplies/Failure';
 import { useSave } from '../supplies/useSave';
-import { everyText, KIND_LABELS, seasonText, STAGE_LABELS, words, zoneFit, type GuideView } from './guides';
+import { everyText, KIND_LABELS, seasonText, STAGE_LABELS, tagLine, zoneFit, type GuideView } from './guides';
 import { useGrowing } from './GrowingFields';
 import FitCheck from './FitCheck';
 import { useGuides } from './useGuides';
@@ -94,7 +94,7 @@ export default function AddPlantPage() {
                   )}
                 </span>
                 <span className="text-sm text-garden-300">
-                  {[words(g.layer), ...g.uses.map(words)].join(' · ')}
+                  {tagLine(g)}
                 </span>
               </button>
             </li>

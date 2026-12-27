@@ -28,7 +28,7 @@ test('browse the guides, read one, and come back to the same place', async ({ pa
 
   // A guide's own address works from a cold start, a fungus included.
   await page.goto('/guides/wine-cap');
-  await expect(page.getByRole('region', { name: 'Facts' })).toContainText('Fungus');
+  await expect(page.getByText(/^Fungus · /)).toBeVisible(); // the layer leads the tags under the name
 });
 
 // EJ, 2026-12-27: the list chips read as if companions were missing, and a guide was a wall of text. One line on the list,

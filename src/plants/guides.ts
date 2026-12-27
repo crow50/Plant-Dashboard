@@ -82,6 +82,9 @@ export const KIND_LABELS: Record<TaskKind, string> = {
 
 export const words = (value: string) => value.replace(/-/g, ' ').replace(/^./, c => c.toUpperCase());
 
+/** The tags under a plant's name, layer first: "Vine · Tea · Nitrogen fixer". One line for the list, Add a Plant and the guide page. */
+export const tagLine = (guide: Pick<GuideView, 'layer' | 'uses'>) => [words(guide.layer), ...guide.uses.map(words)].join(' · ');
+
 /**
  * An interval in the largest unit it comes to evenly (issue #189): "every 3 days", "every 2 weeks",
  * "every month", "every 4 months", "once a year", "every 2 years". Anything else stays in days.
