@@ -13,8 +13,8 @@ advisory: >-
   Distinct from southern highbush blueberry (already in repo); requires more chill hours.
 
 sun: full-sun
-soilPh: { min: 4.5, max: 5.5 }
-spacing: 72 # inches
+soilPh: { min: 4.0, max: 5.5 }
+spacing: 120 # inches
 zones: { min: 7a, max: 9b }
 
 plantingWindows:
@@ -41,6 +41,10 @@ sources:
     url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/blueberries/
     accessed: 2026-12-26
     note: Florida blueberry types and acidic soil needs
+  - name: "NC State Extension Gardener Plant Toolbox, Vaccinium virgatum"
+    url: https://plants.ces.ncsu.edu/plants/vaccinium-virgatum/
+    accessed: 2026-12-26
+    note: "zones 3a to 8b; planting space 6 to 12 ft; no poison tags"
   - name: "UF/IFAS Gardening Solutions, Blueberries"
     url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/blueberries/
     accessed: 2026-12-26
@@ -70,5 +74,5 @@ reviews:
   core: null
   feeding: null
   companions: null
-revision: 2
+revision: 3
 revisedOn: 2026-12-26

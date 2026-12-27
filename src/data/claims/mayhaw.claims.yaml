@@ -1,0 +1,25 @@
+# Claims behind the mayhaw guide (issue #106), recorded 2026-12-26 from the fact-check batch 5.
+# Only values a source was read for are recorded. `quote` stays empty.
+guide: mayhaw
+region: { state: FL, zone: 9b }
+
+sources:
+  - id: ncsu-ca
+    name: "NC State Extension Gardener Plant Toolbox, Crataegus aestivalis"
+    url: https://plants.ces.ncsu.edu/plants/crataegus-aestivalis/
+    publisher: NC State Extension
+    tier: other-extension
+    region: { state: NC }
+    accessed: 2026-12-26
+
+objects:
+  - { id: zones.min, kind: category, path: zones.min }
+  - { id: zones.max, kind: category, path: zones.max }
+  - { id: toxicity.people.status, kind: category, path: toxicity.people.status }
+  - { id: toxicity.pets.status, kind: category, path: toxicity.pets.status }
+
+claims:
+  - { source: ncsu-ca, object: zones.min, value: 6a, evidence: "Listed zones 6a to 11b" }
+  - { source: ncsu-ca, object: zones.max, value: 11b, evidence: "Listed zones 6a to 11b" }
+  - { source: ncsu-ca, object: toxicity.people.status, value: none-found, evidence: "No poison tag" }
+  - { source: ncsu-ca, object: toxicity.pets.status, value: none-found, evidence: "No pet tag" }

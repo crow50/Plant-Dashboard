@@ -1,0 +1,39 @@
+# Claims behind the natal-plum guide (issue #106), recorded 2026-12-26 from the fact-check batch 5.
+# Only values a source was read for are recorded. `quote` stays empty.
+guide: natal-plum
+region: { state: FL, zone: 9b }
+
+sources:
+  - id: ifas-fp108
+    name: "UF/IFAS, Carissa macrocarpa: Natal Plum (FP108)"
+    url: https://edis.ifas.ufl.edu/publication/FP108/pdf
+    publisher: UF/IFAS Extension
+    tier: region-extension
+    region: { state: FL }
+    accessed: 2026-12-26
+  - id: aspca-np
+    name: "ASPCA Animal Poison Control, Natal Plum"
+    url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/natal-plum
+    publisher: ASPCA
+    tier: garden-or-database
+    region: { state: US }
+    accessed: 2026-12-26
+  - id: ncsu-cm
+    name: "NC State Extension Gardener Plant Toolbox, Carissa macrocarpa"
+    url: https://plants.ces.ncsu.edu/plants/carissa-macrocarpa/
+    publisher: NC State Extension
+    tier: other-extension
+    region: { state: NC }
+    accessed: 2026-12-26
+
+objects:
+  - { id: zones.min, kind: category, path: zones.min }
+  - { id: zones.max, kind: category, path: zones.max }
+  - { id: toxicity.people.status, kind: category, path: toxicity.people.status }
+  - { id: toxicity.pets.status, kind: category, path: toxicity.pets.status }
+
+claims:
+  - { source: ifas-fp108, object: zones.min, value: 9b, evidence: "USDA hardiness zones 9B through 11B" }
+  - { source: ifas-fp108, object: zones.max, value: 11b, evidence: "USDA hardiness zones 9B through 11B" }
+  - { source: aspca-np, object: toxicity.pets.status, value: none-found, evidence: "Non-toxic to dogs, cats and horses" }
+  - { source: ncsu-cm, object: toxicity.people.status, value: reported, evidence: "Poisonous to humans, severity low: the sap contains latex; the ripe fruit is edible" }

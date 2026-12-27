@@ -1,0 +1,35 @@
+# Claims behind the rabbiteye-blueberry guide (issue #106), recorded 2026-12-26 from the fact-check batch 5.
+# Only values a source was read for are recorded. `quote` stays empty.
+guide: rabbiteye-blueberry
+region: { state: FL, zone: 9b }
+
+sources:
+  - id: ifas-gs
+    name: "UF/IFAS Gardening Solutions, Blueberry"
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/blueberries/
+    publisher: UF/IFAS Extension
+    tier: region-extension
+    region: { state: FL }
+    accessed: 2026-12-26
+  - id: ncsu-vv
+    name: "NC State Extension Gardener Plant Toolbox, Vaccinium virgatum"
+    url: https://plants.ces.ncsu.edu/plants/vaccinium-virgatum/
+    publisher: NC State Extension
+    tier: other-extension
+    region: { state: NC }
+    accessed: 2026-12-26
+
+objects:
+  - { id: zones.min, kind: category, path: zones.min }
+  - { id: zones.max, kind: category, path: zones.max }
+  - { id: spacing, kind: number, unit: inches, path: spacing }
+  - { id: soilPh.min, kind: number, unit: pH, path: soilPh.min }
+  - { id: soilPh.max, kind: number, unit: pH, path: soilPh.max }
+
+claims:
+  - { source: ncsu-vv, object: zones.min, value: 3a, evidence: "Listed zones 3a to 8b" }
+  - { source: ncsu-vv, object: zones.max, value: 8b, evidence: "Listed zones 3a to 8b" }
+  - { source: ifas-gs, object: spacing, value: 120, evidence: "Each rabbiteye bush needs a circle of space 10 feet across" }
+  - { source: ncsu-vv, object: spacing, value: 108, evidence: "Planting space 6 to 12 ft; midpoint recorded" }
+  - { source: ifas-gs, object: soilPh.min, value: 4.0, evidence: "Soil pH between 4 and 5.5" }
+  - { source: ifas-gs, object: soilPh.max, value: 5.5, evidence: "Soil pH between 4 and 5.5" }

@@ -48,6 +48,10 @@ sources:
     url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/citrus/
     accessed: 2026-12-26
     note: Meyer lemon cold-hardiness, Nov–Mar harvest, container suitability, 15 ft spacing
+  - name: "ASPCA Animal Poison Control, Lemon"
+    url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/lemon
+    accessed: 2026-12-26
+    note: "Citrus limon: toxic to dogs, cats and horses"
   - name: "Insects 2025 (PMC12563739), orange jasmine (Murraya paniculata) shoots as a trap for Asian citrus psyllid"
     url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12563739/
     accessed: 2026-12-26
@@ -82,5 +86,5 @@ reviews:
   core: null
   feeding: null
   companions: null
-revision: 2
+revision: 3
 revisedOn: 2026-12-26

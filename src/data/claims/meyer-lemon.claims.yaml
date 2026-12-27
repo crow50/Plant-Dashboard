@@ -1,0 +1,28 @@
+# Claims behind the meyer-lemon guide (issue #106), recorded 2026-12-26 from the fact-check batch 5.
+# Only values a source was read for are recorded. `quote` stays empty.
+guide: meyer-lemon
+region: { state: FL, zone: 9b }
+
+sources:
+  - id: ifas-citrus
+    name: "UF/IFAS Gardening Solutions, Citrus"
+    url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/citrus/
+    publisher: UF/IFAS Extension
+    tier: region-extension
+    region: { state: FL }
+    accessed: 2026-12-26
+  - id: aspca-lemon
+    name: "ASPCA Animal Poison Control, Lemon"
+    url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/lemon
+    publisher: ASPCA
+    tier: garden-or-database
+    region: { state: US }
+    accessed: 2026-12-26
+
+objects:
+  - { id: spacing, kind: number, unit: inches, path: spacing }
+  - { id: toxicity.pets.status, kind: category, path: toxicity.pets.status }
+
+claims:
+  - { source: ifas-citrus, object: spacing, value: 180, evidence: "Spacing should be a minimum of 15 feet between trees" }
+  - { source: aspca-lemon, object: toxicity.pets.status, value: reported, evidence: "Lemon (Citrus limon): toxic to dogs, cats and horses" }

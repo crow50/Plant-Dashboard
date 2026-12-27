@@ -37,6 +37,10 @@ sources:
     url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/
     accessed: 2026-12-26
     note: Florida native edible fruit guidance
+  - name: "NC State Extension Gardener Plant Toolbox, Crataegus aestivalis"
+    url: https://plants.ces.ncsu.edu/plants/crataegus-aestivalis/
+    accessed: 2026-12-26
+    note: "zones 6a to 11b; height 10 to 40 ft; no poison tags"
   - name: "Mississippi State University Extension, Mayhaw Diseases (P2916)"
     url: https://extension.msstate.edu/sites/default/files/publications/P2916_web.pdf
     accessed: 2026-12-26
@@ -60,5 +64,5 @@ reviews:
   core: null
   feeding: null
   companions: null
-revision: 2
+revision: 3
 revisedOn: 2026-12-26
