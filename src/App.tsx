@@ -13,7 +13,9 @@ import { NewCustomGuidePage } from './plants/CustomGuidePages';
 import GuidePage from './plants/GuidePage';
 import GuidesPage from './plants/GuidesPage';
 import PlantPage from './plants/PlantPage';
-import { reloadIntoNewest } from './pwa/update';
+import ReloadButton from './components/ReloadButton';
+import { reloading } from './pwa/update';
+import { reloadingText } from './pwa/reloadingText';
 import GardenTab from './tabs/Garden';
 import SettingsTab from './tabs/Settings';
 import Shed from './tabs/Shed';
@@ -61,12 +63,14 @@ export default function App() {
 }
 
 export function UpdateRequired() {
+  const state = reloading.useValue();
   return (
     <FullScreen title="Update required">
       <p>Your Garden was saved by a newer version of the app.</p>
-      <button type="button" className="btn-primary" onClick={() => void reloadIntoNewest()}>
-        Reload
-      </button>
+      <ReloadButton />
+      <p role="status" className="text-sm text-garden-200">
+        {state === 'idle' ? '' : reloadingText[state]}
+      </p>
     </FullScreen>
   );
 }
