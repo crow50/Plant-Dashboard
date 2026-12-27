@@ -2,7 +2,7 @@
 import { useLayoutEffect } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { BackLink } from '../components/BackLink';
-import { searchGuides, SECTION_LABELS, SECTIONS, signOff, words } from './guides';
+import { reviewedCount, searchGuides, SECTIONS, signOff, words } from './guides';
 
 const FILTERS = [
   ['', 'All'],
@@ -82,16 +82,11 @@ export default function GuidesPage() {
             >
               <span className="block font-medium">{g.name}</span>
               <span className="block text-sm text-garden-300">{[words(g.layer), ...g.uses.map(words)].join(' · ')}</span>
-              <span className="mt-1 flex flex-wrap gap-1">
-                {SECTIONS.map(section => (
-                  <span
-                    key={section}
-                    className={`badge ${g.reviews[section] ? 'bg-garden-550 text-white' : 'border border-garden-600 text-garden-200'}`}
-                  >
-                    {SECTION_LABELS[section]}: {g.reviews[section] ? 'signed off' : 'not yet'}
-                  </span>
-                ))}
-              </span>
+              {reviewedCount(g) > 0 && (
+                <span className="mt-1 block text-sm text-garden-200">
+                  Reviewed {reviewedCount(g)} of {SECTIONS.length} sections
+                </span>
+              )}
             </Link>
           </li>
         ))}

@@ -10,7 +10,7 @@ const noneFound = (who: string) =>
 const list = (items: readonly string[]) => new Intl.ListFormat('en', { type: 'disjunction' }).format(items);
 const capitalised = (text: string) => text[0].toUpperCase() + text.slice(1);
 
-export default function Toxicity({ toxicity }: { toxicity: GuideContent['toxicity'] }) {
+export default function Toxicity({ toxicity, heading = true }: { toxicity: GuideContent['toxicity']; heading?: boolean }) {
   // A Custom Plant Guide may have none.
   const { people, pets } = toxicity ?? {
     people: { status: 'none-found' },
@@ -27,7 +27,7 @@ export default function Toxicity({ toxicity }: { toxicity: GuideContent['toxicit
 
   return (
     <section className="space-y-2 text-sm text-garden-200">
-      <h2 className="text-lg font-semibold text-white">Toxicity</h2>
+      {heading && <h2 className="text-lg font-semibold text-white">Toxicity</h2>}
       {people.status === 'none-found' && pets.status === 'none-found' ? (
         <p>{noneFound('people or pets')}</p>
       ) : (

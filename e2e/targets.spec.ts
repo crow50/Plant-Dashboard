@@ -82,6 +82,10 @@ test('every control is 44 px each way', async ({ page }) => {
   await check('one guide');
   await page.goto('/guides/pecan');
   await check('one guide, not signed off');
+  // A guide with flagged facts: the markers are 44 px each way, and so are the section headings once opened.
+  await page.goto('/guides/lychee');
+  await page.evaluate(() => document.querySelectorAll('details').forEach(d => (d.open = true)));
+  await check('one guide, flags, every section open');
 
   const small = Object.fromEntries(Object.entries(seen).filter(([, found]) => found.length > 0));
   expect(small).toEqual({});
