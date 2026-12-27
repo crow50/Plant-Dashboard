@@ -136,10 +136,8 @@ const LED: Record<Emphasis, string> = {
 export function hintText(s: Suggestion): string {
   const kind = LED[s.emphasis];
   const amount = s.amount ? `${formatAmount(s.amount.amount)} ${s.amount.unit}` : undefined;
-  const what = s.supply
-    ? `${kind}: ${s.supply.name}${amount ? `, ${amount}` : ''}`
-    : s.restock
-      ? `${kind}: ${s.restock.name} fits but needs restock${amount ? ` (${amount})` : ''}`
-      : `Needs ${kind}${amount ? ` (${amount})` : ''}`;
-  return `Suggested ${what}.`;
+  // The label ends in a colon when nothing stocked fits, so it never runs into the sentence ("Suggested Needs a balanced feed").
+  if (s.supply) return `Suggested ${kind}: ${s.supply.name}${amount ? `, ${amount}` : ''}.`;
+  if (s.restock) return `Suggested ${kind}: ${s.restock.name} fits but needs restock${amount ? ` (${amount})` : ''}.`;
+  return `Suggested: ${kind}${amount ? ` (${amount})` : ''}.`;
 }
