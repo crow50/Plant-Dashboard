@@ -29,7 +29,7 @@ export type ParseResult =
 
 export function buildBackup(
   snapshot: Snapshot,
-  { exportedAt, deviceId }: Pick<BackupHeader, 'exportedAt' | 'deviceId'>,
+  { exportedAt, deviceId, compactedThrough = null }: Pick<BackupHeader, 'exportedAt' | 'deviceId'> & { compactedThrough?: string | null },
 ) {
   // Records can be left with no live Garden (issue #135). A file holds exactly one, so they are
   // saved with a stand-in, and restoring the file brings them back.
@@ -45,8 +45,8 @@ export function buildBackup(
     schemaVersion: latestVersion(MIGRATIONS),
     exportedAt,
     deviceId,
-    // Drive sync (#84) will be the first to drop old tombstones and say so here.
-    compactedThrough: null,
+    // Export never drops a tombstone, so it says null. A sync push (`sync/plan`) drops the old ones and says how far back.
+    compactedThrough,
     gardenId: garden.id,
     ...snapshot,
     garden: [garden],
