@@ -10,6 +10,7 @@ import { useGardenStore, useRecords } from '../db/react';
 import type { NewArea, NewGarden } from '../db/planners';
 import { requestPersistence } from '../pwa/storage';
 import StarterAreas, { type AreaChoice } from '../setup/StarterAreas';
+import RestoreFromDrive from '../sync/RestoreFromDrive';
 
 const scrollToTop = () => {
   document.documentElement.scrollTop = 0;
@@ -100,12 +101,12 @@ export default function CreateGarden() {
           </p>
         )}
       </GardenForm>
-      {/* Restore from Drive (#84) goes here too, above the file. */}
       <section className="space-y-3 border-t border-garden-700 pt-5">
         <h2 className="text-lg font-semibold text-white">I already have a Garden</h2>
         <p className="text-sm text-garden-200">
-          Restore it from a backup: a plant-dashboard file made by Export, usually in Downloads.
+          Get it back from your Google Drive if you synced it, or from a backup: a plant-dashboard file made by Export, usually in Downloads.
         </p>
+        <RestoreFromDrive />
         <ImportBackup label="Restore from a backup file" />
       </section>
       <OldDataDownload />

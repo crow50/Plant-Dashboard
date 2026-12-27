@@ -4,7 +4,7 @@ import { buildBackup } from './file';
 import { afterExport, INITIAL } from './reminder';
 import { deviceId, updateBackupState } from './state';
 
-function download(fileName: string, text: string) {
+export function download(fileName: string, text: string) {
   const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
   const link = document.createElement('a');
   link.href = url;

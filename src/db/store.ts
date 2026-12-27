@@ -85,6 +85,7 @@ import {
   type Supply,
 } from './records';
 import type { UnitChange } from '../supplies/stock';
+import { planSync, type RemoteFile, type SyncPlan } from '../sync/plan';
 
 /** Every store but Log Entry, which grows without bound and is queried on demand. */
 export type MemoryStoreName = Exclude<StoreName, 'logEntry'>;
@@ -119,6 +120,8 @@ export interface StoreOptions {
   locks?: Locks;
   /** Called after the owner's own command commits; not after an import, an erase or housekeeping. */
   onUserChange?: (now: string) => void;
+  /** When this device last finished a Drive sync, or null if it never has: a deletion not yet carried to the Drive is kept. */
+  lastSyncAt?: () => string | null;
 }
 
 type UpgradeTransaction = IDBPTransaction<unknown, string[], 'versionchange'>;
@@ -159,6 +162,7 @@ export async function openGardenStore({
   now = () => new Date(),
   locks = globalThis.navigator?.locks,
   onUserChange,
+  lastSyncAt = () => null,
 }: StoreOptions = {}) {
   const listeners = new Set<() => void>();
   const notify = () => listeners.forEach(listener => listener());
@@ -276,9 +280,9 @@ export async function openGardenStore({
     const key = `${name}:purged-on`;
     const today = format(now(), 'yyyy-MM-dd');
     if (localStorage.getItem(key) === today) return;
-    // Drive sync (#84) will supply the last successful sync and share this lock.
+    // A deletion the Drive has not been told of yet is kept (issue #84).
     await execute([...STORE_NAMES], (records, ctx) =>
-      planPurge(records, { now: ctx.now, lastSyncAt: null }),
+      planPurge(records, { now: ctx.now, lastSyncAt: lastSyncAt() }),
       { user: false },
     );
     localStorage.setItem(key, today);
@@ -324,6 +328,24 @@ export async function openGardenStore({
         (records, ctx) => planImport(records as Snapshot, file, mode, ctx),
         { user: false },
       );
+    },
+
+    /**
+     * One Drive sync run's merge (issue #84): planned and written in one transaction, so an edit made while the Drive was
+     * being read is not written over. Not a change the owner made, so it does not count against the backup. The upload,
+     * if one is needed, is in the returned plan.
+     */
+    async syncWith(file: RemoteFile | null, { deviceId, lastSyncedAt }: { deviceId: string; lastSyncedAt: string | null }) {
+      let plan!: SyncPlan;
+      await execute(
+        [...STORE_NAMES],
+        (records, ctx) => {
+          plan = planSync(records as Snapshot, file, { now: ctx.now, deviceId, lastSyncedAt });
+          return plan.kind === 'merged' || plan.kind === 'restore' ? plan.changes : [];
+        },
+        { user: false },
+      );
+      return plan;
     },
 
     /** Removes everything from this device. */

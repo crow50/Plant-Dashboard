@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AreaPage, EditAreaPage, NewAreaPage } from './areas/AreaPages';
 import { EditSoilTestPage, NewSoilTestPage } from './areas/SoilTests';
 import ImportNotice from './backup/ImportNotice';
@@ -16,6 +16,7 @@ import PlantPage from './plants/PlantPage';
 import ReloadButton from './components/ReloadButton';
 import { reloading } from './pwa/update';
 import { reloadingText } from './pwa/reloadingText';
+import SyncCallback from './sync/SyncCallback';
 import GardenTab from './tabs/Garden';
 import SettingsTab from './tabs/Settings';
 import Shed from './tabs/Shed';
@@ -25,8 +26,12 @@ export default function App() {
   const status = useStoreStatus();
   const [garden] = useRecords('garden');
 
+  const { pathname } = useLocation();
+
   if (status === 'update-required') return <UpdateRequired />;
   if (status === 'unavailable') return <StorageUnavailable />;
+  // Where Google sends the person back to. Outside the Garden's routes: a fresh install has no Garden yet (issue #84).
+  if (pathname === '/sync/callback') return <SyncCallback />;
 
   return (
     <>

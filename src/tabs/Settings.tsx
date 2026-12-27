@@ -3,6 +3,7 @@ import BackupSection from '../backup/BackupSection';
 import OldDataDownload from '../components/OldDataDownload';
 import { install, installPrompt } from '../pwa/install';
 import { checkPersistence, storageProtected } from '../pwa/storage';
+import SyncSection from '../sync/SyncSection';
 import ErrorReportingSection from '../telemetry/ErrorReportingSection';
 
 export default function SettingsTab() {
@@ -35,6 +36,8 @@ export default function SettingsTab() {
           Drive sign-in test (temporary)
         </a>
       </div>
+
+      <SyncSection />
 
       <BackupSection />
 
