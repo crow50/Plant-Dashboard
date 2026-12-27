@@ -119,7 +119,8 @@ function PlantDetail({ plant }: { plant: Plant }) {
               .sort((a, b) => a.dueDate.localeCompare(b.dueDate))
               .map(t => (
                 <li key={t.id} className="card-sm flex items-center justify-between gap-3 p-3">
-                  <span>
+                  {/* The words take the room that is left and wrap; the button keeps its width (a long Feed hint once squeezed "Done" to one letter a line). */}
+                  <span className="min-w-0 flex-1">
                     <span className="block">{KIND_LABELS[t.kind]}</span>
                     {t.kind === 'feed' && <FeedHint suggestion={suggestion} />}
                     <span className="text-garden-300">
@@ -128,7 +129,7 @@ function PlantDetail({ plant }: { plant: Plant }) {
                   </span>
                   <button
                     type="button"
-                    className="btn-secondary"
+                    className="btn-secondary shrink-0"
                     disabled={saving}
                     aria-label={`Mark ${KIND_LABELS[t.kind].toLowerCase()} done today`}
                     onClick={() => (t.kind === 'feed' ? setLogging('feed') : complete(t.kind))}
