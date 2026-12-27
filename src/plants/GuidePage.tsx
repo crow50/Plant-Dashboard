@@ -25,8 +25,6 @@ import {
   type Section,
 } from './guides';
 
-const FILES = 'https://github.com/crow50/Plant-Dashboard/blob/main/src/data/guides';
-
 /** A built-in guide by its slug; anything else is one of the owner's own. */
 export default function GuidePage() {
   const { guideId = '' } = useParams();
@@ -117,9 +115,6 @@ function BuiltInGuidePage({ guide }: { guide: BuiltInGuide }) {
           <p className="text-sm text-garden-300">
             Revision {guide.revision}, {guide.revisedOn}.
           </p>
-          <a href={`${FILES}/${guide.id}.yaml`} className="inline-flex min-h-11 items-center text-sm text-garden-200 underline" target="_blank" rel="noopener noreferrer">
-            Guide file: {guide.id}.yaml
-          </a>
         </Fold>
       </section>
     </div>
@@ -271,7 +266,7 @@ function Schedule({ guideId, tasks }: { guideId: string; tasks: [TaskKind, Recur
   );
 }
 
-// ADR 0002: a feeding amount is not shown until a person has reviewed the feeding section. The guide file has it.
+// ADR 0002: a feeding amount is not shown until a person has reviewed the feeding section.
 function Feeding({ guide }: { guide: BuiltInGuide }) {
   const reviewed = guide.reviews.feeding !== null;
   const plan = STAGES.flatMap(stage => (guide.feedingPlan?.[stage] ? [[stage, guide.feedingPlan[stage]] as const] : []));
@@ -288,7 +283,7 @@ function Feeding({ guide }: { guide: BuiltInGuide }) {
             <Schedule guideId={guide.id} tasks={[['feed', feed]]} />
           </div>
         )}
-        {held && <p className="text-sm text-amber-200">The amounts are not shown until this section is reviewed. They are in the guide file.</p>}
+        {held && <p className="text-sm text-amber-200">The amounts are not shown until this section is reviewed.</p>}
         {reviewed && guide.maxRate && (
           <p className="text-sm text-garden-100">
             Most at once, per plant: {guide.maxRate.amount} {guide.maxRate.unit}.

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { orderAreas } from '../areas/areas';
+import SearchInput from '../components/SearchInput';
 import { useGardenStore, useRecords } from '../db/react';
 import { STAGES } from '../guides/constants';
 import Toxicity from '../guides/Toxicity';
@@ -67,14 +68,7 @@ export default function AddPlantPage() {
           <label htmlFor="guide-search" className="label">
             Search Plant Guides
           </label>
-          <input
-            id="guide-search"
-            type="search"
-            className="input"
-            value={query}
-            onChange={e => setQuery(e.target.value)}
-            placeholder="Blueberry, herb, tree…"
-          />
+          <SearchInput id="guide-search" value={query} onChange={setQuery} placeholder="Blueberry, herb, tree…" />
         </div>
         <ul className="space-y-2" aria-label="Plant Guides">
           {found.map(g => (

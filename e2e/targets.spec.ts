@@ -78,6 +78,8 @@ test('every control is 44 px each way', async ({ page }) => {
   await check('new plant guide');
   await page.goto('/guides');
   await check('guides');
+  await page.getByLabel('Search by name, use or layer').fill('basil');
+  await check('guides, searched, with the clear button');
   await page.goto('/guides/sweet-basil');
   await check('one guide');
   await page.goto('/guides/pecan');

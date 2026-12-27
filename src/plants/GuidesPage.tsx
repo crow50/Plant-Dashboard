@@ -2,6 +2,7 @@
 import { useLayoutEffect } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { BackLink } from '../components/BackLink';
+import SearchInput from '../components/SearchInput';
 import { reviewedCount, searchGuides, SECTIONS, signOff, words } from './guides';
 
 const FILTERS = [
@@ -48,14 +49,7 @@ export default function GuidesPage() {
         <label htmlFor="guides-search" className="label">
           Search by name, use or layer
         </label>
-        <input
-          id="guides-search"
-          type="search"
-          className="input"
-          value={query}
-          onChange={e => set('q', e.target.value)}
-          placeholder="Blueberry, herb, fungus…"
-        />
+        <SearchInput id="guides-search" value={query} onChange={value => set('q', value)} placeholder="Blueberry, herb, fungus…" />
       </div>
       <div className="flex flex-wrap gap-2" role="group" aria-label="Sign-off">
         {FILTERS.map(([key, label]) => (

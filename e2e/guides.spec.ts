@@ -47,6 +47,41 @@ test.describe('on a phone', () => {
     await expect(page.getByText(/: not yet/)).toHaveCount(0);
   });
 
+  test('the search box has its own clear button: big, in the theme, and Chrome\'s small blue x is hidden', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Skip for now' }).click();
+    await expect(page.getByRole('link', { name: 'Garden', exact: true })).toBeVisible();
+    await page.goto('/guides');
+    const box = page.getByLabel('Search by name, use or layer');
+    await expect(page.getByRole('button', { name: 'Clear search' })).toHaveCount(0);
+    await box.fill('basil');
+    const clear = page.getByRole('button', { name: 'Clear search' });
+    const size = (await clear.boundingBox())!;
+    expect(size.width).toBeGreaterThanOrEqual(44);
+    expect(size.height).toBeGreaterThanOrEqual(44);
+    const field = (await box.boundingBox())!;
+    expect(size.x + size.width, 'inside the box, at its right edge').toBeLessThanOrEqual(field.x + field.width + 1);
+    expect(size.x).toBeGreaterThan(field.x + field.width / 2);
+    // Chrome's own x is not drawn. (getComputedStyle cannot see that pseudo-element, so the rule itself is read.)
+    const hidden = await page.evaluate(() => {
+      const hides = (rules: CSSRuleList): boolean =>
+        [...rules].some(rule =>
+          rule instanceof CSSStyleRule
+            ? rule.selectorText.includes('::-webkit-search-cancel-button') && rule.style.display === 'none'
+            : 'cssRules' in rule && hides((rule as CSSGroupingRule).cssRules),
+        );
+      return [...document.styleSheets].some(sheet => hides(sheet.cssRules));
+    });
+    expect(hidden, 'the native cancel button is hidden by the stylesheet').toBe(true);
+    const count = await page.getByRole('list', { name: 'Plant Guides' }).getByRole('link').count();
+    expect(count).toBeLessThan(129);
+    await clear.click();
+    await expect(box).toHaveValue('');
+    await expect(box).toBeFocused();
+    await expect(page.getByRole('button', { name: 'Clear search' })).toHaveCount(0);
+    await expect.poll(() => page.getByRole('list', { name: 'Plant Guides' }).getByRole('link').count()).toBeGreaterThan(count);
+  });
+
   test('a guide opens on its description and a grid of facts, with its sections folded', async ({ page }) => {
     await page.goto('/');
     await page.getByRole('button', { name: 'Skip for now' }).click();

@@ -114,6 +114,15 @@ describe('the Guides screen', () => {
     }
   });
 
+  it('does not send a reader to the raw guide file, and does not point a reviewer at one either', () => {
+    for (const id of ['lychee', 'african-blue-basil']) {
+      at(`/guides/${id}`);
+      expect(document.querySelector('a[href*=".yaml"]'), id).toBeNull();
+      expect(document.body.textContent).not.toMatch(/\.yaml|guide file/i);
+      cleanup();
+    }
+  });
+
   it('leaves a fact out of the grid when the guide has none, rather than saying Not set', () => {
     at('/guides/african-blue-basil');
     const grid = document.querySelector('dl')!;
