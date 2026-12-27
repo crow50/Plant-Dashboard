@@ -67,12 +67,20 @@ writeFileSync(
     vars: { APP_ORIGIN: ORIGIN, GOOGLE_CLIENT_ID: 'test-client-id', GOOGLE_CLIENT_SECRET: 'test-client-secret', GOOGLE_TEST_ORIGIN: `http://localhost:${GOOGLE_PORT}` },
   }),
 );
-const wrangler = spawn('npx', ['--yes', 'wrangler@4', 'dev', '--config', config, '--local', '--port', String(WORKER_PORT), '--persist-to', join(dir, 'state')], { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'] });
+const wrangler = spawn('npx', ['--yes', 'wrangler@4', 'dev', '--config', config, '--local', '--port', String(WORKER_PORT), '--persist-to', join(dir, 'state')], { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
 let log = '';
 wrangler.stdout.on('data', chunk => (log += chunk));
 wrangler.stderr.on('data', chunk => (log += chunk));
+// `npx` starts wrangler, which starts workerd: all of them are stopped, by the group they were started in.
+let stopped = false;
 const stop = () => {
-  wrangler.kill('SIGTERM');
+  if (stopped) return;
+  stopped = true;
+  try {
+    process.kill(-wrangler.pid, 'SIGTERM');
+  } catch {
+    // already gone
+  }
   googleServer.close();
 };
 process.on('exit', stop);

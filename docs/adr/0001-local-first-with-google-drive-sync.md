@@ -17,3 +17,17 @@ The decision stands. The Drive sync design (wayfinder map #36) sharpened its con
 - **Merge is record-level last-writer-wins on `updatedAt`**, with tombstones, unioned by `id`.
 - **A fixed HTTPS origin and an OAuth client are prerequisites.** `https://plants.ernestbaker.me` is the permanent origin (changed 2026-12-22 from the `*.pages.dev` name), and it goes in the client's authorized JavaScript origins.
 - **The export/import file stays as the safety net** and shares one format with the sync file.
+
+## Amended 2026-12-27 (#83, #84): a Worker keeps the refresh token
+
+The "trigger to revisit" above has happened. The phone test (#83) showed that Google's browser-only token flow cannot renew silently in
+the installed app (`prompt: 'none'` returned `popup_closed`), so it would need a tap about every hour. The owner decided: no hourly taps.
+
+- **A small backend now exists, for sign-in only.** The site's own Worker uses Cloudflare's workers-oauth-provider and a KV namespace to
+  hold each user's Google refresh token (authorization code flow). Details and setup: [docs/drive-sync.md](../drive-sync.md).
+- **Gardens still live in each user's own Drive app-data folder.** The Worker never stores garden data, a name, an email address or a
+  Google user id. The refresh token is stored encrypted, with a key only the user's own app tokens can unwrap.
+- **Sync is still foreground-only.** A Worker that holds a refresh token could sync in the background, but nothing here does, and the app
+  does not claim to. That is a separate decision.
+- **Secrets:** the Google client secret (a Worker secret). The library needs no separate encryption key.
+- **Still true:** merge is record-level last-writer-wins on `updatedAt`, with tombstones; the export file and the sync file share one format.
