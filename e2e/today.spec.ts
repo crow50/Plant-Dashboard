@@ -45,6 +45,35 @@ test('Areas come nearest first, a tap completes a Plant, and Undo brings it back
   await expect(page.getByText('All done for today')).toBeVisible();
 });
 
+test('the Area arrows are outline icons, centred in 44 px buttons, not typed characters', async ({ page }) => {
+  for (const name of ['Previous Area', 'Next Area']) {
+    const button = page.getByRole('button', { name, exact: true });
+    const look = await button.evaluate(element => {
+      const box = element.getBoundingClientRect();
+      const icon = element.querySelector('svg');
+      const at = icon?.getBoundingClientRect();
+      return {
+        text: (element.textContent ?? '').trim(),
+        icon: icon !== null,
+        width: box.width,
+        height: box.height,
+        iconSize: at?.width,
+        offX: at ? at.x + at.width / 2 - (box.x + box.width / 2) : NaN,
+        offY: at ? at.y + at.height / 2 - (box.y + box.height / 2) : NaN,
+        hidden: icon?.getAttribute('aria-hidden'),
+      };
+    });
+    expect(look.icon, `${name}: an icon`).toBe(true);
+    expect(look.text, `${name}: no arrow character`).toBe('');
+    expect(look.iconSize, `${name}: the bottom bar's icon size`).toBe(20);
+    expect(look.width).toBeGreaterThanOrEqual(44);
+    expect(look.height).toBeGreaterThanOrEqual(44);
+    expect(Math.abs(look.offX), `${name}: centred across`).toBeLessThanOrEqual(1);
+    expect(Math.abs(look.offY), `${name}: centred down`).toBeLessThanOrEqual(1);
+    expect(look.hidden, `${name}: the label names it, the icon is hidden`).toBe('true');
+  }
+});
+
 test('skip and snooze clear a group, and both can be undone', async ({ page }) => {
   await page.getByRole('button', { name: 'Skip it' }).click();
   await expect(page.getByText('1 of 2 handled')).toBeVisible();

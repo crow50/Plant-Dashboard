@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { effectiveZone } from '../areas/areas';
 import UndoToast, { type Toast } from '../components/UndoToast';
@@ -199,8 +200,9 @@ function Walk({ today }: { today: string }) {
       {area && (
         <section className="space-y-3">
           <div className="flex items-center justify-between gap-2">
-            <button type="button" className="btn-secondary" disabled={at === 0} onClick={() => go(at - 1)} aria-label="Previous Area">
-              ←
+            {/* Outline icons at the bottom bar's size and weight, centred; the label is the accessible name. */}
+            <button type="button" className="btn-secondary flex min-w-11 items-center justify-center" disabled={at === 0} onClick={() => go(at - 1)} aria-label="Previous Area">
+              <ChevronLeft size={20} aria-hidden />
             </button>
             <div className="text-center">
               <h2 className="text-xl font-semibold text-white">{area.name}</h2>
@@ -209,8 +211,8 @@ function Walk({ today }: { today: string }) {
                 Area {at + 1} of {order.length}
               </p>
             </div>
-            <button type="button" className="btn-secondary" disabled={at === last} onClick={() => go(at + 1)} aria-label="Next Area">
-              →
+            <button type="button" className="btn-secondary flex min-w-11 items-center justify-center" disabled={at === last} onClick={() => go(at + 1)} aria-label="Next Area">
+              <ChevronRight size={20} aria-hidden />
             </button>
           </div>
 
