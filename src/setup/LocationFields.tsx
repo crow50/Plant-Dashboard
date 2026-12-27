@@ -8,6 +8,7 @@ import {
   phonePosition,
   readCoordinates,
   writeCoordinates,
+  zoneNear,
   type EastWest,
   type NorthSouth,
 } from './location';
@@ -24,6 +25,8 @@ const PROBLEMS = {
   'not-found': "Couldn't find that ZIP code. Choose your zone below.",
   unreachable: "Couldn't reach the zone service. Choose your zone below.",
   'no-position': "Couldn't get this phone's location.",
+  'no-zone-unreachable': "Couldn't reach the zone service to find your zone. Choose your state below and the zone is guessed from it.",
+  'no-zone-near': 'No zone is on record near that location (this works in the US). Choose your state below and the zone is guessed from it.',
 };
 
 export default function LocationFields({ value, onChange }: Props) {
@@ -40,6 +43,8 @@ export default function LocationFields({ value, onChange }: Props) {
   const [northSouth, setNorthSouth] = useState<NorthSouth>('N');
   const [eastWest, setEastWest] = useState<EastWest>('W');
   const [coordinateProblem, setCoordinateProblem] = useState<string | null>(null);
+  // Set when the zone was worked out from a position: the ZIP whose centre was nearest, shown so the owner can judge it.
+  const [nearZip, setNearZip] = useState<string | null>(null);
   const typing = offerCoordinates && !zip;
   // Counts what the owner has done, so that a slow answer to an earlier question is dropped.
   const latest = useRef(0);
@@ -59,6 +64,7 @@ export default function LocationFields({ value, onChange }: Props) {
     }
     setAskState(false);
     setOfferCoordinates(false);
+    setNearZip(null);
     onChange({
       hardinessZone: result.zone,
       zipCode: zip,
@@ -76,7 +82,7 @@ export default function LocationFields({ value, onChange }: Props) {
       const position = await phonePosition();
       if (request !== latest.current) return;
       setOfferCoordinates(false);
-      setPosition(position, 'device');
+      await placeAt(position, 'device', request);
     } catch (error) {
       console.error(error);
       if (request === latest.current) {
@@ -87,30 +93,44 @@ export default function LocationFields({ value, onChange }: Props) {
     if (request === latest.current) setBusy(false);
   }
 
-  /** A position gives no zone: the state is asked for, and the guess confirmed. */
-  function setPosition(position: { lat: number; lon: number }, locationSource: 'device' | 'manual') {
+  /**
+   * A position gives the zone of the nearest ZIP, worked out on this phone (issue #275), and the owner confirms or changes
+   * it. Only when that fails is the state asked for, and the zone guessed from it.
+   */
+  async function placeAt(position: { lat: number; lon: number }, locationSource: 'device' | 'manual', request: number) {
     setZip('');
     setState('');
+    setNearZip(null);
+    const near = await zoneNear(position.lat, position.lon);
+    if (request !== latest.current) return;
+    if (near.ok) {
+      setAskState(false);
+      setNearZip(near.zip);
+      return onChange({ hardinessZone: near.zone, ...position, locationSource });
+    }
     setAskState(true);
+    setProblem(near.reason === 'none-near' ? 'no-zone-near' : 'no-zone-unreachable');
     onChange({ hardinessZone: '', ...position, locationSource });
   }
 
-  function applyCoordinates() {
+  async function applyCoordinates() {
     const read = readCoordinates(latitude, northSouth, longitude, eastWest);
     if (!read.ok) return setCoordinateProblem(read.message);
-    latest.current++;
+    const request = ++latest.current;
     setCoordinateProblem(null);
     setProblem(null);
-    // The same place again: the state and zone chosen for it stand.
+    // The same place again: the zone chosen for it stands.
     if (value.locationSource === 'manual' && value.lat === read.lat && value.lon === read.lon) return;
-    setPosition({ lat: read.lat, lon: read.lon }, 'manual');
+    setBusy(true);
+    await placeAt({ lat: read.lat, lon: read.lon }, 'manual', request);
+    if (request === latest.current) setBusy(false);
   }
 
   // Enter uses the coordinates rather than submitting the form.
   const onCoordinateKey = (event: React.KeyboardEvent) => {
     if (event.key !== 'Enter') return;
     event.preventDefault();
-    applyCoordinates();
+    void applyCoordinates();
   };
 
   function chooseState(name: string) {
@@ -122,6 +142,7 @@ export default function LocationFields({ value, onChange }: Props) {
     latest.current++;
     setBusy(false);
     setState('');
+    setNearZip(null);
     setOfferCoordinates(false);
     setProblem(null);
     const hasPosition = value.lat !== undefined;
@@ -173,6 +194,7 @@ export default function LocationFields({ value, onChange }: Props) {
       >
         Use my phone's location
       </button>
+      <p className="-mt-2 text-xs text-garden-300">Your location stays on this phone. The zone comes from a table at phzmapi.org.</p>
 
       {problem && (
         <p role="alert" className="text-sm text-amber-200">
@@ -219,7 +241,7 @@ export default function LocationFields({ value, onChange }: Props) {
               {coordinateProblem}
             </p>
           )}
-          <button type="button" className="btn-secondary w-full" onClick={applyCoordinates}>
+          <button type="button" className="btn-secondary w-full" onClick={() => void applyCoordinates()}>
             Use these coordinates
           </button>
         </fieldset>
@@ -267,7 +289,10 @@ export default function LocationFields({ value, onChange }: Props) {
         {value.locationSource === 'device' &&
           value.lat !== undefined &&
           !value.hardinessZone &&
-          "Got this phone's location. Choose your state and the zone is guessed from it. "}
+          "Got this phone's location. "}
+        {nearZip &&
+          value.hardinessZone &&
+          `Zone ${value.hardinessZone}, worked out from ${value.locationSource === 'device' ? "this phone's location" : 'those coordinates'}. The nearest ZIP code is ${nearZip}. Change it if you know yours. `}
         {state && value.hardinessZone && `A rough guess for ${state}. Change it if you know yours.`}
         {value.hardinessZone &&
           value.lat === undefined &&
