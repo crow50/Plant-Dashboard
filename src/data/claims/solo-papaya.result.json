@@ -1,0 +1,118 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "ifas-mg054",
+      "tier": 1,
+      "regionFit": 1,
+      "prior": 1,
+      "reliability": 1,
+      "weight": 1,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "spacing",
+      "kind": "number",
+      "unit": "inches",
+      "guideValue": 96,
+      "merged": [],
+      "pick": 102,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ifas-mg054",
+          "value": 102,
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source",
+        "differs-from-guide"
+      ]
+    },
+    {
+      "id": "soilPh.min",
+      "kind": "number",
+      "unit": "pH",
+      "guideValue": 6,
+      "merged": [],
+      "pick": 4.5,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ifas-mg054",
+          "value": 4.5,
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source",
+        "differs-from-guide"
+      ]
+    },
+    {
+      "id": "soilPh.max",
+      "kind": "number",
+      "unit": "pH",
+      "guideValue": 6.5,
+      "merged": [],
+      "pick": 8,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ifas-mg054",
+          "value": 8,
+          "weight": 1,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source",
+        "differs-from-guide"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "ifas-mg054",
+        "name": "UF/IFAS, Papaya Growing in the Florida Home Landscape (MG054)",
+        "url": "https://edis.ifas.ufl.edu/publication/MG054/pdf",
+        "publisher": "UF/IFAS Extension",
+        "tier": "region-extension",
+        "region": {
+          "state": "FL"
+        },
+        "accessed": "2026-12-26"
+      }
+    ],
+    "claims": [
+      {
+        "source": "ifas-mg054",
+        "object": "spacing",
+        "value": 102,
+        "evidence": "Plant at least 7 to 10 ft from other plants, buildings and power lines; midpoint recorded"
+      },
+      {
+        "source": "ifas-mg054",
+        "object": "soilPh.min",
+        "value": 4.5,
+        "evidence": "Plants do well in sands, loams and rocky soils at pH 4.5 to 8.0"
+      },
+      {
+        "source": "ifas-mg054",
+        "object": "soilPh.max",
+        "value": 8,
+        "evidence": "pH 4.5 to 8.0"
+      }
+    ]
+  }
+}

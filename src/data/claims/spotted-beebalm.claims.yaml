@@ -1,0 +1,27 @@
+# Claims behind the spotted-beebalm guide (issue #106), recorded 2026-12-26 from the fact-check batch 6.
+# Only values a source was read for are recorded. `quote` stays empty.
+guide: spotted-beebalm
+region: { state: FL, zone: 9b }
+
+sources:
+  - id: ncsu-mp
+    name: "NC State Extension Gardener Plant Toolbox, Monarda punctata"
+    url: https://plants.ces.ncsu.edu/plants/monarda-punctata/
+    publisher: NC State Extension
+    tier: other-extension
+    region: { state: NC }
+    accessed: 2026-12-26
+
+objects:
+  - { id: zones.min, kind: category, path: zones.min }
+  - { id: zones.max, kind: category, path: zones.max }
+  - { id: spacing, kind: number, unit: inches, path: spacing }
+  - { id: toxicity.people.status, kind: category, path: toxicity.people.status }
+  - { id: toxicity.pets.status, kind: category, path: toxicity.pets.status }
+
+claims:
+  - { source: ncsu-mp, object: zones.min, value: 3a, evidence: "Listed zones 3a to 8b" }
+  - { source: ncsu-mp, object: zones.max, value: 8b, evidence: "Listed zones 3a to 8b" }
+  - { source: ncsu-mp, object: spacing, value: 24, evidence: "Planting space 12 in to 3 ft; midpoint recorded" }
+  - { source: ncsu-mp, object: toxicity.people.status, value: none-found, evidence: "No poison tag" }
+  - { source: ncsu-mp, object: toxicity.pets.status, value: none-found, evidence: "No pet tag" }

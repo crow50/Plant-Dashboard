@@ -45,10 +45,14 @@ sources:
     url: https://ask.ifas.ufl.edu/publication/MG054
     accessed: 2026-12-26
     note: papaya culture, Solo vs large-fruited types
+  - name: "UF/IFAS, Papaya Growing in the Florida Home Landscape (MG054)"
+    url: https://edis.ifas.ufl.edu/publication/MG054/pdf
+    accessed: 2026-12-26
+    note: "7 to 10 ft from other plants and buildings; 2 to 3 plants 7 to 12 ft apart; pH 4.5 to 8.0"
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 2
 revisedOn: 2026-12-26

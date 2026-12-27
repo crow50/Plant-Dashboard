@@ -44,10 +44,14 @@ sources:
     url: https://assessment.ifas.ufl.edu/assessments/symphytum-officinale/
     accessed: 2026-12-26
     note: High Invasion Risk statewide for common comfrey; not recommended
+  - name: "Utah State University Extension, Comfrey in the Garden"
+    url: https://extension.usu.edu/yardandgarden/research/comfrey-in-the-garden
+    accessed: 2026-12-26
+    note: "rarely sets seed; root cuttings or crown divisions; potassium and nitrogen rich; liver toxicity warning"
 
 reviews:
   core: null
   feeding: null
   companions: null
-revision: 1
+revision: 2
 revisedOn: 2026-12-26

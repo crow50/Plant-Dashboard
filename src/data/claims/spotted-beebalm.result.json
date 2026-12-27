@@ -1,0 +1,167 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "ncsu-mp",
+      "tier": 0.8,
+      "regionFit": 0.4,
+      "prior": 0.32,
+      "reliability": 1,
+      "weight": 0.32,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "zones.min",
+      "kind": "category",
+      "guideValue": "3a",
+      "merged": [],
+      "pick": "3a",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu-mp",
+          "value": "3a",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "zones.max",
+      "kind": "category",
+      "guideValue": "9b",
+      "merged": [],
+      "pick": "8b",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu-mp",
+          "value": "8b",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source",
+        "differs-from-guide"
+      ]
+    },
+    {
+      "id": "spacing",
+      "kind": "number",
+      "unit": "inches",
+      "guideValue": 18,
+      "merged": [],
+      "pick": 24,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ncsu-mp",
+          "value": 24,
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source",
+        "differs-from-guide"
+      ]
+    },
+    {
+      "id": "toxicity.people.status",
+      "kind": "category",
+      "guideValue": "none-found",
+      "merged": [],
+      "pick": "none-found",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu-mp",
+          "value": "none-found",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "toxicity.pets.status",
+      "kind": "category",
+      "guideValue": "none-found",
+      "merged": [],
+      "pick": "none-found",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu-mp",
+          "value": "none-found",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "ncsu-mp",
+        "name": "NC State Extension Gardener Plant Toolbox, Monarda punctata",
+        "url": "https://plants.ces.ncsu.edu/plants/monarda-punctata/",
+        "publisher": "NC State Extension",
+        "tier": "other-extension",
+        "region": {
+          "state": "NC"
+        },
+        "accessed": "2026-12-26"
+      }
+    ],
+    "claims": [
+      {
+        "source": "ncsu-mp",
+        "object": "zones.min",
+        "value": "3a",
+        "evidence": "Listed zones 3a to 8b"
+      },
+      {
+        "source": "ncsu-mp",
+        "object": "zones.max",
+        "value": "8b",
+        "evidence": "Listed zones 3a to 8b"
+      },
+      {
+        "source": "ncsu-mp",
+        "object": "spacing",
+        "value": 24,
+        "evidence": "Planting space 12 in to 3 ft; midpoint recorded"
+      },
+      {
+        "source": "ncsu-mp",
+        "object": "toxicity.people.status",
+        "value": "none-found",
+        "evidence": "No poison tag"
+      },
+      {
+        "source": "ncsu-mp",
+        "object": "toxicity.pets.status",
+        "value": "none-found",
+        "evidence": "No pet tag"
+      }
+    ]
+  }
+}

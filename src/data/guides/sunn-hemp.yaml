@@ -27,7 +27,11 @@ tasks:
   inspect: { everyDays: 30 }
 
 toxicity:
-  people: { status: none-found }
+  people:
+    status: reported
+    note: >-
+      NC State rates sunn hemp a medium poison severity: eating large numbers of the seeds can damage the liver, lungs,
+      heart and nervous system (pyrrolizidine alkaloids). Do not eat any part. Confirm the plant's identity.
   pets:
     status: reported
     animals: [dogs, cats, horses]
@@ -39,6 +43,10 @@ sources:
     url: https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/okra/
     accessed: 2026-12-26
     note: cites sunn hemp (Crotalaria juncea) for root-knot nematode suppression
+  - name: "NC State Extension Gardener Plant Toolbox, Crotalaria juncea"
+    url: https://plants.ces.ncsu.edu/plants/crotalaria-juncea/
+    accessed: 2026-12-26
+    note: "zones 6a to 10b; poisonous to humans (medium): seeds; pyrrolizidine alkaloids"
   - name: "UF/IFAS, Questions and Answers for Using Sunn Hemp (AG443; read from the local PDF text)"
     url: https://ask.ifas.ufl.edu/publication/AG443
     accessed: 2026-12-26
@@ -160,5 +168,5 @@ reviews:
   core: null
   feeding: null
   companions: null
-revision: 4
+revision: 5
 revisedOn: 2026-12-26

@@ -1,0 +1,33 @@
+# Claims behind the short-day-onion guide (issue #106), recorded 2026-12-26 from the fact-check batch 6.
+# Only values a source was read for are recorded. `quote` stays empty.
+guide: short-day-onion
+region: { state: FL, zone: 9b }
+
+sources:
+  - id: ncsu-ac
+    name: "NC State Extension Gardener Plant Toolbox, Allium cepa"
+    url: https://plants.ces.ncsu.edu/plants/allium-cepa/
+    publisher: NC State Extension
+    tier: other-extension
+    region: { state: NC }
+    accessed: 2026-12-26
+  - id: aspca-onion
+    name: "ASPCA Animal Poison Control, Onion"
+    url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/onion
+    publisher: ASPCA
+    tier: garden-or-database
+    region: { state: US }
+    accessed: 2026-12-26
+
+objects:
+  - { id: zones.min, kind: category, path: zones.min }
+  - { id: zones.max, kind: category, path: zones.max }
+  - { id: toxicity.people.status, kind: category, path: toxicity.people.status }
+  - { id: toxicity.pets.status, kind: category, path: toxicity.pets.status }
+
+claims:
+  - { source: ncsu-ac, object: zones.min, value: 5a, evidence: "Listed zones 5a to 10b" }
+  - { source: ncsu-ac, object: zones.max, value: 10b, evidence: "Listed zones 5a to 10b" }
+  - { source: ncsu-ac, object: toxicity.people.status, value: reported, evidence: "Poisonous to humans, severity low" }
+  - { source: ncsu-ac, object: toxicity.pets.status, value: reported, evidence: "Problem for cats, dogs and horses" }
+  - { source: aspca-onion, object: toxicity.pets.status, value: reported, evidence: "Onion (Allium cepa): toxic to dogs, cats and horses" }

@@ -1,0 +1,141 @@
+{
+  "rounds": 2,
+  "converged": true,
+  "sources": [
+    {
+      "id": "ncsu-cj",
+      "tier": 0.8,
+      "regionFit": 0.4,
+      "prior": 0.32,
+      "reliability": 1,
+      "weight": 0.32,
+      "counted": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "zones.min",
+      "kind": "category",
+      "guideValue": "8a",
+      "merged": [],
+      "pick": "6a",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu-cj",
+          "value": "6a",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source",
+        "differs-from-guide"
+      ]
+    },
+    {
+      "id": "zones.max",
+      "kind": "category",
+      "guideValue": "11b",
+      "merged": [],
+      "pick": "10b",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu-cj",
+          "value": "10b",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source",
+        "differs-from-guide"
+      ]
+    },
+    {
+      "id": "spacing",
+      "kind": "number",
+      "unit": "inches",
+      "guideValue": 6,
+      "merged": [],
+      "pick": 6,
+      "support": 1,
+      "spread": 0,
+      "voters": [
+        {
+          "source": "ncsu-cj",
+          "value": 6,
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    },
+    {
+      "id": "toxicity.people.status",
+      "kind": "category",
+      "guideValue": "reported",
+      "merged": [],
+      "pick": "reported",
+      "support": 1,
+      "spread": 1,
+      "voters": [
+        {
+          "source": "ncsu-cj",
+          "value": "reported",
+          "weight": 0.32,
+          "agrees": true
+        }
+      ],
+      "flags": [
+        "single-source"
+      ]
+    }
+  ],
+  "input": {
+    "sources": [
+      {
+        "id": "ncsu-cj",
+        "name": "NC State Extension Gardener Plant Toolbox, Crotalaria juncea",
+        "url": "https://plants.ces.ncsu.edu/plants/crotalaria-juncea/",
+        "publisher": "NC State Extension",
+        "tier": "other-extension",
+        "region": {
+          "state": "NC"
+        },
+        "accessed": "2026-12-26"
+      }
+    ],
+    "claims": [
+      {
+        "source": "ncsu-cj",
+        "object": "zones.min",
+        "value": "6a",
+        "evidence": "Listed zones 6a to 10b"
+      },
+      {
+        "source": "ncsu-cj",
+        "object": "zones.max",
+        "value": "10b",
+        "evidence": "Listed zones 6a to 10b"
+      },
+      {
+        "source": "ncsu-cj",
+        "object": "spacing",
+        "value": 6,
+        "evidence": "Planting space less than 12 inches"
+      },
+      {
+        "source": "ncsu-cj",
+        "object": "toxicity.people.status",
+        "value": "reported",
+        "evidence": "Poisonous to humans, severity medium: large numbers of seeds can damage the liver, lungs, heart and nervous system; pyrrolizidine alkaloids"
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+# Claims behind the softneck-garlic guide (issue #106), recorded 2026-12-26 from the fact-check batch 6.
+# Only values a source was read for are recorded. `quote` stays empty.
+guide: softneck-garlic
+region: { state: FL, zone: 9b }
+
+sources:
+  - id: ncsu-as
+    name: "NC State Extension Gardener Plant Toolbox, Allium sativum"
+    url: https://plants.ces.ncsu.edu/plants/allium-sativum/
+    publisher: NC State Extension
+    tier: other-extension
+    region: { state: NC }
+    accessed: 2026-12-26
+  - id: aspca-garlic
+    name: "ASPCA Animal Poison Control, Garlic"
+    url: https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/garlic
+    publisher: ASPCA
+    tier: garden-or-database
+    region: { state: US }
+    accessed: 2026-12-26
+
+objects:
+  - { id: zones.min, kind: category, path: zones.min }
+  - { id: zones.max, kind: category, path: zones.max }
+  - { id: toxicity.people.status, kind: category, path: toxicity.people.status }
+  - { id: toxicity.pets.status, kind: category, path: toxicity.pets.status }
+
+claims:
+  - { source: ncsu-as, object: zones.min, value: 4a, evidence: "Listed zones 4a to 9b" }
+  - { source: ncsu-as, object: zones.max, value: 9b, evidence: "Listed zones 4a to 9b" }
+  - { source: ncsu-as, object: toxicity.people.status, value: reported, evidence: "Poisonous to humans, severity low; contact dermatitis" }
+  - { source: ncsu-as, object: toxicity.pets.status, value: reported, evidence: "Problem for cats, dogs and horses" }
+  - { source: aspca-garlic, object: toxicity.pets.status, value: reported, evidence: "Garlic (Allium sativum): toxic to dogs, cats and horses" }
