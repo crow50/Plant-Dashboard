@@ -8,6 +8,7 @@ import Layout from './components/Layout';
 import UpdateBanner from './components/UpdateBanner';
 import { useRecords, useStoreStatus } from './db/react';
 import CreateGarden from './pages/CreateGarden';
+import ForAgentsPage from './pages/ForAgentsPage';
 import AddPlantPage from './plants/AddPlantPage';
 import { NewCustomGuidePage } from './plants/CustomGuidePages';
 import GuidePage from './plants/GuidePage';
@@ -32,6 +33,8 @@ export default function App() {
   if (status === 'unavailable') return <StorageUnavailable />;
   // Where Google sends the person back to. Outside the Garden's routes: a fresh install has no Garden yet (issue #84).
   if (pathname === '/sync/callback') return <SyncCallback />;
+  // Public, and about no Garden: someone setting up an agent has none (issue #282).
+  if (pathname === '/for-agents') return <ForAgentsPage />;
 
   return (
     <>

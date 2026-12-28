@@ -13,7 +13,7 @@ describe('which paths are the sign-in\'s', () => {
     for (const path of ['/authorize', '/auth/client', '/auth/google/callback', '/oauth/token', '/api/drive-token', '/api/disconnect']) {
       expect(isSyncPath(path), path).toBe(true);
     }
-    for (const path of ['/', '/garden', '/settings', '/sync/callback', '/telemetry/envelope', '/assets/index.js', '/guides/lychee']) {
+    for (const path of ['/', '/garden', '/settings', '/sync/callback', '/for-agents', '/telemetry/envelope', '/assets/index.js', '/guides/lychee', '/mcp', '/api/v1', '/api/v1/guides', '/api/v1/openapi.json']) {
       expect(isSyncPath(path), path).toBe(false);
     }
   });

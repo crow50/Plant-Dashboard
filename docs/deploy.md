@@ -17,7 +17,11 @@ Everything is a static file except what `wrangler.jsonc` sends to the Worker in 
   set.
 - `/authorize`, `/auth/*`, `/oauth/*`, `/api/*`: the Google Drive sync sign-in (issue #84,
   [drive-sync.md](drive-sync.md)). It answers "Sync is not set up yet" until the `OAUTH_KV` namespace is in `wrangler.jsonc` and the
-  secrets `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` are set. The service worker must let these paths through to the network.
+  secrets `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` are set.
+- `/api/v1/*` and `/mcp`: the public, read-only guides API and MCP server (issue #282, [for-agents.md](for-agents.md)). It needs no
+  setting or secret: the guides are in `agent/guides.json`, which the build writes next to the site. The guides handler claims only
+  `/api/v1` and `/mcp`; the sign-in keeps the rest of `/api/`.
+- The service worker must let all of these paths through to the network.
 
 ## Dashboard settings
 

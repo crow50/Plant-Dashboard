@@ -19,8 +19,9 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    // The sync sign-in (issue #84) runs in the Worker too: /authorize, /auth/*, /oauth/* and /api/*.
-    "run_worker_first": ["/telemetry/*", "/authorize", "/auth/*", "/oauth/*", "/api/*", "/*.*"],
+    // The sync sign-in (issue #84) and the public guides API and MCP server (issue #282) run in the Worker too:
+    // /authorize, /auth/*, /oauth/*, /api/* and /mcp.
+    "run_worker_first": ["/telemetry/*", "/authorize", "/auth/*", "/oauth/*", "/api/*", "/mcp", "/*.*"],
     // Deep links such as /garden serve the app instead of a 404.
     "not_found_handling": "single-page-application"
   }

@@ -8,7 +8,9 @@ import type { Ctx, SyncEnv } from './env';
 export const APP_ORIGIN = 'https://plants.ernestbaker.me';
 
 const EXACT = new Set(['/authorize', '/auth/client', '/auth/google/callback', '/oauth/token']);
-export const isSyncPath = (pathname: string) => EXACT.has(pathname) || pathname.startsWith('/api/');
+// /api/v1 is the public guides API's (issue #282), handled before this: the sign-in never claims it.
+const GUIDES_API = /^\/api\/v1(\/|$)/;
+export const isSyncPath = (pathname: string) => EXACT.has(pathname) || (pathname.startsWith('/api/') && !GUIDES_API.test(pathname));
 
 const configured = (env: SyncEnv) => Boolean(env.OAUTH_KV && env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
 
