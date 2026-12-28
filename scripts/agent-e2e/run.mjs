@@ -4,7 +4,9 @@
 //
 //   npm run build && node scripts/agent-e2e/run.mjs
 import { spawn } from 'node:child_process';
-import { resolve } from 'node:path';
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 
@@ -17,7 +19,7 @@ const check = (name, ok, detail = '') => {
   console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}${ok ? '' : ` ${detail}`}`);
 };
 
-const wrangler = spawn('npx', ['--yes', 'wrangler@4', 'dev', '--local', '--port', String(PORT)], { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
+const wrangler = spawn('npx', ['--yes', 'wrangler@4', 'dev', '--local', '--port', String(PORT), '--persist-to', join(mkdtempSync(join(tmpdir(), 'agent-e2e-')), 'state')], { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
 let log = '';
 wrangler.stdout.on('data', chunk => (log += chunk));
 wrangler.stderr.on('data', chunk => (log += chunk));
