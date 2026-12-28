@@ -57,7 +57,9 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,woff2,svg,png,ico}'],
         // The Drive test page is its own page with its own headers (issue #83): never the app shell, never cached.
         globIgnores: ['spike/**'],
-        navigateFallbackDenylist: [/^\/spike\//],
+        // The public API and MCP server (issue #282) are the Worker's: a page navigation to them, from an address bar or a link, must
+        // reach the network and not be answered with the app shell. scripts/check-sw.mjs fails the build without these.
+        navigateFallbackDenylist: [/^\/spike\//, /^\/api\//, /^\/mcp/],
         // Bundled Plant Guide data must be precached, not silently skipped as over 2 MiB.
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
       },

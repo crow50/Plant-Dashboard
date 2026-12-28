@@ -15,9 +15,11 @@
     "phone": "node scripts/phone/shed.mjs",
     "phone:garden": "node scripts/phone/garden.mjs",
     "truth": "node scripts/truth/run.ts",
-    "truth:prov": "python3 scripts/truth/write_prov.py"
+    "truth:prov": "python3 scripts/truth/write_prov.py",
+    "agent:e2e": "node scripts/agent-e2e/run.mjs"
   },
   "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
     "@sentry/browser": "^11.28.0",
     "date-fns": "^4.4.0",
     "idb": "^8.0.4",
