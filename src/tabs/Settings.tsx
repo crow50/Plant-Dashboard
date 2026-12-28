@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import BackupSection from '../backup/BackupSection';
 import OldDataDownload from '../components/OldDataDownload';
 import { install, installPrompt } from '../pwa/install';
@@ -37,6 +38,14 @@ export default function SettingsTab() {
       </div>
 
       <BackupSection />
+
+      <div className="card space-y-1 p-4">
+        <h2 className="font-semibold text-white">For agents</h2>
+        <p className="text-sm text-garden-200">The Plant Guides can be read by a program or an AI agent. Public and read-only: no Garden or personal data is involved.</p>
+        <Link to="/for-agents" className="inline-flex min-h-11 items-center text-sm text-garden-300 underline">
+          How to use them
+        </Link>
+      </div>
 
       <div className="card space-y-1 p-4">
         <h2 className="font-semibold text-white">Weather</h2>

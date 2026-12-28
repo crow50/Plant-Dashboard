@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AreaPage, EditAreaPage, NewAreaPage } from './areas/AreaPages';
 import { EditSoilTestPage, NewSoilTestPage } from './areas/SoilTests';
 import ImportNotice from './backup/ImportNotice';
@@ -8,6 +8,7 @@ import Layout from './components/Layout';
 import UpdateBanner from './components/UpdateBanner';
 import { useRecords, useStoreStatus } from './db/react';
 import CreateGarden from './pages/CreateGarden';
+import ForAgentsPage from './pages/ForAgentsPage';
 import AddPlantPage from './plants/AddPlantPage';
 import { NewCustomGuidePage } from './plants/CustomGuidePages';
 import GuidePage from './plants/GuidePage';
@@ -25,8 +26,12 @@ export default function App() {
   const status = useStoreStatus();
   const [garden] = useRecords('garden');
 
+  const { pathname } = useLocation();
+
   if (status === 'update-required') return <UpdateRequired />;
   if (status === 'unavailable') return <StorageUnavailable />;
+  // Public, and about no Garden: someone setting up an agent has none (issue #282).
+  if (pathname === '/for-agents') return <ForAgentsPage />;
 
   return (
     <>
