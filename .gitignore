@@ -5,3 +5,5 @@ dist/
 test-results/
 playwright-report/
 /screenshots/
+# What `wrangler dev` keeps while it runs (scripts/agent-e2e): local state, never part of the repository.
+.wrangler/
