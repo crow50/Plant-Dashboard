@@ -82,6 +82,13 @@ try {
   check('a revalidation is a 304', (await get('/api/v1/guides/carambola', { headers: { 'If-None-Match': toxicity.response.headers.get('etag') } })).response.status === 304 || cached.response.status === 200);
   check('POST is refused', (await get('/api/v1/guides', { method: 'POST', body: '{}' })).response.status === 405);
 
+  // The sign-in routes beside it are still the sign-in's. Its errors are `{ error: 'name', error_description }`, the guides API's are
+  // `{ error: { code } }`, so the shape says which handler answered. (Here it says it is not set up: no KV namespace or Google settings.)
+  const isSignIn = r => typeof r.body?.error === 'string' && typeof r.body?.error_description === 'string';
+  check('the sync sign-in still answers beside the guides API', isSignIn(await get('/auth/client')), (await get('/auth/client')).text.slice(0, 120));
+  check('...including its /api/ routes, and not as the guides API', isSignIn(await get('/api/drive-token')));
+  check('...while /api/v1 is the guides API\'s', typeof (await get('/api/v1/nothing')).body?.error?.code === 'string');
+
   // The MCP server, with the official SDK's client.
   const client = new Client({ name: 'agent-e2e', version: '1.0.0' });
   await client.connect(new StreamableHTTPClientTransport(new URL(`${ORIGIN}/mcp`)));

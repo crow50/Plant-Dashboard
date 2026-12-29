@@ -10,11 +10,12 @@
 # It also stops compression, so scripts and styles are taken back out below. Pages cannot be listed
 # (any path serves index.html), so they stay under /* and go uncompressed.
 #
-# Drive sync (#84) must add Google's origins to the CSP and loosen COOP to
-# same-origin-allow-popups for the sign-in popup. A custom domain changes nothing here.
+# Drive sync (#84): the app talks to the Drive at www.googleapis.com (list, read and write its one file in the
+# app-data folder), so that origin is in connect-src. Sign-in goes by redirect, through this site's own Worker
+# (/authorize), so there is no popup and COOP stays same-origin. A custom domain changes nothing here.
 /*
   Cache-Control: public, max-age=0, must-revalidate, no-transform
-  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://api.open-meteo.com https://phzmapi.org; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; frame-src 'none'; object-src 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://api.open-meteo.com https://phzmapi.org https://www.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; frame-src 'none'; object-src 'none'
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
@@ -22,17 +23,6 @@
   Strict-Transport-Security: max-age=63072000; includeSubDomains
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-origin
-
-# The Drive sign-in test page (issue #83), temporary: the only place that loads Google's sign-in script and may
-# talk to Drive. Linked only from Settings, and gone when the test is done. Its COOP lets the sign-in popup talk back.
-# It is a directory (/spike/drive/) because a path with a dot is a file as far as the Worker is concerned (issue #188).
-/spike/*
-  ! Content-Security-Policy
-  Content-Security-Policy: default-src 'none'; script-src 'self' https://accounts.google.com; style-src 'self'; connect-src 'self' https://www.googleapis.com https://oauth2.googleapis.com https://accounts.google.com; frame-src https://accounts.google.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'
-  ! Cross-Origin-Opener-Policy
-  Cross-Origin-Opener-Policy: same-origin-allow-popups
-  ! Cross-Origin-Resource-Policy
-  Cross-Origin-Resource-Policy: same-site
 
 /assets/*
   ! Cache-Control

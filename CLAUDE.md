@@ -39,12 +39,12 @@ Our provenance standard is **W3C PROV-DM**. Use its vocabulary (entity, activity
 | Import and merge (`src/db/merge.ts`, `src/backup/import.ts`) | **Activity** | `used` the device snapshot and the file; generated the merged records. Its repairs (cancel a duplicate open Task, soft-delete a duplicate Log Entry, clear a broken parent link) are app actions with no record of why. |
 | The owner | **Agent** (person) | One user per Garden today. Not stored on any record. |
 | The app (planners: `planCountRain`, Task creation, merge repairs) | **Agent** (software) | Acts on behalf of the owner. Only `LogEntry.source: 'rain'` says the app did it. |
-| Google Drive sync file | **Agent** (software service) and **entity** | Not built yet (ADR 0001). When it is, the sync file is an entity and each device an agent. |
+| Google Drive sync file, a sync run, the Worker | The file: **entity**. A run: **activity**. A device, the Worker, Google: **agents** | Built (#84, `docs/drive-sync.md`). The file `wasGeneratedBy` a sync run that `used` the previous version and the device's records, `wasAssociatedWith` the device named in the file header (`deviceId`, `exportedAt`). The Worker (software service) acts on behalf of the owner when it renews Google's access, and keeps a grant, never a Garden. |
 | USDA PLANTS, Wikidata, university extension pages, Wikipedia | **Agent** or **entity** (source documents) | Named in a guide's `sources[]`. See ADR 0002. |
 
 Known gaps (raise each as an issue before building on it):
 
-- **No actor on any record.** There is only `updatedAt`. Nothing says which device or person (or the app) made a change, so there is no `wasAssociatedWith`.
+- **No actor on any record.** There is only `updatedAt`. Nothing says which device or person (or the app) made a change, so there is no `wasAssociatedWith`. The sync file's header names the device that wrote the file, but not which device wrote each record in it.
 - **No revision history for user data.** An edit overwrites; tombstones keep a delete but not who or why.
 - **Merge repairs are unattributed.** They rewrite records with `updatedAt = now` and leave no trace that the app, not the user, did it.
 - **A guide's `sources[]` is per guide, not per claim.** You cannot tell which source gave `minTempF` or a feeding amount.

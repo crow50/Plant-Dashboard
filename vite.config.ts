@@ -55,11 +55,11 @@ export default defineConfig({
         // Deep links open offline. scripts/check-sw.mjs fails the build without it.
         navigateFallback: 'index.html',
         globPatterns: ['**/*.{js,css,html,woff2,svg,png,ico}'],
-        // The Drive test page is its own page with its own headers (issue #83): never the app shell, never cached.
-        globIgnores: ['spike/**'],
-        // The public API and MCP server (issue #282) are the Worker's: a page navigation to them, from an address bar or a link, must
-        // reach the network and not be answered with the app shell. scripts/check-sw.mjs fails the build without these.
-        navigateFallbackDenylist: [/^\/spike\//, /^\/api\//, /^\/mcp/],
+        // The sync sign-in (issue #84) is a page navigation to the Worker, and so is Google's return to it; the public guides API and
+        // MCP server (issue #282) are the Worker's too, and may be opened from an address bar. The service worker must let all of them
+        // through to the network, or the app shell answers instead. scripts/check-sw.mjs fails the build without these.
+        // /sync/callback is not here: it is a page of the app.
+        navigateFallbackDenylist: [/^\/authorize/, /^\/auth\//, /^\/oauth\//, /^\/api\//, /^\/mcp/],
         // Bundled Plant Guide data must be precached, not silently skipped as over 2 MiB.
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
       },

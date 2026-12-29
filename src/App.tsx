@@ -17,6 +17,7 @@ import PlantPage from './plants/PlantPage';
 import ReloadButton from './components/ReloadButton';
 import { reloading } from './pwa/update';
 import { reloadingText } from './pwa/reloadingText';
+import SyncCallback from './sync/SyncCallback';
 import GardenTab from './tabs/Garden';
 import SettingsTab from './tabs/Settings';
 import Shed from './tabs/Shed';
@@ -30,6 +31,8 @@ export default function App() {
 
   if (status === 'update-required') return <UpdateRequired />;
   if (status === 'unavailable') return <StorageUnavailable />;
+  // Where Google sends the person back to. Outside the Garden's routes: a fresh install has no Garden yet (issue #84).
+  if (pathname === '/sync/callback') return <SyncCallback />;
   // Public, and about no Garden: someone setting up an agent has none (issue #282).
   if (pathname === '/for-agents') return <ForAgentsPage />;
 

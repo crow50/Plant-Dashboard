@@ -439,3 +439,52 @@ describe('backing up and restoring', () => {
     expect(changed).toHaveLength(1);
   });
 });
+
+describe('syncing with the Drive (issue #84)', () => {
+  const file = (over = {}) => ({
+    header: { exportedAt: '2026-12-27T10:00:00.000Z', deviceId: 'phone-2', compactedThrough: null, gardenId: 'g-1' },
+    snapshot: { garden: [], area: [], plant: [], customPlantGuide: [], task: [], logEntry: [], supply: [], soilTest: [], ...over },
+  });
+
+  it('writes what the Drive has that this device lacks, in one go, and says nothing is left to upload when the Drive has it all', async () => {
+    const store = await open(freshName());
+    await store.createGarden({ name: 'Back Forty', hardinessZone: '9b' });
+    const mine = await store.readSnapshot();
+    const remote = file({
+      garden: mine.garden,
+      area: [{ id: 'theirs', createdAt: '2026-12-27T09:00:00.000Z', updatedAt: '2026-12-27T09:00:00.000Z', name: 'From the other phone', kind: 'bed', sheltered: false, heated: false, dismissedPairs: [] }],
+    });
+    remote.header.gardenId = mine.garden[0].id;
+    const plan = await store.syncWith(remote, { deviceId: 'phone-1', lastSyncedAt: null });
+    expect(plan.kind).toBe('merged');
+    expect(store.getSnapshot('area').map(a => a.name)).toContain('From the other phone');
+    // The Drive already holds this device's Garden and the other phone's Area: nothing is left to upload.
+    if (plan.kind === 'merged') expect(plan.push).toBeNull();
+  });
+
+  it('is not an edit the owner made: the backup reminder is not touched', async () => {
+    let userChanges = 0;
+    const store = await open(freshName(), { onUserChange: () => void userChanges++ });
+    await store.createGarden({ name: 'Back Forty', hardinessZone: '9b' });
+    userChanges = 0;
+    await store.syncWith(null, { deviceId: 'phone-1', lastSyncedAt: null });
+    expect(userChanges).toBe(0);
+  });
+
+  it('keeps a deletion the Drive has not been told of when the day\'s tombstone clean-up runs', async () => {
+    const name = freshName();
+    const first = await open(name);
+    await first.createGarden({ name: 'Back Forty', hardinessZone: '9b' });
+    const { garden } = await first.readSnapshot();
+    first.close();
+    // Reopened a long time later, with the last sync before the deletion: the old tombstone must stay.
+    const old = '2026-01-01T00:00:00.000Z';
+    const raw = await openDB(name);
+    await raw.put('area', { id: 'gone', createdAt: old, updatedAt: old, deletedAt: old, name: 'x', kind: 'bed', sheltered: false, heated: false, dismissedPairs: [] });
+    raw.close();
+    localStorage.removeItem(`${name}:purged-on`);
+    const reopened = await open(name, { now: () => new Date('2026-12-27T00:00:00.000Z'), lastSyncAt: () => '2025-06-01T00:00:00.000Z' });
+    expect((await reopened.readSnapshot()).area.map(a => a.id)).toContain('gone');
+    expect(garden).toHaveLength(1);
+  });
+});

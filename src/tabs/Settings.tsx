@@ -4,6 +4,7 @@ import BackupSection from '../backup/BackupSection';
 import OldDataDownload from '../components/OldDataDownload';
 import { install, installPrompt } from '../pwa/install';
 import { checkPersistence, storageProtected } from '../pwa/storage';
+import SyncSection from '../sync/SyncSection';
 import ErrorReportingSection from '../telemetry/ErrorReportingSection';
 
 export default function SettingsTab() {
@@ -31,11 +32,9 @@ export default function SettingsTab() {
           </p>
         )}
         <p className="text-sm text-garden-300">Version {__APP_VERSION__}</p>
-        {/* Temporary, for the Drive sync test on the phone (issue #83): a page of its own, so a plain link. */}
-        <a href="/spike/drive/" className="inline-flex min-h-11 items-center text-sm text-garden-300 underline">
-          Drive sign-in test (temporary)
-        </a>
       </div>
+
+      <SyncSection />
 
       <BackupSection />
 

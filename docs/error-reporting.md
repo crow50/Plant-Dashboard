@@ -25,7 +25,7 @@ or fetch calls (no breadcrumbs), local variables, or source lines. Two locks, bo
 browser (SDK, tunnel option) --POST /telemetry/envelope--> this site's Worker --> GlitchTip
 ```
 
-- **Same origin.** The CSP stays `connect-src 'self' https://api.open-meteo.com https://phzmapi.org`.
+- **Same origin.** The CSP stays `connect-src 'self' https://api.open-meteo.com https://phzmapi.org https://www.googleapis.com` (the last for Drive sync, #84).
   The tracker's address is not in the app, and an ad blocker does not see a third-party request.
 - **`src/worker.ts`** is the only server code. `wrangler.jsonc` sends `/telemetry/*` to it
   (`assets.run_worker_first`), as does anything that looks like a file (`/*.*`), so a file that is not there answers 404 and not the app (`src/worker/assets.ts`, issue #188); the pages themselves (`/garden`, `/plants/<id>`) are static fallbacks and never run it.
