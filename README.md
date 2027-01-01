@@ -48,6 +48,7 @@ Needs Node 22 (.nvmrc).
 npm ci
 npm run dev          # the app on http://localhost:5173 (no Worker: the guides API and sign-in are not served here)
 
+
 | Command | What it does |
 |---|---|
 | npm test | Unit and component tests (Vitest), including every guide |
