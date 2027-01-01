@@ -81,7 +81,8 @@ Contributions are welcome—especially Plant Guide verification, conflict resolu
 | ROADMAP.md | The longer plan |
 | CLAUDE.md | Maintainer & coding-agent conventions: provenance (W3C PROV-DM), truth discovery, API/MCP standards, and PR workflows |
 | GitHub issues | The work, with the v1 map in #36 |
-License
+
+## License
 Code is licensed under the MIT License. Plant Guide texts are written in our own words from named extension and reference sources, and each guide lists them.
 
 ---
