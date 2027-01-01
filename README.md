@@ -31,7 +31,7 @@ Google Drive sync (so a lost phone loses nothing, and another phone can have the
 * **Hosting.** Cloudflare Workers static assets at `plants.ernestbaker.me`, deployed by Cloudflare's Git integration on every push to `main`. A small Worker runs a few paths: opt-in error reports, the guides API and MCP server, and (when set up) the Drive sign-in. See `docs/deploy.md`.
 * **Security.** Security headers are strict (a CSP with no inline script, Trusted Types, and more) and checked by the build.
 
-```text
+
 src/
   db/ backup/ sync/     the store, Export and Import, the sync merge rules
   areas/ plants/ today/ screens, by what they are about
