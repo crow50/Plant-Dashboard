@@ -31,7 +31,7 @@ Google Drive sync (so a lost phone loses nothing, and another phone can have the
 * **Hosting.** Cloudflare Workers static assets at `plants.ernestbaker.me`, deployed by Cloudflare's Git integration on every push to `main`. A small Worker runs a few paths: opt-in error reports, the guides API and MCP server, and (when set up) the Drive sign-in. See `docs/deploy.md`.
 * **Security.** Security headers are strict (a CSP with no inline script, Trusted Types, and more) and checked by the build.
 
-```text
+
 src/
   db/ backup/ sync/     the store, Export and Import, the sync merge rules
   areas/ plants/ today/ screens, by what they are about
@@ -48,6 +48,7 @@ Needs Node 22 (.nvmrc).
 npm ci
 npm run dev          # the app on http://localhost:5173 (no Worker: the guides API and sign-in are not served here)
 
+
 | Command | What it does |
 |---|---|
 | npm test | Unit and component tests (Vitest), including every guide |
@@ -58,8 +59,11 @@ npm run dev          # the app on http://localhost:5173 (no Worker: the guides A
 | npm run screenshots | A fixed set of phone and desktop pictures for a UI review (docs/screenshots.md) |
 | npm run phone | Walks the app on the shared Android test phone (docs/phone-testing.md) |
 | npm run truth | Offline: weighs the sources behind guide facts (issue #106, docs/plant-guides.md) |
+
 CI runs lint, types, unit tests, the build, the browser tests, and a secret scan on every pull request (docs/ci.md).
-For agents
+
+## For agents
+
 The built-in guides can be read by a program or an AI agent. It is public, read-only reference data: no sign-in, and nothing about any person or Garden.
  * MCP server (streamable HTTP, no session): https://plants.ernestbaker.me/mcp. In Claude Code: claude mcp add --transport http plant-guides https://plants.ernestbaker.me/mcp
  * JSON API: https://plants.ernestbaker.me/api/v1, with an OpenAPI document at /api/v1/openapi.json.
@@ -67,7 +71,8 @@ The built-in guides can be read by a program or an AI agent. It is public, read-
 Feeding amounts are withheld until a person has reviewed them, and toxicity is worded so that no plant is ever called safe.
 Contributing & Maintainer Review
 Contributions are welcome—especially Plant Guide verification, conflict resolution (docs/guides/crosscheck), and test coverage. Because drafting changes never set a review stamp automatically, every feeding amount, toxicity disclosure, and source citation requires human verification before shipping. Pull requests run automated linting, TypeScript checks, Vitest unit tests, Playwright E2E tests, strict CSP/header validation, and secret scanning in CI.
-Where to read more
+
+## Where to read more
 
 | File / Link | Purpose |
 |---|---|
@@ -76,7 +81,8 @@ Where to read more
 | ROADMAP.md | The longer plan |
 | CLAUDE.md | Maintainer & coding-agent conventions: provenance (W3C PROV-DM), truth discovery, API/MCP standards, and PR workflows |
 | GitHub issues | The work, with the v1 map in #36 |
-License
+
+## License
 Code is licensed under the MIT License. Plant Guide texts are written in our own words from named extension and reference sources, and each guide lists them.
 
 ---
