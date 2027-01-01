@@ -59,8 +59,11 @@ npm run dev          # the app on http://localhost:5173 (no Worker: the guides A
 | npm run screenshots | A fixed set of phone and desktop pictures for a UI review (docs/screenshots.md) |
 | npm run phone | Walks the app on the shared Android test phone (docs/phone-testing.md) |
 | npm run truth | Offline: weighs the sources behind guide facts (issue #106, docs/plant-guides.md) |
+
 CI runs lint, types, unit tests, the build, the browser tests, and a secret scan on every pull request (docs/ci.md).
-For agents
+
+## For agents
+
 The built-in guides can be read by a program or an AI agent. It is public, read-only reference data: no sign-in, and nothing about any person or Garden.
  * MCP server (streamable HTTP, no session): https://plants.ernestbaker.me/mcp. In Claude Code: claude mcp add --transport http plant-guides https://plants.ernestbaker.me/mcp
  * JSON API: https://plants.ernestbaker.me/api/v1, with an OpenAPI document at /api/v1/openapi.json.
@@ -68,7 +71,8 @@ The built-in guides can be read by a program or an AI agent. It is public, read-
 Feeding amounts are withheld until a person has reviewed them, and toxicity is worded so that no plant is ever called safe.
 Contributing & Maintainer Review
 Contributions are welcome—especially Plant Guide verification, conflict resolution (docs/guides/crosscheck), and test coverage. Because drafting changes never set a review stamp automatically, every feeding amount, toxicity disclosure, and source citation requires human verification before shipping. Pull requests run automated linting, TypeScript checks, Vitest unit tests, Playwright E2E tests, strict CSP/header validation, and secret scanning in CI.
-Where to read more
+
+## Where to read more
 
 | File / Link | Purpose |
 |---|---|
